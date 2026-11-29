@@ -1,5 +1,47 @@
-====== rotting_fist_mob ======
+====== Puño Putrefacto ======
 
-Parte del jefe final en Remixed Dungeon.
+{{ rpd:images:rotting_fist_mob.png|Puño Putrefacto }}
 
-{{tag> rpd mobs boss }}
+==== Descripción ====
+El **Puño Putrefacto** es uno de los guardianes de Yog, el Dios de la Muerte. Se encuentra en las [[es:rpd:guts_level|Profundidades de Goo]] y es uno de los jefes secundarios que protegen a Yog junto con [[es:rpd:burning_fist_mob|Puño Ardiente]], [[es:rpd:yogs_brain_mob|Cerebro de Yog]], [[es:rpd:yogs_heart_mob|Corazón de Yog]], y [[es:rpd:yogs_teeth_mob|Dientes de Yog]].
+
+==== Estadísticas ====
+  * **PV**: 500
+  * **PM**: 500
+  * **Habilidad de Defensa**: 25
+  * **Habilidad de Ataque**: 36
+  * **Daño**: 34-46
+  * **RD (Resistencia al Daño)**: 15
+  * **EXP por Muerte**: 0 (No otorga experiencia)
+
+==== Habilidades ====
+  * **Ataque de Moco**: Tiene 33% de probabilidad (Random.Int(3) == 0) de infligir efecto de estado [[es:rpd:ooze_buff|Moco]] al golpear
+  * **Invocación**: Cuando recibe daño, invoca a todos los [[es:rpd:mobs|monstruos]] cercanos a su ubicación
+  * **Regeneración**: Cura 10 PV cuando está en agua (y los PV están por debajo del máximo)
+  * **Inmunidades**: Inmune a [[es:rpd:amok_buff|Amok]], [[es:rpd:sleep_buff|Sueño]], [[es:rpd:terror_buff|Terror]], [[es:rpd:poison_buff|Veneno]], y [[es:rpd:burning_buff|Quemadura]]
+  * **Resistencia**: Resistente a [[es:rpd:toxic_gas_level_object|Gas Tóxico]]
+  * **Sin Mascota**: No puede ser convertido en [[es:rpd:pet_mechanic|mascota]]
+
+==== Mecánicas Especiales ====
+  * El Puño Putrefacto pedirá ayuda a los [[es:rpd:mobs|monstruos]] cercanos al recibir daño
+  * Regenera salud al estar en agua, volviéndolo más peligroso en ciertos terrenos
+
+==== Botín ====
+  * Sin botín estándar (es un guardián de Yog)
+
+==== Ubicación ====
+  * Encontrado en el [[es:rpd:guts_level|Nivel Guts]] (último nivel) como uno de los guardianes de Yog
+
+==== Implementación (JSON + Lua) ====
+  * **Config JSON:** `mobsDesc/RottingFist.json` (stats: HP 500, ATK 36, DEF 25, DMG 34-46, DR 15)
+  * **Script Lua:** `scripts/mobs/RottingFist.lua` (attackProc: Moco 1/3; damage: invoca todos los monstruos cercanos; act: cura 10 en agua)
+  * **Nota:** Clase Java eliminada (lote 17d-2); la entidad es solo datos.
+  * **Recursos de cadena:** Ruso: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1358|RottingFist_Name]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1361|RottingFist_Desc]]
+
+==== Referencias de Código ====
+  * `mobsDesc/RottingFist.json` - Estadísticas y spriteDesc
+  * `scripts/mobs/RottingFist.lua` - Scripts de comportamiento (attackProc, act, damage)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1358|RottingFist_Name]] - Recurso de cadena ruso
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1361|RottingFist_Desc]] - Descripción recurso de cadena ruso
+
+{{tag> rpd mobs boss guts}}
