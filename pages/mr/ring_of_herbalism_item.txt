@@ -3,24 +3,26 @@
 {{ rpd:images:ring_of_herbalism_item.png|Ring of Herbalism }}
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfHerbalism.java|RingOfHerbalism.java]] - Main ring implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]] (base class)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfHerbalism.java#L19|RingOfHerbalism.Herbalism]] (buff class, inner class of RingOfHerbalism)
+This entity is implemented in Lua. The former Java class (RingOfHerbalism.java) was migrated to a data-driven Lua script.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]] - Base class for rings
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registration of item kind "RingOfHerbalism"
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity does not have separate JSON configuration; it's defined in a Lua script.
 
 ===== String Resources =====
-<code>
+<code xml>
 <string name="RingOfHerbalism_Name">Ring of Herbalism</string>
 <string name="RingOfHerbalism_Info">This ring increases your chance to gather dew and seeds from trampled grass.</string>
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RingOfHerbalism.lua|scripts/items/RingOfHerbalism.lua]] - Data-driven ring definition (buff="Herbalism", price=80)
+  * Uses ring library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/ring.lua|scripts/lib/ring.lua]]
+  * Buff applied: Herbalism (via BuffFactory.RING_OF_HERBALISM)
 
 ===== Related mr Entities =====
   * [[mr:ring_item|Ring (Item)]]
   * [[mr:herbalism_buff|Herbalism Buff]]
 
-{{tag> rpd items rings ring_of_herbalism}}
+{{tag> mr item ring ring_of_herbalism lua}}

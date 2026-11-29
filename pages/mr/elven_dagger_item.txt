@@ -3,11 +3,12 @@
 {{ rpd:images:elven_dagger_item.png|Elven Dagger }}
 
 ==== Java Classes ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ElvenDagger.java|ElvenDagger.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]] (Parent class)
+This entity is implemented in Lua. The former Java class (ElvenDagger.java) was migrated to a data-driven Lua script.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registration of item kind "ElvenDagger"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]] - Base class for melee weapons
 
 ==== JSON Configuration ====
-This entity does not have separate JSON configuration as it's implemented in Java.
+This entity does not have separate JSON configuration; it's defined in a Lua script.
 
 ==== String Resources ====
 <code xml>
@@ -17,14 +18,16 @@ This entity does not have separate JSON configuration as it's implemented in Jav
 </code>
 
 ==== Lua Scripts ====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/ElvenDagger.lua|scripts/items/ElvenDagger.lua]] - Data-driven weapon definition (tier=1, acu=1.5, dly=0.7, image=8, STR=9, imageFile="items/swords.png", visualName="Dagger")
+  * Uses weapon library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
 
 ==== Entity Kind ====
-  * getEntityKind(): Returns "ElvenDagger" (class name)
+  * Registered kind: "ElvenDagger" (in ItemFactory.java)
 
 ==== Additional Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registration of item class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]] - Starting item for Elf class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]] - Starting item for Elf class (ElvenDagger +1)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - Loot table entry
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Loot table entry
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1469-L1471|String resources]]
 
-{{tag> mr item weapon elven_dagger melee}}
+{{tag> mr item weapon elven_dagger melee lua}}
