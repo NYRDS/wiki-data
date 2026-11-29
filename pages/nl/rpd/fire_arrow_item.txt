@@ -1,0 +1,78 @@
+====== Vuurpijl ======
+
+{{ rpd:images:fire_arrow_item.png|Vuurpijl }}
+
+De **Vuurpijl** is een speciaal type [[nl:rpd:missile_weapons|raketwapen]] dat de [[nl:rpd:burning_buff|In brand]] status effect veroorzaakt wanneer het een doel raakt.
+
+==== Beschrijving ====
+Een houten pijl met een punt geweekt in brandbaar materiaal. Wanneer deze pijl een vijand raakt, ontbrandt het doel. Volgens de string resources: "Deze pijl lijkt op een gewone, behalve dat het uiteinde een warm rood licht straalt."
+
+==== Statistieken ====
+  * **Schade**: 1-6
+  * **Vertraging**: 0.75 (baseDly: 0.75)
+  * **Minimale Sterkte Vereist**: 9
+  * **Prijs**: 5 goud per pijl
+  * **Gewicht**: 1
+
+==== Speciale Eigenschappen ====
+  * **Brand Effect:** Wanneer de pijl een doel raakt, past het de [[nl:rpd:burning_buff|In brand]] status effect toe. Afgeschoten vanaf een boog activeert het effect altijd. Geworpen met de hand heeft het een 25% kans te activeren.
+  * **Mechanisme:** Gebruikt `activateSpecial()` wat `true` retourneert wanneer afgevuurd vanaf een boog (altijd activeert), of `Random.Float() < 0.25` wanneer geworpen met de hand. Bij activering roept het `RPD.CharUtils:ignite(defender)` aan vanuit het Lua script.
+  * **Boog Versterking:** Schade waardes worden gemodificeerd door de uitgeruste boog's schade factor (dmgFactor()) wanneer afgevuurd vanaf een boog
+  * **Bonus Schade:** Als effectieve sterkte de vereiste sterkte overschrijdt met meer dan 2 punten, voegt het extra schade toe: MAX += (MIN + (effectieveSTR - vereisteSTR - 2))
+  * **Elven Klas Bonus:** Wanneer gebruikt door een Elf, is de nauwkeurigheid verhoogd met 10% en vertraging verminderd met 10%
+
+==== Eigenschappen ====
+  * **Type:** [[nl:rpd:missile_weapons|Raketwapen]]/Munitie (Speciaal)
+  * **Gebruik:** Voor gebruik met raketwapens zoals bogen
+  * **Verbruikbaar:** Elke pijl wordt verbruikt na afschieten
+  * **Stapelbaar:** Kan oplopen tot zeer hoge hoeveelheden
+
+==== Creatie ====
+Vuurpijlen kunnen gemaakt worden door een [[nl:rpd:potion_of_liquid_flame_item|Drankje van Vloeibare Vlam]] te gebruiken op gewone [[nl:rpd:common_arrow_item|Pijlen]]. Dit proces heet "[[nl:rpd:moisten_mechanic|bevochtigen]]" en transformeert de basis pijl in een met speciale eigenschappen.
+
+==== Verwerving ====
+  * Kan gevonden worden in verschillende schat locaties door de dungeon
+  * Hoeveelheid is typisch 15-30 willekeurig gegenereerd (gedefinieerd in Arrow.java random() methode)
+  * Gevonden in Treasury.json en SpidersTreasury.json met kans van 2
+  * **Creatie:** Kan gemaakt worden door [[nl:rpd:alchemy|alchemie]] door gewone pijlen te bevochtigen met Drankje van Vloeibare Vlam
+
+==== Mechanica ====
+  * Bij raak een vijand, past het In brand status effect toe (altijd vanaf boog, 25% bij hand worp)
+  * In brand veroorzaakt schade over tijd tot gedoofd of vijand sterft
+  * Kan ontbrandbaar terrein als gras ontbranden wanneer erin afgevuurd
+  * Brandende vijanden nemen schade en kunnen aangrenzend ontbrandbaar terrein in brand steken
+  * Stapelt niet met andere status effecten zoals Vergif of Verlaming
+
+==== Strategie ====
+  * Effectief tegen vijanden kwetsbaar voor vuur schade
+  * Bijzonder nuttig tegen groepen aangezien brand kan spreiden naar aangrenzende tegels
+  * Goed voor extra schade over tijd
+  * Het brand effect activeert altijd wanneer afgevuurd vanaf een boog; alleen 25% kans wanneer geworpen met de hand
+  * Uitstekend voor sustained schade tegen groepen vijanden
+  * Kan gebruikt worden om omgevingsvoordelen te creëren door terrein te ontbranden
+  * Wees voorzichtig met gebruik in gebieden met ontbrandbaar terrein dat kan spreiden naar jou
+  * Effectief tegen vijanden die je niet direct doden, zodat het vuur kan werken
+  * Goed tegen ontdode en koude-gebaseerde vijanden die typisch extra vuur schade nemen
+
+==== Code Referenties ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FireArrow.java|FireArrow.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (basisklas)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] (effect toegepast)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FireArrow.lua|FireArrow.lua]] (Lua data kind)
+  * [[mr:fire_arrow_item|Vuurpijl - Code Referenties]]
+
+==== String Resources ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L827|FireArrow_Name]]: "fire arrow"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L828|FireArrow_Info]]: "This arrow looks just like a normal one, other than a warm red light radiating from its head."
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L829|FireArrow_Gender]]: "feminine"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml#L773-L775|Dutch String Resources]]: "vuurpijl", "Deze pijl lijkt op een gewone, behalve dat het uiteinde een warm rood licht straalt.", "feminine"
+
+==== Zie Ook ====
+  * [[nl:rpd:burning_buff|In brand]] - Het status effect toegepast door deze pijl
+  * [[nl:rpd:common_arrow_item|Pijl]] - Basispijl voor bevochtigen
+  * [[nl:rpd:potion_of_liquid_flame_item|Drankje van Vloeibare Vlam]] - Vereist voor creatie
+  * [[nl:rpd:arrows_item|Pijlen]] - Andere pijltypes
+  * [[nl:rpd:missile_weapons|Raketwapens]] - Andere worpwapens
+  * [[nl:rpd:alchemy|Alchemie]] - Speciale items maken
+
+{{tag> rpd items munitie raketwapen vloeibare_vlam vuur brand pijlen raketwapens }}

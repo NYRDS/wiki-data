@@ -15,11 +15,11 @@ A wooden arrow with a head soaked in flammable material. When this arrow hits an
   * **Weight**: 1
 
 ==== Special Abilities ====
-  * **Burning Effect**: When the arrow hits a target, it applies the [[en:rpd:burning_buff|Burning]] status effect with a 25% chance when thrown from a ranged weapon
-  * **Mechanism**: Uses Buff.affect(defender, [[en:rpd:burning_buff|Burning.class]]).reignite(defender) when activated - this occurs on every successful hit with a 25% probability when fired from a bow/weapon; always activates when used by enemies
-  * **Bow Enhancement**: Damage values are modified by the equipped bow's damage factor (dmgFactor()) when fired from a bow
-  * **Bonus Damage**: If effective strength exceeds the required strength by more than 2 points, adds extra damage: MAX += (MIN + (effectiveSTR - requiredSTR - 2))
-  * **Elven Class Bonus**: When used by an Elf, accuracy is increased by 10% and delay is reduced by 10%
+  * **Burning Effect:** When the arrow hits a target, it applies the [[en:rpd:burning_buff|Burning]] status effect. When fired from a bow, the effect always activates. When thrown by hand, it has a 25% chance to activate.
+  * **Mechanism:** Uses `activateSpecial()` which returns `true` when fired from a bow (always activates), or `Random.Float() < 0.25` when thrown by hand. On activation, calls `RPD.CharUtils:ignite(defender)` from the Lua script.
+  * **Bow Enhancement:** Damage values are modified by the equipped bow's damage factor (dmgFactor()) when fired from a bow
+  * **Bonus Damage:** If effective strength exceeds the required strength by more than 2 points, adds extra damage: MAX += (MIN + (effectiveSTR - requiredSTR - 2))
+  * **Elven Class Bonus:** When used by an Elf, accuracy is increased by 10% and delay is reduced by 10%
 
 ==== Properties ====
   * **Type:** [[en:rpd:missile_weapons|Missile Weapon]]/Ammunition (Special)
@@ -37,7 +37,7 @@ Fire Arrows can be created by using a [[en:rpd:potion_of_liquid_flame_item|Potio
   * **Creation:** Can be created through [[en:rpd:alchemy|alchemy]] by moistening common arrows with Potion of Liquid Flame
 
 ==== Mechanics ====
-  * When hitting an enemy, applies the Burning status effect
+  * When hitting an enemy, applies the Burning status effect (always when fired from bow, 25% when thrown by hand)
   * Burning causes damage over time until extinguished or enemy dies
   * Can ignite flammable terrain like grass when fired into it
   * Burning enemies take damage and can set adjacent flammable terrain on fire
@@ -47,7 +47,7 @@ Fire Arrows can be created by using a [[en:rpd:potion_of_liquid_flame_item|Potio
   * Effective against enemies vulnerable to fire damage
   * Particularly useful against groups as burning can spread to adjacent tiles
   * Good for dealing additional damage over time
-  * The burning effect only occurs on a successful hit with 25% chance when thrown from a ranged weapon
+  * The burning effect always activates when fired from a bow; only 25% chance when thrown by hand
   * Excellent for dealing sustained damage to groups of enemies
   * Can be used to create environmental advantages by igniting terrain
   * Be careful using in areas with flammable terrain that might spread to you
@@ -58,6 +58,7 @@ Fire Arrows can be created by using a [[en:rpd:potion_of_liquid_flame_item|Potio
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FireArrow.java|FireArrow.java]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (base class)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] (effect applied)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FireArrow.lua|FireArrow.lua]] (Lua data kind)
   * [[mr:fire_arrow_item|Fire Arrow - Code References]]
 
 ==== String Resources ====

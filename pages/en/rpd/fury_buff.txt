@@ -10,24 +10,26 @@ When a character with the Berserker subclass drops below 40% of their maximum he
 ==== Mechanics ====
   * **Damage Bonus:** Attack damage is doubled (multiplied by 2) via attackProc() method
   * **Healing Prevention:** Natural healing from Dewdrops, Resting, and Regeneration is prevented
-  * **Visual Indicator:** The character's eyes become blood red (CharSprite.NEGATIVE status)
+  * **Visual Indicator:** The character's eyes become blood red (CharSprite.NEGATIVE status) with "enraged" status text
   * **Trigger:** Automatically applied when health drops below 40% maximum (LEVEL = 0.4f) while still having HP
   * **Deactivation:** Wears off when health rises above 40% maximum (checked in act() method)
   * **Duration:** Continuous buff that checks target HP every 10 ticks (TICK * 10)
-  * **Buff Icon:** Uses BuffIndicator.FURY icon
+  * **Buff Icon:** Uses BuffIndicator.FURY icon (icon 18)
 
 ==== Code References ====
   * **Lua Script**: `scripts/buffs/Fury.lua` (entity migrated from `Fury.java`; no Java class file exists)
   * **Parent Library**: `scripts/lib/buff`
   * **Key Methods**:
     * act() - Checks if HP > 40% max HP and detaches if true
-    * attachTo() - Shows status message when buff is applied
+    * attachTo() - Shows status message when buff is applied (uses Brute_Enraged string)
     * attackProc() - Doubles damage dealt
-    * icon() - Returns buff icon ID
+    * icon() - Returns buff icon ID (18 = BuffIndicator.FURY)
 
 ==== String Resources ====
-  * **Brute_Enraged**: Message shown when brute/enemy becomes enraged
-  * **Brute_StaEnraged**: Status text shown on sprite ("ENRAGED")
+  * **FuryBuff_Name**: "Fury" - Buff name
+  * **FuryBuff_Info**: "The eyes went bloody red from all that fury inside." - Buff description
+  * **Brute_Enraged**: "%s becomes enraged!" - Message shown when buff is applied
+  * **Brute_StaEnraged**: "enraged" - Status text shown on sprite
   * Reference: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
 
 ==== Affected By ====

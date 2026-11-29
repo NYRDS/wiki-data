@@ -3,83 +3,37 @@
 {{ rpd:images:wand_of_regrowth_item.png|Wand of Regrowth }}
 
 ===== Java Classes =====
-  * ''com/watabou/pixeldungeon/items/wands/WandOfRegrowth.java'' - Main wand implementation
-  * Extends: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/SimpleWand.java|SimpleWand]]
-  * Registered in: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - Framework class serving data kinds
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L202|ItemFactory.java]] - Registration (WandOfRegrowth kind)
 
-===== Java Class Content =====
-<code java>
-package com.watabou.pixeldungeon.items.wands;
+===== Lua Implementation =====
+<code lua>
+--- WandOfRegrowth: grass along the beam and a Regrowth blob at the target
+--- (was wands/WandOfRegrowth.java). Terrain sweep stays java-side.
+---
+local RPD  = require "scripts/lib/commonClasses"
+local wand = require "scripts/lib/wand"
 
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.audio.Sample;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.Assets;
-import com.watabou.pixeldungeon.Dungeon;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.blobs.Blob;
-import com.watabou.pixeldungeon.actors.blobs.Regrowth;
-import com.watabou.pixeldungeon.effects.MagicMissile;
-import com.watabou.pixeldungeon.levels.Level;
-import com.watabou.pixeldungeon.levels.Terrain;
-import com.watabou.pixeldungeon.mechanics.Ballistica;
-import com.watabou.pixeldungeon.scenes.GameScene;
-import com.watabou.pixeldungeon.utils.GLog;
-import com.watabou.utils.Callback;
-
-public class WandOfRegrowth extends SimpleWand {
-
-	@Override
-	protected void onZap( int cell, Char ch ) {
-
-		final Level level = Dungeon.level;
-
-		for (int i = 1; i < Ballistica.distance-1; i++) {
-			int p = Ballistica.trace[i];
-			int c = level.map[p];
-			if (c == Terrain.EMPTY ||
-				c == Terrain.EMBERS ||
-				c == Terrain.EMPTY_DECO) {
-
-				level.set( p, Terrain.GRASS );
-
-			}
-		}
-
-		int c = level.map[cell];
-		if (c == Terrain.EMPTY ||
-			c == Terrain.EMBERS ||
-			c == Terrain.EMPTY_DECO ||
-			c == Terrain.GRASS ||
-			c == Terrain.HIGH_GRASS) {
-
-			GameScene.add( Blob.seed( cell, (effectiveLevel() + 2) * 20, Regrowth.class ) );
-
-		} else {
-            GLog.i(StringsManager.getVar(R.string.WandOfRegrowth_Info1));
-		}
-	}
-
-	protected void fx( int cell, Callback callback ) {
-		MagicMissile.foliage( getOwner().getSprite().getParent(), getOwner().getPos(), cell, callback );
-		Sample.INSTANCE.play( Assets.SND_ZAP );
-	}
-
-	@Override
-	public String desc() {
-        return StringsManager.getVar(R.string.WandOfRegrowth_Info);
-    }
+return wand.init{
+    desc = function()
+        return {
+            fx = "foliage",
+        }
+    end,
+    zap = function(self, item, cell, victim)
+        RPD.ItemUtils:regrowthZap(item, cell)
+    end,
 }
 </code>
 
 ===== Key Mechanics =====
-  * **Terrain Conversion:** Converts EMPTY, EMBERS, and EMPTY_DECO terrain to GRASS
-  * **Regrowth Blob:** Seeds regrowth blob with power = (effectiveLevel() + 2) * 20
-  * **Visual Effect:** Uses MagicMissile.foliage() for zap animation
-  * **Sound:** Plays Assets.SND_ZAP on zap
+  * **Terrain Conversion:** Converts EMPTY, EMBERS, and EMPTY_DECO terrain to GRASS (handled in Java ItemUtils.regrowthZap)
+  * **Regrowth Blob:** Seeds regrowth blob with power based on wand level
+  * **Visual Effect:** Uses "foliage" fx for zap animation (MagicMissile.foliage)
+  * **Sound:** Plays zap sound on activation
 
 ===== JSON Configuration =====
-No dedicated JSON configuration file found. Wand is implemented entirely in Java.
+No dedicated JSON configuration file found. Wand is implemented as a data kind served by the Wand framework.
 
 ===== String Resources =====
 English (''values/strings_all.xml''):
@@ -95,9 +49,6 @@ Russian (''values-ru/strings_all.xml''):
 <string name="WandOfRegrowth_Info">"Когда жизнь прекращается, новая жизнь всегда начинает расти... Вечный цикл всегда остается!"</string>
 <string name="WandOfRegrowth_Info1">ничего не произошло</string>
 </code>
-
-===== Lua Scripts =====
-No Lua script implementation. This wand is implemented entirely in Java.
 
 ===== Related Effects =====
   * [[en:rpd:regrowth_mechanic|Regrowth Mechanic]] - The blob effect created by this wand
