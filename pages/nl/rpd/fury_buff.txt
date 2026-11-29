@@ -1,0 +1,55 @@
+====== Woede ======
+
+{{ rpd:images:fury_buff.png|Woede Buff }}
+
+**Woede** is een statuseffect in Remixed Dungeon dat de schadeoutput aanzienlijk verhoogt maar natuurlijk herstel verhindert.
+
+==== Beschrijving ====
+Wanneer een personage met de Berserker-subklasse onder de 40% van hun maximale gezondheid daalt (terwijl ze nog HP hebben), gaan ze automatisch in een toestand van woede. Deze buff verdubbelt hun aanvalsschade en geeft hun ogen een bloedrode uitstraling.
+
+==== Mechanica ====
+  * **Schadebonus:** Aanvalsschade wordt verdubbeld (vermenigvuldigd met 2) via de attackProc() methode
+  * **Herstelpreventie:** Natuurlijk herstel van Dauwdruppels, Rusten en Regeneratie wordt voorkomen
+  * **Visuele Indicator:** De ogen van het personage worden bloedrood (CharSprite.NEGATIVE status)
+  * **Trigger:** Wordt automatisch toegepast wanneer gezondheid onder 40% van het maximum daalt (LEVEL = 0.4f) terwijl er nog HP is
+  * **Deactivering:** Verdwijnt wanneer gezondheid boven 40% van het maximum stijgt (gecontroleerd in act() methode)
+  * **Duur:** Continue buff die de doel-HP elke 10 ticks controleert (TICK * 10)
+  * **Buff Icoon:** Gebruikt BuffIndicator.FURY icoon
+
+==== Codeverwijzingen ====
+  * **Lua Script**: `scripts/buffs/Fury.lua` (entiteit gemigreerd vanaf `Fury.java`; geen Java klassebestand meer)
+  * **Hoofdbibliotheek**: `scripts/lib/buff`
+  * **Sleutelmethoden**:
+    * act() - Controleert of HP > 40% van max HP en detached als waar
+    * attachTo() - Toont statusbericht wanneer buff wordt toegepast
+    * attackProc() - Verdubbelt toegebrachte schade
+    * icon() - Retourneert buff icoon ID
+
+==== String Resources ====
+  * **Brute_Enraged**: Bericht getoond wanneer brute/vijand woedend wordt
+  * **Brute_StaEnraged**: Statustekst getoond op sprite ("WOEDEND")
+  * Referentie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+  * Nederlandse String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml|strings_all.xml (nl)]]
+
+==== Wordt Verkregen Door ====
+  * [[nl:rpd:berserker_subclass|Berserker]] - De Warrior-subklasse die automatisch dit effect krijgt wanneer gezondheid laag is
+
+==== Tegengangers ====
+  * Genezende items zoals Genezingspotten werken nog steeds tijdens het effect
+  * Gezondheidsherstel door andere middelen (zoals bepaalde items of vaardigheden) zal de buff laten verlopen
+
+==== Strategie ====
+  * Gebruik de schadebonus uit door vijanden aan te vallen in de woede-toestand
+  * Wees voorzichtig met de herstelpreventie - plan vooruit als je moet terugtrekken
+  * Probeer lagere gezondheid te behouden (maar niet te laag) om in de woede-toestand te blijven tijdens langdurig gevecht
+  * Gebruik genezingspotten wanneer de woede-toestand eindigt om veilig gezondheid te herstellen
+
+==== Broncode Referentie ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua|Fury.lua (Lua)]]
+
+==== Zie Ook ====
+  * [[nl:rpd:berserker_subclass|Berserker]] - Subklasse die profiteert van deze buff
+  * [[nl:rpd:status_effects|Status Effecten]] - Andere statuseffecten in het spel
+  * [[nl:rpd:buffs|Buffs]] - Lijst met alle buffs
+
+{{tag> rpd buffs status_effecten berserker woede schade}}
