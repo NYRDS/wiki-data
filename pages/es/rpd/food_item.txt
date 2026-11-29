@@ -1,45 +1,57 @@
-====== Ración ======
+====== Comida ======
 
-{{ rpd:images:ration_item.png|Ración }}
+{{ rpd:images:ration_item.png|Comida }}
 
-**Ración** es un tipo de comida en Remixed Dungeon que restaura el hambre y proporciona saciedad.
+**La comida** en Remixed Dungeon satisface el hambre del héroe, previniendo efectos negativos por inanición y manteniendo la eficiencia óptima.
 
 ==== Descripción ====
-La ración es la fuente principal de comida en la mazmorra, ayudando a evitar el hambre. La ración normal puede pudrirse cuando se expone a veneno, convirtiéndose en comida podrida.
+Los alimentos son objetos principales de supervivencia que reponen el hambre del héroe. Sin suficiente comida, el héroe eventualmente pasará hambre, lo que reduce la eficacia en el combate y la exploración.
 
-==== Propiedades ====
-  * **Tipo:** Comida
-  * **Saciedad:** Restaura 280 unidades de hambre (Hunger.HUNGRY)
-  * **Precio:** 10 oro
-  * **Peso:** 1
+==== Tipos de Comida ====
+  * [[es:rpd:ration_item|Ración]] - Alimento básico que satisface completamente el hambre
+  * [[es:rpd:overpriced_ration_item|Ración Cara]] - Versión más cara, vendida en tiendas
+  * [[es:rpd:mystery_meat_item|Carne Misteriosa]] - Carne cruda de monstruos derrotados que puede causar efectos negativos como [[es:rpd:nausea_buff|Náuseas]] o [[es:rpd:poison_buff|Veneno]]
+  * [[es:rpd:chargrilled_meat_item|Carne a la Parrilla]] - Alimento seguro cocinado al asar carne misteriosa en una [[es:rpd:fire_trap|Trampa de Fuego]]
+  * [[es:rpd:rotten_ration_item|Ración Podrida]] - Alimento echado a perder que daña la salud y causa [[es:rpd:nausea_buff|Náuseas]]
+  * [[es:rpd:christmas_turkey_item|Pavo de Navidad]] - Alimento especial de temporada que no se echa a perder
+  * [[es:rpd:pumpkin_pie_item|Pastel de Calabaza]] - Alimento de temporada disponible en otoño
 
 ==== Efectos ====
-  * Restaura el hambre al nivel de "hambriento"
-  * Puede pudrirse (transformarse en comida estropeada) cuando se expone a veneno
-  * Puede usarse en alquimia
+  * Satisface el hambre del héroe, previniendo la inanición
+  * Algunos tipos de comida pueden proporcionar mejoras temporales (ej. Pavo de Navidad)
+  * Algunos tipos de comida pueden causar efectos negativos (ej. Carne Misteriosa, Ración Podrida)
+  * Algunos alimentos no se echan a perder al exponerse a gas tóxico (ej. Ración, Ración Cara)
+  * Los alimentos tienen una mecánica de putrefacción - pueden convertirse en [[es:rpd:rotten_ration_item|Ración Podrida]] con el tiempo o al exponerse a [[es:rpd:toxic_gas_level_object|Gas Tóxico]]
 
-==== Obtención ====
-  * Recompensa por derrotar a un jefe
-  * Encontrada en cofres en niveles más profundos
-  * Vendida en tiendas
-
-==== Mecánica ====
-  * La comida normal expuesta a veneno se convierte en comida podrida ([[es:rpd:rotten_ration_item|Ración podrida]])
+==== Mecánica de Hambre ====
+El sistema de hambre funciona de la siguiente manera:
+  * El héroe tiene un medidor de hambre que se agota con el tiempo
+  * Cuando el hambre es crítico, el héroe recibe un mensaje de advertencia
+  * La inanición prolongada causa daño de salud y eventualmente la muerte
+  * Comer alimentos restaura el medidor de hambre en grados variables según el tipo de alimento
 
 ==== Estrategia ====
-  * Siempre lleve varias raciones para evitar el hambre
-  * Mantenga vigilancia sobre la caducidad de la comida en su inventario
-  * Use los niveles profundos de la mazmorra para obtener provisiones adicionales de comida
+  * Siempre lleva al menos un alimento al explorar nuevos niveles
+  * Cocina la [[es:rpd:mystery_meat_item|Carne Misteriosa]] en [[es:rpd:fire_trap|Trampas de Fuego]] para volverla segura
+  * Las raciones son más fiables que la Carne Misteriosa para exploración sostenida
+  * Ten cuidado con la Ración Podrida - es mejor desecharla que arriesgarse a sus efectos negativos
+  * Los alimentos de temporada (Pavo de Navidad, Pastel de Calabaza) son valiosos porque no se echan a perder
 
-==== Páginas Relacionadas ====
-  * [[es:rpd:food_item|Comida]] - Información general sobre comida
-  * [[es:rpd:rotten_food_item|Comida Estropeada]] - Versión podrida
-  * [[es:rpd:hunger_buff|Hambre]] - Mecánica de hambre
-  * [[es:rpd:ration_item|Ración]] - Ración básica
-  * [[es:rpd:rotten_ration_item|Ración Podrida]] - Versión podrida de la ración
-  * [[es:rpd:overpriced_ration_item|Ración Cara]] - Versión cara
+==== Referencias de Código ====
+  * Clase base: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]] (clase abstracta que define la mecánica de alimentos)
+  * Objetos específicos: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Ration.java|Ration.java]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Pasty.java|Pasty.java]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/MysteryMeat.java|MysteryMeat.java]], etc.
+  * Mecánica de hambre: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Hunger.java|Hunger.java]]
+  * Definiciones de sprites: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java|ItemSpriteSheet.java]]
+
+==== Ver También ====
+  * [[es:rpd:energy_system|Sistema de Energía]]
+  * [[es:rpd:cooking|Cocina]]
+  * [[es:rpd:hunger_buff|Hambre]]
+  * [[es:rpd:nausea_buff|Náuseas]]
+  * [[es:rpd:fire_trap|Trampa de Fuego]]
 
 ==== Otros Idiomas ====
   * [[en:rpd:food_item|English]]
+  * [[ru:rpd:food_item|Русский]]
 
-{{tag> es:rpd items food }}
+{{tag> es:rpd items food consumibles }}
