@@ -46,15 +46,18 @@
   * [[cn:rpd:frozen_carpaccio_item|凍結生魚片]] - 它們可掉落的物品
 
 ==== 技術細節 ====
-  * **Java 類:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/elementals/IceElemental.java|com.nyrds.pixeldungeon.mobs.elementals.IceElemental]]
-  * **實現:** 實現 IDepthAdjustable 接口，根據地牢深度縮放
-  * **緩慢機率:** 33% 機率 (Random.Int(3) == 1) 攻擊時施加緩慢
+  * **JSON 配置:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/IceElemental.json|IceElemental.json]] - 生物基礎屬性和戰利品配置
+  * **Lua 腳本:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/IceElemental.lua|IceElemental.lua]] - 自定義攻擊行為 (緩慢機率)
+  * **精靈配置:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/IceElemental.json|spritesDesc/IceElemental.json]]
+  * **實現:** 使用 JSON 配置和 Lua 腳本實現 (自 Java 類遷移)
+  * **緩慢機率:** 33% 機率 (math.random(3) == 1) 攻擊時施加緩慢
   * **深度縮放:** 所有屬性根據當前地牢深度縮放
+  * **免疫:** 纏繞、麻痺、暈眩、劇毒瓦斯、冰凍
 
 ==== 內容驗證 ====
-  * 信息來源: Java 類 com.nyrds.pixeldungeon.mobs.elementals.IceElemental
-  * 數據驗證: 直接從 adjustStats() 方法提取
-  * 效果描述: 基於 attackProc() 方法分析
-  * 源代碼: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/elementals/IceElemental.java|IceElemental.java]]
+  * 信息來源: JSON 配置 (mobsDesc/IceElemental.json) 和 Lua 腳本 (scripts/mobs/IceElemental.lua)
+  * 數據驗證: 直接從 JSON 配置屬性提取
+  * 效果描述: 基於 Lua attackProc() 函數分析
+  * 源代碼: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/IceElemental.json|IceElemental.json]] 和 [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/IceElemental.lua|IceElemental.lua]]
 
 {{tag> rpd mobs elemental ice }}

@@ -1,0 +1,70 @@
+====== 纏繞 ======
+{{ rpd:images:roots_buff.png|纏繞 }}
+
+==== 描述 ====
+**纏繞** 是 Remixed Dungeon 中的一種負面狀態效果，會使受影響角色無法移動。
+
+==== 效果描述 ====
+  * **類型:** 負面狀態效果
+  * **效果:** 效果激活期間阻止移動
+  * **持續時間:** 視來源而定
+  * **來源:** 主要來自敵人攻擊或特殊能力
+  * **飛行免疫:** 飛行角色免疫纏繞 (attachTo 若目標為飛行則返回 false)
+
+==== 獲取方式 ====
+  * 某些會施加纏繞效果的敵人攻擊
+  * 特定地牢區域的環境效果
+  * 部分限制移動的敵人能力
+
+==== 機制 ====
+  * 效果激活期間阻止所有移動
+  * 角色仍可執行其他動作 (攻擊、使用物品等)
+  * 可被 [[cn:rpd:levitation_buff|飄浮]] 狀態效果移除 (這就是為什麼飄浮提到它)
+  * 飛行角色天然免疫纏繞 (attachTo() 若目標為飛行則失敗)
+  * 不會阻止移動以外的其他動作
+  * 持續時間通常隨魔法防禦提高而減少
+
+==== 策略 ====
+  * 進入可能施加纏繞的植物系敵人區域時要小心
+  * 若即將被纏繞，試著在效果結束前佔據有利位置
+  * 若經常遇到使用纏繞的敵人，攜帶飄浮藥水
+  * 若在其他敵人或危險附近被纏繞會很危險
+  * 在想待在原地進行遠程攻擊的有限情況下很有用
+
+==== 對策 ====
+  * [[cn:rpd:levitation_buff|飄浮]] - 施加時完全移除纏繞
+  * 高等級且魔法防禦良好的 [[cn:rpd:armor_item|護甲]] 可能抗拒該效果
+  * 某些裝備或職業能力可能縮短持續時間
+  * 飛行角色天然免疫纏繞
+
+==== 程式碼參考 ====
+  * Java 類: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Roots.java|Roots.java]]
+  * 實現: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Roots.java#L15|attachTo() 檢查飛行狀態]]
+  * 視覺效果: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Roots.java#L22|attachVisual() 顯示「已纏繞」狀態]]
+  * 圖示參考: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Roots.java#L20|BuffIndicator.ROOTS]]
+
+==== 字串資源 ====
+  * 英文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L55|Char_StaRooted]] (「Rooted」)
+  * 俄文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L55|Char_StaRooted]] (「Укоренился」)
+  * 法文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml#L55|Char_StaRooted]] (「Enraciné」)
+  * 德文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-de/strings_all.xml#L55|Char_StaRooted]] (「Verwurzelt」)
+  * 西班牙文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L55|Char_StaRooted]] (「Arraigado」)
+  * 中文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L1869|Char_StaRooted]] (「缠绕」)
+  * 日文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ja/strings_all.xml#L57|Char_StaRooted]] (「根絶」)
+  * 韓文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ko/strings_all.xml#L55|Char_StaRooted]] (「뿌리박힌」)
+  * 葡萄牙文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L55|Char_StaRooted]] (「Enraizado」)
+  * 義大利文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-it/strings_all.xml#L55|Char_StaRooted]] (「Radicato」)
+  * 波蘭文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pl/strings_all.xml#L55|Char_StaRooted]] (「Zakorzeniony」)
+  * 土耳其文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-tr/strings_all.xml#L55|Char_StaRooted]] (「Köklenmiş」)
+  * 匈牙利文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-hu/strings_all.xml#L58|Char_StaRooted]] (「Gyökerezve」)
+  * 印尼文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-in/strings_all.xml#L55|Char_StaRooted]] (「Terakar」)
+  * 馬來文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ms/strings_all.xml#L55|Char_StaRooted]] (「Berakar」)
+  * 希臘文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-el/strings_all.xml#L55|Char_StaRooted]] (「Ριζωμένος」)
+  * 烏克蘭文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-uk/strings_all.xml#L55|Char_StaRooted]] (「Укорінився」)
+
+==== 相關 ====
+  * [[cn:rpd:status_effects|狀態效果]] - 其他狀態變化
+  * [[cn:rpd:levitation_buff|飄浮]] - 抵消纏繞的效果
+  * [[cn:rpd:mechanics_mechanic|遊戲機制]] - 其他核心系統
+
+{{tag> rpd 機制 狀態效果 減益 纏繞}}
