@@ -1,16 +1,16 @@
 ====== Ring Of Elements Item - Code References ======
 
-===== Java Classes =====
-  * **Main Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfElements.java|RingOfElements.java]]
-  * **Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]]
-  * **Item Registration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (line 304)
-  * **Buff Factory:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] (line 103 - RING_OF_ELEMENTS constant)
+===== Lua Implementation =====
+  * **Main Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfElements.lua|RingOfElements.lua]] (migrated from Java)
+  * **Base Framework:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]] (kind-parameterized Java framework)
+  * **Ring Library:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|ring.lua]] (shared resistance/duration logic)
+  * **Item Registration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (line 191)
 
-===== Inner Classes =====
-  * **Resistance:** Inner class within RingOfElements.java that provides the ring's buff effect
-    * Provides resistance to: Burning, ToxicGas, Poison, LightningTrap.Electricity, Warlock, Eye, BurningFist, LiquidFlame
-    * Uses probabilistic resistance based on ring level (level + 3 chance)
-    * Duration factor formula: (2 + 0.5 * level) / (2 + level) for positive levels
+===== Resistance Mechanics =====
+  * **Resistances Provided:** Burning, ToxicGas, Poison, Electricity, Warlock, Eye, BurningFist, LiquidFlame (from ring.lua elementsFullSet)
+  * **Resistance Chance:** Random.Int(buff:level() + 3) >= 3 (level 0 → 0%, level +1 → 25%, level +3 → 50%, level +5 → 75%)
+  * **Duration Reduction:** Formula (2 + 0.5 * level) / (2 + level) reduces negative effect duration for positive levels
+  * **Spawn Locations:** Treasury, Spider's Treasury dungeon levels
 
 ===== JSON Configuration =====
   * **Treasury Spawns:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] (line 76)
