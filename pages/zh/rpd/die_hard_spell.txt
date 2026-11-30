@@ -1,8 +1,39 @@
 ====== 顽强抵抗 ======
 
-顽强抵抗是战士可用的防御法术，增强生存能力。
+{{ rpd:images:die_hard_spell.png|顽强抵抗 }}
+
+顽强抵抗是战士可用的防御法术，通过临时提升再生能力来增强生存能力。
 
 ==== 效果 ====
-  * 提升防御
+  * **临时再生提升**: 施法者获得增加的生命再生速度
+  * **基于技能等级的强度**: 再生加成等级 = min(3, 技能等级 - 法术等级) + 2
+  * **持续时间**: (再生等级 × 20) + 20 回合
+  * **法术消耗**: 5 法力值
+  * **冷却时间**: 50 回合
+  * **施法时间**: 0.5 秒
+
+==== 机制 ====
+  * **法术亲和**: 战斗系
+  * **目标类型**: 自身
+  * **法术等级**: 2
+  * **再生加成**: 每回合恢复等同于buff等级的生命值
+  * **随机移除**: 每次受到伤害时有 1/技能等级 的概率移除该buff
+
+==== 策略 ====
+  * 在预期将受到大量伤害前使用
+  * 适合长时间战斗和Boss战
+  * 配合高技能等级可获得更强效果
+  * 注意冷却时间较长，需合理规划使用时机
+
+==== 代码参考 ====
+  * **Lua 法术实现**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/DieHard.lua|DieHard.lua]]
+  * **Lua Buff实现**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/DieHard.lua|DieHard.lua (Buff)]]
+  * **字符串资源**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L695-L698|DieHard 字符串]]
+
+==== 相关页面 ====
+  * [[zh:rpd:warrior_class|战士职业]] - 可学习此法术的职业
+  * [[zh:rpd:combat_mechanic|战斗机制]] - 战斗系法术亲和
+  * [[zh:rpd:body_armor_spell|护体术]] - 另一个战士防御法术
+  * [[zh:rpd:smash_spell|重击]] - 战士攻击法术
 
 {{tag> rpd spells combat warrior}}
