@@ -1,0 +1,49 @@
+====== Cavaleiro Temido Móbil ======
+
+{{ rpd:images:dread_knight_mob.png|Cavaleiro Temido }}
+
+O **Cavaleiro Temido** é uma variante rara do Cavaleiro da Morte, encontrado na área da Necrópole de Remixed Dungeon. Ele tem estatísticas aprimoradas e habilidades adicionais comparado ao Cavaleiro da Morte regular.
+
+==== Mecânicas ====
+  * **HP**: 40
+  * **Defesa**: 15
+  * **Ataque**: 17
+  * **Dano**: 8-16
+  * **Armadura**: 12 (DR - Resistência a Dano)
+  * **Experiência**: 8
+  * **Nível Máximo**: 15
+  * **Tipo**: Morto-vivo
+  * **Especial 1**: 1 em 4 chance de causar dano duplo no ataque
+  * **Especial 2**: 1 em 10 chance de causar atordoamento no ataque
+
+==== Comportamento ====
+  * Cavaleiro Temido tem 1 em 4 chance de causar dano duplo no ataque
+  * Quando o proc de dano duplo ativa, também aplica um efeito visual usando <code>DeathStroke.hit(enemy)</code>
+  * Adicionalmente tem 1 em 10 chance de aplicar efeito de Atordoamento no alvo no ataque
+
+==== Detalhes de Implementação ====
+  * **Configuração**: JSON `mobsDesc/DreadKnight.json` (HP 40, DR 12, dmg 8-16, exp 8, maxLvl 15, undead true)
+  * **Script**: `scripts/mobs/DreadKnight.lua`
+  * **Pai**: Mob customizado via `CustomMob` (estende mob base)
+  * **Status Morto-vivo**: `undead: true` no JSON
+  * **Saque**: 2% Ouro (`lootChance: 0.02`, `loot: {"kind":"Gold"}`)
+  * **Nota**: Variante rara de Cavaleiro da Morte configurada via JSON/Lua
+
+==== Referências de Código Fonte ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/DreadKnight.json|DreadKnight.json]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/DreadKnight.lua|DreadKnight.lua]]
+
+==== Estratégia ====
+  * Muito mais perigoso que Cavaleiros da Morte regulares devido às estatísticas maiores
+  * Pode causar dano duplo mais frequentemente (25% vs ~14%)
+  * Tem chance de atordoar, o que pode ser particularmente problemático durante o combate
+  * Considere derrubá-los rapidamente para evitar seus procs perigosos
+
+==== Ver Também ====
+  * [[pt:rpd:death_knight_mob|Cavaleiro da Morte]] - O mob base do qual Cavaleiro Temido é uma variante rara
+  * [[pt:rpd:necropolis_level|Necrópole]] - Área onde este mob aparece
+  * [[pt:rpd:undead_mobs|Mobs Morto-vivos]] - Outras criaturas morto-vivas no jogo
+  * [[pt:rpd:mobs|Mobs]] - Outros monstros no jogo
+  * [[pt:rpd:stun_buff|Atordoamento]] - Efeito de status que Cavaleiro Temido pode aplicar
+
+{{tag> rpd mobs necropolis undead dread_knight rare }}
