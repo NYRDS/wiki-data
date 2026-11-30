@@ -1,0 +1,63 @@
+====== Cegueira ======
+
+{{ rpd:images:blindness_buff.png|Efeito de Status Cegueira }}
+
+A **Cegueira** é um efeito de status em Remixed Dungeon que prejudica a visão do personagem afetado, reduzindo sua capacidade de navegar e lutar efetivamente.
+
+==== Descrição ====
+Completamente cego, apenas os sons ao redor podem ser ouvidos. O personagem afetado experimenta penalidades significativas de visão, precisão e defesa.
+
+==== Efeitos ====
+  * **Visão Reduzida:** Personagens afetados têm alcance de visão limitado (o personagem precisa estar adjacente para ouvir sons)
+  * **Penalidade de Precisão:** Precisão reduzida ao atacar
+  * **Penalidade de Defesa:** Defesa reduzida contra ataques
+  * **Navegação:** Dificuldade para navegar pelo terreno efetivamente
+  * **Detecção:** O personagem só pode detectar inimigos adjacentes
+  * **Duração:** O efeito dura até desaparecer ou ser curado
+
+==== Causas ====
+A Cegueira pode ser infligida por:
+  * Ataques de [[pt:rpd:enslaved_soul_mob|Alma Escravizada]]
+  * Ataques de [[pt:rpd:bandit_mob|Bandido Maluco]] - inflige cegueira por 5-12 turnos
+  * [[en:rpd:shoot_in_eye_spell|Feitiço Atirar no Olho]] - inflige cegueira por duração baseada no nível de habilidade do conjurador
+  * [[pt:rpd:scroll_of_psionic_blast_item|Pergaminho de Explosão Psiônica]]
+  * [[en:rpd:wand_of_lightning_item|Varinha do Relâmpago]] (em alguns casos)
+  * [[pt:rpd:scroll_of_curse_item|Pergaminho da Maldição]]
+  * Habilidades especiais de certos monstros
+  * Efeitos ambientais ou itens amaldiçoados
+
+==== Contramedidas ====
+  * [[pt:rpd:resistances|Resistência à Cegueira]] pode reduzir o efeito
+  * Poções e itens que curam efeitos de status podem remover a cegueira
+  * Algumas criaturas podem ser imunes a efeitos de cegueira (ex.: IceGuardian, RunicSkull, Lich, EnslavedSoul)
+  * [[pt:rpd:mind_vision_buff|Visão Mental]] pode parcialmente contrabalançar a cegueira
+
+==== Referências de Código ====
+  * Classe Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Blindness.java|Blindness.java]] - Implementação principal como FlavourBuff
+  * Tipo de Entidade: getEntityKind() retorna "Blindness" no código Java
+  * Mecânicas: métodos attachTo e detach chamam target.observe() para atualizar o campo de visão
+  * Recursos de Strings:
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L559-L560|Strings em inglês]] - Nome e texto informativo
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L559-L560|Strings em português]] - Localização em português
+  * Imunidades: IceGuardian, RunicSkull, Lich e alguns outros monstros têm imunidade à Cegueira
+  * Scripts Lua: ShootInEye.lua aplica Cegueira; commonClasses.lua vincula a classe Blindness; autoTestAi.lua verifica o buff de Cegueira
+
+==== Verificação de Conteúdo ====
+  * **Fonte:** Classe Java `Blindness.java` em `com.watabou.pixeldungeon.actors.buffs` (estende FlavourBuff)
+  * **Mecânicas verificadas:** No attach/detach chama target.observe() para atualizar campo de visão; ícone é BuffIndicator.BLINDNESS
+  * **Duração:** Determinada pela fonte que aplica o buff (sem duração fixa na classe)
+  * **Fontes verificadas:** EnslavedSoul, Bandit (5-12 turnos), feitiço ShootInEye (duração por nível de habilidade), ScrollOfPsionicBlast, WandOfLightning (alguns casos), ScrollOfCurse, várias habilidades de monstros
+  * **Recursos de strings (Inglês):** BlindnessBuff_Name ("Blinded"), BlindnessBuff_Info ("Completely blinded, only sounds can be heard"), Hero_StaBlindness ("You have been blinded!")
+  * **Recursos de strings (Português):** BlindnessBuff_Name ("Cego"), BlindnessBuff_Info ("Completamente cego, apenas os sons ao redor podem ser ouvidos."), Hero_StaBlindness ("Você está cego!")
+  * **Imunidades:** IceGuardian, RunicSkull, Lich, EnslavedSoul têm resistência/imunidade
+  * **Última atualização:** Baseado em análise de código
+
+==== Veja Também ====
+  * [[pt:rpd:status_effects|Efeitos de Status]]
+  * [[pt:rpd:mind_vision_buff|Visão Mental]]
+  * [[en:rpd:accuracy_mechanic|Precisão]]
+  * [[pt:rpd:buffs|Buffs e Debuffs]]
+  * [[pt:rpd:resistances|Resistências]]
+  * [[mr:blindness_buff|mr:blindness_buff]] - Referência legível por máquina
+
+{{tag> rpd efeitos_de_status buffs }}
