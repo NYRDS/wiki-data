@@ -1,0 +1,63 @@
+====== 矮人亡灵 ======
+
+{{ rpd:images:undead_mob.png|矮人亡灵 }}
+
+**矮人亡灵** 是由矮人国王的意志唤醒的矮人亡灵，曾经的皇室成员，以长着厚实胡须的骷髅的姿态出现。这些是矮人国王在最终地牢关卡中召唤的重生矮人战士，效忠于国王。
+
+==== 统计数据 ====
+  * **生命值:** 28
+  * **防御技能:** 15
+  * **攻击技能:** 16
+  * **伤害:** 12-16
+  * **护甲等级:** 5
+  * **击杀经验:** 0
+  * **亡灵状态:** 是 (免疫针对生物的状态效果)
+
+==== 描述 ====
+矮人亡灵是效忠于矮人国王的重生矮人战士。它们由国王在战斗中召唤，与他并肩作战。它们曾是矮人国王军队的成员，通过黑暗魔法复活。
+
+==== 行为 ====
+  * **召唤:** 当国王需要额外兵力时，在战斗中由国王召唤创建
+  * **攻击:** 击中时有几率 [[zh:rpd:stun_buff|眩晕]] 目标 (1/最大军团规模几率)
+  * **毒气交互:** 当受到 [[zh:rpd:toxic_gas_level_object|毒气]] 伤害时，毒气团会被清除
+  * **死亡音效:** 被杀死时播放骨骼碎裂的死亡音效
+
+==== 策略 ====
+  * 国王会在军团规模低于最大值时召唤亡灵
+  * 单独来看它们不是特别危险，但如果召唤过多可能会压倒玩家
+  * 专注攻击国王以防止更多亡灵被召唤
+  * 当多个亡灵出现时，考虑使用范围攻击
+  * 注意 [[zh:rpd:healing_spell|治疗]] 法术对它们无效
+
+==== 交互 ====
+  * **免疫:** 免疫 [[zh:rpd:poison_buff|中毒]] 和 [[zh:rpd:bleeding_buff|流血]]
+  * **弱点:** 对神圣/光系攻击和 [[zh:rpd:healing_spell|治疗魔法]] (会伤害它们) 脆弱
+  * **状态效果:** 免疫针对生物的状态效果 (睡眠、麻痹、魅惑)
+
+==== 代码参考 ====
+  * **Java 实现:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L164|King.Undead.java]]
+  * **基础类:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]]
+  * **国王召唤逻辑:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L141-L147|King.java - 召唤逻辑]]
+  * **属性实现:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L167-L178|King.Undead 构造函数]] - 定义生命值 (28)、防御技能 (15)、攻击技能 (16)、伤害 (12-16)、护甲 (5) 和经验 (0)
+  * **眩晕攻击:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L181-L185|attackProc 方法]] - 有 1/最大军团规模 (5) 几率使目标眩晕 1 回合
+  * **毒气交互:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L187-L191|damage 方法]] - 受毒气伤害时清除毒气
+  * **死亡音效:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L193-L198|die 方法]] - 被杀死时播放骨骼碎裂音效
+  * **亡灵状态:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L176|setUndead 方法]] - 标记为亡灵生物
+  * **游荡 AI:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L177|Wandering.class]] - 使用游荡 AI 行为
+  * **最大军团规模常量:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L13|MAX_ARMY_SIZE = 5]] - 定义国王可召唤的最大亡灵数量
+  * **召唤机制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L120-L134|summon() 方法]] - 处理亡灵生成
+  * **仆从计数:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L89-L97|countServants() 方法]] - 计算现有亡灵以防止超过最大军团规模
+  * **特殊视觉效果:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L152-L154|光效]] - 召唤亡灵时的视觉效果
+  * **生成时传送:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L150-L151|WandOfBlink.appear]] - 召唤时将亡灵传送到位置
+  * **生成机制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/Level.java#L321-L323|Level.spawnMob]] - 处理生物的实际生成
+  * **字符串资源:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1295-L1297|Undead_Name, Undead_Name_Objective, Undead_Desc]] - 英文名称和描述
+  * **中文字符串资源:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml|strings_all.xml (zh)]] - 中文本地化 (矮人亡灵)
+  * **精灵配置:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Undead.json|Undead.json]] - 精灵尺寸、动画和纹理
+  * **机器可读数据:** [[mr:undead_mob|mr:undead_mob]]
+
+==== 相关生物 ====
+  * [[zh:rpd:king_mob|矮人国王]] - 召唤亡灵的首领
+  * [[zh:rpd:skeleton_mob|骷髅]] - 另一种亡灵生物
+  * [[zh:rpd:zombie_mob|僵尸]] - 另一种亡灵生物
+
+{{tag> rpd mobs undead boss_minion}}
