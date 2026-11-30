@@ -9,25 +9,25 @@ The Mace is a blunt weapon with a heavy head designed to deal crushing damage. U
 
 ==== Weapon Properties ====
   * **Damage Type:** Crushing damage that often ignores armor
-  * **Speed:** Moderate attack speed
-  * **Accuracy:** Average accuracy
+  * **Speed:** Fast attack speed (0.8x delay)
+  * **Accuracy:** Average accuracy (1.0x)
   * **Upgrade Potential:** Can be upgraded with [[en:rpd:scroll_of_upgrade_item|Scrolls of Upgrade]]
   * **Enchantments:** Compatible with [[en:rpd:weapon_enchantments|weapon enchantments]]
   * **Armor Piercing:** Damage often bypasses enemy armor
 
 ==== Stats ====
-  * **Damage:** 3-12 crushing damage (Tier 3 weapon)
-  * **Speed:** 0.8x speed (relative to normal weapon speed)
-  * **Accuracy:** 1.0x accuracy (relative to normal weapon accuracy)
+  * **Damage:** 3–12 crushing damage (Tier 3 weapon)
+  * **Speed:** 0.8x speed (faster than normal; DLY = 0.8)
+  * **Accuracy:** 1.0x accuracy (normal)
   * **Type:** Melee Weapon (Sword attack animation)
   * **Strength Requirement:** 14 STR (typical for tier 3 weapons)
   * **Durability:** Standard weapon durability
 
 ==== Mechanics ====
-  * **Damage Calculation:** Base damage range is 3-12, increases with upgrades
+  * **Damage Calculation:** Base damage range is 3–12, increases with upgrades
   * **Armor Interaction:** Standard crushing damage mechanics (verify specific armor interactions in source code)
   * **Upgrade Mechanics:** Damage increases with upgrades (MIN increases by 1, MAX increases by tier value per upgrade)
-  * **Attack Animation:** Uses SWORD_ATTACK animation class
+  * **Attack Animation:** Uses sword attack animation class
 
 ==== Strategy ====
   * Most effective when facing heavily armored enemies
@@ -42,18 +42,18 @@ The Mace is a blunt weapon with a heavy head designed to deal crushing damage. U
   * Relatively common mid-game weapon
 
 ==== Code References ====
-  * Base weapon implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
-  * Mace implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Mace.java|Mace.java]]
+  * Base weapon implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]] (data-driven kind)
+  * Lua implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/Mace.lua|scripts/items/Mace.lua]]
   * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1133-L1135|Mace strings]]
   * Sprite: [[https://github.com/NYRDS/remixed-dungeon/blob/master/sprites/item_Mace.png|item_Mace.png]]
 
-==== JSON Configuration ====
-This entity may have JSON configuration, but no matching config was found. Check:
-  * RemixedDungeon/src/main/assets/itemsDesc/*.json
-  * RemixedDungeon/src/main/assets/spritesDesc/mace.json
-
-==== Lua Scripts ====
-This entity is implemented in Java, no Lua script exists
+==== Lua Configuration ====
+This entity is implemented as a data-driven weapon kind via Lua (scripts/items/Mace.lua):
+  * Tier: 3
+  * Accuracy (acu): 1.0
+  * Delay (dly): 0.8
+  * Image: 18 (ItemSpriteSheet.MACE)
+  * Animation: sword
 
 ==== See Also ====
   * [[en:rpd:melee_weapons|Melee Weapons]] - Other close combat weapons

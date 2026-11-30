@@ -1,23 +1,29 @@
 ====== Mace Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Mace.java|Mace.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]] (data-driven kind)
+
+===== Lua Implementation =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/Mace.lua|scripts/items/Mace.lua]]
 
 ===== Entity Kind =====
 Mace
 
 ===== Stats =====
-  * **Damage**: 3 (base damage)
-  * **Speed**: 1.0x (normal weapon speed)
-  * **Accuracy**: 0.8x (reduced accuracy compared to standard weapons)
+  * **Tier**: 3
+  * **Damage Range**: 3–12 (min = tier, max = (tier² - tier + 10) / ACU × DLY)
+  * **Speed (Delay)**: 0.8x (faster than normal; DLY < 1.0)
+  * **Accuracy**: 1.0x (normal)
   * **Type**: Melee Weapon (uses sword attack animation)
   * **Parent Class**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon]]
 
-===== JSON Configuration =====
-This entity is implemented directly in Java without separate JSON configuration. The item properties are defined in the Mace.java class constructor:
-  * Constructor call: super(3, 1f, 0.8f)
-  * Image: ItemSpriteSheet.MACE
-  * Animation: SWORD_ATTACK
+===== Lua Configuration =====
+This entity is implemented as a data-driven weapon kind via Lua (scripts/items/Mace.lua):
+  * Tier: 3
+  * Accuracy (acu): 1.0
+  * Delay (dly): 0.8
+  * Image: 18 (ItemSpriteSheet.MACE)
+  * Animation: sword
 
 ===== String Resources =====
   * **Name Key**: Mace_Name
