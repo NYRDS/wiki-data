@@ -1,0 +1,84 @@
+====== Buff Factory - Code References ======
+
+===== Java Classes =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Central registry for all buff kinds
+
+===== Buff Kinds Registered (Static Constants) =====
+<code java>
+// Champion buffs
+public static final String CHAMPION_OF_EARTH = "ChampionOfEarth";
+public static final String CHAMPION_OF_FIRE = "ChampionOfFire";
+public static final String CHAMPION_OF_WATER = "ChampionOfWater";
+public static final String CHAMPION_OF_AIR = "ChampionOfAir";
+public static final String ANESTHESIA = "Anesthesia";
+
+// Vanilla buff kinds (stable across Java -> Lua migration)
+public static final String BURNING = "Burning";
+public static final String BARKSKIN = "Barkskin";
+public static final String POISON = "Poison";
+public static final String FURY = "Fury";
+public static final String COMBO = "Combo";
+public static final String OOZE = "Ooze";
+public static final String HUNGER = "Hunger";
+public static final String REGENERATION = "Regeneration";
+public static final String MAGIC_REGENERATION = "ManaRegeneration";
+public static final String BLEEDING = "Bleeding";
+public static final String CHARM = "Charm";
+public static final String FROST = "Frost";
+public static final STRING SLEEP = "Sleep";
+public static final STRING LEVITATION = "Levitation";
+public static final STRING MIND_VISION = "MindVision";
+public static final STRING BLINDNESS = "Blindness";
+public static final STRING VERTIGO = "Vertigo";
+public static final STRING STUN = "Stun";
+public static final STRING PARALYSIS = "Paralysis";
+public static final STRING TERROR = "Terror";
+public static final STRING WEAKNESS = "Weakness";
+public static final STRING LIGHT = "Light";
+public static final STRING INVISIBILITY = "Invisibility";
+public static final STRING SHADOWS = "Shadows";
+public static final STRING SPEED = "Speed";
+public static final STRING CRIPPLE = "Cripple";
+public static final STRING AWARENESS = "Awareness";
+public static final STRING SNIPER_MARK = "SnipersMark";
+public static final STRING BLESSED = "Blessed";
+public static final STRING SLOW = "Slow";
+public static final STRING ROOTS = "Roots";
+public static final STRING AMOK = "Amok";
+
+// Special buff kinds
+public static final STRING HEALTH = "Health";
+public static final STRING ARMOR = "Armor";
+
+// Ring buff kinds
+public static final STRING RING_OF_DETECTION = "artifactBuffDetection";
+public static final STRING RING_OF_EVASION = "artifactBuffEvasion";
+public static final STRING RING_OF_ACCURACY = "artifactBuffAccuracy";
+public static final STRING RING_OF_STONE_WALKING = "artifactBuffStoneWalking";
+public static final STRING RING_OF_POWER = "artifactBuffPower";
+public static final STRING RING_OF_ELEMENTS = "artifactBuffResistance";
+public static final STRING RING_OF_HAGGLING = "artifactBuffHaggling";
+public static final STRING RING_OF_SATIETY = "artifactBuffSatiety";
+public static final STRING RING_OF_HERBALISM = "artifactBuffHerbalism";
+</code>
+
+===== Key Methods =====
+  * **initBuffsMap()** - Registers Java buff classes (currently only Hunger)
+  * **registerBuffClass(Class<? extends Buff>)** - Adds a buff class to the registry
+  * **getBuffByName(String)** - Returns buff instance by kind string; falls back to CustomBuff for Lua-defined buffs
+  * **tryByName(String)** - Safe resolver for save/restore; returns null if unknown
+  * **getAllBuffsNames()** - Returns union of Java-registered and Lua-discovered buff kinds
+  * **hasBuffForName(String)** - Checks if a buff kind is known (Java or Lua)
+
+===== Lua Integration =====
+  * Scans `scripts/buffs/` directory for `.lua` files at static initialization
+  * Discovered Lua buff kinds are added to `customBuffs` set
+  * Lua buffs instantiated via `CustomBuff` class
+  * This enables Java->Lua migration: old Java buff classes can be removed while their kind strings remain stable
+
+===== Related mr Entities =====
+  * [[mr:roots_buff|Roots Buff]]
+  * [[mr:custom_buff|Custom Buff]]
+  * [[mr:buff_indicator|Buff Indicator]]
+
+{{tag> mr buffs factory }}
