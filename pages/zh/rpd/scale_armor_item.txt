@@ -29,25 +29,19 @@
   * 與護甲符文兼容以獲得額外特殊效果
 
 ==== 代碼引用 ====
-  * **Java 實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ScaleArmor.java|ScaleArmor.java]]
-  * **構造函數數據**: ScaleArmor() 設置護甲等級為4，圖像索引為3
-  * **屬性驗證**: 護甲等級: 4 (super(4) 在構造函數中), 重量: 10 (護甲等級4的默認值), 圖像: 3
-  * **字符串資源**:
+  * **Lua 實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScaleArmor.lua|ScaleArmor.lua]]
+  * **護甲系統**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor base class]] (基實現)
+  * **護甲等級計算**: 護甲等級 = 4 (Lua tier 字段), 重量 = 護甲等級 * 2.5 = 10
+  * **精靈索引**: 圖像 = 3 (Lua image 字段，決定視覺表現)
+  * **字符串本地化**: 
     * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2013|ScaleArmor_Name]]
     * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2014|ScaleArmor_Desc]]
     * 在多種語言中可用 (ru, de, fr, es, etc.)
-  * **註冊**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (registerItemClass(ScaleArmor.class))
-  * **基類**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor base class]]
-  * **護甲系統**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]] (基實現)
-  * **護甲等級計算**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L28|護甲等級 = 4]] (確定防護和重量)
-  * **重量計算**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L29|重量 = 護甲等級 * 2.5]] (重量 = 4 * 2.5 = 10)
-  * **精靈索引**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ScaleArmor.java#L11|圖像 = 3]] (確定視覺表現)
-  * **字符串本地化**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ScaleArmor.java#L17|desc() method returns StringsManager.getVar(R.string.ScaleArmor_Desc)]]
-  * **實體類型實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/NamedEntityKind.java|NamedEntityKind interface]]
+  * **註冊**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (registerItemClass)
   * **護甲耐久度**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor durability system]] (基於降解機制)
-  * **護甲價格**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L97|Armor price calculation]] (價格 = 護甲等級 * 20 = 80 金幣當售出時)
+  * **護甲價格**: 護甲價格計算 (價格 = 護甲等級 * 20 = 80 金幣當售出時)
   * **護甲附魔**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/|Armor Glyph system]] (與符文兼容)
-  * **材料類型**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L27|materialType field]] - 指示護甲材料屬性（中等護甲）
+  * **材料類型**: 中等護甲 (tier 4)
   * **裝備系統**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Belongings.java|Belongings class]] - 在護甲槽中處理護甲裝備
   * **護甲分類**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L18-L21|Tier classifications]] - 定義護甲分級 (分級4 = 中等護甲)
   * **商店可用性**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#L90|ShopPainter.java]] (出現在商店中)
