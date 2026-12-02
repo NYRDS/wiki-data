@@ -1,14 +1,13 @@
 ====== Dagger Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Dagger.java|Dagger.java]] - Main dagger class extending MeleeWeapon with tier 1, speed 1.2f, accuracy 1f
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ElvenDagger.java|ElvenDagger.java]] - Elven dagger variant made of special metal alloy
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers "Dagger" as MeleeWeapon kind (line 215), tier 1, speed 1.2f, accuracy 1f
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers "ElvenDagger" as MeleeWeapon kind (line 235)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java|WaterOfTransmutation.java]] - Transmutation logic for Dagger <-> Knuckles (lines 77-78, 80-81)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] - Shop inventory includes Dagger (line 71)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers Dagger class (line 328)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] - Shop inventory includes Dagger (line 58)
 
 ===== JSON Configuration =====
-No specific JSON configuration exists for the dagger - it's implemented purely in Java code.
+No specific JSON configuration exists for the dagger - it's implemented as a registered MeleeWeapon kind in Java code.
 
 ===== String Resources =====
 <code xml>
@@ -24,12 +23,14 @@ No specific JSON configuration exists for the dagger - it's implemented purely i
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/Spawner.lua|Spawner.lua]] - Dagger listed as possible item drop from spawner trap (with Rat, Gnoll, RatHide, Barrel, Sorrowmoss)
 
 ===== Java Usage Context =====
-  * **Item Registration**: Registered in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] line 328
-  * **Shop Inventory**: Available in town shop via [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] line 71
+  * **Item Registration**: Registered in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] line 215 as MeleeWeapon kind
+  * **Shop Inventory**: Available in town shop via [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] line 58
   * **Transmutation**: Can be transmuted to/from Knuckles via [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java|WaterOfTransmutation.java]] lines 77-78
 
 ===== Entity Kind =====
-  * **getEntityKind()**: Returns "Dagger" (class simple name)
+  * **getEntityKind()**: Returns "Dagger" (registered kind name)
   * **Item Category**: Melee weapon, tier 1
   * **Sprite**: ItemSpriteSheet.DAGGER
   * **Animation**: SWORD_ATTACK
+
+{{tag> mr items dagger melee_weapon code-reference}}
