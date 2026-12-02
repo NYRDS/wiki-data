@@ -1,0 +1,51 @@
+====== 缓慢附魔 ======
+
+{{ rpd:images:slow_buff.png|缓慢附魔 }}
+
+**缓慢附魔** 是 Remixed Dungeon 中的一种武器附魔，能创造"寒冰"武器。当应用到武器上时，击中的敌人有几率被减速，降低其移动和攻击速度。游戏中该武器命名为"寒冰 [武器名]"。
+
+==== 描述 ====
+缓慢附魔使武器在成功击中敌人时有几率施加减速效果。该效果降低敌人的移动和行动速度，使其在战斗中更容易控制。
+
+==== 效果 ====
+当带有缓慢附魔的武器成功击中敌人时，会发生以下情况：
+  * **施加减速的几率**: 随武器等级增加而提升：
+    * 0 级: 25% 几率
+    * 1 级: 40% 几率
+    * 2+ 级: 约 50% 几率
+  * **减速持续时间**: 持续时间在 1 到 (1.5 + 武器等级) 回合之间随机
+  * **效果**: 目标敌人被减速，降低其移动速度和攻击频率
+
+==== 机制 ====
+  * **触发几率**: 计算为 `Random.Int(weapon.level() + 4) >= 3`
+  * **持续时间公式**: `Random.Float(1, 1.5f + weapon.level())`
+  * **视觉指示**: 武器发出蓝光 (RGB: 0x0044FF)
+  * **附魔类型**: 武器附魔 (继承自 Weapon.Enchantment)
+
+==== 策略 ====
+  * 对依赖速度攻击的快速敌人非常有效
+  * 在困难遭遇战中可创造喘息空间
+  * 对战斗多个快速移动的敌人特别有效
+  * 与高攻速武器配合可获得更多触发机会
+  * 考虑对依赖速度机制的 Boss 使用
+
+==== 命名 ====
+该附魔使用字符串资源命名：
+  * **Slow_Name_0**: "寒冰 %s" (例如: 寒冰剑)
+  * **Slow_Name_1**: "寒冰 %s" (例如: 寒冰剑)
+  * **Slow_Name_2**: "寒冰 %s" (例如: 寒冰剑)
+
+==== 代码参考 ====
+  * 附魔实现: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Slow.java|Slow.java]]
+  * 缓慢状态效果: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow 增益]]
+  * 字符串资源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2502-L2504|Slow_Name strings]]
+  * 图鉴描述: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2528|Codex description]]
+
+==== 另请参阅 ====
+  * [[zh:rpd:slow_buff|缓慢]] - 此附魔施加的状态效果
+  * [[zh:rpd:weapon_enchantments|武器附魔]] - 其他武器附魔
+  * [[zh:rpd:enchantment|附魔]] - 附魔的一般信息
+  * [[zh:rpd:wand_of_slowness_item|缓慢法杖]] - 施加相同效果的法杖
+  * [[zh:rpd:ice_elemental_mob|冰元素]] - 可施加缓慢的敌人
+
+{{tag> rpd 附魔 武器附魔 减速 }}

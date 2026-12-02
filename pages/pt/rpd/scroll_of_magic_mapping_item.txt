@@ -1,0 +1,38 @@
+====== Pergaminho de Mapeamento Mágico ======
+
+{{ rpd:images:scroll_of_magic_mapping_item.png|Pergaminho de Mapeamento Mágico }}
+
+O Pergaminho de Mapeamento Mágico é um item mágico que, quando lido, revela o layout do andar atual do calabouço e todas as portas ocultas e passagens secretas. Também revela quaisquer objetos de nível secretos (como armadilhas ocultas em objetos de nível) no andar atual.
+
+==== Descrição ====
+Quando lido, o Pergaminho de Mapeamento Mágico revela todo o layout do andar atual (todas as células detectáveis são marcadas como mapeadas), descobre qualquer terreno sinalizado como SECRET (portas ocultas, passagens secretas) e quaisquer objetos de nível que tenham `secret() == true`. As localizações de itens e criaturas permanecem desconhecidas.
+
+==== Efeitos ====
+  * **Revelação Completa do Mapa**: Revela todo o layout do andar atual (todas as células detectáveis são marcadas como mapeadas via o array `mapped[]`)
+  * **Portas Ocultas**: Descobre qualquer terreno com a flag `TerrainFlags.SECRET` (ex: portas ocultas, passagens secretas)
+  * **Objetos de Nível Secretos**: Descobre qualquer objeto de nível que reporte `secret() == true` (ex: armadilhas secretas em objetos de nível)
+  * **Sem Efeito em Inimigos**: Não afeta posições ou comportamento de inimigos; localizações de inimigos e itens permanecem ocultas
+  * **Sem Desarmamento de Armadilhas**: **Não** desarma armadilhas visíveis - apenas marca células de armadilhas como mapeadas/visíveis. Armadilhas em objetos de nível são descobertas apenas quando esses objetos reportam `secret() == true`
+
+==== Estratégia ====
+  * **Exploração**: Essencial para mapear áreas desconhecidas
+  * **Segurança**: Ajuda a evitar áreas perigosas e armadilhas reveladas
+  * **Planejamento**: Permite planejar rotas seguras e caminhos de fuga
+  * **Gerenciamento de Recursos**: Melhor guardar para momentos importantes quando o mapeamento é necessário
+
+==== Referências de Código ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/ScrollOfMagicMapping.java|ScrollOfMagicMapping.java]] - Implementação principal (doRead revela células mapped[], terreno SECRET, e objetos de nível secretos)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] - Classe base de pergaminho (lista ScrollOfMagicMapping.class em `scrolls[]` e `inscribableScrolls[]`)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L716|Hero.java]] - Reutiliza `ScrollOfMagicMapping.discover(p)` para descoberta de portas/objetos secretos (linhas 716, 723)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L116|Tengu.java]] - Reutiliza `ScrollOfMagicMapping.discover(trapPos)` para marcar posições de armadilhas criadas por Tengu
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L267|ItemFactory.java]] - Registra a classe ScrollOfMagicMapping
+
+==== Recursos de String ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1913-L1915|ScrollOfMagicMapping_Name, ScrollOfMagicMapping_Info, ScrollOfMagicMapping_Layout]] - Strings de exibição e descrição do Pergaminho de Mapeamento Mágico
+
+==== Itens Relacionados ====
+  * [[pt:rpd:scrolls|Pergaminhos]] - Lista de todos os pergaminhos
+  * [[pt:rpd:scroll_of_identify_item|Pergaminho de Identificação]] - Outro pergaminho básico
+  * [[mr:scroll_of_magic_mapping_item|mr:scroll_of_magic_mapping_item]] - Referências de código legíveis por máquina
+
+{{tag> rpd itens pergaminhos mapeamento }}
