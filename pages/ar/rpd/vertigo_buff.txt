@@ -1,0 +1,56 @@
+====== الدوار ======
+
+{{ rpd:images:vertigo_buff.png|الدوار }}
+
+==== الوصف ====
+**الدوار** (يُعرف أيضاً بالارتباك أو الدوخة) هو تأثير حالة سلبية في Remixed Dungeon يسبب الارتباك في الشخصية المصابة.
+
+==== التأثيرات ====
+  * **الارتباك:** الشخصيات المصابة تعاني من الدوار والارتباك
+  * **الحركة:** تصبح حركة الشخصية عشوائية وغير متوقعة
+  * **المدة الأساسية:** 10 دورات (الثابت DURATION في Vertigo.java)
+  * **تقليل المدة:** تُضرب المدة في معامل المقاومة (من خواتم العناصر، إلخ)
+  * **الاتجاه:** قد تتحرك الشخصية في اتجاهات عشوائية بدلاً من المسار المقصود
+
+==== المصادر ====
+يمكن أن يُسبب الدوار بواسطة:
+  * **غاز الارتباك** - يُنشأ عند أكل أو رمي [[ar:rpd:rotten_food_item|الطعام الفاسد]] (احتمال 25%). يستمر الغاز 150 + 10 × عمق الزنزانة دورات ويطبق الدوار على جميع الكائنات في منطقته، مع تجديد المدة كل دورة.
+  * **سحر الرعب** - عند استخدامه ضد بطل اللاعب
+  * **القدرات الخاصة** لبعض الوحوش
+  * **التأثيرات السحرية** أو العناصر التي تسبب الارتباك
+  * **التأثيرات البيئية**
+
+==== المضادات ====
+  * **[[ar:rpd:resistances|المقاومة]]** (من خواتم العناصر) تقلل المدة عبر durationFactor()
+  * الجرعات والعناصر التي تشفي تأثيرات الحالة قد تزيل الدوار
+  * بعض الكائنات قد تكون محصنة ضد تأثيرات الارتباك
+  * الانتظار حتى انتهاء التأثير طبيعياً
+
+==== مراجع الكود ====
+  * **تنفيذ تعزيز الدوار:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java|Vertigo.java]]
+  * **ثابت المدة:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L14|DURATION = 10f]]
+  * **حساب المدة:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L21|طريقة duration() مع معامل المقاومة]]
+  * **التأثير المرئي:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L27|attachVisual() يعرض حالة "دوار"]]
+  * **مرجع الأيقونة:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L19|BuffIndicator.VERTIGO]]
+  * **كتلة غاز الارتباك:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ConfusionGas.java|ConfusionGas.java]] - يطبق الدوار على الكائنات في الغاز
+  * **الطعام الفاسد:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java#L30|RottenFood.java]] - ينشئ ConfusionGas بعمر 150 + 10 × العمق
+
+==== موارد السلاسل ====
+  * **تعزيز الدوار:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L626-L627|الإنجليزية]]: Name="Vertigo", Info="The lightheaded feeling makes it harder to walk straight!"
+  * **غاز الارتباك:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L543|الإنجليزية]]: "A cloud of confusion gas is swirling here."
+  * **نص الحالة:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L994|Char_StaVertigo]]: "Everything is spinning around you!"
+  * **الدوار الروسي:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2313-L2314|RU]]: Name="Завихрение", Info="Ощущение головокружения значительно затрудняет дальнейшее движение!"
+  * **غاز الارتباك الروسي:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L574|RU]]: "Здесь витает облако дурманящего газа."
+  * **حالة الروسي:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1045|Char_StaVertigo]]: "У тебя кружится голова!"
+  * **الدوار العربي:** VertigoBuff_Name="دوار", VertigoBuff_Info="الشعور بالدوار يجعل المشي في خط مستقيم أكثر صعوبة!"
+
+==== انظر أيضاً ====
+  * [[ar:rpd:status_effects|تأثيرات الحالة]]
+  * [[ar:rpd:buffs|التعزيزات والإضعافات]]
+  * [[ar:rpd:horror_enchantment|سحر الرعب]]
+  * [[ar:rpd:rotten_food_item|الطعام الفاسد]]
+  * [[ar:rpd:confusion_gas|غاز الارتباك (كتلة غاز)]]
+  * [[ar:rpd:toxic_gas_buff|الغاز السام]]
+  * [[ar:rpd:paralytic_gas_buff|الغاز الشللي]]
+
+{{tag> rpd تأثيرات_الحالة تعزيزات الدوار ارتباك سيطرة دوخة }}

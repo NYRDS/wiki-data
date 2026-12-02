@@ -19,6 +19,7 @@ Machine-readable reference page for Dash spell in Remixed Dungeon.
   * Mana Cost: 10
   * Cooldown: 30 turns
   * Cast Time: 0.5 turns
+  * Range: 2 tiles maximum
 
 **Lua Definition:**
 ```lua
@@ -39,12 +40,12 @@ end
 ==== Effects ====
 
 **Primary Effects:**
-  * Dash towards specified direction
+  * Dash towards specified direction (max 2 tiles)
   * Collide with enemies during dash
-  * Deal damage to collided enemies
-  * Apply Vertigo buff to targets
+  * Deal damage to collided enemies and adjacent cells
+  * Apply Vertigo buff to targets (duration = caster skill level)
   * Push enemies aside
-  * Root enemies in place
+  * Remove Roots buff from caster
 
 **Cast Function:**
 ```lua
@@ -59,22 +60,26 @@ end
 ==== Damage Calculation ====
 
 **Damage Formula:**
-  * Base damage from caster stats
-  * Modified by combat affinity
-  * Scales with spell level
+  * Base damage: caster:effectiveSTR() - 5
+  * Plus weapon damage roll if weapon equipped
+  * Modified by victim's defense
 
 **Implementation:**
-  * File: Dash.lua lines 52-63
-  * Uses caster attack stats
-  * Applies combat affinity bonuses
+  * File: Dash.lua lines 81-92
+  * Uses caster attack stats (effectiveSTR)
+  * Applies weapon damage roll
+  * Processes defense through victim:defenseProc()
+  * Damages enemies in destination cell and adjacent cells (forCellsAround)
 
 ==== Push Mechanics ====
 
 **Push Implementation:**
-  * File: Dash.lua lines 34-46
-  * Pushes enemies in dash path
-  * Distance based on spell power
-  * Can push into walls/obstacles
+  * File: Dash.lua lines 46-58
+  * Uses Ballistica to calculate path to target cell
+  * Pushes enemy at destination cell if occupied
+  * If push fails, finds empty cell next to enemy
+  * Also pushes level objects at destination
+  * Standard push mechanics via char:push(caster) / object:push(caster)
 
 ==== String Resources ====
 
