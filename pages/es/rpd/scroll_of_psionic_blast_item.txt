@@ -1,0 +1,55 @@
+====== Pergamino de Estallido Psiónico ======
+
+{{ rpd:images:scroll_of_psionic_blast_item.png|Pergamino de Estallido Psiónico }}
+
+==== Descripción ====
+El Pergamino de Estallido Psiónico es un tipo de pergamino en Remixed Dungeon que crea una poderosa explosión mental que afecta a todas las criaturas visibles.
+
+==== Efecto ====
+Cuando se lee este pergamino, crea un estallido psiónico que afecta a todas las criaturas visibles para el lector:
+  * **Daño:** Causa daño entre 1 y 2/3 de los PS máximos del objetivo (Random.IntRange(1, mob.ht() * 2 / 3))
+  * **Ceguera:** Causa ceguera por 3-6 turnos (Random.Int(3, 6)) a todas las criaturas afectadas, incluyendo al jugador
+  * **Área de Efecto:** Afecta a todas las criaturas en el campo de visión (comprobación del array fieldOfView)
+  * **Autodaño:** También daña al jugador que lee el pergamino
+  * **Efecto Visual:** La pantalla parpadea en blanco (color 0xFFFFFF) vía GameScene.flash()
+  * **Sonido:** Reproduce efecto de sonido Assets.SND_BLAST
+
+==== Propiedades ====
+  * **Peso:** 5
+  * **Precio:** 80 monedas de oro cuando está identificado, precio base cuando no está identificado (método price())
+  * **Identificación:** Un uso para identificar (leer para aprender el efecto, establece estado conocido)
+
+==== Función ====
+  * **Lectura:** Al leer en voz alta, la pantalla parpadea en blanco y se reproduce un sonido de explosión
+  * **Disipación de Invisibilidad:** Disipa la invisibilidad del lector vía Invisibility.dispel()
+  * **Efecto de Ceguera:** Causa ceguera temporal a todas las criaturas en el campo de visión (incluyendo al lector)
+  * **Alto Riesgo/Alta Recompensa:** Puede eliminar múltiples enemigos pero con considerable riesgo para el jugador
+  * **Iteración de Mobs:** Itera a través de todos los mobs en el nivel usando Dungeon.level.getCopyOfMobsArray()
+
+==== Obtención ====
+  * Se encuentra como botín aleatorio en los niveles de la mazmorra
+  * Disponible en tiendas
+  * A veces se encuentra en cofres
+  * Más común en niveles profundos de la mazmorra
+
+==== Estrategia ====
+  * Más efectivo cuando hay múltiples enemigos en la línea de visión
+  * Puede usarse para lidiar con criaturas peligrosas que necesitas cegar de todos modos
+  * Considera cerrar puertas para limitar la explosión a áreas específicas
+  * El momento es crítico ya que también estarás cegado después de usarlo por 3-6 turnos
+  * Particularmente efectivo contra grupos de enemigos poderosos
+  * El daño causado está entre 1 y 2/3 de los PS máximos del objetivo (no basado en PS actuales)
+
+==== Referencias de Código ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] (clase base) — implementado vía JSON/config; no existe clase dedicada ScrollOfPsionicBlast.java
+
+==== Recursos de Strings ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1459|ScrollOfPsionicBlast_Name]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1460|ScrollOfPsionicBlast_Info]]
+
+==== Objetos Relacionados ====
+  * [[es:rpd:scroll_item|Pergaminos]] — Otros pergaminos en el juego
+  * [[es:rpd:corpse_dust_item|Polvo de Cadáver]] — Otro objeto con efecto de área
+  * [[es:rpd:scroll_of_teleportation_item|Pergamino de Teletransportación]] — Otro pergamino con efecto potencialmente de área amplia
+
+{{tag> rpd items scrolls utility }}

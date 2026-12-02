@@ -1,0 +1,40 @@
+====== Уклонение ======
+
+{{ rpd:images:ring_of_evasion_item.png|Кольцо Уклонения }}
+
+**Уклонение** — это способность избегать атак в Remixed Dungeon.
+
+==== Описание ====
+Уклонение — это защитная механика, определяющая шанс полностью избежать входящих атак. Чем выше уклонение, тем больше вероятность увернуться от атак врага, уменьшая получаемый урон.
+
+==== Механика уклонения ====
+  * **Формула расчёта:** Множитель уклонения = 1.2^бонус, где бонус — это сумма defenceSkillBonus от всех активных баффов (например, Кольцо Уклонения даёт свой уровень как бонус)
+  * **Штраф от брони:** Тяжёлая броня (требующая STR выше эффективного STR героя) снижает уклонение, деля его на 1.5^обременение
+  * **Бонус класса:** Разбойники с подклассом Вольнодумец получают 2x множитель уклонения, когда не голодны
+  * **Эффект паралича:** При параличе уклонение уменьшается вдвое
+  * **Применение:** Успешное уклонение приводит к тому, что атака не наносит урона
+
+==== Источники уклонения ====
+  * **Кольца:** [[ru:rpd:ring_of_evasion_item|Кольцо Уклонения]] — его бафф Уклонение даёт defenceSkillBonus, равный уровню кольца
+  * **Баффы:** Различные баффы могут давать бонусы к уклонению через defenceSkillBonus()
+  * **Подкласс героя:** Подкласс [[ru:rpd:freerunner_subclass|Вольнодумец]] удваивает уклонение Разбойников, когда они не голодны
+
+==== Факторы уклонения ====
+  * **Бонус от снаряжения:** Бонус уклонения рассчитывается как 1.2^бонус, где бонус — сумма defenceSkillBonus от всех баффов
+  * **Вес брони:** Тяжёлая броня снижает уклонение по формуле: уклонение / (1.5^обременение)
+  * **Подкласс Разбойника:** Вольнодумец удваивает уклонение, когда не голоден
+  * **Статус Паралич:** Уменьшает уклонение вдвое при параличе
+
+==== Ссылки на код ====
+  * **Расчёт уклонения:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L563-L594|Char.java:defenseSkill()]] — Как рассчитывается уклонение в методе defenseSkill
+  * **Реализация кольца:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfEvasion.java|RingOfEvasion.java]] — Кольцо, дающее бонусы уклонения через внутренний класс Evasion
+  * **Бафф кольца:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfEvasion.java#L16-L22|RingOfEvasion.java:Evasion class]] — Внутренний класс, дающий defenceSkillBonus, равный уровню кольца
+  * **Конфигурация сокровищ:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L78|Treasury.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L77|SpidersTreasury.json]] — Где появляется Кольцо Уклонения
+
+==== См. Также ====
+  * [[ru:rpd:combat_mechanic|Бой]]
+  * [[ru:rpd:accuracy|Точность]]
+  * [[ru:rpd:armor_item|Броня]]
+  * [[ru:rpd:rings|Кольца]]
+
+{{tag> rpd mechanics evasion defense }}

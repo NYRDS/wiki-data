@@ -1,0 +1,80 @@
+====== Mecánica de Precisión ======
+
+La Precisión es una mecánica de combate en Remixed Dungeon que determina la probabilidad de golpear exitosamente un objetivo con ataques. Una mayor precisión aumenta la probabilidad de acertar a los enemigos.
+
+==== Fórmula de Precisión ====
+En el código del juego, la precisión se calcula en el archivo ''Char.java'' como parte del método ''attackSkill'':
+
+<code java>
+public int attackSkill(Char target) {
+    int[] bf = {0};
+    forEachBuff(b -> bf[0] += b.attackSkillBonus(this));
+
+    int bonus = bf[0];
+
+    float accuracy = (float) Math.pow(1.4, bonus);
+
+    if (target == null) { // Principalmente para enmascarar bug en Remixed RPG
+        target = CharsList.DUMMY;
+    }
+
+    if (rangedWeapon.valid() && level().distance(getPos(), target.getPos()) == 1) {
+        accuracy *= 0.5f;
+    }
+
+    float mainAccuracyFactor = getActiveWeapon().accuracyFactor(this);
+    float secondaryAccuracyFactor = getSecondaryWeapon().accuracyFactor(this);
+
+    float skillFactor = Utils.min(20f, mainAccuracyFactor, secondaryAccuracyFactor);
+
+    int aSkill = (int) ((baseAttackSkill + lvl()) * accuracy * skillFactor);
+
+    GLog.debug("%s attacking %s with factor %2.2f, resulting skill %d", getEntityKind(), target.getEntityKind(), skillFactor, aSkill);
+
+    return aSkill;
+}
+</code>
+
+==== Factores Clave que Afectan la Precisión ====
+  * **Habilidad de Ataque:** El factor principal que determina la probabilidad de golpear
+  * **Bonificaciones de Buffs:** Cada punto de bonificación aumenta la precisión exponencialmente usando la fórmula ''Math.pow(1.4, bonus)'' (desde ''RingOfAccuracy'' o items similares)
+  * **Factor de Precisión del Arma:** Diferentes armas tienen diferentes valores de ''accuracyFactor'' (ej., ''RingOfAccuracy'' proporciona una bonificación)
+  * **Penalización a Distancia:** Al usar un arma a distancia a distancia de cuerpo a cuerpo (distancia = 1), la precisión se reduce a la mitad (multiplicador 0.5f)
+  * **Encantamientos de Armas:** Algunos encantamientos afectan la precisión
+  * **Efectos de Estado:** Efectos negativos como la ceguera pueden reducir la precisión
+
+==== Equipamiento con Beneficios de Precisión ====
+  * **[[es:rpd:ring_of_accuracy_item|Anillo de Puntería]]:** Aumenta la bonificación de habilidad de ataque igual al nivel del anillo (mejorando directamente la precisión)
+  * **Piedra de Peso:** Puede usarse para imbuir armas con precisión a costa de velocidad (ver [[es:rpd:items|Objetos]] para más información)
+  * **Imbuir Arma PRECISIÓN:** Usar una piedra de peso con la opción "Para precisión" imbuirá un arma con precisión (multiplicador +1.5x)
+  * **[[es:rpd:compound_bow_item|Arco Compuesto]]:** Tiene mejor precisión que un arco de madera a costa de algo de velocidad
+
+==== Strings Relacionados ====
+  * ''RingOfAccuracy_Name'': «Anillo de Puntería»
+  * ''RingOfAccuracy_Info'': «Este anillo aumenta la probabilidad de golpear al enemigo.»
+  * ''Weightstone_WndAccuracy'': «Para precisión»
+  * ''CompoundBow_Info'': «Las flechas lanzadas desde este arco compuesto causan una gran cantidad de daño y tienen mejor precisión que un arco de madera a costa de algo de velocidad.»
+
+==== Consideraciones por Clase ====
+  * **Guerrero:** Se beneficia de alta precisión para aterrizar golpes consistentes
+  * **Mago:** Importante para asegurar que los disparos de varita conecten
+  * **Pícaro:** La alta precisión ayuda con ataques basados en sigilo
+  * **Cazadora:** Esencial para la efectividad de armas a distancia
+  * **Médico de la Peste:** Sufre penalizaciones de precisión sin la Sierra Ósea equipada (string: ''HeroClass_PlagueDoctorPerks_4'')
+
+==== Referencias de Código ====
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]]
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfAccuracy.java|RingOfAccuracy.java]]
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Weightstone.java|Weightstone.java]]
+
+==== Relacionado ====
+  * [[es:rpd:combat_mechanic|Combate]]
+  * [[es:rpd:melee_combat_mechanic|Combate Cuerpo a Cuerpo]]
+  * [[es:rpd:ranged_combat|Combate a Distancia]]
+  * [[es:rpd:attack_skill_mechanic|Habilidad de Ataque]]
+  * [[es:rpd:defense_mechanic|Defensa]]
+  * [[es:rpd:evasion_mechanic|Evasión]]
+  * [[es:rpd:weapon_enchantments|Encantamientos de Armas]]
+  * [[es:rpd:ring_of_accuracy_item|Anillo de Puntería]]
+
+{{tag> rpd mechanics accuracy attack combat }}
