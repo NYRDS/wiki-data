@@ -1,13 +1,17 @@
 ====== Chaos Bow Item - Code References ======
 
+==== Lua Scripts ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua|ChaosBow.lua]] - Main chaos bow implementation (migrated from Java Nov 2026)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]] - Shared weapon library with chaos mechanics (chaosState, chaosChargeForLevel, chaosOwnerTakesDamage, chaosOwnerDoesDamage, chaosSelectImage)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/commonClasses.lua|commonClasses.lua]] - RPD wrapper for Java interop
+
 ==== Java Classes ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosBow.java|ChaosBow.java]] - Main chaos bow implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/weapon/ranged/Bow.java|Bow.java]] - Parent class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosCrystal.java|ChaosCrystal.java]] - Can fuse into ChaosBow
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosCommon.java|ChaosCommon.java]] - Chaos effects (doChaosMark)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Item registration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/KindOfBow.java|KindOfBow.java]] - Base bow kind class
 
 ==== JSON Configuration ====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented via Lua script, no JSON configuration exists
 
 ==== String Resources ====
 <code xml>
@@ -16,27 +20,16 @@ This entity is implemented in Java, no JSON configuration exists
 <string name="ChaosBow_Gender">masculine</string>
 </code>
 
-==== Lua Scripts ====
-This entity is implemented in Java, no Lua script exists
-
 ==== Code Details ====
-  * **Image:** `items/chaosBow.png` (image index 0)
+  * **Image:** `items/chaosBow.png` (image index 0, 5 variants based on level)
   * **Tier:** 3
-  * **Speed factor:** 1.0f
-  * **Damage factor:** 1.0f
-  * **Upgradable:** No (isUpgradable returns false)
-  * **Charge mechanic:** Accumulates charge on hit, loses charge on taking damage
-  * **Level threshold:** Charge required = 5 × level^1.5
-  * **Visual states:** 5 image variants based on level (level/3, capped at 4)
-  * **Chaos Mark:** On miss, creates chaos mark at target position
-
-==== Related mr Entities ====
-  * [[mr:chaos_set_item|Chaos Set (Item)]]
-  * [[mr:chaos_sword_item|Chaos Sword (Item)]]
-  * [[mr:chaos_staff_item|Chaos Staff (Item)]]
-  * [[mr:chaos_armor_item|Chaos Armor (Item)]]
-  * [[mr:chaos_crystal_item|Chaos Crystal (Item)]]
-  * [[mr:bow_item|Bow (Item)]] - Parent class
-  * [[mr:compound_bow_item|Compound Bow (Item)]] - Related bow
-  * [[mr:wooden_bow_item|Wooden Bow (Item)]] - Related bow
-  * [[mr:ruby_bow_item|Ruby Bow (Item)]] - Related bow
+  * **Accuracy:** 1.0
+  * **Delay:** 1.0
+  * **Damage factor:** 1 + 0.30 * level
+  * **Upgradable:** False (manual upgrades disabled)
+  * **Charge mechanic:** Accumulates charge on hit (factor 5), loses 1 charge on taking damage
+  * **Level threshold:** Charge required = floor(5 × level^1.5)
+  * **Degradation:** At level > 5 and charge == 0, item degrades and loses enchantment
+  * **Visual states:** 5 image variants based on level (floor(level/3), capped at 4)
+  * **Chaos Mark:** On miss, creates chaos mark at user position with intensity = charge + 3*level
+  * **Save/Load:** Uses serpent serialization for charge data

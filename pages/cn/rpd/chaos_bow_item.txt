@@ -32,24 +32,28 @@
   * 最适合于积极使用远程攻击
 
 ==== 实现 ====
-混沌弓实现为继承自Bow的Java类：
+混沌弓实现为Lua脚本（2026年11月从Java迁移）：
 
-  * 实现在 ''RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosBow.java''
-  * 继承自 ''Bow'' 类
-  * 在 ''ownerTakesDamage()'' 和 ''ownerDoesDamage()'' 方法中具有特殊处理
-  * ''ownerTakesDamage()'' 在拥有者受到伤害时减少充能
-  * ''ownerDoesDamage()'' 在拥有者成功造成伤害时增加充能（如果未被诅咒）
-  * ''onMiss()'' 实现了攻击失误的特殊效果 - 创建混沌标记
+  * 实现在 ''RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua''
+  * 使用共享武器库 ''scripts/lib/weapon.lua'' 处理混沌机制
+  * 库提供：''chaosState'', ''chaosChargeForLevel'', ''chaosOwnerTakesDamage'', ''chaosOwnerDoesDamage'', ''chaosSelectImage''
+  * 在 ''ownerTakesDamage'', ''ownerDoesDamage'' 和 ''onMiss'' 钩子中有特殊处理
+  * ''ownerTakesDamage'' 在拥有者受到伤害时减少1点充能；等级 > 5 且充能 == 0 时，降级并移除附魔
+  * ''ownerDoesDamage'' 在拥有者成功造成伤害时增加1点充能（如果未被诅咒）；达到阈值时升级物品
+  * ''onMiss'' 在玩家位置创建混沌标记，强度为：充能 + 3*等级
+  * 精灵选择：索引 = floor(等级/3)，限制在 0-4（5种变体）
+  * 保存/加载：通过 serpent 序列化充能数据
 
 ==== 内容验证 ====
-  * 信息来源: Java类 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosBow.java|ChaosBow.java]]
-  * 实现: 基于Bow类
+  * 信息来源: Lua脚本 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua|ChaosBow.lua]]（2026年11月从Java迁移）
+  * 实现: 基于weapon.lua和commonClasses.lua库
   * 字符串资源: strings_all.xml中的 ''ChaosBow_Name'' 和 ''ChaosBow_Info''
-  * 最后更新: 2025年12月, 来源: Remixed Dungeon 1.9.3
+  * 最后更新: 2026年12月, 来源: Remixed Dungeon（迁移到Lua后）
 
 ==== 代码引用 ====
-  * Java代码: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosBow.java|ChaosBow.java]]
-  * 基础类: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/weapon/ranged/Bow.java|Bow.java]]
+  * Lua代码: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua|ChaosBow.lua]]
+  * 武器库: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
+  * 混沌效果: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosCommon.java|ChaosCommon.java]]
   * 字符串资源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L1211-L1216|ChaosBow 字符串资源 (zh-CN)]]
 
 ==== 字符串资源 ====

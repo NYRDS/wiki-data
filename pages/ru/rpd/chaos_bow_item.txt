@@ -32,24 +32,28 @@
   * Лучше всего работает при активном использовании дальнего боя
 
 ==== Реализация ====
-Лук Хаоса реализован как Java-класс, наследуемый от Bow:
+Лук Хаоса реализован как Lua-скрипт (мигрирован из Java в ноябре 2026):
 
-  * Реализован в ''RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosBow.java''
-  * Наследуется от ''Bow'' класса
-  * Имеет специальную обработку в методах ''ownerTakesDamage()'' и ''ownerDoesDamage()''
-  * ''ownerTakesDamage()'' уменьшает заряды при получении урона владельцем
-  * ''ownerDoesDamage()'' увеличивает заряды при успешном нанесении урона владельцем (если не проклят)
-  * ''onMiss()'' реализует специальный эффект при промахе - создает хаотическую метку
+  * Реализован в ''RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua''
+  * Использует общую библиотеку оружия ''scripts/lib/weapon.lua'' для механики хаоса
+  * Библиотека предоставляет: ''chaosState'', ''chaosChargeForLevel'', ''chaosOwnerTakesDamage'', ''chaosOwnerDoesDamage'', ''chaosSelectImage''
+  * Имеет специальную обработку в хуках ''ownerTakesDamage'', ''ownerDoesDamage'' и ''onMiss''
+  * ''ownerTakesDamage'' уменьшает заряд на 1 при получении урона владельцем; на уровне > 5 и заряд == 0 — деградирует и снимает зачарование
+  * ''ownerDoesDamage'' увеличивает заряд на 1 при успешном нанесении урона владельцем (если не проклят); при достижении порога — улучшает предмет
+  * ''onMiss'' создаёт хаотическую метку на позиции игрока с интенсивностью: заряд + 3*уровень
+  * Выбор спрайта: индекс = floor(уровень/3), ограничен 0-4 (5 вариантов)
+  * Сохранение/загрузка: сериализация через serpent для данных заряда
 
 ==== Проверка данных ====
-  * Источник информации: Java-класс [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosBow.java|ChaosBow.java]]
-  * Реализация: На основе класса Bow
+  * Источник информации: Lua-скрипт [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua|ChaosBow.lua]] (мигрирован из Java в ноябре 2026)
+  * Реализация: На основе библиотеки weapon.lua и commonClasses.lua
   * Строковые ресурсы: ''ChaosBow_Name'' и ''ChaosBow_Info'' из strings_all.xml
-  * Последнее обновление: Декабрь 2025, источник: Remixed Dungeon 1.9.3
+  * Последнее обновление: Декабрь 2026, источник: Remixed Dungeon (после миграции на Lua)
 
 ==== Ссылки на код ====
-  * Java-код: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosBow.java|ChaosBow.java]]
-  * Базовый класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/weapon/ranged/Bow.java|Bow.java]]
+  * Lua-код: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua|ChaosBow.lua]]
+  * Библиотека оружия: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
+  * Хаотичные эффекты: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosCommon.java|ChaosCommon.java]]
   * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1211-L1216|ChaosBow строковые ресурсы (ru)]]
 
 ==== Строковые ресурсы ====
