@@ -6,26 +6,36 @@
 **Ooze** is a harmful status effect in Remixed Dungeon that causes continuous damage over time until the affected entity is cleansed or the effect expires.
 
 ==== Mechanics ====
-  * **Effect**: Periodic damage that continues over time
-  * **Duration**: Varies based on the source
-  * **Cure**: [[en:rpd:potion_of_purity_item|Potion of Purity]] removes the effect
+  * **Effect:** Deals damage equal to buff level each tick (Actor.TICK)
+  * **Duration:** Persists until removed; level decreases by 1 per tick when standing in water
+  * **Water Interaction:** Standing in water reduces buff level by 1 per tick; effect removed when level reaches 0
+  * **Cure:** [[en:rpd:potion_of_purity_item|Potion of Purity]] removes the effect
+  * **Death Message:** "Killed by a caustic ooze on level X" (ResultReason.OOZE)
 
 ==== How to Apply ====
 The Ooze debuff can be applied through:
   * [[en:rpd:goo_mob|Goo]] - has a chance to apply Ooze on hit
+  * [[en:rpd:rotting_fist_mob|Rotting Fist]] - has a chance to apply Ooze on hit
+  * [[en:rpd:deep_snail_mob|Deep Snail]] - applies Ooze on defence proc
   * Various other enemies and traps in the dungeon
 
 ==== Removal ====
   * [[en:rpd:potion_of_purity_item|Potion of Purity]] removes the effect
   * [[en:rpd:potion_of_healing_item|Potion of Healing]] might remove the effect (as mentioned in some contexts)
+  * Standing in water gradually reduces and removes the effect
   * Some other cleansing items or abilities
 
+==== Implementation ====
+  * **Lua Script**: `scripts/buffs/Ooze.lua` (migrated from Java `com.watabou.pixeldungeon.actors.buffs.Ooze`)
+
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Ooze.java|Ooze.java]] - Implementation file
+  * **Lua Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Ooze.lua|Ooze.lua]]
+  * **Buff Factory Registration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Buff kind constant `OOZE = "Ooze"`
+  * **Common Classes:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/commonClasses.lua|commonClasses.lua]] - Buff identifier mapping
 
 ==== String Resources ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2761|Char_StaOoze]]: "Oozed"
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2762|Ooze_Death]]: "Dissolved by the ooze..."
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Char_StaOoze]]: "Oozed"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Ooze_Death]]: "Dissolved by the ooze..."
 
 ==== See Also ====
   * [[en:rpd:buffs|Buffs and Debuffs]]

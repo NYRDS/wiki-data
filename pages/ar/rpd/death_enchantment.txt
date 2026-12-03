@@ -1,0 +1,50 @@
+====== سحر الموت ======
+
+{{ rpd:images:enchantment.png|سحر الموت }}
+
+**سحر الموت** هو سحر قوي للأسلحة في Remixed Dungeon يمكنه قتل الأعداء فوراً تحت ظروف معينة.
+
+==== الوصف ====
+يحتوي سحر الموت على فرصة لقتل أي عدو فوراً عند ضربه بالسلاح المسحور. تعتمد الفرصة على مستوى السلاح (8% فرصة أساسية + 1% لكل مستوى)، بغض النظر عن صحة الهدف المتبقية.
+
+==== الآليات ====
+  * **فرصة القتل الفوري:** يتم حساب فرصة قتل العدو فوراً بناءً على مستوى السلاح: 8% فرصة أساسية + 1% لكل مستوى (إذن 8% لسلاح غير مطور، 9% لسلاح +1، إلخ)
+  * **الفعالية القصوى:** تحتوي على فرصة ثابتة بغض النظر عن صحة العدو
+  * **المقاومة:** بعض الأعداء (مثل الساحر) لديهم مقاومة للتأثيرات المتعلقة بالموت
+
+==== العناصر المتأثرة ====
+  * يمكن تطبيقها على أي سلاح يدعم السحر
+
+==== الحصول عليه ====
+  * **ورقة الترقية:** يمكن أن تظهر على الأسلحة المطور
+  * **ورقة السحر:** متاحة كسحر محتمل من خلال أوراق السحر
+  * **المتاجر:** قد تظهر في المتاجر على أسلحة مسحورة مولدة عشوائياً
+
+==== الاستراتيجية ====
+  * أكثر فعالية عند قتال أعداء ضعيفين
+  * يعمل جيداً مع تأثيرات الضرر بمرور الوقت لإضعاف الأعداء قبل توجيه الضربة القاضية
+  * فكر في استخدامه عند مواجهة أعداء تضرروا بالفعل
+  * كن على دراية بأن بعض الأعداء لديهم مقاومة لتأثيرات الموت
+
+==== التنفيذ ====
+  * **سكريبت Lua**: `scripts/enchants/Death.lua` (تم نقله من Java `com.watabou.pixeldungeon.items.weapon.enchantments.Death`)
+
+==== المراجع البرمجية ====
+  * **تنفيذ Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua|Death.lua]]
+  * **ثوابت نوع السحر:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - `KIND_DEATH = "Death"`
+  * **حساب الاحتمال:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L16-L22|دالة Lua proc() (8% أساسي + 1% لكل مستوى)]]
+  * **مقاومة العدو:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Warlock.java#L36|مقاومة الساحر لسحر الموت]]
+  * **مصادر النصوص:**
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Death_Name (Grim %s)]]
+  * **تنفيذ القتل الفوري:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L19-L26|دالة Lua proc]]
+  * **نظام مقاومة الهدف:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|طريقة Char.resist()]] - تتعامل مع مقاومة تأثيرات الموت
+  * **بيانات مقروءة آلياً:** [[mr:death_enchantment|mr:death_enchantment]]
+  * **تتبع الشارات:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|التحقق من شارة السلاح المروع]]
+
+==== انظر أيضاً ====
+  * [[en:rpd:enchantments|Weapon Enchantments]]
+  * [[en:rpd:weapon_enchantments|Weapon Enchantments Overview]]
+  * [[en:rpd:warlock_mob|Warlock]] - عدو بمقاومة لتأثيرات الموت
+  * [[en:rpd:enchantments_mechanic|Enchantment Mechanics]]
+
+{{tag> rpd items weapons enchantments death instant_kill}}

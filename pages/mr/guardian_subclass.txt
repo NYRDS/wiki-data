@@ -1,11 +1,56 @@
 ====== Guardian Subclass - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Guardian subclass definition
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GuardianArmor.java|GuardianArmor.java]] - Guardian armor implementation
+===== Java Implementation =====
+  * **Class**: `com.watabou.pixeldungeon.actors.hero.HeroSubClass`
+  * **File**: `RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java`
+  * **Enum Entry**: `GUARDIAN` - Guardian subclass definition with defenceProc for shield damage reflection
+  * **Armor Class Reference**: `"GuardianArmor"` specified in GUARDIAN enum
+
+===== Lua Implementation (Guardian Armor) =====
+  * **Script**: `scripts/items/GuardianArmor.lua`
+  * **File**: `RemixedDungeon/src/main/assets/scripts/items/GuardianArmor.lua`
+  * **Note**: GuardianArmor formerly implemented in Java (`com.watabou.pixeldungeon.items.armor.GuardianArmor`), migrated to Lua
+
+===== Full GuardianArmor Lua Script Content =====
+<code lua>
+---
+--- GuardianArmor: class-armor data kind (was armor/GuardianArmor.java). The special action id and
+--- equip gate live in the desc; the special itself is the framework flag.
+---
+local weapon = require "scripts/lib/weapon"
+
+return weapon.init{
+    desc = function()
+        return {
+            tier      = 6,
+            image     = 26,
+            upgradable = false,
+            identified = true,
+            price     = 0,
+            special   = "GnollArmor_ACSpecial",
+            gateClass = "GNOLL",
+            gnollSpecial = true,
+            hasHelmet = true,
+            coverHair = true,
+        }
+    end,
+}
+</code>
+
+**GuardianArmor Properties:**
+  * **Tier**: 6
+  * **Image**: 26 (ItemSpriteSheet)
+  * **Upgradable**: false
+  * **Identified**: true
+  * **Price**: 0 (not purchasable)
+  * **Special Action**: `GnollArmor_ACSpecial`
+  * **Class Gate**: GNOLL only
+  * **Gnoll Special**: true
+  * **Has Helmet**: true
+  * **Covers Hair**: true
 
 ===== JSON Configuration =====
-This entity uses Java implementation, no JSON configuration exists
+This entity uses Java/Lua implementation, no JSON configuration exists
 
 ===== String Resources =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|HeroSubClass_NameGuardian, HeroSubClass_DescGuardian (English)]] - English name and description
@@ -14,7 +59,7 @@ This entity uses Java implementation, no JSON configuration exists
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml|HeroSubClass_NameGuardian, HeroSubClass_DescGuardian (Portuguese)]] - Portuguese name and description
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * `scripts/items/GuardianArmor.lua` - Guardian armor configuration
 
 ===== Related mr Entities =====
   * [[mr:gnoll_class|Gnoll (Class)]]

@@ -26,18 +26,20 @@ The Death enchantment has a chance to instantly kill any enemy when they are str
   * Consider using when you encounter enemies that are already damaged
   * Be aware that some enemies have resistances to death effects
 
+==== Implementation ====
+  * **Lua Script**: `scripts/enchants/Death.lua` (migrated from Java `com.watabou.pixeldungeon.items.weapon.enchantments.Death`)
+
 ==== Code References ====
-  * **Java Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Death.java|Death.java]]
-  * **Enchantment Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Enchantment.java|Enchantment.java]]
-  * **Probability Calculation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Death.java#L16-L22|Chance calculation (8% base + 1% per level)]]
+  * **Lua Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua|Death.lua]]
+  * **Enchantment Kind Constants:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - `KIND_DEATH = "Death"`
+  * **Probability Calculation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L16-L22|Lua proc() function (8% base + 1% per level)]]
   * **Enemy Resistance:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Warlock.java#L36|Warlock resistance to Death enchantment]]
   * **String Resources:**
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L670-L672|Death_Name (Grim %s)]]
-  * **Enchantment Registration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Enchantment.java#L33|Enchantment constants]]
-  * **Instant Kill Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Death.java#L24-L35|kill() method]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Death_Name (Grim %s)]]
+  * **Instant Kill Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L19-L26|Lua proc function]]
   * **Target Resistance System:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|Char.resist() method]] - handles resistance to death effects
   * **Machine-readable data:** [[mr:death_enchantment|mr:death_enchantment]]
-  * **Badge Tracking:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Death.java#L33-L35|Grim weapon badge validation]]
+  * **Badge Tracking:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Grim weapon badge validation]]
 
 ==== See Also ====
   * [[en:rpd:enchantments|Weapon Enchantments]]

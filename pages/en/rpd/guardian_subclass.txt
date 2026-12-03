@@ -6,7 +6,7 @@
 The Guardian is a subclass of the Gnoll hero class in Remixed Dungeon. Guardians are specialized in the use of shields and protective abilities, making them excel at tanking damage and protecting allies in combat.
 
 ==== Abilities ====
-  * **Shield Proficiency**: Enhanced effectiveness when using shields - damage reduction to enemies when wielding shields (from HeroSubClass.java defenceProc method)
+  * **Shield Proficiency**: Enhanced effectiveness when using shields - damage reflection to enemies when wielding shields (from HeroSubClass.java defenceProc method)
   * **Defensive Mastery**: Improved armor and defense capabilities
   * **Special Combat Style**: Unique defensive combat technique when using shields (from HeroSubClass.java defenceProc method)
 
@@ -33,9 +33,13 @@ The Guardian subclass can be unlocked by reading a Tome of Mastery after defeati
   * **Formula**: Reflected damage = (Random.Float(1, skillLevel + 1) / (skillLevel + 3)) * original damage
   * **Shield Detection**: Checks both primary (weapon) and secondary (left-hand) slots for items containing "Shield" in their entity name
 
+==== Implementation ====
+  * **Java Enum**: `com.watabou.pixeldungeon.actors.hero.HeroSubClass` - GUARDIAN enum entry with defenceProc contains the Guardian subclass implementation
+  * **Guardian Armor**: Lua script `scripts/items/GuardianArmor.lua` (migrated from Java `com.watabou.pixeldungeon.items.armor.GuardianArmor`)
+
 ==== Code References ====
   * **Java Enum**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - GUARDIAN enum entry and defenceProc contain the Guardian implementation
-  * **Guardian Armor**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GuardianArmor.java|GuardianArmor.java]] - Based on GnollArmor
+  * **Guardian Armor (Lua)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GuardianArmor.lua|GuardianArmor.lua]] - Class armor configuration
   * **Armor Class**: "GuardianArmor" specified in HeroSubClass enum
   * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|HeroSubClass_NameGuardian and HeroSubClass_DescGuardian]]
 
