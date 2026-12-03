@@ -1,0 +1,39 @@
+====== تميمة يندور ======
+{{ rpd:images:amulet_item.png|تميمة يندور }}
+
+==== الوصف ====
+تميمة يندور هي أقوى قطعة أثرية معروفة من أصل مجهول. يُقال إنها قادرة على تحقيق أي رغبة إذا كانت إرادة صاحبها قوية بما يكفي لـ "إقناعها" بالقيام بذلك. الحصول على هذه التميمة الأسطورية هو الهدف الأساسي لكل مغامر يدخل الزنزانة.
+
+==== الخصائص ====
+  * **نوع العنصر:** قطعة أثرية
+  * **الندرة:** فريدة
+  * **الموقع:** توجد في قاع الزنزانة (على قاعدة في المستوى الأخير)
+  * **الهدف:** شرط الفوز الأساسي في اللعبة
+  * **قابلة للتحسين:** لا
+  * **التعرف:** غير مطلوب (معرّفة دائماً)
+
+==== الميكانيكا ====
+تميمة يندور تخدم كهدف أسمى للزنزانة:
+  * لا يمكن العثور عليها إلا في قاع الزنزانة على قاعدة
+  * التقاطها يُفعّل مشهد التميمة وينهي اللعبة عبر ترتيب WIN_AMULET
+  * بمجرد الحصول عليها، يتلقى اللاعب رسالة انتصار: "أخيراً تمسكه بين يديك، تميمة يندور. باستخدام قوتها يمكنك السيطرة على العالم أو جلب السلام والازدهار للناس أو أي شيء آخر. في أي حال، ستتغير حياتك للأبد وستنتهي اللعبة هنا. أو يمكنك البقاء مجرد بشري عادي لفترة أطول قليلاً."
+  * لا يمكن رمي التميمة أو إسقاطها (إجراءات `AC_THROW` و `AC_DROP` محذوفة؛ يبقى فقط `AC_END` والإجراءات الافتراضية)
+  * لا يمكن تحسينها وتعتبر دائماً معرّفة
+
+==== الاستراتيجية ====
+  * ركز على البقاء والتقدم للوصول إلى الزعيم الأخير
+  * استعد جيداً قبل محاولة استرداد التميمة
+  * خطط لمسار هروبك بعد الحصول عليها
+
+==== مراجع الكود ====
+  * تنفيذ Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Amulet.java|Amulet.java]] (يحذف `AC_THROW` و `AC_DROP`، يضيف `AC_END`؛ دائماً معرّفة؛ غير قابلة للتحسين)
+  * مشهد التميمة (نص الانتصار): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/AmuletScene.java|AmuletScene.java]]
+  * موارد النصوص: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ar/strings_all.xml|strings_all.xml (العربية)]] (Amulet_Name، Amulet_Info، Amulet_ACEnd، AmuletScene_Txt)
+  * تسجيل العنصر: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]
+
+==== راجع أيضاً ====
+  * [[ar:rpd:dungeon|الزنزانة]]
+  * [[ar:rpd:bosses|الزعماء]]
+  * [[mr:amulet_item|mr:amulet_item]] - مراجع الكود الآلية
+
+{{tag> rpd items artifact quest }}
