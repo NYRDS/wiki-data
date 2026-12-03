@@ -1,0 +1,58 @@
+====== Bepantseringsmechanica ======
+
+{{ rpd:images:plate_armor_item.png|Platenpantser }}
+
+Bepantsering in Remixed Dungeon biedt bescherming door schade van fysieke aanvallen te reduceren. Elk pantserstuk heeft een verdedigingswaarde die bijdraagt aan de algehele overleefbaarheid van de held.
+
+==== Pantserstatistieken ====
+  * **Verdedigingswaarde (DR)**: Hoeveel schade van inkomende aanvallen wordt gereduceerd
+  * **Duurzaamheid**: Hoeveel schade het pantser kan opvangen voordat het breekt
+  * **Niveau/Upgrades**: Pantser kan geüpgraded worden om de verdedigingswaarde te verbeteren
+  * **Snelheidsboete**: Zwaarder pantser kan de bewegingsnelheid van de held verlagen
+  * **Schuilgangsboete**: Zwaarder pantser kan de effectiviteit van schuilgang verminderen
+  * **Vereiste Kracht**: Minimale kracht nodig om pantser zonder boetes te dragen (berekend door de ''requiredSTR()'' methode)
+
+==== Pansertypes ====
+  * [[nl:rpd:cloth_armor_item|Stoffen Bepantsering]] - Lichtste pantser met minimale bescherming
+  * [[nl:rpd:leather_armor_item|Leren Harnas]] - Gebalanceerde bescherming en bewegelijkheid
+  * [[nl:rpd:mail_armor_item|Maliënkolder]] - Goede bescherming met matige boetes
+  * [[nl:rpd:armor_item|Platenpantser]] - Maximale bescherming met significante boetes
+  * [[nl:rpd:class_armor_item|Klaspantser]] - Speciaal pantser voor elke heldenklas
+
+==== Pantsermechanica ====
+  * **Absorptie**: Pantser absorbeert een percentage van inkomende fysieke schade
+  * **Duurzaamheid**: Alle pantser krijgt schade bij het opvangen van treffers en kan breken als het niet onderhouden wordt
+  * **Identificatie**: Meeste pantser moet geïdentificeerd worden om volledige stats te tonen
+  * **Upgraden**: Pantser kan geüpgraded worden met [[nl:rpd:scroll_of_upgrade_item|Schrift van Upgrade]] of vergelijkbare items
+  * **Glyphs**: Pantser kan betoverd worden met [[nl:rpd:armor_glyphs|Glyphs]] om speciale eigenschappen te krijgen
+  * **Verdedigingsberekening**: Effectieve verdediging wordt berekend in de ''effectiveDr()'' methode: ''tier * 2 + level() * tier + (glyph != null ? tier : 0)''
+  * **Krachtvereiste**: Berekend in de ''requiredSTR()'' methode: ''Math.max(typicalSTR() - level(),2)''
+  * **Typische Verdediging**: ''typicalDR()'' methode retourneert ''tier * 2''
+  * **Typische Kracht**: ''typicalSTR()'' methode retourneert ''7 + tier * 2''
+
+==== Speciale Pansers ====
+  * [[nl:rpd:class_armor_item|Klasspecifiek pantser]] - Uniek pantser voor elke heldenklas met speciale vaardigheden
+  * [[nl:rpd:armor_glyphs|Glyphs]] - Magische eigenschappen die aan pantser kunnen worden toegevoegd
+  * [[nl:rpd:upgrading|Upgrades]] - Verhogen van pantseffectiviteit via schriftjes en andere middelen
+
+==== Codereferenties ====
+  * **Basisklasse**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]]
+  * **Panserimplementaties**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/|Panserimplementaties Directory]]
+  * **Glyphsysteem**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/|Panserglyphs Directory]]
+  * **Verdedigingsberekening**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L137-L139|effectiveDr() methode]]
+  * **Krachtberekening**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L149-L150|requiredSTR() methode]]
+  * **Verdedigingsformule**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L133-L135|typicalDR() en typicalSTR() methodes]]
+  * **Glyphing implementatie**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L120-L122|inscribe() methode]]
+  * **Schadeverdedigingsverwerking**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L73-L84|defenceProc() methode]]
+  * **Panserupgradeproces**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L57-L69|upgrade() methode]]
+  * **String resources (Engels)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1926-L1941|Panserstrings]]
+  * **String resources (Russisch)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1970-L1985|Panserstrings]]
+
+==== Gerelateerd ====
+  * [[nl:rpd:items|Items]]
+  * [[nl:rpd:equipment|Uitrusting]]
+  * [[nl:rpd:defence|Verdediging]]
+  * [[nl:rpd:armor_glyphs|Glyphs]]
+  * [[nl:rpd:upgrading|Upgraden]]
+
+{{tag> rpd items armor mechanics defense}}
