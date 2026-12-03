@@ -4,11 +4,11 @@
 scroll_holder_item
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/ScrollHolder.java|ScrollHolder.java]] - Main item class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]] - Parent class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]] - Base bag class, ScrollHolder is a Bag kind
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers ScrollHolder as Bag kind
 
 ===== JSON Configuration =====
-  * This entity is implemented in Java, no JSON configuration exists
+  * This entity is a Bag kind, configured via Lua script
 
 ===== String Resources =====
 <code xml>
@@ -17,12 +17,12 @@ scroll_holder_item
 </code>
 
 ===== Lua Scripts =====
-  * This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScrollHolder.lua|scripts/items/ScrollHolder.lua]] - Defines image and properties for ScrollHolder bag kind
 
 ===== Item Properties =====
-  * **Type**: Bag (container item)
-  * **Price**: 50 gold (from ScrollHolder.price())
-  * **Sprite**: ItemSpriteSheet.HOLDER
+  * **Type**: Bag (container item), kind "ScrollHolder"
+  * **Price**: Not sold in shops (base price 0), stocked in Town Shop
+  * **Sprite**: ItemSpriteSheet.HOLDER (image index 5 from Lua script)
   * **Action**: AC_OPEN (opens bag interface)
   * **Capacity**: Can hold any number of scrolls
   * **Special**: Protects scrolls from fire damage
@@ -31,7 +31,11 @@ scroll_holder_item
   * [[mr:spellbook_artifact|SpellBook (Artifact)]] - Artifact that holds a spell, stored in ScrollHolder
   * [[mr:wand_holster_item|Wand Holster (Item)]] - Similar container for wands
   * [[mr:bag_item|Bag (Item)]] - Parent container type
+  * [[mr:potion_belt_item|Potion Belt (Item)]] - Similar container for potions
+  * [[mr:seed_pouch_item|Seed Pouch (Item)]] - Similar container for seeds
+  * [[mr:quiver_item|Quiver (Item)]] - Similar container for arrows
+  * [[mr:keyring_item|Keyring (Item)]] - Similar container for keys
 
 ===== Content Verification =====
-  * Information source: Java code (ScrollHolder.java, Bag.java) and string resources
+  * Information source: Java code (Bag.java, ItemFactory.java), Lua script (ScrollHolder.lua), string resources
   * Last updated: Based on Remixed Dungeon source code analysis
