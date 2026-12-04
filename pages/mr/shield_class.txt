@@ -1,6 +1,6 @@
 ====== Shield Class - Machine Reference ======
 
-This page contains machine-readable reference information about the Shield mechanics for automated tools and AI assistants. Shields are implemented via Lua scripts using the shields library, not as a Java base class.
+This page contains machine-readable reference information about the Shield mechanics for automated tools and AI assistants. Shields are fully implemented via Lua scripts using the shields library (no Java Shield class exists).
 
 ==== Entity Information ====
   * **Entity Type:** Armor (Off-hand/Left Hand)
@@ -40,17 +40,18 @@ Most shields are implemented in Lua using the shields library:
   * Library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/shields.lua|shields.lua]]
   * makeShield(shieldLevel, shieldDesc, shieldBuff) - Creates shield configuration
   * Typical shieldLevel: 1-4 (Wooden=1, Tough=2, Strong=3, Royal=4)
-  * Price formula: 40 * shieldLevel
+  * Price formula: 20 * shieldLevel
 
 ==== Drop Configuration ====
   * **Treasury.json:** SHIELD category with weights (WoodenShield=1, ToughShield=0.5, StrongShield=0.25, RoyalShield=0.125)
   * **SpidersTreasury.json:** Same shield drop rates
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/shields/Shield.java|Shield.java]] - Base shield class
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/shields.lua|shields.lua]] - Lua shield library
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/stats/shields.lua|stats/shields.lua]] - Shield stats (STR requirements, block chance, block amount)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registration
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Drop configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Shielded.json|Shielded.json]] - Shielded mob sprite config
 
 ==== String Resources ====
   * **Name pattern:** [ShieldName]_Name (e.g., WoodenShield_Name, ToughShield_Name)

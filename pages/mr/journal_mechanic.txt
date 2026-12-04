@@ -1,0 +1,46 @@
+====== Journal Mechanic - Machine Reference ======
+
+This page contains machine-readable reference information about the Journal mechanic for automated tools and AI assistants.
+
+==== Entity Information ====
+  * **Entity Type:** Game Mechanic / UI Feature
+  * **Implementation:** Java (Journal.java) + String Resources
+  * **Primary Class:** com.watabou.pixeldungeon.Journal
+
+==== Java Implementation ====
+  * **Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Journal.java|Journal.java]]
+  * **Key Methods:**
+    - `add(feature)` - Add journal entry
+    - `remove(feature)` - Remove journal entry
+    - `contains(feature)` - Check if entry exists
+    - `desc()` - Get description for feature
+  * **Feature Enum:** Journal.Feature defines trackable entries (SCARECROW, IMP, etc.)
+
+==== Journal Features ====
+  * **SCARECROW** - Scarecrow candy collection quest tracking
+  * **IMP** - Imp quest tracking (added when quest given, removed when completed)
+  * Additional features defined in Journal.Feature enum
+
+==== String Resources ====
+  * **Descriptions:** Journal_*_Desc pattern (e.g., Journal_Scarecrow_Desc, Journal_Imp_Desc)
+  * **English:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+  * **Russian:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|strings_all.xml (ru)]]
+
+==== Integration Points ====
+  * **Scarecrow NPC:** Adds/removes SCARECROW feature
+  * **Imp NPC:** Adds IMP feature when quest given, removes when completed
+  * **UI:** Journal window displays active entries
+  * **Quest System:** Automatic tracking via Journal.add/remove calls
+
+==== Code References ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Journal.java|Journal.java]] - Core implementation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Scarecrow.java|Scarecrow.java]] - Scarecrow journal integration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua|Imp.lua]] - Imp journal integration (Lua)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - String resources
+
+==== Related mr Entities ====
+  * [[mr:scarecrow_npc|Scarecrow NPC]] - Adds journal entries
+  * [[mr:imp_npc|Imp NPC]] - Adds/removes journal entries
+  * [[mr:ui|UI System]] - Journal display
+
+{{tag> mr mechanic journal ui reference}}

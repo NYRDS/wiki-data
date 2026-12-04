@@ -1,0 +1,64 @@
+====== Imp Shopkeeper NPC - Machine Reference ======
+
+This page contains machine-readable reference information about the Imp Shopkeeper NPC for automated tools and AI assistants.
+
+==== Entity Information ====
+  * **Entity Type:** NPC (Shopkeeper variant)
+  * **Implementation:** Lua (Shopkeeper.lua script) + JSON configuration
+  * **Entity Kind:** ImpShopkeeper
+  * **Script File:** scripts/npc/Shopkeeper.lua
+  * **Sprite:** spritesDesc/Imp.json
+
+==== JSON Configuration ====
+  * **File:** mobsDesc/ImpShopkeeper.json
+  * **Key Properties:**
+    <code json>
+{
+  "baseSpeed": 1,
+  "spriteDesc": "spritesDesc/Imp.json",
+  "scriptFile": "scripts/npc/Shopkeeper",
+  "friendly": true,
+  "movable": false,
+  "aiState": "Passive",
+  "demon": true,
+  "fraction": "NEUTRAL",
+  "npc": true,
+  "isHumanoid": true,
+  "immunities": ["Regeneration"],
+  "ht": 1,
+  "exp": 0,
+  "carcassChance": 0,
+  "persistOnReset": true
+}
+    </code>
+
+==== Lua Implementation ====
+  * **Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Shopkeeper.lua|Shopkeeper.lua]]
+  * **Key Behaviors:**
+    - Uses shared Shopkeeper.lua script with TownShopkeeper
+    - First-sight greeting gated by entity kind check (ImpShopkeeper)
+    - Greeting uses "ImpShopkeeper_Greetings" string resource
+    - Standard shopkeeper trading functionality
+
+==== Spawn Configuration ====
+  * **Level:** City level (depth 17+)
+  * **Spawner:** CityLevel.spawnMobs()
+  * **Random chance** based on depth
+
+==== String Resources ====
+  * **Greeting:** ImpShopkeeper_Greetings
+  * **Name:** ImpShopkeeper_Name
+  * **English:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+  * **Russian:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|strings_all.xml (ru)]]
+
+==== Related mr Entities ====
+  * [[mr:shopkeeper_npc|Shopkeeper NPC]] - Base shopkeeper implementation
+  * [[mr:imp_npc|Imp NPC]] - Quest-giving Imp variant
+  * [[mr:town_shopkeeper_npc|Town Shopkeeper NPC]] - Town shopkeeper variant
+
+==== Code References ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Shopkeeper.lua|Shopkeeper.lua]] - Shared shopkeeper Lua script
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/ImpShopkeeper.json|ImpShopkeeper.json]] - NPC configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/CityLevel.java|CityLevel.java]] - Spawn logic
+
+{{tag> mr npc shopkeeper reference}}
