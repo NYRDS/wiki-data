@@ -1,0 +1,136 @@
+====== Verdediging Mechanica ======
+
+Verdediging is een kern gevechtsmechanica in Remixed Dungeon die de kans bepaalt om binnenkomende aanvallen succesvol te ontwijken.
+
+==== Verdediging Vaardigheid Formule ====
+
+De verdediging vaardigheid wordt berekend in het ''Char.java'' bestand als onderdeel van de ''defenseSkill'' methode:
+
+<code java>
+public int defenseSkill(Char enemy) {
+
+    int defenseSkill = baseDefenseSkill + lvl();
+    final int[] bf = {0};
+    forEachBuff(b -> bf[0] += b.defenceSkillBonus(this));
+
+    int bonus = bf[0];
+
+    float evasion = (float) Math.pow(1.2, bonus);
+    if (paralysed) {
+        evasion /= 2;
+    }
+
+    int aEnc = getItemFromSlot(Belongings.Slot.ARMOR).requiredSTR() - effectiveSTR();
+
+    if (aEnc > 0) {
+        return (int) (defenseSkill * evasion / Math.pow(1.5, aEnc));
+    } else {
+
+        if (getHeroClass() == HeroClass.ROGUE) {
+
+            if (getCurAction() != null && getSubClass() == HeroSubClass.FREERUNNER && !isStarving()) {
+                evasion *= 2;
+            }
+
+            return (int) ((defenseSkill - aEnc) * evasion);
+        } else {
+            return (int) (defenseSkill * evasion);
+        }
+    }
+}
+</code>
+
+==== Verdediging Vaardigheid Componenten ====
+
+==== Basis Verdediging Vaardigheid ====
+  * **Definitie**: De basale verdediging vaardigheidswaarde van het personage
+  * **Opslag**: ''baseDefenseSkill'' veld in Char klasse
+  * **Voorbeelden**:
+    * Rat: 3
+    * Krijger: 5 (in Hero klasse)
+    * Dief: 12
+    * Gloo: 12
+    * Koning: 25
+    * Yog's Hart: 40
+  * **Functie**: Biedt de fundamentele verdedigingswaarde voordat modifiers toegepast worden
+
+==== Niveau Bonus ====
+  * **Formule**: ''baseDefenseSkill + lvl()''
+  * **Effect**: Elk niveau verhoogt verdediging vaardigheid met 1 punt
+  * **Implementatie**: ''baseDefenseSkill + lvl()'' in de berekening
+
+==== Buff Bonussen ====
+  * **Mechanisme**: Elke buff met ''defenceSkillBonus'' verhoogt de vaardigheid
+  * **Formule**: Bonussen worden opgeteld en toegepast als exponentiële modifier op ontwijking: ''Math.pow(1.2, bonus)''
+  * **Voorbeelden**: Verschillende buffs kunnen verdediging vaardigheidsbonussen bieden
+
+==== Verlamming Straf ====
+  * **Voorwaarde**: Wanneer personage verlamd is
+  * **Effect**: Ontwijking wordt gehalveerd (''evasion /= 2'')
+  * **Doel**: Vermindert verdedigingsmogelijkheden terwijl verlamd
+
+==== Bepantsering Belemmering ====
+  * **Berekening**: ''aEnc = getItemFromSlot(Belongings.Slot.ARMOR).requiredSTR() - effectiveSTR()''
+  * **Effect**: Als ''aEnc > 0'' (bepantsering vereist meer STR dan beschikbaar), wordt verdediging verminderd met een factor van ''Math.pow(1.5, aEnc)''
+  * **Impact**: Dragen van bepantsering die meer kracht vereist dan beschikbaar, vermindert verdediging significant
+
+==== Klasse-specifieke Mechanica ====
+  * **Heldenklassen**: Niet-schurken gebruiken basisformule ''defenseSkill * evasion''
+  * **Schurken**: Gebruiken aangepaste formule ''(defenseSkill - aEnc) * evasion'' en krijgen extra bonussen
+  * **Vrijloper Subklasse**: Wanneer niet verhongerd en bewegend, is ontwijking verdubbeld (''evasion *= 2'')
+
+==== Gevechtsberekening ====
+  * **Trefferskans**: De aanvaller's aanvalsvaardigheid wordt vergeleken met de verdediger's verdedigingsvaardigheid
+  * **Berekening**: ''Random.Float(attacker.attackSkill(defender)) >= Random.Float(defender.defenseSkill(attacker))'' (zie CharUtils.hit)
+  * **Resultaat**: Als true, raakt de aanval; als false, mist de aanval
+  * **Onzichtbaarheid**: Een onzichtbare aanvaller raakt altijd
+  * **Magische aanvallen**: De nauwkeurigheidsrol wordt verdubbeld voor magische schade
+
+==== Helden Verdediging Vaardigheid Verbetering ====
+De Hero klasse past een easy-moeilijkheidsgraad bonus toe op verdediging vaardigheid (Hero.java):
+
+<code java>
+public int defenseSkill(Char enemy) {
+    float skillFactor = 1;
+    if (getDifficulty() == 0) {
+        skillFactor *= 1.2f;
+    }
+    return (int) (super.defenseSkill(enemy) * skillFactor);
+}
+</code>
+
+==== Verdediging in Gevecht ====
+  * **Ontwijking**: De primaire manier om schade te vermijden is door het verdediging vaardigheidssysteem
+  * **Trefferberekening**: ''Random.Float(attacker.attackSkill(defender)) >= Random.Float(defender.defenseSkill(attacker))''
+  * **Resultaat**: Als de aanvaller's rol hoger is, slaagt de treffer; anders ontwijkt de verdediger
+
+==== Gerelateerde String Resource ====
+  * ''Char_StaDodged'': Tekst getoond wanneer een personage succesvol een aanval ontwijkt
+
+==== Code Referenties ====
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]]
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]]
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]]
+
+==== Data Validatie ====
+  * Verdediging Formule (Java): ''defenseSkill'' methode in Char.java berekent verdediging met baseDefenseSkill + lvl() + buff bonussen
+  * Ontwijking Multiplier: ''Math.pow(1.2, bonus)'' waar bonus afkomstig is van buffs met ''defenceSkillBonus'' methode
+  * Bepantsering Belemmering: ''aEnc = getItemFromSlot(Belongings.Slot.ARMOR).requiredSTR() - effectiveSTR()''
+  * Belemmering Vermindering Factor: ''Math.pow(1.5, aEnc)'' wanneer bepantsering meer STR vereist dan beschikbaar
+  * Verlamming Effect: ''evasion /= 2'' wanneer personage verlamd is
+  * Vrijloper Bonus: ''evasion *= 2'' wanneer niet verhongerd en bewegend
+  * Gevechts Trefferberekening: ''Random.Float(attacker.attackSkill(defender)) >= Random.Float(defender.defenseSkill(attacker))''
+  * String Resources: ''Char_StaDodged'' array in strings_all.xml biedt ontwijktekstberichten
+
+==== Gerelateerd ====
+  * [[nl:rpd:attack_skill_mechanic|Aanvalsvaardigheid Mechanica]]
+  * [[nl:rpd:evasion_mechanic|Ontwijking Mechanica]]
+  * [[nl:rpd:combat_mechanic|Gevechtsmechanica]]
+  * [[nl:rpd:accuracy_mechanic|Nauwkeurigheid Mechanica]]
+  * [[nl:rpd:armor_item|Bepantsering Item]]
+  * [[nl:rpd:strength|Kracht]] - Hoe kracht bepantseringsvereisten beïnvloedt
+  * [[nl:rpd:buffs|Buffs]] - Hoe buffs verdediging vaardigheid beïnvloeden
+  * [[nl:rpd:paralysis_buff|Verlamming]] - Effect op verdediging wanneer verlamd
+  * [[nl:rpd:freerunner_subclass|Vrijloper]] - Subklasse met speciale verdedigingsmechanica
+
+{{tag> rpd mechanics combat defense skill }}

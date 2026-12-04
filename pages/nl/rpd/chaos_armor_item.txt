@@ -1,0 +1,50 @@
+====== Chaos Pantser ======
+
+{{ rpd:images:chaos_armor_item.png|Chaos Pantser }}
+
+==== Beschrijving ====
+Dit pantser bestaat uit bloedrode platen die samen zijn genaaid met donkerrode ketens. Ze stralen chaotische energie uit wanneer je ze aanraakt.
+
+==== Statistieken ====
+  * **Type**: Pantser
+  * **Tier**: 3
+  * **Standaard Afbeelding**: chaosArmor.png
+  * **Upgrade Beperking**: Kan niet geüpgraded worden (isUpgradable() geeft false terug)
+  * **Speciale Mechanica**: Ladingssysteem verhoogt wanneer drager schade doet, daalt wanneer drager schade oplooft
+
+==== Mechanica ====
+  * **Ladingssysteem**:
+    * Lading stijgt wanneer drager schade toebrengt (als niet vervloekt)
+    * Lading daalt wanneer drager schade oplooft
+    * Wanneer lading drempel bereikt (gebaseerd op pantser niveau), wordt het pantser geüpgraded
+    * Wanneer lading op niveau 4+ op 0 daalt, degradeert het pantser en verliest de inscriptie
+  * **Visuele Veranderingen**: Afbeelding verandert gebaseerd op pantser niveau (0-4 afbeeldingen mogelijk)
+  * **Niveau Vereiste**: Upgrades alleen wanneer lading ''(5 * level()^1.5)'' bereikt
+
+==== Strategie ====
+  * Effectief tegen vijanden die schade oplopen (laadt pantser op)
+  * Wees voorzichtig tijdens zware gevechten waar je schade oploopt (laadt lading op)
+  * Op niveau 4+, verlies van alle lading resulteert in degradatie en verlies van inscriptie
+  * Werkt beste voor agressieve spelstijl waar held meer schade doet dan oploopt
+
+==== Bron Code Referenties ====
+  * Java implementatie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosArmor.java|ChaosArmor.java]]
+  * Pantser basisklasse: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]]
+  * Upgrade mechanica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosArmor.java#L31-L33|chargeForLevel methode]]
+  * Schade afhandeling: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosArmor.java#L45-L57|ownerTakesDamage methode]]
+  * Lading mechanica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosArmor.java#L59-L70|ownerDoesDamage methode]]
+  * Afbeelding selectie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosArmor.java#L72-L74|selectImage methode]]
+
+==== Databronnen ====
+  * **Java Bron**: ''RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosArmor.java''
+  * **Engelse String Resources**: ''RemixedDungeon/src/main/res/values/strings_all.xml'' - ''ChaosArmor_Name'', ''ChaosArmor_Info''
+  * **Russische String Resources**: ''RemixedDungeon/src/main/res/values-ru/strings_all.xml'' - ''ChaosArmor_Name'', ''ChaosArmor_Info''
+  * **Alle Localisatie Bestanden**: ''RemixedDungeon/src/main/res/values-*/strings_all.xml''
+
+==== Gerelateerde Pagina's ====
+  * [[nl:rpd:armor_item|Bepantsering]] - Andere pantsertypes
+  * [[nl:rpd:chaos_set_item|Chaos Set]] - Andere chaos-thema items
+  * [[nl:rpd:equipment|Uitrusting]] - Uitrusting in het algemeen
+  * [[nl:rpd:armor_glyphs|Pantserglyphs]] - Betoveringen voor pantser
+
+{{tag> rpd items armor chaos}}

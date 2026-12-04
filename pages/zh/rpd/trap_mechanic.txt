@@ -1,0 +1,88 @@
+====== 陷阱机制 ======
+
+{{ rpd:images:fire_trap_level_object.png|陷阱机制 }}
+
+陷阱机制是 Remixed Dungeon 中触发时激活的隐藏机关。
+
+==== 说明 ====
+陷阱是放置在地牢各处的隐藏危险，踩上去或从远处触发时会激活。它们会造成各种有害效果，需要小心导航来避免。
+
+==== 陷阱类型 ====
+  * **火焰陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/FireTrap.java|FireTrap.java]] - 产生燃烧火焰造成火焰伤害
+  * **毒针陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/PoisonTrap.java|PoisonTrap.java]] - 释放毒针施加中毒状态效果
+  * **警报陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/AlarmTrap.java|AlarmTrap.java]] - 产生响亮警报吸引地牢中所有怪物
+  * **闪电陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/LightningTrap.java|LightningTrap.java]] - 电击造成基于生命值百分比的伤害
+  * **毒气陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/ToxicTrap.java|ToxicTrap.java]] - 释放毒气施加中毒效果
+  * **麻痹陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/ParalyticTrap.java|ParalyticTrap.java]] - 释放气体使目标麻痹
+  * **抓取陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/GrippingTrap.java|GrippingTrap.java]] - 伤害并定身目标
+  * **召唤陷阱** - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/SummoningTrap.java|SummoningTrap.java]] - 在英雄周围召唤敌人
+
+==== 常见陷阱 ====
+  * [[zh:rpd:fire_trap|火焰陷阱]] - 产生燃烧火焰
+  * [[zh:rpd:poison_trap|毒针陷阱]] - 释放毒气
+  * 警报陷阱 - 产生巨响吸引敌人
+  * [[zh:rpd:lightning_trap|闪电陷阱]] - 电击
+  * 碎石陷阱 - 显示隐形敌人和物品
+  * 召唤陷阱 - 召唤敌人
+  * 传送陷阱 - 将英雄传送到随机位置
+  * 守卫陷阱 - 创建防护结界
+  * 毒气陷阱 - 释放毒气
+  * [[zh:rpd:paralytic_gas_trap_level_object|麻痹陷阱]] - 使目标麻痹
+  * 抓取陷阱 - 抓取并伤害目标
+
+==== 常见机制 ====
+  * **潜行**：陷阱隐藏直到触发或被发现
+  * **解除**：部分角色可解除陷阱获取收益
+  * **探测**：英雄升级后可学会探测附近陷阱
+  * **激活**：通常踩上去或经过时触发
+
+==== 代码参考 ====
+  * **陷阱基类**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/Trap.java|Trap.java]] - 基础实现
+  * **关卡对象**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/LevelObject.java|LevelObject.java]] - 陷阱如何融入关卡对象
+  * **陷阱实现**：
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/FireTrap.java|FireTrap.java]] - 火焰陷阱机制
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/PoisonTrap.java|PoisonTrap.java]] - 毒针陷阱机制
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/AlarmTrap.java|AlarmTrap.java]] - 警报陷阱机制
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/LightningTrap.java|LightningTrap.java]] - 闪电陷阱机制
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/ToxicTrap.java|ToxicTrap.java]] - 毒气陷阱机制
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/ParalyticTrap.java|ParalyticTrap.java]] - 麻痹气体陷阱机制
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/GrippingTrap.java|GrippingTrap.java]] - 抓取陷阱机制
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/SummoningTrap.java|SummoningTrap.java]] - 召唤陷阱机制
+  * **探测系统**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L200-L220|英雄陷阱探测]] - 英雄如何探测陷阱
+  * **地牢系统**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Dungeon.java|Dungeon.java]] - 陷阱如何放置
+  * **字符串资源**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - 所有陷阱相关文本
+
+==== 字符串资源参考 ====
+<code xml>
+<string name="Level_TileToxicTrap">Toxic gas trap</string>
+<string name="Level_TileFireTrap">Fire trap</string>
+<string name="Level_TileParalyticTrap">Paralytic gas trap</string>
+<string name="Level_TilePoisonTrap">Poison dart trap</string>
+<string name="Level_TileAlarmTrap">Alarm trap</string>
+<string name="Level_TileLightningTrap">Lightning trap</string>
+<string name="Level_TileGrippingTrap">Gripping trap</string>
+<string name="Level_TileSummoningTrap">Summoning trap</string>
+<string name="Level_TileInactiveTrap">Triggered trap</string>
+<string name="Level_TileDescTrap">Stepping onto a hidden pressure plate will activate the trap.</string>
+<string name="Level_TileDescInactiveTrap">The trap has been triggered before and it's not dangerous any more.</string>
+<string name="AlarmTrap_Desc">The trap emits a piercing sound that echoes throughout the dungeon!</string>
+<string name="LightningTrap_Name">lightning trap</string>
+<string name="LightningTrap_Desc">You were killed by a discharge of a lightning trap...</string>
+</code>
+
+==== 陷阱交互 ====
+  * **触发**：通常发生在踩到陷阱时
+  * **规避**：有时可在触发前发现
+  * **解除**：部分职业可安全解除陷阱
+  * **效果**：可能产生各种有害、有益或混合效果
+
+==== 另见 ====
+  * [[zh:rpd:levels|关卡]]
+  * [[zh:rpd:mechanics|机制]]
+  * [[zh:rpd:status_effects|状态效果]]
+  * [[zh:rpd:level_objects|关卡对象]]
+  * [[zh:rpd:ring_of_detection_item|探测之戒]]
+  * [[zh:rpd:hero_class|英雄]] (陷阱交互)
+  * [[zh:rpd:challenges|挑战]] (陷阱相关挑战)
+
+{{tag> rpd traps hazards mechanics }}

@@ -1,0 +1,73 @@
+====== Berserk Pantser ======
+
+{{ rpd:images:berserk_armor_item.png|Berserk Pantser }}
+
+Berserk Pantser is het klassen-specifieke pantser verkregen door een [[nl:rpd:armor_kit_item|Rustingset]] te gebruiken op elk regulier pantser voor de [[nl:rpd:berserker_subclass|Berserker]] subklasse in Remixed Dungeon.
+
+==== Verwerving ====
+  * Gebruik een [[nl:rpd:armor_kit_item|Rustingset]] op elk regulier pantser terwijl je speelt als een [[nl:rpd:warrior_class|Krijger]] die de [[nl:rpd:berserker_subclass|Berserker]] subklasse heeft gekozen
+  * Bij gebruik van de Rustingset roept het spel de ClassArmor.upgrade() methode aan die een BerserkArmor instantie creëert als de held's subklasse Berserker is
+  * Transformeert het basispantser in Berserk Pantser met speciale eigenschappen, ervend het originele pantser's stats en betoveringen
+
+==== Speciale Eigenschappen ====
+  * Erft alle eigenschappen van Krijgspak (Sprong mogelijkheid)
+  * Alleen uittebaar door de [[nl:rpd:berserker_subclass|Berserker]] subklasse - kan niet worden uitgerust door andere klassen/subklassen
+  * Erft de helm van Krijgspak (hasHelmet = true)
+  * Dek haar: Ja (coverHair = true)
+  * Afbeelding ID: 6
+  * Klasse: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/BerserkArmor.java|BerserkArmor.java]]
+
+==== Speciale Mogelijkheid: Sprong ====
+  * Staat springen naar een doelwitlocatie toe
+  * Verdooft aangrenzende vijanden voor 3 beurten bij landing (SHOCK_TIME constant)
+  * Gebruikt 1 beurt tijd (LEAP_TIME constant)
+  * Creëert stofdeeltjes op landing locatie
+  * veroorzaakt cameratrilling bij landing
+  * Vereist het selecteren van een doelwitlocatie met de cel selector
+  * Als de doelwitlocatie een vijand heeft, zal de sprong landen op de dichtstbijzijnde lege aangrenzende cel
+  * Kan worden gebruikt om in gevecht te herpositioneren of gevaarlijke situaties te ontvluchten
+  * Vaardigheidspunten kosten: 1/3 van max vaardigheidspunten afgerond omhoog
+
+==== Gebruik ====
+  * Essentieel pantser voor het maximaliseren van de effectiviteit van de [[nl:rpd:berserker_subclass|Berserker]] subklasse
+  * Moet zo snel mogelijk gemaakt worden na het kiezen van de [[nl:rpd:berserker_subclass|Berserker]] subklasse
+  * Staat volledig benutting van subklasseeigenschappen toe
+  * Kan niet worden uitgerust door niet-Krijger klassen of andere Krijger subklassen
+
+==== Strategie ====
+  * Gebruik de sprong mogelijkheid voor positionering en om vijandafstand te controleren
+  * Het verdoof effect kan je ademruimte geven tegen meerdere vijanden
+  * Kan worden gebruikt om verafgelegen gebieden snel te bereiken of gevaarlijke situaties te ontvluchten
+  * Overweeg het te gebruiken voordat je groepen vijanden aantreft om ze te scheiden
+  * De sprong kan worden gebruikt om naast speciale niveau objecten of items te landen
+
+==== Technische Details ====
+  * **Java Klasse:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/BerserkArmor.java|com.watabou.pixeldungeon.items.armor.BerserkArmor]]
+  * **Ouderklasse:** Extends WarriorArmor klasse
+  * **Implementatie:** Overschrijft doEquip methode om te beperken tot alleen Berserker subklasse
+  * **Visueel:** Gebruikt afbeelding ID 6 met helm
+  * **Pantser Type:** ClassArmor subklasse (kan niet geüpgraded worden, altijd geïdentificeerd)
+
+==== Code Referenties ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/BerserkArmor.java|BerserkArmor.java]] - Hoofd implementatie
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/WarriorArmor.java|WarriorArmor.java]] - Ouderklasse met sprong mogelijkheid
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]] - Basisklasse voor alle klassen-specifieke pantsers
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/ArmorKit.java|ArmorKit.java]] - Item dat klassen-specifieke pantsers creëert
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|String Resources]] - Naam en beschrijving
+
+==== String Resource Referenties ====
+  * **Naam:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2015|WarriorArmor_Name]]
+  * **Beschrijving:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_Desc]]
+  * **Foutmelding:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_NotWarrior]]
+  * **Speciale Actie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_ACSpecial]]
+  * **Prompt:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_Prompt]]
+
+==== Gerelateerd ====
+  * [[nl:rpd:berserker_subclass|Berserker]] - De subklasse die dit pantser kan gebruiken
+  * [[nl:rpd:warrior_armor_item|Krijgspak]] - Ouderklasse met gedeelde mogelijkheden
+  * [[nl:rpd:armor_kit_item|Rustingset]] - Item nodig om klassen pantser te maken
+  * [[nl:rpd:warrior_class|Krijger]] - Held klasse die Berserker kan ontgrendelen
+  * [[nl:rpd:armor_item|Bepantsering]] - Andere pantsertypes in het spel
+  * [[nl:rpd:gladiator_armor_item|Gladiator Pantser]] - Alternatieve Krijger subklasse pantser
+
+{{tag> rpd items armor berserker warrior}}
