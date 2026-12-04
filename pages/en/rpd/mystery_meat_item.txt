@@ -7,25 +7,26 @@
 ==== Description ====
 According to the in-game description: "A mysterious piece of meat. Eating it might be risky, but there's a chance it could have positive effects."
 
-==== Item Class ====
-  * **Java Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/MysteryMeat.java|MysteryMeat.java]]
-  * **Inherits From:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]]
+==== Item Implementation ====
+  * **Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/MysteryMeat.lua|MysteryMeat.lua]] - Main implementation (ported from Java)
+  * **Base Framework:** Food.java data-driven class with scripts/lib/food.lua
+  * **Library:** scripts/lib/food.lua
 
 ==== Properties ====
   * **Energy Provided:** 120 units (Hunger.STARVING - Hunger.HUNGRY = 400 - 280)
   * **Price:** 5 gold per item
   * **Type:** Food item
   * **Stackable:** Yes
-  * **Special Properties:** Random effect when consumed (one of four, each with equal chance)
+  * **Special Properties:** Random effect when consumed (one of four negative effects, each with 20% chance; 20% chance of no negative effect)
 
 ==== Effects When Eaten ====
-When consumed, Mystery Meat randomly applies one of the following effects (25% chance each):
+When consumed, Mystery Meat randomly applies one of the following effects (20% chance each):
 
-  * **Burning** - Sets the hero on fire
-  * **Roots** - Immobilizes the hero briefly
-  * **Poison** - Poisons the hero (duration scales with max HP: HT/5)
-  * **Slow** - Slows the hero's movement and actions
-  * **No Effect** - Simply satisfies hunger (remaining 1-in-5 chance of the random roll)
+  * **Burning** - Sets the hero on fire (message: "Oh it's hot!")
+  * **Roots** - Immobilizes the hero briefly (message: "You can't feel your legs!")
+  * **Poison** - Poisons the hero (duration scales with max HP: HT/5, message: "You are not feeling well.")
+  * **Slow** - Slows the hero's movement and actions (message: "You are stuffed.")
+  * **No Effect** - Simply satisfies hunger (remaining 20% chance)
 
 ==== Obtaining ====
   * **Mobs drop:** Dropped by certain mobs including [[en:rpd:crab_mob|Crab]], [[en:rpd:spinner_mob|Spinner]], [[en:rpd:scorpio_mob|Scorpio]], and various spider types

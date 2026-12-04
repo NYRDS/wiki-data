@@ -4,15 +4,15 @@
 
 **Mystery Meat** is a food item that restores full hunger but has random negative effects when eaten.
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/MysteryMeat.java|MysteryMeat.java]] - Main item class extending Food
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]] - Parent class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/ChargrilledMeat.java|ChargrilledMeat.java]] - Burn transformation result
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java|FrozenCarpaccio.java]] - Freeze transformation result
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenMeat.java|RottenMeat.java]] - Poison transformation result
+===== Lua Script =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/MysteryMeat.lua|MysteryMeat.lua]] - Main implementation (ported from Java MysteryMeat.java)
+  * **Library:** scripts/lib/food.lua
+  * **Sprite:** ItemSpriteSheet.MEAT (image 113)
+  * **Energy:** 120 (Hunger.STARVING - Hunger.HUNGRY, restores full hunger)
+  * **Price:** 5 gold per piece
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
@@ -25,27 +25,62 @@ This entity is implemented in Java, no JSON configuration exists
 <string name="MysteryMeat_Message">That food tasted... strange.</string>
 </code>
 
-===== Lua Scripts =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.lua|alchemy_recipes.lua]] - Alchemy recipes using MysteryMeat
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RemixedPickaxe.lua|RemixedPickaxe.lua]] - GutsLevel mining drops
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/BlackCat.lua|BlackCat.lua]] - Pet food preferences
+===== Script Implementation Details =====
+<code lua>
+local RPD  = require "scripts/lib/commonClasses"
+local food = require "scripts/lib/food"
+
+return food.init{
+    desc = function()
+        return {
+            image   = 113, -- ItemSpriteSheet.MEAT
+            energy  = 120, -- Hunger.STARVING - Hunger.HUNGRY
+            message = "MysteryMeat_Message",
+            price   = 5,
+        }
+    end,
+    onExecute = function(self, item, chr, action)
+        if action ~= RPD.Actions.eat then
+            return
+        end
+
+        local roll = RPD.Random:Int(5)
+        if roll == 0 then
+            RPD.GLog:w(RPD.textById("MysteryMeat_Info1"), {})
+            RPD.CharUtils:ignite(chr)
+        elseif roll == 1 then
+            RPD.GLog:w(RPD.textById("MysteryMeat_Info2"), {})
+            RPD.Buffs.Buff:prolong(chr, "Roots", RPD.CharUtils:durationFactor(chr) * 10)
+        elseif roll == 2 then
+            RPD.GLog:w(RPD.textById("MysteryMeat_Info3"), {})
+            RPD.affectBuff(chr, "Poison", RPD.CharUtils:durationFactor(chr) * chr:ht() / 5)
+        elseif roll == 3 then
+            RPD.GLog:w(RPD.textById("MysteryMeat_Info4"), {})
+            RPD.Buffs.Buff:prolong(chr, "Slow", RPD.CharUtils:durationFactor(chr) * 10)
+        end
+    end,
+    burn   = function(self, item, cell) return "ChargrilledMeat" end,
+    freeze = function(self, item, cell) return "FrozenCarpaccio" end,
+    poison = function(self, item, cell) return "RottenMeat" end,
+}
+</code>
 
 ===== Implementation Details =====
-  * **Class**: com.watabou.pixeldungeon.items.food.MysteryMeat
-  * **Extends**: Food
-  * **Sprite**: ItemSpriteSheet.MEAT
-  * **Energy**: Hunger.STARVING - Hunger.HUNGRY (restores full hunger)
+  * **Kind**: MysteryMeat (data-driven via Food.java)
+  * **Extends**: Food (via scripts/lib/food.lua)
+  * **Sprite**: ItemSpriteSheet.MEAT (image 113)
+  * **Energy**: 120 (restores full hunger from starving to hungry)
   * **Price**: 5 gold per piece
-  * **Random Effects** (when eaten, 1 in 5 chance each):
+  * **Random Effects** (when eaten, 20% chance each):
     * Case 0: Applies Burning buff (fire damage over time) - Message: "Oh it's hot!"
     * Case 1: Applies Roots buff (immobilization) - Message: "You can't feel your legs!"
     * Case 2: Applies Poison buff (poison damage over time) - Message: "You are not feeling well."
     * Case 3: Applies Slow buff (reduced movement speed) - Message: "You are stuffed."
-    * Case 4: No negative effect (stuffed)
+    * Case 4: No negative effect (just satisfies hunger)
   * **Transformations**:
-    * burn() -> morphTo(ChargrilledMeat.class)
-    * freeze() -> morphTo(FrozenCarpaccio.class) (inferred from pattern)
-    * poison() -> morphTo(RottenMeat.class) (inferred from pattern)
+    * burn() -> ChargrilledMeat
+    * freeze() -> FrozenCarpaccio
+    * poison() -> RottenMeat
 
 ===== Mob Drops =====
   * SpiderMindAmber: 6.7% drop rate

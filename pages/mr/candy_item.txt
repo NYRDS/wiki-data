@@ -2,27 +2,48 @@
 
 {{ rpd:images:candy_item.png|Candy Item }}
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/food/Candy.java|com.nyrds.pixeldungeon.items.food.Candy]]
-  * **Package:** com.nyrds.pixeldungeon.items.food
-  * **Extends:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|com.watabou.pixeldungeon.items.food.Food]]
+===== Lua Script =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Candy.lua|Candy.lua]] - Main implementation (ported from Java Candy.java)
+  * **Package:** scripts/items
+  * **Library:** scripts/lib/food.lua
   * **Image:** items/artifacts.png (frame 21)
   * **Price:** 20 gold per unit
   * **Action:** Eat (CommonActions.AC_EAT)
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
 <string name="Candy_Name">candy</string>
 <string name="Candy_Info">This candy looks so pretty and it smells good too. Do you really need to give it to someone else?</string>
-<string name="Candy_Warning_1">You shouldn't have eaten that candy. You promised to give it to someone else. It doesn't seem to affected you in any way though, your hunger wont go away, it\'s just candy after all.</string>
+<string name="Candy_Warning_1">You shouldn't have eaten that candy. You promised to give it to someone else. It doesn't seem to affected you in any way though, your hunger wont go away, it's just candy after all.</string>
 <string name="Candy_Warning_2">Now you really had to much. Your tummy hurts because you ate to much candy.</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+===== Script Implementation Details =====
+<code lua>
+local RPD  = require "scripts/lib/commonClasses"
+local food = require "scripts/lib/food"
+
+return food.init{
+    desc = function()
+        return {
+            image     = 21,
+            imageFile = "items/artifacts.png",
+            price     = 20,
+        }
+    end,
+    eat = function(self, item, chr)
+        -- Belongings.backpack is a public field, not a method
+        item:detach(chr:getBelongings().backpack)
+        RPD.GLog:w(RPD.textById("Candy_Warning_1"), {})
+        chr:doOperate(3) -- Food.TIME_TO_EAT
+        RPD.Sfx.SpellSprite:show(chr, RPD.Sfx.SpellSprite.FOOD)
+        RPD.playSound("snd_eat")
+    end,
+}
+</code>
 
 ===== Behavior =====
   * **Consumption:** When eaten, displays warning message (Candy_Warning_1)
