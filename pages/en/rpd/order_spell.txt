@@ -9,11 +9,14 @@ With proper concentration, your orders are almost undeniable. This spell allows 
 
 ==== Stats ====
   * **Magic Affinity:** Witchcraft
-  * **Targeting:** Character-based commands
+  * **Targeting:** Character-based commands (not self)
   * **Spell Type:** Command/Control
+  * **Spell Level:** 3
+  * **Mana Cost:** 10
+  * **Cast Time:** 1 second
 
 ==== Effect ====
-When cast, this spell issues orders to the targeted character through the Order action system. The spell uses Java-based ML actions for implementation.
+When cast, this spell issues orders to the targeted character through the Order action system. The spell is implemented in Lua (Order.lua) and uses the `ch_order` action to command the target.
 
 ==== Restrictions ====
   * Cannot be cast on yourself
@@ -37,12 +40,10 @@ How to effectively use the Order spell:
   * Effect descriptions: Generated from code analysis and string resources
 
 ==== Source Code ====
-This page content is based on the Java classes:
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ml/actions/Order.java|Order.java]] - Order action implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ml/actions/OrderCellSelector.java|OrderCellSelector.java]] - Cell selector for targeting
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ai/MoveOrder.java|MoveOrder.java]] - Move order AI behavior
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ai/KillOrder.java|KillOrder.java]] - Kill order AI behavior
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/CommonActions.java|CommonActions.java]] - Common actions including Order
+This page content is based on the Lua script:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Order.lua|Order.lua]] - Order spell implementation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/spell.lua|spell.lua]] - Spell library
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/commonClasses.lua|commonClasses.lua]] - Common classes library (RPD)
 
 ==== String Resources ====
 <code xml>
@@ -62,6 +63,6 @@ This page content is based on the Java classes:
   * [[mr:order_spell|Order (mr: namespace)]]
 
 ==== Notes ====
-The spell is implemented through Java ML actions rather than Lua scripts. Targets may resist with the message "How dare you?!!" as defined in string resources.
+The spell is implemented in Lua (Order.lua). Targets may resist with the message "How dare you?!!" as defined in string resources (Order_Resist). The spell uses the `ch_order` action from the common classes library to issue commands to the target.
 
 {{tag> rpd spells witchcraft }}

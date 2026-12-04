@@ -1,0 +1,64 @@
+====== أمر ======
+
+{{ rpd:images:order_spell.png|تعويذة الأمر }}
+
+**الأمر** هو تعويذة في Remixed Dungeon (تقارب السحر الأسود).
+
+==== وصف ====
+بركّزك المناسب، أوامرك شبه لا تُرفض. تسمح هذه التعويذة لك بإصدار أوامر للشخصيات المستهدفة من خلال نظام إجراءات الأمر.
+
+==== الإحصائيات ====
+  * **التقارب السحري:** السحر الأسود
+  * **الاستهداف:** أوامر قائمة على الشخصيات (ليس الذات)
+  * **نوع التعويذة:** أمر/تحكم
+  * **مستوى التعويذة:** 3
+  * **تكلفة المانا:** 10
+  * **وقت الإلقاء:** 1 ثانية
+
+==== التأثير ====
+عند الإلقاء، تصدر هذه التعويذة أوامر للشخصية المستهدفة من خلال نظام إجراءات الأمر. تم تنفيذ التعويذة في Lua (Order.lua) وتستخدم إجراء `ch_order` لأمر الهدف.
+
+==== القيود ====
+  * لا يمكن إلقاءها على نفسك
+  * قد يقاوم الأهداف برسالة Order_Resist
+  * يتطلب تركيزًا مناسبًا لتكون الأوامر فعالة
+
+==== الفئات ====
+الفئات التي يمكنها استخدام هذه التعويذة تشمل:
+  * [[ar:rpd:priest_class|فئة الكاهن]] (التعويذات: شفاء، هدوء، إغراء، أمر)
+  * الفئات ذات تقارب السحر الأسود (التعويذات: زئير، صاعقة، شفاء، أمر)
+
+==== استراتيجية ====
+كيفية استخدام تعويذة الأمر بفعالية:
+  * أفضل استخدام على الأعداء الأضعف للتأثير على سلوكهم
+  * أكثر فعالية عند دمجها مع تعويذات التحكم الأخرى
+  * كن على علم بأن الأهداف قد تقاوم التأثير
+
+==== التحقق من المحتوى ====
+  * مصدر المعلومات: سكريبت Lua [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Order.lua|Order.lua]]
+  * الإحصائيات مُحققة: نعم، مستخرجة من خصائص سكريبت التعويذة
+  * وصف التأثيرات: مبني على تحليل الكود ومصادر النصوص
+
+==== كود المصدر ====
+محتوى هذه الصفحة مبني على سكريبت Lua:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Order.lua|Order.lua]] - تنفيذ تعويذة الأمر
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/spell.lua|spell.lua]] - مكتبة التعويذات
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/commonClasses.lua|commonClasses.lua]] - مكتبة الفئات المشتركة (RPD)
+
+==== موارد النصوص ====
+<code xml>
+<!-- Arabic (values-ar/strings_all.xml) -->
+<string name="Order_Name">أمر</string>
+<string name="Order_Info">بركّزك المناسب، أوامرك شبه لا تُرفض.</string>
+</code>
+
+==== انظر أيضاً ====
+  * [[ar:rpd:spells_overview|التعويذات]]
+  * [[ar:rpd:witchcraft_affinity|تقارب السحر الأسود]]
+  * [[ar:rpd:priest_class|فئة الكاهن]]
+  * [[mr:order_spell|الأمر (مساحة أسماء mr:)]]
+
+==== ملاحظات ====
+التعويذة مُنفذة في Lua (Order.lua). قد يقاوم الأهداف برسالة "How dare you?!!" كما هو معرف في مصادر النصوص (Order_Resist). تستخدم التعويذة إجراء `ch_order` من مكتبة الفئات المشتركة لإصدار أوامر للهدف.
+
+{{tag> rpd spells witchcraft }}

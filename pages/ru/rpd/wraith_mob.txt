@@ -3,24 +3,23 @@
 {{ rpd:images:wraith_mob.png|Фантом }}
 
 ==== Описание ====
-**Фантом** - мстительный дух грешника, чья могила была потревожена. Нематериальное создание, крайне сложно победить простым оружием.
+**Фантом** - мстительный дух грешника, чья могила была потревожена. Нематериальное создание, крайне сложно поразить обычным оружием.
 
 ==== Особенности ====
-  * **Тип передвижения:** Летающий (walkingType = WalkingType.ABSOLUTE)
-  * **Здоровье:** 1 HP (фиксированный, не масштабируется с уровнем подземелья) (hp(ht(1)))
+  * **Тип передвижения:** Летающий (flying = true)
+  * **Здоровье:** 1 HP базовое (ht = 1, не масштабируется с глубиной в текущем скрипте)
   * **Навык атаки:** 10 + глубина подземелья (baseAttackSkill = 10 + Dungeon.depth)
-  * **Навык защиты:** В 5 раз больше навыка атаки (гораздо выше, чем у большинства существ)
-  * **Урон:** 1-3 + глубина подземелья
-  * **Скорость:** Быстрая
+  * **Навык защиты:** В 5 раз больше навыка атаки (baseDefenseSkill = (10 + глубина) * 5)
+  * **Урон:** 1 до (3 + глубина подземелья)
+  * **Скорость:** Быстрая (baseSpeed = 1, attackDelay = 1)
   * **Опыт за убийство:** 0 (без получения опыта)
   * **Шанс выпадения трупа:** 0 (carcassChance = 0)
-  * **Макс. уровень:** 26
-  * **Способности:** Летает, проходит через стены
+  * **Способности:** Летает, проходит через препятствия
 
 ==== Боевые особенности ====
-  * **Высокое уклонение:** Очень трудно поразить из-за высокого навыка защиты (защита в 5 раз больше навыка атаки)
+  * **Высокое уклонение:** Очень трудно поразить из-за высокого навыка защиты (защита в 5 раз больше атаки)
   * **Иммунитеты:** Иммунитет к [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Death.java|Зачарованию смерти]] и [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Terror.java|Устрашению]]
-  * **Полет:** Всегда летает, может проходить через препятствия
+  * **Полёт:** Всегда летает, может проходить через препятствия
   * **Появление:** С возрастающей частотой на более глубоких уровнях подземелья
   * **Нежить:** Иммунитет к отравлению, кровотечению и другим эффектам, направленным на живых
 
@@ -37,9 +36,13 @@
   * В районах с другими могущественными существами-нежитью
 
 ==== Проверка контента ====
-  * Источник информации: Java класс [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Wraith.java|Wraith.java]]
-  * Строковые ресурсы (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2784|Wraith_Name]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2782|Wraith_Desc]]
-  * Последнее обновление: Апрель 2026, источник: Remixed Dungeon 1.9.3
+  * Источник информации: JSON [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Wraith.json|mobsDesc/Wraith.json]] и Lua [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Wraith.lua|scripts/mobs/Wraith.lua]]
+  * Строковые ресурсы (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|Wraith_Name, Wraith_Desc]]
+
+==== Реализация ====
+  * JSON: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Wraith.json|mobsDesc/Wraith.json]] - Базовая конфигурация моба
+  * Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Wraith.lua|scripts/mobs/Wraith.lua]] - Масштабирование статов с глубиной
+  * Sprite: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Wraith.json|spritesDesc/Wraith.json]]
 
 ==== Появление ====
   * Фантомы появляются при разрушении могил
