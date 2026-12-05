@@ -1,0 +1,75 @@
+====== Ataque pelas Costas ======
+
+{{ rpd:images:backstab_spell_icon.png|Ícone do Feitiço Ataque pelas Costas }}
+
+**Ataque pelas Costas** é um feitiço em Remixed Pixel Dungeon (Afinidade de Ladino).
+
+==== Descrição ====
+Golpe silencioso nas costas. Desonesto, mas extremamente eficaz, o dano do Ataque pelas Costas cresce com o nível de habilidade do executor.
+
+Um Ataque pelas Costas bem-sucedido ignorará completamente a armadura ou habilidades especiais de defesa da vítima. O feitiço só funciona se o inimigo alvo estiver distraído (PASSIVO, DORMINDO, FUGINDO, APONCADOR, FÚRIA) ou paralisado. Exige que o alvo esteja a 1 ladrilho de distância do conjurador.
+
+==== Estatísticas ====
+  * **Afinidade Mágica:** Ladino
+  * **Alvo:** self (alvo automaticamente o inimigo mais próximo a 1 ladrilho)
+  * **Nível:** 2
+  * **Custo de Mana:** 2
+  * **Tempo de Conjuração:** 1 turno
+  * **Efeitos Especiais:** causa dano com efeito visual de ataque pelas costas
+  * **Fórmula de Dano:** sqrt(nível de habilidade do conjurador) * (rolagem de dano da arma principal + rolagem de dano da arma secundária)
+  * **Condições:** Funciona apenas em inimigos distraídos (PASSIVO, DORMINDO, FUGINDO, APONCADOR, FÚRIA) ou alvos paralisados
+  * **Alcance:** 1 ladrilho de distância do conjurador
+
+==== Uso ====
+O feitiço Ataque pelas Costas pode ser usado para:
+  * Aplicações ofensivas contra inimigos distraídos ou paralisados
+  * Aplicações estratégicas quando o inimigo não está ciente do herói
+  * Golpes de alto dano quando as condições são favoráveis
+
+==== Classes ====
+  * [[pt:rpd:rogue_class|Classe Ladino]] - Usuário principal deste feitiço
+
+==== Estratégia ====
+Como usar efetivamente o feitiço Ataque pelas Costas:
+  * Melhor usado quando o inimigo está em estado distraído ou paralisado
+  * Funciona com armas tanto da mão principal quanto da mão secundária (escudo) para cálculo de dano
+  * O dano escala com seu nível de habilidade (especificamente multiplicador sqrt(nível de habilidade))
+  * Garantido para funcionar apenas em inimigos que não podem responder imediatamente
+  * Ignora completamente a armadura do inimigo quando bem-sucedido
+  * Exige que o alvo esteja a 1 ladrilho de distância
+  * Falhará se o conjurador não tiver armas equipadas (erro de referência nil na rolagem de dano)
+
+==== Implementação no Código ====
+Baseado na implementação em Lua:
+  * O feitiço verifica se o inimigo mais próximo está a 1 ladrilho de distância
+  * Se o inimigo está distraído OU paralisado, o ataque pelas costas tem sucesso
+  * O dano é calculado usando rolagens de dano tanto da arma principal quanto da arma secundária (escudo)
+  * Após ataque pelas costas bem-sucedido, um efeito visual de status ("backstab") é mostrado na vítima
+  * Um efeito sonoro (Ferida) é reproduzido após o ataque
+
+==== Código Fonte ====
+Este feitiço é implementado como um script Lua:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Backstab.lua|Backstab.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/spell.lua|spell.lua]] - Implementação da biblioteca de feitiços
+
+==== Recursos de Strings ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2622|Backstab_Name]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2623|Backstab_Info]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2624|Backstab_TooFar]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2625|Backstab_Aware]]
+
+==== Recursos de Strings (Russo) ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2623|Backstab_Name]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2624|Backstab_Info]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2625|Backstab_TooFar]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2626|Backstab_Aware]]
+
+==== Veja Também ====
+  * [[pt:rpd:spells_overview|Feitiços]] - Outras habilidades mágicas
+  * [[pt:rpd:mechanics|Mecânicas de Jogo]] - Sistemas centrais do jogo
+  * [[pt:rpd:rogue_affinity|Afinidade de Ladino]] - Habilidades e mecânicas da classe Ladino
+  * [[pt:rpd:melee_weapons|Armas Brancas]] - Informações sobre armas usadas no ataque pelas costas
+  * [[pt:rpd:ranged_weapons|Armas de Alcance]] - Opções alternativas de armas
+  * [[pt:rpd:status_effects|Efeitos de Status]] - Outros efeitos de status do jogo
+
+{{tag> pt:rpd spells rogue}}

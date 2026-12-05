@@ -1,0 +1,116 @@
+====== ميكانيكية مهارة الهجوم ======
+
+ميكانيكية **مهارة الهجوم** هي ميكانيكية قتال أساسية في Remixed Dungeon تحدد احتمال إصابة العدو بنجاح بالهجمات.
+
+==== صيغة مهارة الهجوم ====
+يتم حساب مهارة الهجوم في ملف ''Char.java'' كجزء من دالة ''attackSkill'':
+
+<code java>
+public int attackSkill(Char target) {
+
+    int[] bf = {0};
+    forEachBuff(b -> bf[0] += b.attackSkillBonus(this));
+
+    int bonus = bf[0];
+
+    float accuracy = (float) Math.pow(1.4, bonus);
+
+    if (target == null) { // بشكل رئيسي لإخفاء خطأ في Remixed RPG
+        target = CharsList.DUMMY;
+    }
+
+    if (rangedWeapon.valid() && level().distance(getPos(), target.getPos()) == 1) {
+        accuracy *= 0.5f;
+    }
+
+    float mainAccuracyFactor = getActiveWeapon().accuracyFactor(this);
+    float secondaryAccuracyFactor = getSecondaryWeapon().accuracyFactor(this);
+
+    float skillFactor = Utils.min(20f, mainAccuracyFactor, secondaryAccuracyFactor);
+
+    int aSkill = (int) ((baseAttackSkill + lvl()) * accuracy * skillFactor);
+
+    GLog.debug("%s attacking %s with factor %2.2f, resulting skill %d", getEntityKind(), target.getEntityKind(), skillFactor, aSkill);
+
+    return aSkill;
+}
+</code>
+
+==== مكونات مهارة الهجوم ====
+
+==== مهارة الهجوم الأساسية ====
+  * **التعريف**: القيمة الأساسية لمهارة هجوم الشخصية
+  * **التخزين**: حقل ''baseAttackSkill'' في فئة Char
+  * **أمثلة**:
+    * الجرذ: 8
+    * المحارب: 10 (في فئة البطل)
+    * اللص: 12
+    * الغو: 11
+    * الملك: 32
+    * قلب يوغ: 26
+  * **الوظيفة**: توفر قيمة الهجوم الأساسية قبل المعدّلات
+
+==== مكافأة المستوى ====
+  * **الصيغة**: ''baseAttackSkill + lvl()''
+  * **التأثير**: كل مستوى يزيد مهارة الهجوم بنقطة واحدة
+  * **التنفيذ**: ''baseAttackSkill + lvl()'' في الحساب
+
+==== مكافآت البافات ====
+  * **الآلية**: كل باف يحتوي على ''attackSkillBonus'' يزيد المهارة
+  * **الصيغة**: يتم جمع المكافآت وتطبيقها كمعدّل أسّي على الدقة: ''Math.pow(1.4, bonus)''
+  * **أمثلة**:
+    * [[ar:rpd:ring_of_accuracy_item|خاتم الدقة]] يزيد مكافأة مهارة الهجوم بما يساوي مستواه
+    * [[ar:rpd:blessed_buff|باف المباركة]] يوفر مكافأة مهارة هجوم
+    * [[ar:rpd:hero_subclass| subclasses البطل]] قد توفر مكافآت مهارة هجوم
+
+==== عوامل الدقة ====
+  * **دقة الأسلحة**: ''getActiveWeapon().accuracyFactor(this)'' و ''getSecondaryWeapon().accuracyFactor(this)''
+  * **الحساب**: يتم استخدام الحد الأدنى من كلا العاملين، محدوداً بـ 20.0
+  * **أمثلة**:
+    * **[[ar:rpd:ring_of_accuracy_item|خاتم الدقة]]**: يوفر مكافأة دقة
+    * **حجر التوازن**: يمكن أن يمنح الأسلحة دقة (صفحة العنصر قيد الانتظار)
+    * **[[ar:rpd:compound_bow_item|القوس المركب]]**: يتميز بدقة محسنة عن القوس الخشبي
+
+==== عقوبة المدى ====
+  * **الشرط**: عند استخدام سلاح بعيد المدى في قتال قريب (المسافة = 1)
+  * **التأثير**: يتم تقليل الدقة للنصف (معدّل 0.5f)
+  * **الغرض**: تثبيط استخدام الأسلحة البعيدة في مدى قريب
+
+==== مقارنة الدفاع ====
+  * **الاستخدام**: تُقارن مهارة الهجوم مع مهارة دفاع الهدف لتحديد احتمال الإصابة
+  * **التنفيذ**: في ''CharUtils.java''، ''Random.Float(attacker.attackSkill(defender)) > Random.Float(defender.defenseSkill(attacker))''
+
+==== تعزيز مهارة هجوم البطل ====
+فئة البطل لديها حساب خاص لمهارة الهجوم يمكن تعزيزه بإعدادات الصعوبة:
+
+<code java>
+// في Hero.java
+public int attackSkill(Char target) {
+    float attackSkillFactor = 1;
+
+    if (getDifficulty() == 0) {
+        attackSkillFactor *= 1.2;
+    }
+
+    return (int) (super.attackSkill(target) * attackSkillFactor);
+}
+</code>
+
+==== مهارة الهجوم في القتال ====
+  * **فرصة الإصابة**: تتم مقارنة مهارة هجوم المهاجم مع مهارة دفاع المدافع
+  * **الحساب**: ''Random.Float(attacker.attackSkill(defender)) > Random.Float(defender.defenseSkill(attacker))''
+  * **النتيجة**: إذا كانت صحيحة، تضرب الهجوم؛ إذا كانت خاطئة، يخطئ الهجوم
+
+==== مراجع الكود ====
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]]
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]]
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]]
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Blessed.java|Blessed.java]]
+
+==== ذات صلة ====
+  * [[ar:rpd:combat_mechanic|ميكانيكية القتال]]
+  * [[ar:rpd:defense_mechanic|مهارة الدفاع]]
+  * [[ar:rpd:evasion_mechanic|المناورة]]
+  * [[ar:rpd:ring_of_accuracy_item|خاتم الدقة]]
+
+{{tag> rpd mechanics combat attack skill }}
