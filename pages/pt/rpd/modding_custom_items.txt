@@ -1,0 +1,506 @@
+====== Criando Itens Personalizados com JSON e Lua ======
+
+Este guia mostra como criar itens completamente novos em Remixed Dungeon sem nenhuma codificação Java. Você aprenderá a usar configuração JSON e script Lua para definir novas armas, armaduras, poções, pergaminhos e itens especiais.
+
+===== Fundamentos dos Itens =====
+
+Todo item em Remixed Dungeon é definido por:
+  * Um arquivo JSON que descreve suas propriedades
+  * Scripts Lua opcionais que definem comportamentos especiais
+  * Um arquivo de imagem para seu sprite
+
+===== Item Simples: Arma Personalizada =====
+
+==== Passo 1: Criar o JSON do Item ====
+Crie ''items/weapon/custom_sword.json'':
+
+<code json>
+{
+  "class": "com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon",
+  "name:en": "Espada Relâmpago",
+  "name:pt": "Espada Relâmpago",
+  "desc:en": "Esta espada crepita com energia elétrica que salta para inimigos próximos.",
+  "desc:pt": "Esta espada crepita com energia elétrica que salta para inimigos próximos.",
+  "imageIndex": 15,
+  "damageMin": 6,
+  "damageMax": 12,
+  "AC": "ATTACK",
+  "Tier": 3,
+  "script": "items/lightning_sword.lua",
+  "onHit": "lightningStrike",
+  "onEquip": "equipEffect",
+  "onUnequip": "unequipEffect"
+}
+</code>
+
+==== Passo 2: Criar o Script Lua ====
+Crie ''items/lightning_sword.lua'':
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
+
+return item.init{
+    desc = function()
+        return {
+            image         = 15,
+            imageFile     = "items.png",
+            name          = "Espada Relâmpago",
+            info          = "Esta espada crepita com energia elétrica que salta para inimigos próximos.",
+            stackable     = false,
+            upgradable    = true,
+            isFlies       = false,
+            defaultAction = "ATTACK"
+        }
+    end,
+
+    -- Chamado quando a arma acerta um inimigo
+    attackProc = function(self, cell, enemy, hero, damage)
+        -- Encontrar inimigos próximos (dentro de 2 tiles) usando mobs do nível
+        local mobs = RPD.Dungeon.level():mobs()
+        for i = 0, mobs:size()-1 do
+            local mob = mobs:get(i)
+            if mob ~= enemy and RPD.Dungeon.level():distance(enemy:getPos(), mob:getPos()) <= 2 then
+                local lightningDamage = math.random(1, 5)  -- Aplicar algum dano (cálculo real seria mais complexo)
+                mob:damage(lightningDamage, hero)  -- Danificar mob, fonte é o herói
+                RPD.glog("Relâmpago atinge " .. mob:name() .. "!")
+            end
+        end
+
+        -- Mostrar efeito visual (usando efeito disponível)
+        RPD.topEffect(enemy:getPos(), "electrical")
+        return damage
+    end,
+
+    activate = function(self, item, hero)
+        -- Chamado quando o item é equipado
+        RPD.glog("Eletricidade percorre seu corpo!")
+    end,
+
+    deactivate = function(self, item, hero)
+        -- Chamado quando o item é desequipado
+        RPD.glog("A sensação elétrica desaparece.")
+    end
+}
+</code>
+
+==== Passo 3: Adicionar o Sprite ====
+Adicione seu sprite de espada personalizada a ''sprites/items/weapon.png'' no índice 15 (a localização especificada em ''imageIndex'').
+
+===== Exemplo de Poção Personalizada =====
+
+==== Definição JSON ====
+Crie ''items/potions/custom_potion.json'':
+
+<code json>
+{
+  "class": "com.watabou.pixeldungeon.items.potions.Potion",
+  "name:en": "Poção de Mudança de Fase",
+  "name:pt": "Poção de Mudança de Fase",
+  "desc:en": "Beber esta poção fará você passar temporariamente através de paredes e inimigos por um curto período.",
+  "desc:pt": "Beber esta poção fará você passar temporariamente através de paredes e inimigos por um curto período.",
+  "imageIndex": 22,
+  "script": "items/potion_phase.lua",
+  "onDrink": "phaseShift"
+}
+</code>
+
+==== Script Lua ====
+Crie ''items/potion_phase.lua'':
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
+
+return item.init{
+    desc = function()
+        return {
+            image         = 22,
+            imageFile     = "items.png",
+            name          = "Poção de Mudança de Fase",
+            info          = "Beber esta poção fará você passar temporariamente através de paredes e inimigos por um curto período.",
+            stackable     = true,
+            upgradable    = false,
+            isFlies       = false,
+            defaultAction = "DRINK"
+        }
+    end,
+
+    actions = function()
+        return {RPD.Actions.DRINK}
+    end,
+
+    execute = function(self, item, hero, action)
+        if action == RPD.Actions.DRINK then
+            RPD.glog("Você se sente insubstancial!")
+
+            -- Aplicar buff de fase por 10 turnos usando API RPD
+            RPD.affectBuff(hero, RPD.Buffs.Invisibility, 10)  -- Usando invisibilidade como buff de exemplo
+
+            -- Mostrar efeito visual (usando efeito disponível)
+            RPD.topEffect(hero:getPos(), "wind")
+        end
+    end
+}
+</code>
+
+==== Definição do Buff ====
+Crie o buff que habilita a fase em ''buffs/phase_buff.json'':
+
+<code json>
+{
+  "class": "com.watabou.pixeldungeon.actors.buffs.Buff",
+  "name:en": "Fase",
+  "name:pt": "Fase",
+  "desc:en": "Você pode mover através de paredes e inimigos.\\nDuração: %d turnos",
+  "desc:pt": "Você pode mover através de paredes e inimigos.\\nDuração: %d turnos",
+  "imageIndex": 25,
+  "script": "buffs/phase_buff.lua",
+  "onAdd": "startPhase",
+  "onRemove": "endPhase",
+  "onStep": "onStep"
+}
+</code>
+
+E o script Lua ''buffs/phase_buff.lua'':
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local buff = require "scripts/lib/buff"
+
+return buff.init{
+    desc = function()
+        return {
+            icon = 25,
+            name = "Fase",
+            info = "Você pode mover através de paredes e inimigos.\\\\nDuração: %d turnos"
+        }
+    end,
+
+    attach = function(self, target)
+        -- Chamado quando buff é aplicado
+        self.target = target
+        RPD.glog("Você desaparece da realidade!")
+        return true
+    end,
+
+    act = function(self)
+        -- Chamado cada turno enquanto ativo
+        -- Efeito visual a cada passo
+        RPD.topEffect(self.target:getPos(), "step")
+        -- Continuar por mais um turno
+        return true
+    end,
+
+    detach = function(self)
+        -- Chamado quando buff é removido
+        RPD.glog("Você volta à realidade.")
+    end
+}
+</code>
+
+===== Exemplo de Pergaminho Personalizado =====
+
+==== Definição JSON ====
+Crie ''items/scrolls/custom_scroll.json'':
+
+<code json>
+{
+  "class": "com.watabou.pixeldungeon.items.scrolls.Scroll",
+  "name:en": "Pergaminho de Telepatia",
+  "name:pt": "Pergaminho de Telepatia",
+  "desc:en": "Ler este pergaminho permitirá que você sinta as mentes de todas as criaturas por um tempo, revelando sua localização e informações básicas.",
+  "desc:pt": "Ler este pergaminho permitirá que você sinta as mentes de todas as criaturas por um tempo, revelando sua localização e informações básicas.",
+  "imageIndex": 12,
+  "script": "items/scroll_telepathy.lua",
+  "onRead": "activateTelepathy"
+}
+</code>
+
+==== Script Lua ====
+Crie ''items/scroll_telepathy.lua'':
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
+
+return item.init{
+    desc = function()
+        return {
+            image         = 12,
+            imageFile     = "items.png",
+            name          = "Pergaminho de Telepatia",
+            info          = "Ler este pergaminho permitirá que você sinta as mentes de todas as criaturas por um tempo, revelando sua localização e informações básicas.",
+            stackable     = true,
+            upgradable    = false,
+            isFlies       = false,
+            defaultAction = "READ"
+        }
+    end,
+
+    actions = function()
+        return {RPD.Actions.READ}
+    end,
+
+    execute = function(self, scroll, hero, action)
+        if action == RPD.Actions.READ then
+            RPD.glog("Você pode sentir as mentes de todas as criaturas!")
+
+            -- Aplicar buff de telepatia por 20 turnos
+            RPD.affectBuff(hero, RPD.Buffs.MindVision, 20)  -- Usando MindVision como buff de exemplo
+
+            -- Mostrar efeito visual
+            RPD.topEffect(hero:getPos(), "telepathy")
+        end
+    end
+}
+</code>
+
+==== Buff de Telepatia ====
+Crie ''buffs/telepathy_buff.json'':
+
+<code json>
+{
+  "class": "com.watabou.pixeldungeon.actors.buffs.Buff",
+  "name:en": "Telepatia",
+  "name:pt": "Telepatia",
+  "desc:en": "Você pode sentir as mentes de todas as criaturas.\\nDuração: %d turnos",
+  "desc:pt": "Você pode sentir as mentes de todas as criaturas.\\nDuração: %d turnos",
+  "imageIndex": 26,
+  "script": "buffs/telepathy_buff.lua",
+  "onAdd": "startTelepathy",
+  "onRemove": "endTelepathy",
+  "onTurn": "updateTelepathy"
+}
+</code>
+
+E ''buffs/telepathy_buff.lua'':
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local M = {}
+
+function M.startTelepathy(buff, target)
+    RPD.glog("Você pode sentir mentes por toda a masmorra!")
+end
+
+function M.endTelepathy(buff, target)
+    RPD.glog("O ruído mental desaparece.")
+end
+
+function M.updateTelepathy(buff, target)
+    -- Revelar todas as criaturas no nível a cada poucos turnos
+    -- Nota: Este efeito dependeria de mecânicas específicas do jogo - isso é conceitual
+    local level = RPD.Dungeon.level()
+    local mobs = level:mobs()
+    for i = 0, mobs:size()-1 do
+        local mob = mobs:get(i)
+        -- Revelar 1 tile ao redor do mob (implementação conceitual)
+    end
+end
+
+return M
+</code>
+
+===== Exemplo de Armadura Personalizada =====
+
+==== Definição JSON ====
+Crie ''items/armor/custom_armor.json'':
+
+<code json>
+{
+  "class": "com.watabou.pixeldungeon.items.armor.Armor",
+  "name:en": "Armadura Protetora",
+  "name:pt": "Armadura Protetora",
+  "desc:en": "Esta armadura brilha com um campo protetor que às vezes bloqueia ataques completamente.",
+  "desc:pt": "Esta armadura brilha com um campo protetor que às vezes bloqueia ataques completamente.",
+  "imageIndex": 8,
+  "AC": "EQUIP",
+  "Tier": 4,
+  "baseDefenseFactor": 12,
+  "script": "items/armor_shielding.lua",
+  "onHit": "tryBlock",
+  "onEquip": "equipEffect"
+}
+</code>
+
+==== Script Lua ====
+Crie ''items/armor_shielding.lua'':
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
+
+return item.init{
+    desc = function()
+        return {
+            image         = 8,
+            imageFile     = "items.png",
+            name          = "Armadura Protetora",
+            info          = "Esta armadura brilha com um campo protetor que às vezes bloqueia ataques completamente.",
+            stackable     = false,
+            upgradable    = true,
+            isFlies       = false,
+            defaultAction = "EQUIP"
+        }
+    end,
+
+    defenceProc = function(self, enemy, damage)
+        -- 25% de chance de bloquear completamente o ataque
+        if math.random() < 0.25 then  -- 25% de chance
+            RPD.glog("O escudo de sua armadura bloqueia o ataque!")
+            RPD.topEffect(self:getOwner():getPos(), "shield")  -- Usar efeito disponível
+            return 0 -- Reduzir dano para 0
+        end
+        return damage -- Retornar dano original se não bloqueado
+    end,
+
+    activate = function(self, item, hero)
+        RPD.glog("Um campo protetor o envolve.")
+    end
+}
+</code>
+
+===== Técnicas Avançadas de Itens =====
+
+==== Conjuntos de Itens ====
+Crie itens que funcionam juntos:
+
+<code json>
+{
+  "class": "com.watabou.pixeldungeon.items.weapon.melee.Sword",
+  "name:en": "Espada dos Elementos",
+  "name:pt": "Espada dos Elementos",
+  "set": "elemental_weapons",
+  "enchantments": ["fire", "ice", "shock"],
+  "script": "items/elemental_sword.lua",
+  "onHit": "applyElement"
+}
+</code>
+
+==== Comportamento Condicional ====
+Use Lua para criar itens sensíveis ao contexto:
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
+
+return item.init{
+    desc = function()
+        return {
+            image         = 0,
+            imageFile     = "items.png",
+            name          = "Item Condicional",
+            info          = "Um item com efeitos sensíveis ao contexto.",
+            stackable     = false,
+            upgradable    = true,
+            isFlies       = false,
+            defaultAction = "USE"
+        }
+    end,
+
+    actions = function()
+        return {RPD.Actions.USE}
+    end,
+
+    execute = function(self, item, hero, action)
+        if action == RPD.Actions.USE then
+            local level = RPD.Dungeon.level()
+            local heroHP = hero:getHP()
+            local heroMaxHP = hero:getMaxHP()
+
+            if level:getDepth() < 5 then
+                -- Efeito mais forte nos níveis iniciais
+                hero:heal(10, item)  -- Curar herói, fonte é o item
+                RPD.glog("O item brilha mais nos primeiros níveis da masmorra!")
+            elseif heroHP < heroMaxHP * 0.3 then
+                -- Cura de emergência quando com pouca vida
+                hero:heal(15, item)  -- Curar herói, fonte é o item
+                RPD.glog("O desespero desencadeia o poder do item!")
+            else
+                -- Efeito normal
+                hero:heal(5, item)  -- Curar herói, fonte é o item
+            end
+        end
+    end
+}
+</code>
+
+==== Interações Complexas ====
+Crie itens que interagem com o ambiente:
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
+
+return item.init{
+    desc = function()
+        return {
+            image         = 0,
+            imageFile     = "items.png",
+            name          = "Item Ambiental",
+            info          = "Um item que interage com o ambiente.",
+            stackable     = false,
+            upgradable    = false,
+            isFlies       = true,
+            defaultAction = "THROW"
+        }
+    end,
+
+    onThrow = function(self, cell, user)
+        local level = RPD.Dungeon.level()
+        local terrainType = level:cell(cell)
+
+        if terrainType == RPD.Terrain.WATER then
+            -- Criar uma ponte temporária
+            level:set(cell, RPD.Terrain.EMPTY)
+            RPD.glog("A água se abre diante de você!")
+        elseif terrainType == RPD.Terrain.CHASM then
+            -- Preencher o abismo
+            level:set(cell, RPD.Terrain.EMPTY)
+            RPD.glog("Uma ponte de cristal se forma!")
+        end
+    end
+}
+</code>
+
+===== Testando Seus Itens =====
+
+==== Passos Comuns de Teste ====
+  * Ative seu mod no jogo
+  * Inicie um novo jogo (não um jogo salvo) para ver novos itens
+  * Verifique se os sprites aparecem corretamente
+  * Teste todas as funções do item e scripts Lua
+  * Verifique se as descrições dos itens estão devidamente localizadas
+  * Confirme se o balanceamento do item é apropriado
+
+==== Dicas de Depuração ====
+  * Verifique o log do jogo para erros Lua
+  * Verifique se os caminhos dos arquivos correspondem à estrutura de diretórios esperada
+  * Garanta que a sintaxe JSON é válida
+  * Certifique-se de que os índices de imagem correspondem às localizações reais dos sprites
+
+===== Referências de Código =====
+
+==== Implementação Principal ====
+  - **Classe Java**: ''RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/CustomItem.java''
+  - **Biblioteca Lua**: ''RemixedDungeon/src/main/assets/scripts/lib/item.lua''
+  - **Exemplos Lua**: ''RemixedDungeon/src/main/assets/scripts/items/''
+
+==== Métodos Principais em CustomItem.java ====
+  - ''desc()'' - Retorna propriedades do item do script Lua
+  - ''execute()'' - Lida com ações do item como beber, ler, etc.
+  - ''attackProc()'' - Chamado quando item é usado em combate
+  - ''defenceProc()'' - Chamado quando item defende contra ataques
+  - ''activate()/deactivate()'' - Chamado quando item é equipado/desequipado
+
+==== Métodos Principais em item.lua ====
+  - ''item.init'' - Inicializa o item com funções Lua
+  - ''desc()'' - Define propriedades do item (imagem, nome, preço, etc.)
+  - ''execute(self, item, hero, action)'' - Lida com ações do item
+  - ''actions(self, item, hero)'' - Define ações disponíveis
+  - ''attackProc(self, enemy, damage)'' - Comportamento de combate
+  - ''defenceProc(self, enemy, damage)'' - Comportamento de defesa
+  - ''onThrow(self, item, cell, thrower)'' - Comportamento de arremesso
+
+Criar itens personalizados sem Java é bastante poderoso em Remixed Dungeon. Com script Lua, você pode criar interações complexas, mecânicas únicas e novo conteúdo envolvente para os jogadores descobrirem!

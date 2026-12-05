@@ -1,0 +1,82 @@
+====== Vuur Mechanica ======
+
+**Vuur** is een omgevingsgevaar in Remixed Dungeon dat personages schade toebrengt en zich uitbreidt naar brandbaar terrein.
+
+==== Beschrijving ====
+Vuur is een schadelijk omgevingseffect dat elk personage schade toebrengt dat een brandende cel betreedt. Vuur ontstaat uit verschillende bronnen en breidt zich elke beurt uit naar aangrenzend brandbaar terrein. Wanneer vuur op natuurlijk terrein uithoekt, wordt het [[nl:rpd:embers_level_object|gloeiende kolen]].
+
+==== Mechanica ====
+  * **Schade:** Vuur richt schade aan op personages elke beurt dat ze in de brandende cel blijven
+  * **Uitbreiding:** Vuur breidt zich elke beurt uit naar aangrenzend brandbaar terrein
+  * **Duur:** Vuur brandt 4 beurten op elke locatie (neemt elke beurt met 1 af)
+  * **Terreinverandering:** Wanneer vuur op natuurlijk terrein uithoekt, wordt het [[nl:rpd:embers_level_object|gloeiende kolen]]
+  * **Itemverbranding:** Vuur verbrandt items in stapels en gedragen items van betrokken personages
+  * **Statuseffect:** Personages in vuur ontvangen het [[nl:rpd:burning_buff|In brand]] statuseffect met 8 beurten duur
+  * **Niveauobjecten:** Vuur beïnvloedt [[nl:rpd:level_objects|niveauobjecten]] (kisten, standbeelden, etc.) evenals personages
+
+==== Bronnen van Vuur ====
+Vuur kan worden gecreëerd door:
+  * [[nl:rpd:ignite_spell|Ontbranden Spreuk]] - Creëert 5 beurten vuur blob (speciale implementatie)
+  * [[nl:rpd:wand_of_firebolt_item|Staf van Vuurbol]] - Aanvallen ontbranden doelen
+  * [[nl:rpd:fire_arrow_item|Vuurpijlen]] - Projectielwapens die doelen ontbranden
+  * [[nl:rpd:fire_enchantment|Vuur Betovering]] - [[nl:rpd:weapon_enchantments|Wapen betovering]]
+  * [[nl:rpd:firebloom_plant|Vuurbloem]] - [[nl:rpd:plants|Planten]] die personages ontbranden
+  * [[nl:rpd:fire_elemental_mob|Vuurelementalen]] - Vijanden die aanvallen met vuur
+  * [[nl:rpd:mage_armor_item|Magiër Pantser]] - Speciaal pantser effect
+  * [[nl:rpd:incendiary_dart_item|Brandende Darten]] en andere vuur-gebaseerde items
+  * Omgevingsbronnen en [[nl:rpd:traps|vallen]]
+
+==== Effecten op Personages ====
+Personages die in vuur staan ontvangen:
+  * Schade elke beurt terwijl ze in het vuur staan
+  * Het [[nl:rpd:burning_buff|In brand]] statuseffect met 8 beurten duur
+  * Visuele vlam deeltjeseffecten op hun sprite
+  * Brands geluidseffecten
+  * [[nl:rpd:damage_over_time|Schade over tijd]]
+
+==== Strategie ====
+Hoe je vuur effectief gebruikt:
+  * **Voor Spelers:** Gebruik om vijanden schade toe te brengen en gebiedsontzegging te creëren
+  * **Voor Verdediging:** Wees je bewust dat vuur jou ook schade toebrengt, niet alleen vijanden
+  * **Gevecht:** Dwing vijanden in vuur om [[nl:rpd:damage|schade]] voordeel te krijgen
+  * **Terrein:** Gebruik in brandbare gebieden om het effect te spreiden
+  * **Omgevingsmatig:** Zet [[nl:rpd:high_grass|gras]] en ander brandbaar terrein in brand om durfende obstakels te creëren
+
+==== Vuur Tegenhouden ====
+  * Vermijd waar mogelijk in vuur te staan
+  * Gebruik [[nl:rpd:frost_buff|Vorst]]-gebaseerde items of [[nl:rpd:spells_overview|spreuken]] om vuur te blussen
+  * Gebruik vliegvaardigheden om grondgebonden vuur te ontwijken
+  * Verwijder [[nl:rpd:burning_buff|brandende statuseffect]] met geschikte items
+
+==== Immuniteiten ====
+  * [[nl:rpd:fire_elemental_mob|Vuurelementalen]] - Immuun voor vuur en [[nl:rpd:burning_buff|branden]]
+  * [[nl:rpd:ice_elemental_mob|IJs-elementalen]] - Mogelijk resistent
+  * Sommige [[nl:rpd:undead_mob|on dode]] wezens kunnen resistentie hebben
+  * [[nl:rpd:mechanical_enemies_mob|Mechanische]] wezens kunnen immuun zijn
+  * Personages met vorst-gebaseerde bescherming
+  * [[nl:rpd:champions_mechanic|Kampioenen]] met het vuur kampioen effect
+
+==== Inhoudsverificatie ====
+  * Informatiebron: Java klasse [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]]
+  * Statistieken verificatie: Geëxtraheerd uit Fire.java en Burning.java implementatie
+  * Effect beschrijvingen: Gebaseerd op string resources en in-game mechanica
+  * Laatst bijgewerkt: December 2025, bron: Remixed Dungeon 1.9.3
+
+==== Broncode ====
+  * Kernmechanica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]]
+  * Brandeffect: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]]
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L541|Vuur strings]]
+  * Terreininteractie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java#L23-L48|Brand implementatie in Fire.java]]
+
+==== Gerelateerde Code ====
+  * Items die vuur creëren: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java|IncendiaryDart.java]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Firebloom.java|Firebloom.java]]
+  * Spreuken die vuur creëren: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Ignite.java|Ignite.java]]
+  * Vijanden met vuur immuniteit: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/FireElemental.java#L35|FireElemental.java immuniteit]]
+
+==== Zie Ook ====
+  * [[nl:rpd:spells_overview|Spreuken]]
+  * [[nl:rpd:mechanics|Spelmechanica]]
+  * [[nl:rpd:burning_buff|In brand]] - Statuseffect toegepast door vuur
+  * [[nl:rpd:ignite_spell|Ontbranden Spreuk]] - Spreuk die vuur creëert
+
+{{tag> rpd status effecten omgeving }}
