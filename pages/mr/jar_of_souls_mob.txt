@@ -5,76 +5,77 @@
   * **Entity Type:** Mob (undead)
   * **Namespace:** mr: (machine-readable reference)
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java|JarOfSouls.java]]
+===== JSON Configuration =====
+  * **Config file:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/JarOfSouls.json|JarOfSouls.json]]
 
-===== Java Class Implementation =====
-<code java>
-package com.nyrds.pixeldungeon.mobs.necropolis;
-
-import com.nyrds.pixeldungeon.mobs.common.MobSpawner;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.mobs.Mob;
-
-import org.jetbrains.annotations.NotNull;
-
-public class JarOfSouls extends Mob {
-
-	public JarOfSouls() {
-		hp(ht(70));
-		baseDefenseSkill = 5;
-		baseAttackSkill = 1;
-		dr = 0;
-
-		dmgMin = 0;
-		dmgMax = 0;
-		pacified = true;
-
-		expForKill = 0;
-		maxLvl = 13;
-
-		postpone(20);
-
-		setUndead(true);
-
-		//loot = new SoulShard();
-		//lootChance = 1f;
-	}
-
-	@Override
-    public boolean act(){
-		super.act();
-		if (enemySeen){
-			playAttack(getEnemy().getPos());
-			MobSpawner.spawnRandomMob(level(),getPos(), -1);
-			postpone(15);
-		}
-		return true;
-	}
-
-	@Override
-	public boolean getCloser(int target, boolean ignorePets) {
-		return false;
-	}
-
-	@Override
-    public boolean getFurther(int target) {
-		return false;
-	}
-
-	@Override
-	public boolean canBePet() {
-		return false;
-	}
-
-	@Override
-	public boolean zap(@NotNull Char enemy) {
-		return false;
-	}
+<code json>
+{
+  "name"          : "JarOfSouls_Name",
+  "name_objective": "JarOfSouls_Name_Objective",
+  "description"   : "JarOfSouls_Desc",
+  "gender"        : "JarOfSouls_Gender",
+  "attackSkill"   : 1,
+  "defenseSkill"  : 5,
+  "dmgMin"        : 0,
+  "dmgMax"        : 0,
+  "dr"            : 0,
+  "str"           : 17,
+  "ht"            : 70,
+  "exp"           : 0,
+  "maxLvl"        : 13,
+  "baseSpeed"     : 1,
+  "attackDelay"   : 1,
+  "attackRange"   : 1,
+  "viewDistance"  : 8,
+  "walkingType"   : "NORMAL",
+  "spriteDesc"    : "spritesDesc/JarOfSouls.json",
+  "scriptFile"    : "scripts/mobs/JarOfSouls",
+  "aiState"       : "Wandering",
+  "undead"        : true,
+  "hasBodyParts"  : false,
+  "pacified"      : true,
+  "movable"       : false,
+  "canBePet"      : false,
+  "friendly"      : false,
+  "fraction"      : "DUNGEON"
 }
 </code>
 
-===== Entity Stats (from Code) =====
+===== Lua Script =====
+  * **Script location:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/JarOfSouls.lua|JarOfSouls.lua]]
+  * **Mob library:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/mob.lua|mob.lua]]
+  * **Mob Spawner:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/commonClasses.lua|commonClasses.lua]] (RPD.MobSpawner)
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local mob = require "scripts/lib/mob"
+
+-- java JarOfSouls (batch 12): while it sees the enemy it plays its attack
+-- animation and spawns a random level mob, limitless. Java postponed its turn
+-- by 15; the act hook cannot spend, so the delay is a tick counter.
+local SPAWN_TICKS = 15
+
+return mob.init{
+    act = function(self)
+        if not self.enemySeen then
+            return
+        end
+        local data = mob.restoreData(self)
+        data.ticks = (data.ticks or 0) + 1
+        if data.ticks < SPAWN_TICKS then
+            return
+        end
+        data.ticks = 0
+        local enemy = self:getEnemy()
+        if enemy ~= nil then
+            self:playAttack(enemy:getPos())
+        end
+        RPD.MobSpawner:spawnRandomMob(RPD.Dungeon.level, self:getPos(), -1)
+    end
+}
+</code>
+
+===== Entity Stats (from JSON) =====
   * **HP:** 70
   * **Base Defense Skill:** 5
   * **Base Attack Skill:** 1
@@ -84,17 +85,16 @@ public class JarOfSouls extends Mob {
   * **Max Level:** 13
   * **Pacified:** true (does not actively chase)
   * **Undead:** true
+  * **Immobile:** movable=false, getCloser/getFurther return false
   * **Can Be Pet:** false
-  * **Action Delay:** 20 turns (reduced to 15 when enemy seen)
+  * **Spawn Interval:** 15 turns (SPAWN_TICKS)
 
-===== Entity Behavior (from Code) =====
-  * Does not move (getCloser and getFurther return false)
-  * When enemy is seen, spawns random mob at its position using MobSpawner.spawnRandomMob()
-  * Uses playAttack() animation when attacking
+===== Entity Behavior (from Lua) =====
+  * Does not move (movable=false)
+  * When enemy is seen, spawns random mob at its position using RPD.MobSpawner:spawnRandomMob()
+  * Uses playAttack() animation when spawning
+  * Spawns every 15 turns (tick counter in act hook)
   * Does not zap enemies
-
-===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
 
 ===== String Resources =====
 **English (values/strings_all.xml):**
@@ -132,7 +132,7 @@ This entity is implemented in Java, no JSON configuration exists
 **Ukrainian (values-uk/strings_all.xml):**
 <code xml>
 <string name="JarOfSouls_Name">глечик душ</string>
-<string name="JarOfSouls_Desc">Сяйво очей зображеного на глечику черепа, та дивна магічна енергія, яку він випромінює, викликає у тебе занепокоєння.</string>
+<string name="JarOfSouls_Desc">Сяйво очей зображеного на глечику черепа, та дивна магічна енергія, яку він випромінює, викликає у тебе занепокойення.</string>
 <string name="JarOfSouls_Gender">masculine</string>
 <string name="JarOfSouls_Name_Objective">глечик душ</string>
 </code>
@@ -145,9 +145,6 @@ This entity is implemented in Java, no JSON configuration exists
 <string name="JarOfSouls_Name_Objective">toples jiwa</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
-
 ===== Sprite Reference =====
   * Sprite file: [[https://github.com/NYRDS/remixed-dungeon/blob/master/wiki-data/media/rpd/images/jar_of_souls_mob.png|jar_of_souls_mob.png]]
   * Wiki image reference: {{ rpd:images:jar_of_souls_mob.png|Jar of Souls }}
@@ -155,6 +152,6 @@ This entity is implemented in Java, no Lua script exists
 ===== Related Entities =====
   * Found in Necropolis dungeon level
   * Spawns random mobs when detecting enemies
-  * Related to SoulShard item (commented out in code)
+  * Related to SoulShard item (commented out in JSON)
 
-{{tag> mr mob undead necropolis code_reference}}
+{{tag> mr mob undead necropolis json_defined lua_defined}}

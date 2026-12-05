@@ -1,12 +1,48 @@
 ====== Javelin Item - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Javelin.java|Javelin.java]] - Main implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java|MissileWeapon.java]] - Parent class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Cripple.java|Cripple.java]] - Buff applied on hit
+===== Lua Script =====
+  * **Script location:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Javelin.lua|Javelin.lua]]
+  * **Weapon library:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
 
-===== JSON Configuration =====
-This entity does not use JSON configuration (implemented in Java)
+===== Lua Script Content =====
+<code lua>
+local RPD     = require "scripts/lib/commonClasses"
+local serpent = require "scripts/lib/serpent"
+local weapon  = require "scripts/lib/weapon"
+
+return weapon.init{
+    family = "missile",
+    desc = function()
+        return {
+            STR       = 15,
+            min       = 2,
+            max       = 15,
+            dly       = 1.0,
+            image     = 110,
+            randomLo  = 5,
+            randomHi  = 15,
+            pricePerUnit = 15,
+        }
+    end,
+
+    randomQty = function(self, item, part)
+        if part == 0 then return 5 end
+        return 15
+    end,
+    attackProc = function(self, item, attacker, defender, damage)
+        RPD.affectBuff(defender, "Cripple", 10)
+        return damage
+    end,
+}
+</code>
+
+===== Key Properties from Code =====
+  * **Family:** missile
+  * **Strength Required:** 15
+  * **Damage Range:** 2-15
+  * **Stack Quantity:** 5-15
+  * **Price:** 15 gold per unit
+  * **Special Effect:** Applies Cripple buff for 10 turns on hit
 
 ===== String Resources =====
 <code xml>
@@ -15,47 +51,18 @@ This entity does not use JSON configuration (implemented in Java)
 <string name="Javelin_Gender">neuter</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
-
-===== Entity Kind =====
-  * Entity Kind: javelin
+===== JSON Configuration =====
+This entity does not use JSON configuration (implemented in Lua).
 
 ===== Implementation Details =====
-  * **Class**: `com.watabou.pixeldungeon.items.weapon.missiles.Javelin`
-  * **Extends**: `MissileWeapon`
-  * **Package**: `com.watabou.pixeldungeon.items.weapon.missiles`
-  * **Implementation Type**: Pure Java (no Lua/JSON)
+  * Implemented as a Lua scripted weapon using the weapon library
+  * Family: "missile" (ranged throwing weapon)
+  * Attack proc applies Cripple debuff for 10 turns
+  * Random quantity generation: 5-15 units
 
-===== Constructor =====
-  * Default constructor: `Javelin()` - Creates single javelin
-  * Parameterized constructor: `Javelin(int number)` - Creates javelins with specified quantity
-  * Sets image: `ItemSpriteSheet.JAVELIN`
-  * Sets strength requirement: `setSTR(15)`
-  * Sets damage range: `MIN = 2`, `MAX = 15`
+===== Related Entities =====
+  * **English Page:** [[en:rpd:javelin_item|javelin_item]]
+  * **Dutch Page:** [[nl:rpd:javelin_item|javelin_item]] (if exists)
+  * **Cripple Buff:** [[mr:cripple_buff|cripple_buff]]
 
-===== Stats =====
-  * Base Damage: 2-15 (MIN: 2, MAX: 15)
-  * Strength Required: 15 (setSTR: 15)
-  * Stackable: Yes, typically 5-15 quantity (Random.Int(5, 15))
-  * Price: 15 gold per item (15 * quantity())
-
-===== Special Abilities =====
-  * Attack Proc: Applies Cripple status effect for Cripple.DURATION turns
-  * Method: `attackProc(Char attacker, Char defender, int damage)`
-  * Effect: `Buff.prolong(defender, Cripple.class, Cripple.DURATION)`
-
-===== Random Generation =====
-  * Method: `random()`
-  * Quantity: Random between 5-15 javelins
-  * Returns: Modified item instance
-
-===== Price Calculation =====
-  * Method: `price()`
-  * Formula: 15 * quantity()
-  * Example: Stack of 10 javelins = 150 gold
-
-===== Code References =====
-  * Full Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Javelin.java|Javelin.java on GitHub]]
-  * Sprite Definition: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java|ItemSpriteSheet.java]]
-  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+{{tag> mr rpd items weapons ranged throwing lua_defined}}

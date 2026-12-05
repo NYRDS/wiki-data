@@ -1,8 +1,7 @@
 ====== Jar of Souls ======
-
 {{ rpd:images:jar_of_souls_mob.png|Jar of Souls }}
 
-The **Jar of Souls** is a monster found in the Necropolis area of Remixed Dungeon. It spawns other monsters around itself every 15 turns. The Jar is a passive monster that doesn't deal damage directly - other monsters do that for it.
+The **Jar of Souls** is an undead monster found in the Necropolis area of Remixed Dungeon. It spawns other monsters around itself every 15 turns while the player is in line of sight. The Jar is a passive monster that doesn't deal damage directly - other monsters do that for it.
 
 ==== Mechanics ====
   * **HP**: 70
@@ -13,11 +12,14 @@ The **Jar of Souls** is a monster found in the Necropolis area of Remixed Dungeo
   * **Max Level**: 13
   * **Type**: Undead
   * **Behavior**: Passively spawns random monsters when the player is in line of sight
+  * **Immobilized**: Cannot move (getCloser and getFurther return false)
+  * **Pacified**: Does not actively chase the player
 
 ==== Special Mechanics ====
   * When the player is in line of sight, the Jar will spawn a random monster at its location every 15 turns
   * The Jar does not move, attack, or deal damage directly
   * It is equipped with pacified status, making it passive unless attacked first
+  * Uses attack animation when spawning monsters
 
 ==== Strategy ====
   * The Jar of Souls is not a direct threat but spawns other monsters
@@ -26,19 +28,10 @@ The **Jar of Souls** is a monster found in the Necropolis area of Remixed Dungeo
   * Since it has minimal offensive capabilities, it can be safely ignored in some situations
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java|JarOfSouls.java - Implementation]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java#L11-L30|Constructor - Sets stats and properties]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java#L33-L40|act() method - Spawns monsters every 15 turns]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java#L43-L45|getCloser() - Returns false (immobile)]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java#L48-L50|getFurther() - Returns false (immobile)]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java#L53-L55|canBePet() - Returns false (can't be tamed)]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/JarOfSouls.java#L58-L60|zap() - Returns false (no direct attacks)]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobSpawner.java#L29|spawnJarOfSouls - Function that creates the Jar of Souls]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/NecroLevel.java#L68|NecroLevel - Where Jars of Souls are placed in Necropolis]]
-
-==== String Resources ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1163|JarOfSouls_Name]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1161|JarOfSouls_Desc]]
+  * JSON Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/JarOfSouls.json|JarOfSouls.json]]
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/JarOfSouls.lua|JarOfSouls.lua]]
+  * Mob Spawner: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/mob.lua|mob.lua]]
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (JarOfSouls_Name, JarOfSouls_Desc, JarOfSouls_Gender, JarOfSouls_Name_Objective)
 
 ==== Related Mobs ====
   * [[en:rpd:necropolis_level|Necropolis Level]] - Where this mob appears
