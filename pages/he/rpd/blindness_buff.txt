@@ -1,0 +1,62 @@
+====== עיוורון ======
+{{ rpd:images:blindness_buff.png|עיוורון }}
+
+**עיוורון** הוא השפעת סטטוס ב-Remixed Dungeon שפוגעת בראיית הדמות המושפעת, ומפחיתה את יכולתה לנווט ולהילחם ביעילות.
+
+==== תיאור ====
+עיוורון מוחלט, רק הקולות שמסביב נשמעים. הדמות המושפעת חווה קנסות משמעותיים לראייה, דיוק והגנה.
+
+==== השפעות ====
+  * **ראייה מופחתת:** לדמויות מושפעות יש טווח ראייה מוגבל (הדמות צריכה להיות צמודה כדי לשמוע קולות)
+  * **קנס דיוק:** דיוק מופחת בעת התקפה
+  * **קנס הגנה:** הגנה מופחתת נגד התקפות
+  * **ניווט:** קושי בניווט בשטח ביעילות
+  * **גילוי:** הדמות יכולה לזהות רק אויבים צמודים
+  * **משך:** ההשפעה נמשכת עד שהיא פגה או נרפאת
+
+==== גורמים ====
+עיוורון יכול להיגרם על ידי:
+  * התקפות [[he:rpd:enslaved_soul_mob|נשמה משועבדת]]
+  * התקפות [[he:rpd:bandit_mob|שודד]] - גורמות עיוורון ל-5-12 תורות
+  * [[he:rpd:shoot_in_eye_spell|כישוף ירי בעין]] - גורם עיוורון למשך המבוסס על רמת המיומנות של המטיל
+  * [[he:rpd:scroll_of_psionic_blast_item|מגילת פיצוץ נפשי]]
+  * [[he:rpd:wand_of_lightning_item|שרביט ברק]] (במקרים מסוימים)
+  * [[he:rpd:scroll_of_curse_item|מגילת קללה]]
+  * יכולות מיוחדות של מובים מסוימים
+  * השפעות סביבתיות או פריטים מקוללים
+
+==== דרכי התמודדות ====
+  * [[he:rpd:resistances|עמידות לעיוורון]] עשויה להפחית את ההשפעה
+  * שיקויים ופריטים שמרפאים השפעות סטטוס עשויים להסיר עיוורון
+  * יצורים מסוימים עשויים להיות חסינים להשפעות עיוורון (למשל, IceGuardian, RunicSkull, Lich, EnslavedSoul)
+  * [[he:rpd:mind_vision_buff|חזון מנטלי]] יכול לנטרל חלקית עיוורון
+
+==== הפניות קוד ====
+  * מחלקת Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Blindness.java|Blindness.java]] - מימוש ליבה כ-FlavourBuff
+  * סוג ישות: getEntityKind() מחזיר "Blindness" בקוד Java
+  * מכניקה: מתודות attachTo ו-detach קוראות target.observe() לעדכון שדה הראייה
+  * משאבי מחרוזות:
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L559-L560|מחרוזות אנגלית]] - שם וטקסט מידע
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L559-L560|מחרוזות רוסית]] - לוקליזציה רוסית
+  * חסינויות: IceGuardian, RunicSkull, Lich, ולמובים אחרים יש עמידות/חסינות לעיוורון
+  * סקריפטי Lua: ShootInEye.lua מחיל עיוורון; commonClasses.lua מקשר מחלקת Blindness; autoTestAi.lua בודק באף עיוורון
+
+==== אימות תוכן ====
+  * **מקור:** מחלקת Java `Blindness.java` ב-`com.watabou.pixeldungeon.actors.buffs` (מרחיבה FlavourBuff)
+  * **מכניקה מאומתת:** בעת הצמדה/הסרה קורא target.observe() לרענון שדה ראייה; אייקון הוא BuffIndicator.BLINDNESS
+  * **משך:** נקבע על ידי המקור שמחיל את הבאף (אין משך קבוע במחלקה)
+  * **מקורות מאומתים:** EnslavedSoul, שודד (5-12 תורות), כישוף ShootInEye (משך רמת מיומנות), ScrollOfPsionicBlast, WandOfLightning (חלק מהמקרים), ScrollOfCurse, יכולות מובים שונות
+  * **משאבי מחרוזות:** BlindnessBuff_Name ("Blinded"), BlindnessBuff_Info ("Completely blinded, only sounds can be heard"), Hero_StaBlindness ("You are blinded!")
+  * **מחרוזות רוסית:** BlindnessBuff_Name ("Ослеплён"), BlindnessBuff_Info ("Полностью ослеплен, разве что слышны звуки вокруг"), Hero_StaBlindness ("Тебя ослепили!")
+  * **חסינויות:** ל-IceGuardian, RunicSkull, Lich, EnslavedSoul יש עמידות/חסינות
+  * **עודכן לאחרונה:** בהתבסס על ניתוח קוד
+
+==== ראו גם ====
+  * [[he:rpd:status_effects|השפעות סטטוס]]
+  * [[he:rpd:mind_vision_buff|חזון מנטלי]]
+  * [[he:rpd:accuracy_mechanic|דיוק]]
+  * [[he:rpd:buffs|באפים ודיבאפים]]
+  * [[he:rpd:resistances|עמידויות]]
+  * [[mr:blindness_buff|mr:blindness_buff]] - הפניה לקריאה מכונה
+
+{{tag> rpd השפעות_סטטוס באפים }}
