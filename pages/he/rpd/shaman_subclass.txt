@@ -1,0 +1,80 @@
+====== תת-מחלקה שמאן ======
+
+{{ rpd:images:elf_shaman_hero.png|שמאן }}
+
+השמאן הוא תת-מחלקה של האלף ב-Remixed Dungeon.
+
+===== תיאור =====
+//שמאנים// אלפים יכולים להשתמש בשרביטים ככלי נשק לתקיפה מקרוב. לפגיעות מוצלחות יש סיכוי להפעיל את כוח השרביט על מטרה ללא שימוש בטעינה.
+
+===== פתיחה =====
+את תת-המחלקה שמאן ניתן לפתוח על ידי שימוש ב-Tome of Mastery (ספר מאסטרי) לאחר הבסת הבוס השני (טנגו).
+
+===== מכניקות מיוחדות =====
+  * שמאנים אלפים יכולים להשתמש ב-**שרביטים** (wands) כ-**כלי נשק לתקיפה מקרוב** (melee weapons)
+  * בעת תקיפה עם שרביט מצויד כנשק ראשי, יש סיכוי של 25% (ממומש כ-Random.Int(4) == 0) לזמן את המטרה עם כוח השרביט ללא צריכת טעינה
+  * יכולת זו ממומשת במתודת ''attackProc'' של ''HeroSubClass.java'' (שורות 172-181)
+  * השרביט חייב להיות מצויד כנשק ראשי (נשק פעיל) כדי שהמכניקה תעבוד
+  * השרביט צריך שיהיו לו טעינות זמינות והמתודה ''affectTarget()'' חייבת להחזיר true
+  * +1 בונוס לטל (dew) עבור **התאוששות מאנה משופרת** (mana recovery)
+
+===== פרטים טכניים =====
+  * **מימוש:** המכניקות המיוחדות של השמאן ממומשות במתודת ''attackProc'' של ''HeroSubClass.java'' (שורות 172-181)
+  * **הפעלת שרביט:** כששמאן תוקף עם שרביט מצויד כנשק פעיל, יש סיכוי של 25% לזמן את האויב עם אפקט השרביט ללא צריכת טעינה
+  * **הפניית קוד:** המימוש הספציפי בודק אם הנשק הראשי הוא שרביט, ואם ''affectTarget()'' מחזיר true ו-''Random.Int(4) == 0'', אז ''zapCell()'' נקרא כדי לזמן את האויב ללא צריכת טעינות
+
+===== שריון מיוחד =====
+שימוש ב-**ערכת שריון** (Armor Kit) על כל שריון יהפוך אותו ל-**שריון שמאן** (Shaman Armor), שתוכנן במיוחד עבור תת-מחלקה זו.
+
+===== יתרונות =====
+  * יכול להשתמש בשרביטים ככלי נשק לתקיפה מקרוב
+  * סיכוי של 25% להפעיל כוחות שרביט ללא צריכת טעינות
+  * אפשרויות נשק מגוונות המשלבות **טווח רחוק** (ranged) ו-**קרב מקרוב** (melee)
+  * שומר על טעינות שרביט כשהכוח מופעל
+  * מסתדר היטב עם כל **סוגי השרביטים** (wand types)
+  * +1 בונוס לטל עבור התאוששות מאנה משופרת
+
+===== חסרונות =====
+  * סיכוי ההפעלה אינו מובטח (סיכוי של 25%)
+  * נזק שרביט כ-**נשק קרב מקרוב** (melee weapon) עשוי להיות נמוך יותר מכלי נשק ייעודיים
+
+===== אימות נתונים =====
+  * מקור מידע: Java Enum ''com.watabou.pixeldungeon.actors.hero.HeroSubClass.SHAMAN''
+  * אימות מכניקות: בונוס תקיפה ממומש במתודת ''attackProc'' של ''HeroSubClass.java'', עם סיכוי של 25% לזמן אויב
+  * תיאורי אפקטים: מבוסס על משאבי מחרוזת של values/strings_all.xml ("HeroSubClass_DescShaman")
+  * אימות שם: אושר ממשאבי מחרוזת ("HeroSubClass_NameShaman")
+  * מכניקות נוספות: בונוס טל אומת במתודת ''dewBonus'' של ''HeroSubClass.java''
+
+===== הפניות קוד =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - הגדרת תת-מחלקה ומכניקות
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L172-L181|HeroSubClass.java#L172-L181]] - מימוש מדויק של מכניקת זימון שרביט (סיכוי 25% בעת אחיזת שרביט)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L234-L242|HeroSubClass.java#L234-L242]] - מימוש בונוס טל (+1 לשמאן)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L46|HeroSubClass.java#L46]] - הגדרת enum עם מחלקת שריון ("ShamanArmor")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - מימוש שרביט שמאפשר את המכניקה
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L382-L384|Wand.java#L382-L384]] - מתודת AffectTarget() הבודקת אם שרביט יכול לזמן
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L140-L143|Wand.java#L140-L143]] - מתודת zapCell() המבצעת את הזימון ללא צריכת טעינה
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|משאבי מחרוזת שמאן (אנגלית)]] - שם ותיאור
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-he/strings_all.xml|משאבי מחרוזת שמאן (עברית)]] - לוקליזציה עברית
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - הגדרות יחסי מחלקה/תת-מחלקה
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - רישום שריון שמאן
+  * **mr: namespace:** בדוק [[mr:shaman_subclass]] לנתונים קריאי-מכונה
+
+===== קבצי תצורה =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - הגדרות יחסי מחלקה/תת-מחלקה
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - רישום שריון שמאן
+
+===== משאבי מחרוזת =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|HeroSubClass_NameShaman]] - "shaman" (אנגלית)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|HeroSubClass_DescShaman]] - "Elven _Shamans_ can use wands as melee weapons. Successful hits have a chance to activate the wand's power on a target without using a charge." (אנגלית)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-he/strings_all.xml|HeroSubClass_DescShaman]] - "אלפים _שמאנים_ יכולים להשתמש בשרביטים ככלי נשק לתקיפה מקרוב. לפגיעות מוצלחות יש סיכוי להפעיל את כוח השרביט על מטרה ללא שימוש בטעינה." (עברית)
+
+===== ראה גם =====
+  * [[he:rpd:elf_class|מחלקת אלף]]
+  * שרביטים (Wands) — [[en:rpd:wands]]
+  * מחלקות ניתנות למשחק (Playable Classes) — [[en:rpd:playable_class_mechanic]]
+  * תת-מחלקות (Subclasses) — [[en:rpd:subclasses]]
+  * שריון שמאן (Shaman Armor) — [[en:rpd:shaman_armor_item]]
+  * גיבור (Hero) — [[en:rpd:hero]]
+  * מכניקות משחק (Game Mechanics) — [[en:rpd:mechanics_mechanic]]
+
+{{tag> rpd subclasses shaman elf wand melee}}
