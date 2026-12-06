@@ -1,10 +1,10 @@
 ====== Chargrilled Meat Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/ChargrilledMeat.java|ChargrilledMeat.java]]
+This entity is implemented in Lua, no Java class exists
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
@@ -13,11 +13,29 @@ This entity is implemented in Java, no JSON configuration exists
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChargrilledMeat.lua|ChargrilledMeat.lua]] - Main item behavior implementation
+
+<code lua>
+-- ChargrilledMeat: mystery meat, cooked (was items/food/ChargrilledMeat.java).
+local food = require "scripts/lib/food"
+
+return food.init{
+    desc = function()
+        return {
+            image  = 114, -- ItemSpriteSheet.STEAK
+            energy = 120, -- Hunger.STARVING - Hunger.HUNGRY
+            price  = 7,
+        }
+    end,
+    poison = function(self, item, cell)
+        return "RottenMeat"
+    end,
+}
+</code>
 
 ===== Related mr Entities =====
   * [[mr:food_item|Food (Item)]]
   * [[mr:rotten_meat_item|Rotten Meat (Item)]]
   * [[mr:mystery_meat_item|Mystery Meat (Item)]]
 
-{{tag> mr food_item chargrilled_meat java_entity}}
+{{tag> mr food_item chargrilled_meat lua_entity}}
