@@ -1,0 +1,57 @@
+====== Genauigkeit ======
+
+==== Übersicht ====
+**Genauigkeit** in Remixed Dungeon repräsentiert die Chance, einen Gegner mit einem Angriff erfolgreich zu treffen. Sie ist ein entscheidender Kampfmechaniker, der bestimmt, ob deine Angriffe treffen oder verfehlen.
+
+==== Wie Genauigkeit Funktioniert ====
+Genauigkeit wird basierend auf folgenden Faktoren berechnet:
+  * **Angriffswert des Angreifers** - Basis-Angriffswert plus Charakterlevel
+  * **Verteidigungswert des Verteidigers** - Der Ausweichwert des Ziels
+  * **Waffengenauigkeitsfaktor** - Behinderung durch ausgerüstete Waffen im Verhältnis zur Stärke des Trägers
+  * **Buffs/Debuffs** - Effekte wie Segen, Wut, etc., die Angriffs- oder Verteidigungswert modifizieren
+
+Der eigentliche Treffer-Check (siehe ''CharUtils.hit()'') vergleicht zwei zufällige Würfe:
+<code>
+hit = Random.Float(attackSkill) >= Random.Float(defenseSkill)
+</code>
+
+Der Angriffswert wird in ''Char.attackSkill()'' wie folgt berechnet:
+<code>
+attackSkill = (baseAttackSkill + lvl) * 1.4 ^ buffBonus * weaponAccuracyFactor
+</code> wobei ''weaponAccuracyFactor'' abnimmt, wenn Waffen geführt werden, die für die Stärke des Charakters zu schwer sind. Angriffe mit einer Fernkampfwaffe auf Nahdistanz (Distanz 1) sind nur halb so genau.
+
+==== Faktoren, Die Die Genauigkeit Beeinflussen ====
+  * **Charakterlevel**: Höheres Level erhöht den Angriffswert
+  * **Basis-Angriffswert**: Klassenspezifischer Basiswert (Helden starten mit einem Basis-Angriffswert von 10)
+  * **Waffenbehinderung**: Waffen, die mehr Stärke erfordern als der Charakter hat, verringern die Genauigkeit
+  * **Ringe**: Der [[de:rpd:ring_of_accuracy_item|Ring der Genauigkeit]] bietet einen Angriffswert-Bonus durch Buffs
+
+==== Genauigkeit vs. Ausweichen ====
+  * **Genauigkeit**: Fähigkeit des Angreifers zu treffen
+  * **Ausweichen**: Fähigkeit des Verteidigers, Treffern auszuweichen (repräsentiert durch Verteidigungswert)
+  * Gegner mit hohem Verteidigungswert (Bosse, gepanzerte Feinde) sind schwerer zu treffen
+  * Fliegende Gegner können zusätzliche Ausweich-Boni haben
+
+==== Genauigkeit Verbessern ====
+  * Aufleveln, um den Angriffswert zu erhöhen
+  * Den **[[de:rpd:ring_of_accuracy_item|Ring der Genauigkeit]]** für einen direkten Angriffswert-Bonus nutzen
+  * Die Stärkenanforderung der Waffe innerhalb der effektiven Stärke halten, um Behinderung zu vermeiden
+  * Buffs erhalten, die einen Angriffswert-Bonus gewähren (z.B. der Gesegnet-Buff)
+
+==== Verwandte Mechaniken ====
+  * **Kritische Treffer**: Wenn der Genauigkeitswurf des Angreifers das Doppelte des Ausweichwurfs des Verteidigers übersteigt, wird der Schaden um 50% erhöht (siehe ''Char.checkCriticalHit()'')
+  * **Fehlschlag**: Wenn der Genauigkeits-Check fehlschlägt, verfehlt der Angriff vollständig
+  * **[[de:rpd:evasion_mechanic|Ausweichen]]**: Das defensive Gegenstück zur Genauigkeit
+
+==== Quellcode ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Basis-Charakterwerte, attackSkill/defenseSkill und kritische Treffer
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - Der hit()-Chancen-Check
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - Waffengenauigkeitsfaktor (Behinderung)
+
+==== Siehe Auch ====
+  * [[de:rpd:ring_of_accuracy_item|Ring der Genauigkeit]]
+  * [[de:rpd:combat_mechanic|Kampfmechanik]]
+  * [[de:rpd:stats|Werte]]
+  * [[de:rpd:weapons|Waffen]]
+
+{{tag> rpd mechanik kampf genauigkeit }}
