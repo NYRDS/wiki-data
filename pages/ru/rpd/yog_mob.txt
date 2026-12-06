@@ -10,7 +10,7 @@
   * **[[ru:rpd:combat_mechanic|Навык защиты]]:** 30
   * **[[ru:rpd:damage|Урон]]:** 20-30
   * **[[ru:rpd:armor|Коэффициент защиты (DR)]]:** 0
-  * **[[en:rpd:experience_system|Опыт за убийство (en:rpd:experience_system)]]:** 50
+  * **[[ru:rpd:experience_system|Опыт за убийство]]:** 50
 
 ==== Особенности ====
   * **Призыв органов:** При получении урона вызывает других боссов (Гниющий Кулак, Горящий Кулак, Мозг Йога, Сердце Йога, Зубы Йога) к себе
@@ -29,7 +29,7 @@
 
 ==== Добыча ====
   * [[ru:rpd:amulet_of_yendor_item|Амулет Йендора]]: Главный артефакт, необходимый для победы в игре
-  * [[en:rpd:gold_item|Золото (en:rpd:gold_item)]]: Большое количество золота
+  * [[ru:rpd:gold_item|Золото]]: Большое количество золота
   * **Скелетный Ключ**: Гарантированно выпадает при убийстве (если у героя его нет)
   * **Редкие предметы:** Могут выпасть уникальные предметы со всех предыдущих этажей
 
@@ -58,14 +58,15 @@
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2835|Yog_Info2]]
 
 ==== Проверка содержимого ====
-  * Java-класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/YogsEye.java|YogsEye.java]]
-  * Entity Kind: Yog (возвращает простое имя класса через getEntityKind())
-  * Проверка статов: Извлечена напрямую из конструктора YogsEye.java (hp(ht(1000)), baseAttackSkill=30, baseDefenseSkill=30, dmgMin=20, dmgMax=30, dr=0, expForKill=50)
-  * Описание эффектов: На основе анализа кода YogsEye.java и связанных классов органов
+  * JSON конфигурация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/YogsEye.json|YogsEye.json]]
+  * Lua скрипт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/YogsEye.lua|YogsEye.lua]]
+  * Entity Kind: YogsEye (возвращает простое имя класса через getEntityKind())
+  * Проверка статов: Извлечена напрямую из YogsEye.json (hp=1000, attackSkill=30, defenseSkill=30, dmgMin=20, dmgMax=30, dr=0, exp=50)
+  * Описание эффектов: На основе анализа кода YogsEye.lua и связанных классов органов
   * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2832-L2837|Yog_Name (рус.), Yog_Desc (рус.), Yog_Gender, Yog_Info1, Yog_Info2, Yog_Name_Objective]]
   * Конфигурация спрайтов: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/YogsEye.json|YogsEye.json]] — размеры спрайтов и кадры анимации
   * Классы органов: 
-    - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/YogsEye.java#L72|YogsEye.spawnOrgans()]] — призыв органов
+    - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/YogsEye.java#L72|YogsEye.spawnOrgans()]] — призыв органов (Java-остаток)
     - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/RottingFist.java|RottingFist.java]] (Гниющий Кулак)
     - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/BurningFist.java|BurningFist.java]] (Горящий Кулак)
     - [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/YogsBrain.java|YogsBrain.java]] (Мозг Йога)
@@ -80,8 +81,8 @@
   * Валидация знаков: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java#L186|YOG_SLAIN знак]]
   * Боевая музыка: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/YogsEye.json|YogsEye.json]] указывает "ost_boss_6_fight" / "ost_boss_fight" как боевую музыку
   * ИИ поведение: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|базовый класс Mob]], расширенный YogsEye
-  * Формула здоровья: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/YogsEye.java#L47|hp(ht(1000)) в конструкторе]]
-  * Формулы атак: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/YogsEye.java#L51-L55|значения атаки/защиты/урона/DR]]
+  * Формула здоровья: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/YogsEye.json#L11|ht(1000) в YogsEye.json]]
+  * Формулы атак: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/YogsEye.json#L6-L10|значения атаки/защиты/урона/DR в YogsEye.json]]
   * Последнее обновление: Проверено по текущей кодовой базе
 
 ==== См. также ====

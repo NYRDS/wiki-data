@@ -1,0 +1,48 @@
+====== Sistema de Experiência ======
+
+O sistema de experiência governa como os personagens ganham níveis e ficam mais fortes em Remixed Dungeon.
+
+==== Descrição ====
+O sistema de experiência rastreia quanto de experiência os personagens ganharam e determina quando eles sobem de nível. A experiência é obtida principalmente derrotando inimigos, mas algumas outras atividades também concedem pontos de experiência.
+
+==== Mecânicas de Experiência ====
+  * **Ganho**: Personagens ganham pontos de experiência por derrotar inimigos
+  * **Armazenamento**: A experiência é rastreada e se acumula até que o suficiente seja obtido
+  * **Limiares de Nível**: Quantidades específicas de experiência são necessárias para alcançar cada nível
+  * **Aplicação**: Ao ganhar um nível, os personagens recebem benefícios como aumento de saúde
+
+==== Fontes de Experiência ====
+  * **Derrota de Inimigos**: A principal fonte de experiência para o herói
+  * **Conclusão de Missões**: Algumas missões fornecem recompensas de experiência
+  * **Eventos Especiais**: Eventos raros ou interações podem conceder experiência
+  * **Interações com NPCs**: Alguns NPCs podem fornecer experiência por tarefas especiais
+
+==== Valores de Experiência ====
+  * **Escala**: Inimigos mais poderosos concedem mais experiência
+  * **Eficiência**: Experiência por ponto de vida tende a ser consistente entre os tipos de inimigos
+  * **Relevância de Nível**: Valores de experiência são apropriados para a progressão de nível do personagem
+
+==== Referências de Código ====
+  * Sistema de Experiência: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Como a experiência é rastreada
+  * Experiência do Herói: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]] - Como heróis ganham e usam experiência (veja métodos setExp() e getExpForLevelUp())
+  * Experiência de Mobs: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] - Como mobs fornecem experiência quando derrotados (campo expForKill)
+  * Cálculo de Nível: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L150-L200|Código de subida de nível]] - Implementação do processo de subida de nível
+  * Poção de Experiência: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfExperience.java|PotionOfExperience.java]] - Item que concede experiência
+  * Recursos de Strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L340-L341|strings_all.xml]] - Texto da poção de experiência (PotionOfExperience_Name, PotionOfExperience_Info)
+
+==== Implementação Detalhada ====
+  * **Hero.java** contém campo EXP e métodos getExpForLevelUp(), setExp()
+  * **Char.java** contém método level() que calcula nível do personagem
+  * **Mob.java** tem campo expForKill determinando experiência concedida ao ser derrotado
+  * A experiência é armazenada no bundle do Herói como "exp" durante serialização
+  * Fórmula de progressão de nível: expForLevelUp aumenta conforme o herói sobe de nível
+  * Poção de experiência concede 1/2 da experiência necessária para alcançar o próximo nível
+
+==== Veja Também ====
+  * [[pt:rpd:hero|Herói]]
+  * [[pt:rpd:leveling|Subida de Nível]]
+  * [[pt:rpd:mobs|Mobs]]
+  * [[pt:rpd:combat_mechanics|Combate]]
+  * [[pt:rpd:potion_of_experience_item|Poção de Experiência]]
+
+{{tag> rpd mechanics experience leveling }}

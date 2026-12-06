@@ -1,0 +1,111 @@
+====== Buff de Queimadura ======
+
+{{ rpd:images:burning_buff.png|Queimadura }}
+
+Queimadura é um efeito de status prejudicial em Remixed Pixel Dungeon que causa dano contínuo a personagens afetados. É um dos efeitos de dano-contínuo mais comuns no jogo.
+
+==== Visão Geral ====
+Queimadura causa dano contínuo a cada turno e pode inflamar terreno e itens inflamáveis. Pode ser extinta ao entrar em ladrilhos de água ou curada com uma [[pt:rpd:potion_of_purity_item|Poção de Pureza]].
+
+==== Mecânicas de Queimadura ====
+  * **Taxa de Dano**: Recebe dano a cada turno (1 + dano bônus baseado na profundidade, especificamente Random.Int(1 + bonusDamage, 5 + bonusDamage) onde bonusDamage = Dungeon.depth / 2)
+  * **Duração**: Dura aproximadamente 8 turnos por padrão (pode ser modificada pela Resistência do Anel dos Elementos)
+  * **Propagação**: Pode se espalhar para terreno inflamável adjacente quando em um ladrilho inflamável
+  * **Dano a Itens**: Itens carregados podem ser queimados e destruídos
+  * **Efeito de Luz**: Fornece luz ao personagem do jogador (como [[pt:rpd:torch_item|Tocha]])
+
+==== Causas de Queimadura ====
+  * **Ataques Baseados em Fogo**: [[pt:rpd:wand_of_firebolt_item|Varinha de Fogo]], ataques de [[pt:rpd:fire_elemental_mob|Elemental de Fogo]]
+  * **Armadilhas de Fogo**: Pisar em [[pt:rpd:fire_trap|Armadilha de Fogo]]
+  * **Perigos Ambientais**: Terreno de [[pt:rpd:fire_mechanic|Fogo]]
+  * **Habilidades Inimigas**: [[pt:rpd:fire_elemental_mob|Elementais de Fogo]], [[pt:rpd:fire_enchantment|Encantamento de Fogo]] em armas
+  * **[[pt:rpd:weapon_enchantments|Encantamentos de Arma]]**: [[pt:rpd:fire_enchantment|Encantamento de Fogo]]
+  * **[[pt:rpd:arrows_item|Flechas]]**: [[pt:rpd:fire_arrow_item|Flechas de Fogo]]
+  * **[[pt:rpd:plants|Plantas]]**: [[pt:rpd:firebloom_plant|Flor de Fogo]]
+  * **Auto-infligido**: [[pt:rpd:mystery_meat_item|Carne Misteriosa]], usar [[pt:rpd:arcane_stylus_item|Estilete Arcano]] em armadura
+
+==== Imunidades e Resistências a Queimadura ====
+  * **[[pt:rpd:immunities|Imunidades]]**: [[pt:rpd:fire_elemental_mob|Elementais de Fogo]], [[pt:rpd:piranha_mob|Piranha]], [[pt:rpd:spider_queen_mob|Rainha Aranha]], [[pt:rpd:yogs_brain_mob|Cérebro de Yog]], [[pt:rpd:yogs_heart_mob|Coração de Yog]], [[pt:rpd:yogs_teeth_mob|Dentes de Yog]], [[pt:rpd:burning_fist_mob|Punho Flamejante]], [[pt:rpd:rotting_fist_mob|Punho Apodrecido]], [[pt:rpd:earth_elemental_mob|Elementais da Terra]], [[pt:rpd:scroll_of_mirror_image_item|Imagem Espelhada]]
+  * **[[pt:rpd:resistances|Resistências]]**: [[pt:rpd:ring_of_elements_item|Anel dos Elementos]] pode fornecer resistência
+  * **[[pt:rpd:status_effects|Efeitos de Status]]**: [[pt:rpd:potion_of_purity_item|Poção de Pureza]] remove o efeito
+
+==== Efeitos da Queimadura ====
+  * **Dano Contínuo**: Recebe 1 + (Dungeon.depth / 2) a 5 + (Dungeon.depth / 2) de dano a cada turno
+  * **Destruição de Itens**: Itens carregados têm chance de serem queimados e destruídos
+  * **Ignição de Terreno**: Pode inflamar terreno inflamável na posição do personagem
+  * **Propagação de Fogo**: Espalha para ladrilhos inflamáveis adjacentes se estiver em terreno inflamável
+  * **[[pt:rpd:light_buff|Geração de Luz]]**: Fornece luz para o personagem herói
+  * **[[pt:rpd:haste_spell|Celeridade]]**: Extinta quando combinada com efeito de celeridade
+  * **[[pt:rpd:frost_buff|Gelo]]**: Gelo remove imediatamente o efeito de queimadura
+
+==== Combatendo a Queimadura ====
+  * **[[pt:rpd:potion_of_purity_item|Poção de Pureza]]**: Pode limpar efeitos de status incluindo queimadura
+  * **Terreno de Água**: Ficar em água tipicamente extingue queimadura (se não estiver voando)
+  * **[[pt:rpd:frost_buff|Gelo]]**: Remove queimadura imediatamente
+  * **[[pt:rpd:ring_of_elements_item|Anel dos Elementos]]**: Fornece resistência reduzindo duração
+  * **[[pt:rpd:levitation_buff|Levitação]]**: Previne contato com água (se está queimando e levitando, não pode apagar o fogo na água)
+
+==== Condições de Extinção ====
+Queimadura é removida quando:
+  * **Contato com Água**: Entrando em ladrilho de água enquanto não está voando
+  * **[[pt:rpd:frost_buff|Gelo]]**: Aplicado ao personagem (gelo remove queimadura)
+  * **Duração Expira**: Chance aleatória baseada na fórmula 2 + (hp/ht) / 3
+  * **[[pt:rpd:potion_of_purity_item|Poção de Pureza]]**: Aplicada ao personagem
+  * **Morte**: Personagem morre enquanto queimando
+
+==== Mecânicas Especiais ====
+  * **Morte do Herói**: Causa mensagem de falha "Queimado até a morte"
+  * **Interação com Terreno**: Pode inflamar terreno inflamável na posição
+  * **Efeito de Luz**: Ativa buff de Luz para herói com duração 1.01f
+  * **[[pt:rpd:badges_mechanic|Conquista]]**: "Morte por fogo" é validada quando herói morre de queimadura
+  * **Queima de Itens**: Pode queimar itens carregados com efeitos visuais na posição do personagem
+
+==== Referências de Código ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] - Implementação primária
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java#L32-L34|Burning.java#L32-L34]] - Constante de duração (8f)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java#L55-L65|Burning.java#L55-L65]] - Método principal de ação com cálculo de dano (dano 1+bonus a 5+bonus onde bonus = profundidade/2)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java#L79-L86|Burning.java#L79-L86]] - Condições de extinção (água, probabilidade de duração)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java#L40-L44|Burning.java#L40-L44]] - Método reignite para resetar duração
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java#L88-L90|Burning.java#L88-L90]] - Cálculo de duração com fator de resistência do Anel dos Elementos
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java#L92-L98|Burning.java#L92-L98]] - Tratamento de morte do herói e validação de conquista
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java#L100-L101|Burning.java#L100-L101]] - Mensagem de morte e condição de falha
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L1005-L1006|Char.java#L1005-L1006]] - Lista de buffs que impedem cura
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L526-L527|Hero.java#L526-L527]] - Mensagem especial quando herói recebe queimadura ("Você pegou fogo!")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java#L54|Fire.java#L54]] - Como terreno de fogo aplica queimadura a personagens
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/FireElemental.java#L36|FireElemental.java#L36]] - Imunidade de elemental de fogo a queimadura
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/CharSprite.java#L90|CharSprite.java#L90]] - Estado de queimadura para sprites de personagens
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfElements.java#L37|RingOfElements.java#L37]] - Resistência do Anel dos Elementos a queimadura
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L561-L564|Recursos de strings de Queimadura (Inglês)]] - Nomes e descrições de Queimadura
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L561-L564|Recursos de strings de Queimadura (Português)]] - Localização em Português
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]] - Implementação da classe base buff
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Light.java|Light.java]] - Efeito de luz que queimadura fornece ao herói
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfElements.Resistance.java|RingOfElements.Resistance.java]] - Implementação específica de resistência
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/Effects.java|Effects.java]] - Efeitos visuais de queimadura
+  * **namespace mr:** Verifique [[mr:burning_buff]] para dados legíveis por máquina
+
+==== Arquivos de Configuração ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L561-L564|strings_all.xml]] - Recursos de strings em inglês para queimadura
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L561-L564|strings_all.xml (Português)]] - Recursos de strings em português para queimadura
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java#L122|BuffFactory.java#L122]] - Registro de factory do buff de queimadura
+
+==== Recursos de Strings ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L561|BurningBuff_Name]] - "Burning"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L562|BurningBuff_Info]] - "The body is engulfed in raging flames!"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L563|Burning_Burns]] - "%s burns up!"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L564|Burning_Death]] - "You burned to death..."
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L971|Hero_StaBurning]] - "You catch fire!"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L561-L564|Strings de Queimadura (Português)]] - Localização em Português
+
+==== Relacionado ====
+  * [[pt:rpd:fire_mechanic|Mecânica de Fogo]]
+  * [[pt:rpd:potion_of_purity_item|Poção de Pureza]]
+  * [[pt:rpd:fire_enchantment|Encantamento de Fogo]]
+  * [[pt:rpd:debuffs_mechanic|Debuffs]]
+  * [[pt:rpd:resistances|Resistências]]
+  * [[pt:rpd:immunities|Imunidades]]
+  * [[pt:rpd:ring_of_elements_item|Anel dos Elementos]]
+  * [[pt:rpd:status_effects|Efeitos de Status]]
+  * [[pt:rpd:frost_buff|Gelo]]
+  * [[pt:rpd:light_buff|Buff de Luz]]
+
+{{tag> rpd status_effects fire debuffs queimadura }}

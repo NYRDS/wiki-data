@@ -1,0 +1,48 @@
+====== Система Опыта ======
+
+Система опыта определяет, как персонажи получают уровни и становятся сильнее в Remixed Dungeon.
+
+==== Описание ====
+Система опыта отслеживает, сколько опыта набрал персонаж, и определяет, когда он повышает уровень. Опыт в основном получается за убийство врагов, но некоторые другие действия также дают очки опыта.
+
+==== Механика Опыта ====
+  * **Получение**: Персонажи получают очки опыта за убийство врагов
+  * **Накопление**: Опыт отслеживается и накапливается, пока не будет набрано достаточно для следующего уровня
+  * **Пороги уровней**: Для достижения каждого уровня требуются конкретные количества опыта
+  * **Применение**: При повышении уровня персонажи получают преимущества, такие как увеличение здоровья
+
+==== Источники Опыта ====
+  * **Убийство врагов**: Основной источник опыта для героя
+  * **Выполнение квестов**: Некоторые квесты дают награды в виде опыта
+  * **Специальные события**: Редкие события или взаимодействия могут давать опыт
+  * **Взаимодействие с NPC**: Некоторые NPC могут давать опыт за специальные задания
+
+==== Значения Опыта ====
+  * **Масштабирование**: Более сильные враги дают больше опыта
+  * **Эффективность**: Опыт за единицу здоровья обычно последователен для разных типов врагов
+  * **Актуальность уровня**: Значения опыта соответствуют прогрессии уровней персонажа
+
+==== Ссылки на код ====
+  * Система опыта: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Как отслеживается опыт
+  * Опыт героя: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]] - Как герои получают и используют опыт (см. методы setExp() и getExpForLevelUp())
+  * Опыт мобов: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] - Как мобы дают опыт при убийстве (поле expForKill)
+  * Расчет повышения уровня: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L150-L200|Код повышения уровня]] - Реализация процесса повышения уровня
+  * Зелье опыта: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfExperience.java|PotionOfExperience.java]] - Предмет, дающий опыт
+  * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L340-L341|strings_all.xml]] - Текст зелья опыта (PotionOfExperience_Name, PotionOfExperience_Info)
+
+==== Детальная реализация ====
+  * **Hero.java** содержит поле EXP и методы getExpForLevelUp(), setExp()
+  * **Char.java** содержит метод level(), вычисляющий уровень персонажа
+  * **Mob.java** имеет поле expForKill, определяющее опыт за убийство
+  * Опыт хранится в бандле героя как "exp" при сериализации
+  * Формула прогрессии уровня: expForLevelUp увеличивается по мере повышения уровня героя
+  * Зелье опыта дает 1/2 от опыта, необходимого для достижения следующего уровня
+
+==== См. также ====
+  * [[ru:rpd:hero|Герой]]
+  * [[ru:rpd:leveling|Повышение уровня]]
+  * [[ru:rpd:mobs|Мобы]]
+  * [[ru:rpd:combat_mechanic|Бой]]
+  * [[ru:rpd:potion_of_experience_item|Зелье Опыта]]
+
+{{tag> ru:rpd mechanics experience leveling }}
