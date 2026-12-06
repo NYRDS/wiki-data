@@ -1,0 +1,58 @@
+====== מגילת פיצוץ נפשי ======
+{{ rpd:images:scroll_of_psionic_blast_item.png|מגילת פיצוץ נפשי }}
+
+==== תיאור ====
+מגילת פיצוץ נפשי היא סוג של מגילה ב-Remixed Dungeon שיוצרת פיצוץ מנטלי עוצמתי המשפיע על כל היצורים הגלויים.
+
+==== אפקט ====
+כאשר מגילה זו נקראת, היא יוצרת פיצוץ פסיאוני שמשפיע על כל היצורים הגלויים לקורא:
+  * **נזק:** גורם נזק בין 1 ל-2/3 של ה-HP המקסימלי של המטרה (RPD.Random:IntRange(1, math.floor(mob:ht() * 2 / 3)))
+  * **עיוורון:** גורם עיוורון ל-3-6 תורות (RPD.Random:Int(3, 6)) לכל היצורים המושפעים כולל השחקן
+  * **טווח השפעה:** משפיע על כל היצורים בשדה הראייה (בדיקת מערך fieldOfView)
+  * **נזק עצמי:** גם פוגע בשחקן שקורא את המגילה
+  * **אפקט ויזואלי:** המסך מהבהב לבן (צבע 0xFFFFFF) דרך RPD.GameScene:flash()
+  * **צליל:** משמיע אפקט קול snd_blast דרך RPD.playSound()
+
+==== תכונות ====
+  * **משקל:** 5
+  * **מחיר:** 80 מטבעות זהב כשמזוהה, מחיר בסיס כשלא מזוהה (מ-`scripts/lib/scroll.lua`)
+  * **זיהוי:** שימוש אחד לזיהוי (קריאה ללימוד האפקט, מגדיר סטטוס ידוע)
+
+==== פונקציה ====
+  * **קריאה:** כשנקראת בקול, המסך מהבהב לבן ומושמע צליל פיצוץ
+  * **ביטול בלתי נראות:** מבטל בלתי נראות מהקורא דרך RPD.CharUtils:dispelInvisibility()
+  * **אפקט עיוורון:** גורם עיוורון זמני לכל היצורים בשדה הראייה (כולל הקורא)
+  * **סיכון גבוה/תגמול גבוה:** יכול לחסל מספר אויבים אבל בסיכון משמעותי לשחקן
+  * **איטרציית מובים:** עובר על כל המובים ברמה באמצעות level:getMobs()
+
+==== השגה ====
+  * נמצא כדרופים אקראיים ברמות המבוך
+  * זמין בחנויות
+  * לפעמים נמצא בתיבות
+  * נפוץ יותר ברמות עמוקות יותר של המבוך
+
+==== אסטרטגיה ====
+  * יעיל ביותר כשיש מספר אויבים בקו ראייה
+  * ניתן להשתמש כדי לטפל ביצורים מסוכנים שצריך לעוור בכל מקרה
+  * שקלו לסגור דלתות כדי להגביל את הפיצוץ לאזורים ספציפיים
+  * תזמון קריטי כי גם אתם תהיו עיוורים אחרי השימוש ל-3-6 תורות
+  * יעיל במיוחד נגד קבוצות אויבים חזקים
+  * נזק שנגרם הוא בין 1 ל-2/3 של ה-HP המקסימלי של המטרה (לא מבוסס על HP נוכחי)
+
+==== מימוש ====
+  * **סקריפט Lua**: `scripts/items/ScrollOfPsionicBlast.lua` (הועבר מ-Java `com.watabou.pixeldungeon.items.scrolls.ScrollOfPsionicBlast`)
+
+==== הפניות קוד ====
+  * **מימוש Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScrollOfPsionicBlast.lua|ScrollOfPsionicBlast.lua]]
+  * **רישום מגילה:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] - קבוע סוג מגילה `PSIONIC_BLAST = "ScrollOfPsionicBlast"`
+  * **שימוש בינה מלאכותית:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ai/MobItemAi.java|MobItemAi.java]] - טיפול בינה מלאכותית לזריקת אזור התקפית
+  * **משאבי מחרוזות:**
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|ScrollOfPsionicBlast_Name]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|ScrollOfPsionicBlast_Info]]
+
+==== פריטים קשורים ====
+  * [[he:rpd:scroll_item|מגילות]] - מגילות אחרות במשחק
+  * [[he:rpd:corpse_dust_item|אבק גופה]] - פריט אחר עם אפקט אזור
+  * [[he:rpd:scroll_of_teleportation_item|מגילת טלפורטציה]] - מגילה נוספת עם אפקט אזור רחב פוטנציאלי
+
+{{tag> rpd פריטים מגילות תועלת }}
