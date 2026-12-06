@@ -1,14 +1,17 @@
 ====== Shaman Elder Mob - Machine Readable Data ======
 
-===== Java Class =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Shaman.java|Shaman.java]] - Base class implementation (ShamanElder is a variant)
+===== Java Classes =====
+  * Note: Formerly implemented in Java (Shaman.java) — migrated to JSON + Lua
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Badges.java]] - RARE_SHAMAN_ELDER badge
 
 ===== JSON Configuration =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/ShamanElder.json|mobsDesc/ShamanElder.json]] - Stats and properties
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/ShamanElder.json|spritesDesc/ShamanElder.json]] - Sprite configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Shaman.json|mobsDesc/Shaman.json]] - Base Shaman configuration (ShamanElder is a variant)
 
-===== Lua Script =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/ShamanElder.lua|scripts/mobs/ShamanElder.lua]] - AI behavior script
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/ShamanElder.lua|scripts/mobs/ShamanElder.lua]] - AI behavior script (extends base Shaman behavior)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Shaman.lua|scripts/mobs/Shaman.lua]] - Base Shaman behavior (lightning zap, flee at HP thresholds)
 
 ===== Statistics =====
 <code json>
@@ -34,10 +37,10 @@
 </code>
 
 ===== Behavior =====
-  * Fleeing when enemy distance < 2 tiles
+  * Fleeing when enemy distance < 2 tiles (kiteMinDist = 2)
   * Hunting when enemy distance > 4 tiles
-  * Casts Mana Shield when attacking
-  * Has 20% chance to yell when missing attack
+  * Casts Mana Shield when attacking (zapProc)
+  * Has 20% chance to yell when missing attack (zapMiss)
 
 ===== Appearance in Game =====
   * Found in levels 13-14 according to Bestiary.json (0.01-0.1 chance)

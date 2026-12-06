@@ -2,7 +2,7 @@
 
 {{ rpd:images:guardian_armor_item.png|Guardian Armor }}
 
-The **Guardian Armor** is the class-specific armor for the [[en:rpd:gnoll_class|Gnoll]] class, particularly associated with the Guardian subclass. Though the code indicates it was intended for the Guardian subclass (commented check), currently only the Gnoll class can equip it. It inherits the **Domination** special ability from its parent class `GnollArmor`.
+The **Guardian Armor** is the class-specific armor for the [[en:rpd:gnoll_class|Gnoll]] class, particularly associated with the Guardian subclass. Though the code indicates it was intended for the Guardian subclass (commented check), currently only the Gnoll class can equip it. It inherits the **Domination** special ability from its parent implementation.
 
 ==== Item Overview ====
   * **Type:** Class Armor
@@ -11,9 +11,10 @@ The **Guardian Armor** is the class-specific armor for the [[en:rpd:gnoll_class|
   * **Special Effect:** **Domination** — charms nearby hostile mobs within line of sight (up to hero level / 6 mobs)
   * **Visual:** Has helmet, covers hair (distinct from base Gnoll Armor)
   * **Sprite index:** 26 (vs 25 for base Gnoll Armor)
+  * **Implementation:** Lua script (migrated from Java)
 
 ==== Special Ability: Domination ====
-Inherited from `GnollArmor`:
+Implemented in `scripts/lib/classArmorSpecials.lua` via `domination()`:
   * **Effect:** Charms hostile mobs within line of sight and maximum shadow casting distance
   * **Limit:** Maximum charmed mobs = hero level / 6
   * **Visual:** Domination spell sprite effect on hero, flare effect on charmed mobs
@@ -31,11 +32,11 @@ Inherited from `GnollArmor`:
   * Note: The current implementation in code only allows Gnoll class to equip it, though the commented code suggests it was intended for the Guardian subclass specifically
 
 ==== Content Verification ====
-  * Information source: Java Class [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GuardianArmor.java|GuardianArmor.java]]
-  * Parent class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GnollArmor.java|GnollArmor.java]] (source of Domination ability)
-  * Stats verification: Extracted from GuardianArmor.java and GnollArmor.java class methods
-  * Effect descriptions: Based on code analysis — GuardianArmor inherits special() and doSpecial() from GnollArmor
-  * Note: The code has a commented out section (lines 21-22) that would check for the Guardian subclass instead of the Gnoll class
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GuardianArmor.lua|GuardianArmor.lua]] - Current implementation
+  * Lua Library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]] - Domination ability implementation
+  * Formerly Java: GuardianArmor.java, GnollArmor.java (migrated to Lua)
+  * HeroSubClass enum: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - References "GuardianArmor" string in GUARDIAN enum
+  * String resources reuse GnollArmor strings (GnollArmor_Name, GnollArmor_Info, GnollArmor_ACSpecial, GnollArmor_NotGnoll)
 
 ==== Related Items ====
   * [[en:rpd:gnoll_class|Gnoll Class]] - The class that can equip this armor (current implementation)

@@ -4,18 +4,16 @@
   * **Entity Kind:** GuardianArmor
   * **Entity Type:** Armor (class-specific)
   * **Namespace:** mr: (machine-readable reference)
-  * **Parent Class:** GnollArmor (extends com.watabou.pixeldungeon.items.armor.GnollArmor)
-  * **Inherited By:** None (leaf class)
+  * **Implementation:** Lua script (migrated from Java)
   * **Used By:** Guardian subclass (of Gnoll class)
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GuardianArmor.java|GuardianArmor.java]] - Main implementation of the Guardian armor, extends GnollArmor
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GnollArmor.java|GnollArmor.java]] - Parent class providing base behavior
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L446|ItemFactory.java]] - Registers the GuardianArmor class at line 446
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L55|HeroSubClass.java]] - References "GuardianArmor" string at line 55 (GUARDIAN enum entry, subclass of Gnoll)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java#L73|BuffFactory.java]] - Defines AMOK = "Amok" constant for buff registration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - References "GuardianArmor" string in GUARDIAN enum entry (subclass of Gnoll)
+  * Note: Formerly implemented in Java (GuardianArmor.java, GnollArmor.java) — migrated to Lua
 
 ===== JSON Configuration =====
-No specific JSON configuration file found for this item.
+No JSON configuration file; entity defined via Lua script
 
 ===== String Resources =====
 <code xml>
@@ -25,21 +23,26 @@ No specific JSON configuration file found for this item.
 <string name="GnollArmor_NotGnoll">Only gnolls can equip the Gnoll Armor!</string>
 </code>
 
-Note: GuardianArmor has no dedicated string resources; it reuses GnollArmor string IDs (StringsManager.getVar(R.string.GnollArmor_Name) in source).
+Note: GuardianArmor has no dedicated string resources; it reuses GnollArmor string IDs.
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GuardianArmor.lua|scripts/items/GuardianArmor.lua]] - Current implementation (class armor via scripts/lib/armor and scripts/lib/classArmorSpecials)
+  * Tier: 6, Image: 26, Upgradable: false, Identified: true, Price: 0
+  * Special action: GnollArmor_ACSpecial (DOMINATE), Gate class: GNOLL
+  * Has helmet: true, Covers hair: true
+  * doSpecial hook calls classArmorSpecials.domination(item, user)
 
 ===== Sprite Reference =====
   * Sprite file: [[https://github.com/NYRDS/remixed-dungeon/blob/master/wiki-data/media/rpd/images/guardian_armor_item.png|guardian_armor_item.png]]
   * Wiki image reference: {{ rpd:images:guardian_armor_item.png|Guardian Armor }}
-  * Image index in sprite sheet: 26 (image = 26)
+  * Image index in sprite sheet: 26
 
 ===== Additional Information =====
-  * The GuardianArmor extends GnollArmor and only the Gnoll class can equip it
-  * Used by the Guardian subclass which is a subclass of the Gnoll class
-  * The source contains a commented-out branch that would also allow the GUARDIAN subclass to equip it; the current active branch checks `hero.getHeroClass() == HeroClass.GNOLL`
-  * Provides the hasHelmet and coverHair flags
+  * Only the Gnoll class can equip it (gateClass = "GNOLL")
+  * Used by the Guardian subclass (of Gnoll class)
+  * The commented-out branch in the Lua script would also allow the GUARDIAN subclass specifically; current active gate checks for Gnoll class
+  * Provides hasHelmet and coverHair flags (distinct from base Gnoll Armor)
   * Cannot be equipped by non-Gnoll heroes — shows GnollArmor_NotGnoll message
+  * Special ability: Domination — charms hostile mobs in line of sight (max hero level / 6 mobs)
 
 {{tag> mr armor class_armor code_reference gnoll guardian}}
