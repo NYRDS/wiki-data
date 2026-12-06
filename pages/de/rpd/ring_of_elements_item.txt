@@ -1,0 +1,73 @@
+====== Ring der Elemente ======
+
+{{ rpd:images:ring_of_elements_item.png|Ring der Elemente }}
+
+**Ring der Elemente** ist ein Ring in Remixed Dungeon, der Widerstand gegen verschiedene elementare und magische Effekte bietet und die Dauer negativer Statuseffekte verringert.
+
+===== Beschreibung =====
+Dieser Ring bietet Widerstand gegen verschiedene Elemente, wie Feuer, Elektrizität, Gase usw. Außerdem verringert er die Dauer der negativen Auswirkungen.
+
+===== Effekte =====
+  * Bietet Widerstand gegen elementare und magische Angriffe
+  * Verringert Schaden aus elementaren Quellen
+  * Bietet Schutz gegen Statuseffekte aus magischen Quellen
+  * Verringert die Dauer negativer Statuseffekte
+
+===== Werte =====
+  * **Primärer Effekt:** Widerstand gegen elementare Effekte (zufallsbasiert, nimmt mit Stufe zu)
+  * **Sekundärer Effekt:** Verringerte Effektdauer negativer Statuseffekte ((2 + 0,5*Stufe) / (2 + Stufe))
+  * **Aufwertungsvorteile:** Höhere Aufwertungen bieten stärkere Widerstandschance und Dauerreduktion
+
+===== Mechanik =====
+  * Widerstands-Effekt-Chance: Zufällige Chance von (Stufe + 3) >= 3, was bedeutet, dass der Ring bei positiven Stufen (oder 0) immer Widerstand bietet
+  * Dauer-Faktor: (2 + 0,5 * Stufe) / (2 + Stufe) - mit positiven Stufen verringert dies die Dauer von Debuffs
+  * Der Ring bietet Widerstand gegen: Brennen, Giftgas, Gift, Blitzfalle.Elektrizität, Hexenmeister, Auge, Brennende Faust, Flüssiges Feuer
+  * Bei Stufe 0 oder höher ist der Widerstand immer aktiv
+
+===== Erwerb =====
+  * In Schatzkammern zu finden
+  * Kann in Läden in späteren Ebenen verkauft werden
+  * Manchmal als Questbelohnung erhältlich
+
+===== Strategie =====
+  * Extrem wertvoll gegen magische Gegner und elementare Angriffe
+  * Hilft gegen verschiedene Statuseffekte und elementare Fallen
+  * Besonders wertvoll für Klassen, die vielen magischen Gegnern begegnen
+  * Gut für Spieler, die häufig auf elementare Gefahren stoßen
+  * Bietet bei Aufwertung konsistenten Schutz gegen häufige Debuffs
+
+===== Identifikation =====
+  * Wie alle Ringe beginnt er unidentifiziert und muss identifiziert werden
+  * Effekte werden nach der Identifikation deutlicher
+  * Qualität beeinflusst die Stärke des Widerstands
+
+===== Inhaltliche Verifikation =====
+  * Informationsquelle: Java-Klasse [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfElements.java|RingOfElements.java]]
+  * Werte verifiziert: Extrahiert aus RingOfElements.java Konstruktor und Resistance Inner Class
+  * Effektbeschreibungen: Basierend auf String-Ressourcen und Spielmechanik
+  * Letzte Aktualisierung: Dezember 2025, Quelle: Remixed Dungeon 1.9.3
+
+===== Quellcode =====
+  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfElements.java|RingOfElements.java]]
+  * Strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-de/strings_all.xml#L1857-L1858|Ring der Elemente Strings (Deutsch)]]
+  * Basisklasse Ring: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]] - Enthält gemeinsame Ring-Mechanik
+
+===== Datenvalidierung =====
+  * Widerstandselemente (Java): Die Resistance-Klasse schützt speziell vor Burning, ToxicGas, Poison, LightningTrap.Electricity, Warlock, Eye, BurningFist und LiquidFlame Klassen
+  * Widerstandschance-Formel: ''Random.Int( level() + 3 ) >= 3'' - bedeutet bei Stufe 0 oder höher ist Widerstand immer aktiv
+  * Dauer-Faktor-Formel: ''(2 + 0.5f * level()) / (2 + level())'' - verringert negative Effektdauer mit höheren Stufen
+  * String-Ressourcen: ''RingOfElements_Info'' in strings_all.xml
+  * Edelstein-Namen-Ressourcen: ''Ring_Gems'' Array in strings_all.xml definiert den im Ring-Namen angezeigten Edelsteinnamen
+
+===== Siehe auch =====
+  * [[de:rpd:rings|Ringe]] - Andere Ringarten im Spiel
+  * [[de:rpd:wands|Zauberstäbe]] - Die Effekte, gegen die dieser Ring hilft
+  * [[de:rpd:equipment|Ausrüstung]] - Andere Ausrüstungsoptionen
+  * [[de:rpd:immunities|Immunitäten]] - Vollständige Liste von Immunitäten und Resistenzen
+  * [[de:rpd:resistances|Resistenzen]] - Vollständige Liste von Resistenzen und Schadensreduktion
+  * [[de:rpd:poison_buff|Gift]] - Einer der Effekte, gegen die dieser Ring Widerstand bietet
+  * [[de:rpd:burning_buff|Brennen]] - Einer der Effekte, gegen die dieser Ring Widerstand bietet
+  * [[de:rpd:toxic_gas_buff|Giftgas]] - Einer der Effekte, gegen die dieser Ring Widerstand bietet
+  * [[de:rpd:lightning_trap|Blitzfalle]] - Einer der Effekte, gegen die dieser Ring Widerstand bietet
+
+{{tag> rpd items rings equipment ring_of_elements ring_of_elements_item }}
