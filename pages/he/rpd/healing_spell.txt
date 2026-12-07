@@ -1,0 +1,80 @@
+====== כישוף ריפוי ======
+{{ rpd:images:healing_spell.png|סמל כישוף ריפוי }}
+
+**ריפוי** הוא כישוף ב-Remixed Dungeon עם זיקה משותפת (Common) שמשחזר את בריאות המטיל.
+
+==== תיאור ====
+כישוף הריפוי משחזר חלק מבריאותו של המטיל עצמו. זהו כישוף ריפוי עצמי בסיסי שיכול להציל את הגיבור ממצבים מסוכנים.
+
+==== נתונים ====
+  * **זיקה קסומה:** משותפת (Common)
+  * **מטרה:** עצמי (self)
+  * **רמה:** 3
+  * **עלות כישוף:** 10
+  * **אינדקס תמונה:** 1
+
+==== השפעות ====
+  * מרפא את המטיל ב-30% ממקסימום HP שלו (לפי מימוש: (int)(maxHP * 0.3) כפי שמומש ב-Healing.java)
+  * הערה: התיאור במשחק אומר "1/3 ממקסימום HP" אבל המימוש בפועל מרפא 30% (0.3) ממקסימום HP, שזה מעט פחות מ-1/3 (33.33%)
+  * מטרה עצמית בלבד
+  * אין התאמה לפי רמת מיומנות
+
+==== שימושים ====
+  * שחזור בריאות במהלך [[he:rpd:combat_mechanic|קרב]]
+  * ריפוי חירום במצבים מסוכנים
+  * שמירת [[he:rpd:potion_of_healing_item|שיקויי ריפוי]] למצבים קריטיים יותר
+
+==== מחלקות ====
+מחלקות שיכולות להשתמש בכישוף זה כוללות:
+  * מחלקות עם זיקה משותפת (Common)
+  * מחלקות אחרות שמקבלות גישה דרך אמצעים מיוחדים
+
+==== אסטרטגיה ====
+איך להשתמש ביעילות בכישוף הריפוי:
+  * השתמש במהלך [[he:rpd:combat_mechanic|קרב]] כדי לשמור על בריאות בלי לצרוך [[he:rpd:potion_of_healing_item|שיקויים]]
+  * תעדף ריפוי כשהבריאות יורדת מתחת ל-50% כדי למנוע מצבי חירום
+  * שקול להשתמש לפני [[he:rpd:enemies_overview|מפגשים]] קשים כדי למקסם בריאות
+
+==== אימות תוכן ====
+  * מקור מידע: קוד Java בקוד המקור של Remixed Dungeon
+  * נתונים מאומתים: כן, חולצו ישירות ממאפייני מחלקת הכישוף
+  * תיאורי השפעות: נוצרו מניתוח קוד ומשאבי מחרוזות
+  * הערה: פער בכמות הריפוי - הקוד מממש 30% ממקסימום HP אבל משאב המחרוזת אומר "1/3 ממקסימום HP"
+  * עודכן לאחרונה: בהתבסס על קוד המקור Healing.java
+
+==== הפניות קוד ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Healing.java|Healing.java]] - מימוש ראשי
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Healing.java#L8-L12|Healing.java#L8-L12]] - אתחול נתונים (מטרה, זיקה, רמה, תמונה, עלות)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Healing.java#L17-L21|Healing.java#L17-L21]] - חישוב ריפוי מדויק ((int) (chr.ht()*0.3))
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/SpellFactory.java#L126|SpellFactory.java#L126]] - רישום כישוף במשחק
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L763|Char.java#L763]] - אפקטים ויזואליים של ריפוי (emitter burst)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L20-L21|משאבי מחרוזות ריפוי (אנגלית)]] - "Healing" ותיאור הכישוף
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L20-L21|משאבי מחרוזות ריפוי (רוסית)]] - לוקליזציה רוסית
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Spell.java|Spell.java]] - מימוש מחלקת כישוף בסיסית
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/SpellHelper.java|SpellHelper.java]] - קבועים וכלי עזר לכישופים
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L20-L21|Healing_Name, Healing_Info]] - משאבי מחרוזות רוסית (שם ותיאור)
+  * **מרחב שמות mr:** [[mr:healing_spell|הפניה קריאת מכונה]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Healing.java#L15-L16|targetingType and magicAffinity]] - מטרה עצמית וזיקה משותפת
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Healing.java#L13-L14|בנאי Healing.java]] - אתחול נתונים מפורט (רמה=3, תמונה=1, spellCost=10)
+
+==== קבצי תצורה ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/SpellFactory.java#L126|SpellFactory.java#L126]] - רישום כישוף
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L20-L21|strings_all.xml]] - משאבי מחרוזות אנגלית
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L20-L21|strings_all.xml (רוסית)]] - משאבי מחרוזות רוסית
+
+==== משאבי מחרוזות ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L20|Healing_Name]] - "Healing"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L21|Healing_Info]] - "This spell is crucial for any adventurer. It will restore 1/3 of the maximum amount of the caster's hp."
+
+==== הפניות סקריפטי Lua ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/SpellFactory.java#L126|SpellFactory.java#L126]] - רישום כישוף במשחק
+
+==== קשור ====
+  * [[he:rpd:spells_overview|כישופים]]
+  * [[he:rpd:mechanics_mechanic|מכניקת משחק]]
+  * [[he:rpd:potion_of_healing_item|שיקוי ריפוי]]
+  * [[he:rpd:health_mechanic|בריאות]]
+  * [[he:rpd:combat_mechanic|קרב]]
+  * [[he:rpd:spell_system|מערכת כישופים]]
+
+{{tag> rpd כישופים משותף ריפוי תמיכה}}
