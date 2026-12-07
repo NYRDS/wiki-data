@@ -1,12 +1,12 @@
 ====== Tengu Mob - Code References ======
 
-=== Entity Information ===
-  * **Class Name**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java|Tengu.java]]
+===== Entity Information =====
+  * **Class Name**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Registers "Tengu" entity kind (line 121)
   * **Entity Kind**: Tengu
-  * **Type**: Mob
-  * **Parent Class**: Boss
+  * **Type**: Mob (Boss)
+  * **Parent Class**: Boss (via JSON configuration)
 
-=== Statistics ===
+===== Statistics (from mobsDesc/Tengu.json) =====
   * **HP**: 120
   * **HT**: 120
   * **Defense Skill**: 20
@@ -14,47 +14,57 @@
   * **Damage Min**: 8
   * **Damage Max**: 15
   * **DR (Damage Resistance)**: 5
+  * **STR**: 10
   * **EXP for Kill**: 20
-  * **Max Lvl**: 10
+  * **Max Level**: Not specified in JSON (scales with dungeon depth)
+  * **Base Speed**: 1
+  * **Attack Delay**: 1
+  * **Walking Type**: NORMAL
+  * **View Distance**: Uses default
+  * **Resistances**: ToxicGas, Poison
+  * **Is Boss**: true
+  * **Battle Music**: ost_boss_2_fight / ost_boss_fight
 
-=== Special Abilities ===
-  * **Trap Mastery**: Makes extensive use of poison traps during combat
-  * **Smoke Bomb Escapes**: Periodically teleports to reset positioning with 5-turn cooldown (JUMP_DELAY constant)
+===== Special Abilities (from scripts/mobs/Tengu.lua) =====
+  * **Trap Mastery**: Re-arms up to 4 random traps into poison traps and reveals them when jumping
+  * **Smoke Bomb Escapes**: Jumps to reset positioning when enemy is visible (getCloser hook) or every 5th attack adjacent to hero (doAttack hook, JUMP_DELAY = 5)
   * **High Evasion**: Difficult to hit consistently due to mobility
   * **Immunities**: Resistant to Toxic Gas and Poison effects
-  * **Ballistica Attack**: Can attack from a distance using Ballistica line-of-sight calculation
-  * **Self-Healing**: When unable to jump to a valid position, heals 10% of max HP
+  * **Self-Healing**: When unable to jump to a valid position, heals 10% of max HP and removes Poison/Cripple/Weakness/Bleeding
 
-=== Drops ===
-  * **Tome of Mastery**: If not yet acquired by non-Necromancer/Gnoll heroes
+===== Drops =====
+  * **Tome of Mastery**: If not yet acquired by non-Necromancer/Gnoll/Doctor heroes
   * **Tengu Liver**: For Gnoll class heroes specifically
-  * **Skeleton Key**: Unlocks the Demon Halls area
+  * **Skeleton Key**: Unlocks the Demon Halls area (validates BOSS_SLAIN_2 badge)
 
-=== Code References ===
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java|Tengu.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Boss.java|Boss.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/Trap.java|Trap.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java|ToxicGas.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]]
+===== Code References =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Tengu.json|Tengu.json]] - JSON configuration (primary stats source)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Tengu.lua|Tengu.lua]] - Lua behavior script (jumping, trap re-arming, drops, dialogue)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Registers "Tengu" entity kind
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - TENGU_LIVER item registration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/MasteryItem.java|MasteryItem.java]] - Tome of Mastery drop logic
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]] - Used for line-of-sight in jump logic
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/Trap.java|Trap.java]] - Trap reactivation for poison traps
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java|ToxicGas.java]] - Poison trap blob type
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]] - Poison buff from traps
 
-=== String Resources ===
+===== String Resources =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1344-L1346|Tengu_Name, Tengu_Gender, Tengu_Name_Objective]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1347|Tengu_Desc]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1348|Tengu_Info1]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1349|Tengu_Info2]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1896|Tengu_Info3]]
 
-=== JSON Configuration ===
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Tengu.json|Tengu.json]]
+===== JSON Configuration =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Tengu.json|Tengu.json]] - Complete mob configuration
 
-=== Lua Scripts ===
-  * (No specific Lua scripts for Tengu)
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Tengu.lua|scripts/mobs/Tengu.lua]] - Full boss behavior: jumping, trap re-arming, class-specific drops, gender-specific dialogue
 
-=== Additional Notes ===
-  * Tengu is a boss mob found in the Prison area
+===== Additional Notes =====
+  * Tengu is a boss mob found in the Prison area (after level 9)
   * Jump cooldown is defined by JUMP_DELAY constant (value: 5)
-  * Uses Ballistica for ranged attacks
-  * Has specific dialogue depending on hero's gender
-  * Has special drop logic based on hero class
+  * Uses adjacent() helper for raw cell-diff visibility checks
+  * Has specific dialogue depending on hero's gender (Tengu_Info2 for male, Tengu_Info3 for female)
+  * Has special drop logic based on hero class (Necromancer, Gnoll, Doctor excluded from Tome of Mastery drop)
+  * Validates BOSS_SLAIN_2 badge on death

@@ -1,10 +1,54 @@
 ====== Stench Glyph - Code References ======
 
+===== Lua Script =====
+[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Stench.lua|Stench.lua]] - Glyph behavior: places Toxic Gas blob on adjacent attacker
+
+<code lua>
+---
+--- Stench: poisons the air around the attacker (was armor/glyphs/Stench.java).
+---
+local RPD = require "scripts/lib/commonClasses"
+
+return {
+    desc = function()
+        return {
+            chance  = 1,
+            glowing = { color = 0x22CC44 },
+        }
+    end,
+
+    defenceProc = function(self, glyph, armor, attacker, defender, damage)
+        local level = math.max(0, armor:level())
+
+        if attacker:adjacent(defender) and RPD.Random:Int(level + 5) >= 4 then
+            RPD.placeBlob(RPD.Blobs.ToxicGas, attacker:getPos(), 20)
+        end
+
+        return damage
+    end,
+}
+</code>
+
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Stench.java|Stench.java]] - Releases toxic gas cloud on hit
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java|Glyph.java]] - Base glyph framework (kind-parameterized via Lua scripts)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java#L76-L89|Glyph.loadKinds()]] - Loads glyph kinds from scripts/glyphs/*.lua
+
+===== String Resources =====
+English (values/strings_all.xml):
+<code xml>
+<string name="Armor_Glyph">glyph of %s</string>
+<string name="Stench_Txt">stench</string>
+</code>
+
+Russian (values-ru/strings_all.xml):
+<code xml>
+<string name="Armor_Glyph">глиф %s</string>
+<string name="Stench_Txt">запах</string>
+</code>
 
 ===== Related mr Entities =====
   * [[mr:armor_item|Armor (Item)]]
   * [[mr:toxic_gas_buff|Toxic Gas (Buff)]]
+  * [[mr:glyph_framework|Glyph Framework]]
 
-{{tag> mr rpd items armor glyphs}}
+{{tag> mr rpd armor glyphs code_reference}}

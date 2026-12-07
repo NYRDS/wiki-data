@@ -1,0 +1,33 @@
+====== Glyph Framework - Code References ======
+
+===== Java Classes =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java|Glyph.java]] - Base glyph framework (kind-parameterized via Lua scripts)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java#L76-L89|Glyph.loadKinds()]] - Loads glyph kinds from scripts/glyphs/*.lua
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java#L100-L111|Glyph.hasKind()/Glyph.byKind()]] - Kind validation and instantiation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java#L113-L125|Glyph.random()]] - Random glyph selection weighted by chance
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java#L127-L129|Glyph.defenceProc()]] - Delegates to Lua script defenceProc hook
+
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/tree/master/RemixedDungeon/src/main/assets/scripts/glyphs|scripts/glyphs/]] - Directory containing all glyph kind scripts
+  * Each glyph kind is a separate Lua file (e.g., Stench.lua, Affection.lua, etc.)
+  * Glyph scripts must implement a `desc()` function returning a table with `chance` and optional `glowing` properties
+  * Glyph scripts may implement `defenceProc(glyph, armor, attacker, defender, damage)` hook
+  * Glyph scripts may implement `name(armorName)` hook for custom naming
+
+===== String Resources =====
+English (values/strings_all.xml):
+<code xml>
+<string name="Armor_Glyph">glyph of %s</string>
+</code>
+
+Russian (values-ru/strings_all.xml):
+<code xml>
+<string name="Armor_Glyph">глиф %s</string>
+</code>
+
+===== Related mr Entities =====
+  * [[mr:armor_item|Armor (Item)]]
+  * [[mr:stench_glyph|Stench Glyph]]
+  * [[mr:toxic_gas_buff|Toxic Gas (Buff)]]
+
+{{tag> mr rpd armor glyphs framework code_reference}}
