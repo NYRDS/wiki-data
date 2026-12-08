@@ -1,23 +1,29 @@
 ====== Ruby Bow ======
-
 {{ rpd:images:ruby_bow_item.png|Ruby Bow }}
 
-**Ruby Bow** is a unique [[en:rpd:ranged_weapon|ranged weapon]] in Remixed Dungeon, a powerful bow for expert archers.
+**Ruby Bow** is a unique [[en:rpd:bow_item|bow]] in Remixed Dungeon, a powerful bow for expert archers implemented via Lua script.
 
 ==== General Information ====
-  * **Type:** [[en:rpd:ranged_weapon|Ranged Weapon]]
-  * **Classification:** [[en:rpd:bow_item|Bow]]
-  * **Rarity:** Very Rare
+  * **Type:** [[en:rpd:bow_item|Bow]]
+  * **Rarity:** Very Rare (Treasury weight: 1)
   * **Slot:** Main Hand (Ranged Weapon)
   * **Range:** 5 tiles
-  * **Damage:** 5 (base)
-  * **Speed:** 0.8 (slow)
-  * **Accuracy:** 1.5 (very high)
+  * **Base Damage:** 5 (tier 5)
+  * **Delay:** 1.5 (slow)
+  * **Accuracy:** 0.8
+  * **Tier:** 5
+
+==== Damage Scaling ====
+  * **Damage Factor:** `1 + 1.0 * level` (scales with upgrade level)
+  * **Delay Factor:** `1 + 0.20 * level`
+  * **Accuracy Factor:** 1 (does not scale)
+  * At level 0: 5 damage, 1.5 delay, 0.8 accuracy
+  * At level +3: 8 damage, 2.4 delay, 0.8 accuracy
 
 ==== Special Properties ====
   * Almost every arrow fired from it pierces through the enemy, leaving a huge hole in their body
-  * Requires significant strength for effective use
-  * Very difficult to pull the bowstring
+  * Requires significant strength for effective use (high STR requirement)
+  * Very difficult to pull the bowstring (high delay)
 
 ==== Strategy ====
   * Excellent for experienced players with high stats
@@ -27,28 +33,22 @@
 
 ==== Obtaining ====
   * Can be found as rare loot from strong enemies
-  * Sometimes appears in treasure chests
+  * Sometimes appears in treasure chests (Treasury.json weight: 1)
   * May result from [[en:rpd:alchemy_mechanic|alchemical]] recipes
 
-==== Comparison ====
-  * Significantly outperforms basic bows in terms of damage
-  * Slower than other weapon types
-  * Ideal for ranged-focused characters with high stats
-
 ==== Code References ====
-  * Java class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/RubyBow.java|RubyBow.java]]
-  * Constructor: `super(5, 0.8f, 1.5f)` - base damage 5, speed 0.8, accuracy 1.5
-  * Damage factor: `1 + level()` (scales with upgrade level)
-  * Delay factor: `1 + level() * 0.2`
-  * Parent class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/weapon/ranged/Bow.java|Bow.java]] (ranged weapon base)
+  * Lua script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RubyBow.lua|RubyBow.lua]] - Complete item definition
+  * Tier 5 bow: base damage = tier = 5, min = max = tier
+  * desc table: `tier=5, acu=0.8, dly=1.5, image=4, anim="bow"`
+  * Hooks: `dmgFactor = 1 + 1.0*lvl`, `dlyFactor = 1 + 0.20*lvl`, `acuFactor = 1`
   * Treasury reference: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json (RubyBow entry)]]
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L858-L860|RubyBow strings]]
-  * Item registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (registerItemClass(RubyBow.class))
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1928-L1930|RubyBow strings]] - Name: "ruby bow", Info: "Only the greatest archers can use this ruby bow..."
 
 ==== Related Items ====
   * [[en:rpd:weapon_item|Weapons]] - Other weapons
   * [[en:rpd:bow_item|Bows]] - Other bows
   * [[en:rpd:arrows_item|Arrows]] - Ammo for bows
   * [[en:rpd:ranged_weapons|Ranged Weapons]] - Other ranged weapons
+  * [[en:rpd:ruby_crossbow_item|Ruby Crossbow]] - Crossbow counterpart
 
 {{tag> rpd weapons bows ranged }}

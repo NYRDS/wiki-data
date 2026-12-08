@@ -1,0 +1,47 @@
+====== فخ الغاز السام ======
+{{ rpd:images:toxic_trap_level_object.png|فخ الغاز السام }}
+
+فخ كائن مستوى يطلق غازاً ساماً عند تفعيله.
+
+==== التفاصيل ====
+  * **النوع:** فخ / كائن مستوى
+  * **نوع الفخ:** `ToxicTrap` (معرف في `Trap.TRAP_KINDS`)
+  * **التأثير:** يضع كتلة ToxicGas متمركزة على خلية الفخ
+  * **حجم الغاز:** `300 + 20 * عمق_الزنزانة` (يتدرج مع العمق)
+  * **الاستخدامات:** 1 (استخدام واحد)
+  * **مخفي:** يمكن أن يكون مخفياً (secret=true)
+  * **التفعيل:** يتم تفعيله عند دخول البطل، الوحوش، أو العناصر على خلاياه
+  * **الصورة:** من `levelObjects/traps.png` (الفهرس يختلف حسب سمة المستوى)
+
+==== الميكانيكا ====
+عند التفعيل، ينفذ الفخ نص Lua البرمجي `scripts/traps/ToxicTrap.lua` الذي يستدعي:
+```lua
+RPD.placeBlob(RPD.Blobs.ToxicGas, cell, 300 + 20 * RPD.Dungeon.depth)
+```
+
+هذا ينشئ سحابة غاز سام التي:
+  * تلحق ضرر سم بالكائنات بداخلها كل دور
+  * تنتشر للخلايا المجاورة مع الوقت
+  * تستمر لمدة تعتمد على حجم الغاز
+  * يمكن تجنبها بمناعة الغاز (مقاومة/مناعة ToxicGas)
+
+==== الظهور ====
+  * موجود في مستويات الزنزانة المختلفة كفخاخ موضوعة
+  * يمكن توليده في تكوينات JSON للمستويات مع `"trapKind": "ToxicTrap"`
+  * يوجد أيضاً كفخاخ تضاريس (Terrain.TOXIC_TRAP) تشارك نفس الوحدة البرمجية Lua
+
+==== مراجع الكود ====
+  * صنف Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/Trap.java|Trap.java]] - `TRAP_KINDS` يتضمن "ToxicTrap"
+  * نص Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/ToxicTrap.lua|ToxicTrap.lua]] - منطق تفعيل الفخ
+  * سلوك الغاز: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ToxicGas.lua|ToxicGas.lua]] - ميكانيكا الكتلة
+  * مورد نصي: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1334|Level_TileToxicTrap]] - "فخ الغاز السام"
+
+==== مرتبط ====
+  * [[ar:rpd:toxic_gas_buff|نعمة الغاز السام]] - تأثير الحالة من الغاز
+  * [[ar:rpd:traps|الفخاخ]] - جميع أنواع الفخاخ
+  * [[ar:rpd:level_objects|كائنات المستوى]] - جميع كائنات المستوى
+  * [[ar:rpd:paralytic_gas_trap_level_object|فخ الغاز المُشل]] - فخ غاز مشابه
+  * [[ar:rpd:fire_trap|فخ النار]] - متغير النار
+  * [[ar:rpd:poison_trap|فخ السم]] - متغير السم
+
+{{tag> rpd الفخاخ المخاطر كائنات_المستوى }}

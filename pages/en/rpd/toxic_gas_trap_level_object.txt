@@ -1,11 +1,47 @@
 ====== Toxic Gas Trap ======
-
 {{ rpd:images:toxic_trap_level_object.png|Toxic Gas Trap }}
 
-A level object trap that releases toxic gas.
+A level object trap that releases toxic gas when triggered.
 
 ==== Details ====
-  * Type: Trap / Level Object
-  * Effect: Releases toxic gas
+  * **Type:** Trap / Level Object
+  * **Trap Kind:** `ToxicTrap` (defined in `Trap.TRAP_KINDS`)
+  * **Effect:** Places a ToxicGas blob centered on the trap cell
+  * **Gas Size:** `300 + 20 * dungeon_depth` (scales with depth)
+  * **Uses:** 1 (single use)
+  * **Secret:** Can be hidden (secret=true)
+  * **Activation:** Triggered by hero, mobs, or items stepping on it
+  * **Sprite:** From `levelObjects/traps.png` (index varies by level theme)
+
+==== Mechanics ====
+When activated, the trap executes the Lua script `scripts/traps/ToxicTrap.lua` which calls:
+```lua
+RPD.placeBlob(RPD.Blobs.ToxicGas, cell, 300 + 20 * RPD.Dungeon.depth)
+```
+
+This creates a toxic gas cloud that:
+  * Deals poison damage to creatures inside it each turn
+  * Spreads to adjacent cells over time
+  * Persists for a duration based on the gas volume
+  * Can be avoided with gas immunity (ToxicGas resistance/immunity)
+
+==== Occurrence ====
+  * Found in various dungeon levels as placed traps
+  * Can be generated in level JSON configurations with `"trapKind": "ToxicTrap"`
+  * Also exists as terrain traps (Terrain.TOXIC_TRAP) that share the same Lua module
+
+==== Code References ====
+  * Java class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/Trap.java|Trap.java]] - `TRAP_KINDS` includes "ToxicTrap"
+  * Lua script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/ToxicTrap.lua|ToxicTrap.lua]] - Trap trigger logic
+  * Gas behavior: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ToxicGas.lua|ToxicGas.lua]] - Blob mechanics
+  * String resource: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1334|Level_TileToxicTrap]] - "Toxic gas trap"
+
+==== Related ====
+  * [[en:rpd:toxic_gas_buff|Toxic Gas Buff]] - Status effect from the gas
+  * [[en:rpd:traps|Traps]] - All trap types
+  * [[en:rpd:level_objects|Level Objects]] - All level objects
+  * [[en:rpd:paralytic_gas_trap_level_object|Paralytic Gas Trap]] - Similar gas trap
+  * [[en:rpd:fire_trap|Fire Trap]] - Fire variant
+  * [[en:rpd:poison_trap|Poison Trap]] - Poison variant
 
 {{tag> rpd traps hazards level_objects }}
