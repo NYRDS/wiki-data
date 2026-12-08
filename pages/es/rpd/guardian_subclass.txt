@@ -1,44 +1,60 @@
-====== Subclase Guardian ======
+====== Subclase Guardián ======
 
-{{ rpd:images:gnoll_guardian_hero.png|Guardian}}
+{{ rpd:images:gnoll_guardian_hero.png|Guardián }}
 
 ==== Descripción ====
-El Guardian es una subclase de la clase Gnoll en Remixed Dungeon. Los Guardianes se especializan en el uso de escudos y habilidades protectoras, lo que les permite sobresalir en la absorción de daño y la protección de sus aliados en combate.
+El Guardián es una subclase de la clase de héroe Gnoll en Remixed Dungeon. Los Guardianes se especializan en el uso de escudos y habilidades protectoras, lo que les permite sobresalir en absorber daño y proteger aliados en combate.
 
 ==== Habilidades ====
-  * **Maestría con Escudos:** Efectividad aumentada al usar escudos
-  * **Maestría Defensiva:** Mejoradas las capacidades de armadura y defensa
-  * **Aura Protectora:** Habilidades especiales que pueden proteger a los aliados del daño
+  * **Maestría con Escudos:** Efectividad mejorada al usar escudos - reflexión de daño a enemigos al empuñar escudos (desde el método defenceProc de HeroSubClass.java)
+  * **Maestría Defensiva:** Capacidades mejoradas de armadura y defensa
+  * **Estilo de Combate Especial:** Técnica de combate defensiva única al usar escudos (desde el método defenceProc de HeroSubClass.java)
 
 ==== Especialización ====
   * Se enfoca en combate defensivo y durabilidad
-  * Superior en bloquear ataques y mitigar daño
-  * Puede usar armaduras de escudo especializadas (obtenidas mediante ArmorKit)
+  * Superior en bloquear ataques y mitigar daño cuando está equipado con escudos
+  * Puede usar armadura de escudo especializada (obtenida mediante ArmorKit)
+  * El efecto de **reflexión de daño** escala con el nivel de habilidad del héroe al usar escudos
 
-==== Historia ====
-La subclase Guardian representa a los guerreros protectores de la sociedad gnoll, jurados a defender su territorio y líderes a toda costa. Su armadura y técnicas de combate están diseñadas para absorber daño mientras apoyan a su manada.
+==== Trasfondo ====
+La subclase Guardián representa a los guerreros protectores de la sociedad gnoll, jurados a defender su territorio y líderes a toda costa. Su armadura y técnicas de combate están diseñadas para absorber daño mientras apoyan a su manada.
 
 ==== Adquisición ====
-La subclase Guardian puede desbloquearse leyendo un Tomo de Maestría después de derrotar al segundo jefe, Tengu. Solo está disponible para la clase Gnoll.
+La subclase Guardián se puede desbloquear leyendo un Tomo de Maestría tras derrotar al segundo jefe, Tengu. Solo está disponible para la clase de héroe Gnoll.
 
-==== Equipo ====
-  * Armadura especial: [[es:rpd:gnoll_armor_item|Armadura Gnoll]] puede obtenerse usando un Kit de Armadura en cualquier armadura regular
-  * Armas preferidas: Combate con escudo
-  * Objetos defensivos: Pociones y pergaminos que potencian la supervivencia
+==== Equipamiento ====
+  * Armadura especial: La [[es:rpd:guardian_armor_item|Armadura de Guardián]] se puede obtener usando un [[es:rpd:armor_kit_item|Kit de Armadura]] en cualquier armadura regular tras elegir la subclase Guardián (ClassArmor.upgrade produce la armadura de subclase; GuardianArmor extiende GnollArmor y solo puede ser equipada por la clase Gnoll)
+  * Armas preferidas: Combate basado en escudos - defenceProc especial al usar escudos
+  * Objetos defensivos: Pociones y pergaminos que mejoran la supervivencia
+  * El arma principal o secundaria debe contener un objeto con "Shield" en su nombre de entidad para el efecto de bonificación
+
+==== Mecánicas ====
+  * **Método defenceProc:** Al usar un escudo (arma con "Shield" en nombre de entidad), el Guardián refleja un porcentaje del daño infligido de vuelta al atacante
+  * **Fórmula:** Daño reflejado = (Random.Float(1, nivelHabilidad + 1) / (nivelHabilidad + 3)) * daño original
+  * **Detección de Escudo:** Verifica tanto la ranura principal (arma) como la secundaria (mano izquierda) en busca de objetos que contengan "Shield" en su nombre de entidad
+
+==== Implementación ====
+  * **Enum Java:** `com.watabou.pixeldungeon.actors.hero.HeroSubClass` - entrada enum GUARDIAN con defenceProc contiene la implementación de la subclase Guardián
+  * **Armadura de Guardián:** Script Lua `scripts/items/GuardianArmor.lua` (migrado desde Java `com.watabou.pixeldungeon.items.armor.GuardianArmor`)
+
+==== Referencias de Código ====
+  * **Enum Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Entrada enum GUARDIAN y defenceProc contienen la implementación del Guardián
+  * **Armadura de Guardián (Lua):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GuardianArmor.lua|GuardianArmor.lua]] - Configuración de armadura de clase
+  * **Clase Armadura:** "GuardianArmor" especificada en enum HeroSubClass
+  * **Recursos de Texto:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|HeroSubClass_NameGuardian y HeroSubClass_DescGuardian]]
 
 ==== Estrategia ====
-  * Enfócate en objetos defensivos y armadura
-  * Usa equipo basado en escudos para una protección máxima
-  * Aprovecha las habilidades defensivas para durar más en expediciones a la mazmorra
-  * Apoya a otros personajes con habilidades de aura protectora
+  * Enfócate en objetos defensivos, especialmente escudos para máximo beneficio
+  * Usa equipamiento basado en escudos para activar la habilidad de reflexión de daño
+  * Aprovecha las habilidades defensivas para sobrevivir recorridos de mazmorra más largos
+  * La reflexión de daño escala con el nivel de habilidad del héroe, volviéndose más efectiva en niveles altos
+  * Prioriza objetos con "Shield" en su nombre de entidad para activar los beneficios de la subclase
 
-==== Referencias del Código Fuente ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GuardianArmor.java|GuardianArmor.java]]
-
-==== Véase también ====
-  * [[es:rpd:gnoll_armor_item|Armadura Gnoll]] - Armadura especial de subclase
-  * [[es:rpd:warrior_subclass|Subclase Guerrero]] - Otra subclase disponible
-  * [[en:rpd:guardian_subclass|Guardian (English)]] - Versión en inglés de esta página
+==== Ver También ====
+  * [[es:rpd:gnoll_class|Clase Gnoll]] - Clase padre
+  * [[es:rpd:witch_doctor_subclass|Médico Brujo]] - Subclase alternativa de Gnoll
+  * [[es:rpd:armor_kit_item|Kit de Armadura]] - Usado para obtener armadura de subclase
+  * [[es:rpd:hero_subclasses|Subclases de Héroe]] - Información general de subclases
+  * [[es:rpd:shields|Escudos]] - Objetos que funcionan bien con la subclase Guardián
 
 {{tag> rpd subclasses gnoll}}

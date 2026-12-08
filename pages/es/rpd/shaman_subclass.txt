@@ -1,0 +1,83 @@
+====== Subclase Chamán ======
+
+{{ rpd:images:elf_shaman_hero.png|Chamán }}
+
+El Chamán es la subclase del Elfo en Remixed Dungeon.
+
+===== Descripción =====
+Los //Chamanes// élficos pueden usar [[es:rpd:wands|varitas]] como [[es:rpd:melee_weapons|armas cuerpo a cuerpo]]. Los golpes exitosos tienen la oportunidad de activar el poder de la varita sobre un objetivo sin usar una carga.
+
+===== Desbloqueo =====
+La subclase Chamán se puede desbloquear usando un [[es:rpd:tome_of_mastery_item|Tomo de Maestría]] tras derrotar al segundo jefe (Tengu).
+
+===== Mecánicas Especiales =====
+  * Los _Chamanes_ élficos pueden usar [[es:rpd:wands|varitas]] como [[es:rpd:melee_weapons|armas cuerpo a cuerpo]]
+  * Al atacar con una varita equipada como arma principal, hay un 25% de probabilidad (implementado como Random.Int(4) == 0) de lanzar el poder de la varita sobre el objetivo sin consumir una carga
+  * Esta habilidad está implementada en el método ''attackProc'' de ''HeroSubClass.java'' (líneas 172-181)
+  * La varita debe estar equipada como arma principal (arma activa) para que funcione esta mecánica
+  * La varita necesita tener cargas disponibles y el método ''affectTarget()'' debe devolver true
+  * +1 bonificación de rocío para [[es:rpd:mana_mechanic|recuperación de maná]] mejorada
+  * **Espacio de nombres mr:** Consulta [[mr:shaman_subclass]] para datos legibles por máquina
+
+===== Detalles Técnicos =====
+  * **Implementación:** Las mecánicas especiales del Chamán están implementadas en el método ''attackProc'' de ''HeroSubClass.java'' (líneas 172-181)
+  * **Activación de Varita:** Cuando un Chamán ataca con una varita equipada como arma activa, hay un 25% de probabilidad de lanzar el efecto de la varita al enemigo sin consumir una carga
+  * **Referencia de Código:** La implementación específica verifica si el arma principal es una varita, y si ''affectTarget()'' devuelve true y ''Random.Int(4) == 0'', entonces se llama a ''zapCell()'' para lanzar al enemigo sin consumir cargas
+
+===== Armadura Especial =====
+Usar un [[es:rpd:armor_kit_item|Kit de Armadura]] en cualquier armadura la transformará en la [[es:rpd:shaman_armor_item|Armadura de Chamán]], diseñada específicamente para esta subclase.
+
+===== Ventajas =====
+  * Puede usar [[es:rpd:wands|varitas]] como [[es:rpd:melee_weapons|armas cuerpo a cuerpo]]
+  * 25% de probabilidad de activar poderes de varita sin consumir cargas
+  * Opciones de armas versátiles combinando [[es:rpd:ranged_weapons|distancia]] y [[es:rpd:melee_combat|cuerpo a cuerpo]]
+  * Conserva cargas de varita cuando se activa el poder
+  * Sinergiza bien con todos los [[es:rpd:wands|tipos de varitas]]
+  * +1 bonificación de rocío para [[es:rpd:mana_mechanic|recuperación de maná]] mejorada
+
+===== Desventajas =====
+  * La probabilidad de activación no está garantizada (25% de probabilidad)
+  * El daño de varita como [[es:rpd:melee_mechanic|arma cuerpo a cuerpo]] puede ser menor que el de armas dedicadas
+
+===== Validación de Datos =====
+  * Fuente de información: Enum Java ''com.watabou.pixeldungeon.actors.hero.HeroSubClass.SHAMAN''
+  * Verificación de mecánicas: Bono de ataque implementado en el método ''attackProc'' de ''HeroSubClass.java'', con 25% de probabilidad de lanzar al enemigo
+  * Descripciones de efectos: Basadas en recursos de texto de values/strings_all.xml ("HeroSubClass_DescShaman")
+  * Verificación de nombre: Confirmada desde recursos de texto ("HeroSubClass_NameShaman")
+  * Mecánicas adicionales: Bonificación de rocío verificada en el método ''dewBonus'' de ''HeroSubClass.java''
+
+===== Referencias de Código =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Definición y mecánicas de subclase
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L172-L181|HeroSubClass.java#L172-L181]] - Implementación exacta de mecánica de lanzamiento de varita (25% de probabilidad al empuñar varita)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L234-L242|HeroSubClass.java#L234-L242]] - Implementación de bonificación de rocío (+1 para Chamán)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L46|HeroSubClass.java#L46]] - Definición del enum con clase de armadura ("ShamanArmor")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - Implementación de varita que habilita la mecánica
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L382-L384|Wand.java#L382-L384]] - Método AffectTarget() que verifica si la varita puede lanzar
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L140-L143|Wand.java#L140-L143]] - Método zapCell() que realiza el lanzamiento sin consumir carga
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1013-L1027|Recursos de texto Chamán (Inglés)]] - Nombre y descripción
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1012-L1026|Recursos de texto Chamán (Ruso)]] - Localización rusa
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - Definiciones de relación clase/subclase
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L376|ItemFactory.java#L376]] - Registro de armadura de Chamán
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1012-L1026|HeroSubClass_NameShaman, HeroSubClass_DescShaman]] - Recursos de texto rusos (nombre y descripción)
+  * **Espacio de nombres mr:** Consulta [[mr:shaman_subclass]] para datos legibles por máquina
+
+===== Archivos de Configuración =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - Definiciones de relación clase/subclase
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L376|ItemFactory.java#L376]] - Registro de armadura de Chamán
+
+===== Recursos de Texto =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1027|HeroSubClass_NameShaman]] - "shaman" (Inglés)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1013|HeroSubClass_DescShaman]] - "Elven _Shamans_ can use wands as melee weapons. Successful hits have a chance to activate the wand\\'s power on a target without using a charge." (Inglés)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1026|HeroSubClass_NameShaman]] - "шаман" (Ruso)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1012|HeroSubClass_DescShaman]] - "_Шаманы_ эльфов могут использовать посохи как оружие ближнего боя. При попадании в цель волшебство палочки может использоваться без потери заряда." (Ruso)
+
+===== Ver También =====
+  * [[es:rpd:elf_class|Clase Elfo]]
+  * [[es:rpd:wands|Varitas]]
+  * [[es:rpd:playable_class_mechanic|Clases Jugables]]
+  * [[es:rpd:subclasses|Subclases]]
+  * [[es:rpd:shaman_armor_item|Armadura de Chamán]]
+  * [[es:rpd:hero|Héroe]]
+  * [[es:rpd:mechanics_mechanic|Mecánicas del Juego]]
+
+{{tag> rpd subclasses shaman elf wand melee}}
