@@ -1,0 +1,89 @@
+====== Combate ======
+
+{{ rpd:images:skeleton_mob.png|Combate }}
+
+**Combate** em Remixed Dungeon envolve interações entre o personagem do jogador e várias criaturas da masmorra. Este sistema determina como ataques, dano e ações defensivas funcionam no jogo.
+
+==== Mecânicas Básicas de Combate ====
+  * **Habilidade de Ataque**: Determina a chance de acertar um inimigo (veja [[pt:rpd:accuracy_mechanic|Precisão]])
+  * **Habilidade de Defesa**: Determina a chance de esquivar de um ataque (veja [[pt:rpd:evasion_mechanic|Evasão]])
+  * **Dano**: A quantidade de dano causado quando um ataque conecta
+  * **Armadura**: Reduz dano físico recebido baseado no nível da armadura e [[pt:rpd:armor_glyphs|Glifos]]
+
+==== Sistema de Ataque ====
+No combate, a chance de acerto é calculada como:
+  * Chance de acerto = Habilidade de Ataque / (Habilidade de Ataque + Habilidade de Defesa)
+  * Chance mínima de acerto é 5% (sempre possível acertar)
+  * Chance máxima de acerto é 95% (sempre possível errar)
+
+==== Cálculo de Dano ====
+  * **Dano da Arma**: Alcance de dano base da [[pt:rpd:weapons|arma]] equipada
+  * **Força do Herói**: Dano adicional baseado na [[pt:rpd:strength_attribute|Força]] do herói
+  * **Melhorias da Arma**: Cada nível de melhoria adiciona +1 ao alcance de dano (veja [[pt:rpd:upgrading|Melhoria]])
+  * Dano final = Valor aleatório no alcance de dano da arma + bônus de força
+
+==== Ações Defensivas ====
+  * **Esquiva**: Baseado na Habilidade de Defesa e pode evitar todo dano de um ataque
+  * **Bloqueio**: [[pt:rpd:armor_item|Armadura]] reduz dano recebido por uma porcentagem
+  * **Evasão**: Habilidades e itens especiais podem aumentar chance de esquiva (veja [[pt:rpd:evasion_mechanic|Evasão]])
+  * **Resistências**: Certos [[pt:rpd:buffs|buffs]] e equipamentos fornecem resistência a tipos específicos de dano (veja [[pt:rpd:resistances|Resistências]])
+
+==== Tipos de Combate ====
+  * **Combate Corpo a Corpo**: Ataques de curta distância usando [[pt:rpd:swords|espadas]], [[pt:rpd:axes_item|machados]], e [[pt:rpd:mace_item|maças]] (veja [[pt:rpd:melee_combat|Combate Corpo a Corpo]])
+  * **Combate à Distância**: Ataques à distância usando [[pt:rpd:ranged_weapons|armas de alcance]], [[pt:rpd:wands|varinhas]], ou [[pt:rpd:spells_overview|feitiços]] (veja [[pt:rpd:ranged_combat|Combate à Distância]])
+  * **Combate Mágico**: [[pt:rpd:spells_overview|Feitiços]] ofensivos e habilidades que ignoram armadura física
+
+==== Estratégias de Combate ====
+  * **Posicionamento**: Use corredores estreitos para lutar contra [[pt:rpd:mobs|inimigos]] um por vez
+  * **Recuo Tático**: Use portas para separar inimigos e lutar contra eles individualmente
+  * **Efeitos de Status**: Use [[pt:rpd:blindness_buff|cegueira]], [[pt:rpd:paralysis_buff|paralisia]], ou outros [[pt:rpd:debuffs_mechanic|debuffs]] para ganhar vantagens
+  * **Consciência Ambiental**: Use [[pt:rpd:trap_mechanic|armadilhas]], abismos, e outras características ambientais a seu favor
+
+==== Mecânicas Especiais de Combate ====
+  * **Ataque Surpresa**: Ataque pelas costas em [[pt:rpd:mobs|inimigos]] para dano bônus (veja subclasse [[pt:rpd:assassin_subclass|Assassino]])
+  * **Acertos Críticos**: Chance aleatória de causar dano máximo possível
+  * **Dano Elemental**: Algumas [[pt:rpd:weapons|armas]] e [[pt:rpd:spells_overview|feitiços]] ignoram [[pt:rpd:armor_item|armadura]] completamente
+  * **Efeitos de Status**: Vários efeitos como [[pt:rpd:burning_buff|queimadura]], [[pt:rpd:poison_buff|envenenamento]], ou [[pt:rpd:paralysis_buff|paralisia]] podem mudar a dinâmica do combate
+
+==== Especificidades do Combate à Distância ====
+  * Usa [[pt:rpd:ballistica_mechanic|Ballistica]] para cálculo de linha de visão
+  * Armas de alcance têm munição limitada
+  * Algumas armas de alcance têm efeitos especiais como perfuração ou dano em área
+  * Varinhas e feitiços fornecem opções mágicas de alcance
+
+==== Influência do Equipamento ====
+  * **Armas**: Afetam dano de saída e efeitos especiais (veja [[pt:rpd:weapons|Armas]])
+  * **Armadura**: Reduz dano físico recebido (veja [[pt:rpd:armor_item|Armadura]])
+  * **Anéis**: Fornecem vários bônus de combate (dano, [[pt:rpd:accuracy_mechanic|precisão]], [[pt:rpd:evasion_mechanic|evasão]], etc.) (veja [[pt:rpd:ring_item|Anéis]])
+  * **Artefatos**: Itens especiais com capacidades de combate únicas (veja [[pt:rpd:artifacts|Artefatos]])
+
+==== Buffs Relacionados a Combate ====
+  * **Fúria**: Aumenta dano de saída temporariamente (veja [[pt:rpd:fury_buff|Fúria]])
+  * **Invisibilidade**: Permite ataques sem retaliação (veja [[pt:rpd:invisibility_buff|Invisibilidade]])
+  * **Paralisia**: Desabilita ações inimigas (veja [[pt:rpd:paralysis_buff|Paralisia]])
+  * **Terror**: Força inimigos a fugir (veja [[pt:rpd:terror_buff|Terror]])
+
+==== Detalhes Técnicos ====
+  * Lógica central de combate: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java|Actor.java]]
+  * Mecânicas de ataque: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java#L125-L180|Implementação de ataque]]
+  * Cálculos de dano: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java#L150-L175|Cálculo de dano]]
+  * Sistema Ballistica (combate à distância): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]]
+  * Cálculo de chance de acerto: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L240-L250|Char.java#cálculo hitChance]]
+  * Cálculo de defesa: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L230-L235|Char.java#cálculo de defesa]]
+  * Sistema de dano de combate: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L90-L120|Char.java#processamento de dano]]
+  * Implementação de acerto crítico: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Mace.java#L45-L50|exemplo de acerto crítico]]
+  * Mecânicas de evasão: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L260-L270|Char.java#implementação de evasão]]
+  * Redução de dano de armadura: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L100-L110|Armor.java#redução de dano]]
+  * Tomada de decisão de IA de combate: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java#L100-L150|Mob.java#métodos de IA de combate]]
+  * Mecânicas de ataque surpresa: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L35-L40|HeroSubClass.java#implementação de backstab]]
+  * Recursos de string relacionados a combate: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2394-L2400|Strings de acerto]] (Char_Hit_0, Char_Hit_1, Char_Hit_2), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L326-L327|Strings de erro]] (Char_YouMissed, Char_SmbMissed), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1219|Strings de defesa]] (várias strings de defesa de mobs como Bat_Defense, Crab_Defense, etc.), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2263|String AttackSkill]] (WndHero_AttackSkill), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1089-L1090|Strings de dano]] (MeleeWeapon_Info2a, MeleeWeapon_Info2b), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1973-L1976|Strings de armadura]] (Armor_Info1-Armor_Info4)
+
+==== Ver Também ====
+  * [[pt:rpd:melee_combat|Combate Corpo a Corpo]] - Detalhes sobre combate próximo
+  * [[pt:rpd:ranged_combat|Combate à Distância]] - Detalhes sobre combate à distância
+  * [[pt:rpd:mobs|Inimigos]] - Informações sobre criaturas da masmorra
+  * [[pt:rpd:buffs|Buffs e Debuffs]] - Efeitos de status em combate
+  * [[pt:rpd:enchantments|Encantamentos de Armas]] - Efeitos especiais de armas
+  * [[pt:rpd:armor_glyphs|Glifos de Armadura]] - Efeitos especiais de armadura
+
+{{tag> rpd combate mecânicas }}
