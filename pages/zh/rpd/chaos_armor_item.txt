@@ -1,0 +1,50 @@
+====== 混沌護甲 ======
+
+{{ rpd:images:chaos_armor_item.png|混沌護甲 }}
+
+==== 描述 ====
+這套護甲由血紅色的板甲組成，用深紅色的鏈條縫合在一起。觸摸時會散發混沌能量。
+
+==== 屬性 ====
+  * **類型**：護甲
+  * **等級**：3
+  * **默認圖像**：chaosArmor.png
+  * **升級限制**：無法升級（isUpgradable() 返回 false）
+  * **特殊機制**：充能系統 - 當佩戴者造成傷害時增加，當佩戴者受到傷害時減少
+
+==== 機制 ====
+  * **充能系統**：
+    * 當佩戴者造成傷害時充能增加（如果未被詛咒）
+    * 當佩戴者受到傷害時充能減少
+    * 當充能達到閾值（基於護甲等級）時，護甲升級
+    * 當等級 4+ 時充能耗盡至 0，護甲降級並失去銘文
+  * **視覺變化**：圖像根據護甲等級變化（0-4 級可能的圖像）
+  * **等級需求**：僅當充能達到 ''(5 * level()^1.5)'' 時升級
+
+==== 策略 ====
+  * 對承受傷害的敵人有效（為護甲充能）
+  * 在你受到傷害的艱難戰鬥中要小心（消耗充能）
+  * 等級 4+ 時，失去所有充能會導致降級和銘文丟失
+  * 適合造成傷害多於承受傷害的激進遊戲風格
+
+==== 源代碼參考 ====
+  * Lua 實現：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua|ChaosArmor.lua]]（從 Java 遷移）
+  * 護甲基礎類別：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorTemplate.lua|ArmorTemplate.lua]]
+  * 升級機制：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua|chargeForLevel 方法]]
+  * 傷害處理：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua|ownerTakesDamage 方法]]
+  * 充能機制：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua|ownerDoesDamage 方法]]
+  * 圖像選擇：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua|selectImage 方法]]
+
+==== 數據來源 ====
+  * **Lua 源碼**：''RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua''
+  * **英文字符串資源**：''RemixedDungeon/src/main/res/values/strings_all.xml'' - ''ChaosArmor_Name'', ''ChaosArmor_Info''
+  * **俄文字符串資源**：''RemixedDungeon/src/main/res/values-ru/strings_all.xml'' - ''ChaosArmor_Name'', ''ChaosArmor_Info''
+  * **所有本地化文件**：''RemixedDungeon/src/main/res/values-*/strings_all.xml''
+
+==== 相關頁面 ====
+  * [[zh:rpd:armor_item|護甲]] - 其他護甲類型
+  * [[zh:rpd:chaos_set_item|混沌套裝]] - 其他混沌主題物品
+  * [[zh:rpd:equipment|裝備]] - 一般裝備
+  * [[zh:rpd:armor_glyphs|護甲符文]] - 護甲附魔
+
+{{tag> rpd items armor chaos}}

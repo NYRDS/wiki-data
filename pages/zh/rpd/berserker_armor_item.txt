@@ -1,0 +1,73 @@
+====== 狂戰士護甲 ======
+
+{{ rpd:images:berserk_armor_item.png|狂戰士護甲 }}
+
+狂戰士護甲是通過在任何常規護甲上使用 [[zh:rpd:armor_kit_item|護甲改造包]] 為 [[zh:rpd:berserker_subclass|狂戰士]] 專精獲得的職業專用護甲。
+
+==== 獲取方式 ====
+  * 作為已選擇 [[zh:rpd:berserker_subclass|狂戰士]] 專精的 [[zh:rpd:warrior_class|戰士]] 時，對任何常規護甲使用 [[zh:rpd:armor_kit_item|護甲改造包]]
+  * 使用護甲改造包時，遊戲調用 ClassArmor.upgrade() 方法，如果英雄的專精是狂戰士則創建 BerserkArmor 實例
+  * 將基礎護甲轉化為具有特殊屬性的狂戰士護甲，繼承原始護甲的屬性和附魔
+
+==== 特殊屬性 ====
+  * 繼承戰士護甲的所有屬性（跳躍能力）
+  * 僅限 [[zh:rpd:berserker_subclass|狂戰士]] 專精使用 - 其他職業/專精無法裝備
+  * 繼承戰士護甲的頭盔 (hasHelmet = true)
+  * 蓋住頭髮：是
+  * 圖像 ID：6
+  * 類別：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BerserkArmor.lua|BerserkArmor.lua]]（從 Java 遷移）
+
+==== 特殊能力：跳躍 ====
+  * 允許跳向目標位置
+  * 落地時將相鄰敵人眩暈 3 回合（SHOCK_TIME 常量）
+  * 消耗 1 回合時間（LEAP_TIME 常量）
+  * 落地位置產生塵埃粒子
+  * 落地時引起攝影機震動
+  * 需要使用單元格選擇器選擇目標位置
+  * 如果目標位置有敵人，跳躍將落在最近的空閒相鄰單元格
+  * 可用於戰鬥中重新定位或逃離危險局面
+  * 技能點消耗：最大技能點的 1/3 向上取整
+
+==== 用法 ====
+  * 最大化 [[zh:rpd:berserker_subclass|狂戰士]] 專精效果的必備護甲
+  * 選擇 [[zh:rpd:berserker_subclass|狂戰士]] 專精後應盡快製作
+  * 允許充分利用專精能力
+  * 非戰士職業或其他戰士專精無法裝備
+
+==== 策略 ====
+  * 使用跳躍能力進行定位和控制敵人間距
+  * 眩暈效果可在面對多個敵人時提供喘息空間
+  * 可用於快速到達遠處區域或逃離危險局面
+  * 考慮在接觸敵群前使用以分散敵人
+  * 跳躍可用於落在特殊關卡特徵或物品旁邊
+
+==== 技術細節 ====
+  * **Lua 類別：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BerserkArmor.lua|BerserkArmor.lua]]（從 Java 遷移）
+  * **父類別：** 繼承 WarriorArmor 類別
+  * **實現：** 重寫 doEquip 方法以限制僅限狂戰士專精
+  * **視覺：** 使用圖像 ID 6 並帶頭盔
+  * **護甲類型：** ClassArmor 子類別（不可升級，始終已鑑定）
+
+==== 代碼參考 ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BerserkArmor.lua|BerserkArmor.lua]] - 主要實現
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WarriorArmor.lua|WarriorArmor.lua]] - 具有跳躍能力的父類別
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ClassArmor.lua|ClassArmor.lua]] - 所有職業專用護甲的基礎類別
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorKit.lua|ArmorKit.lua]] - 創建職業專用護甲的物品
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|字符串資源]] - 名稱和描述
+
+==== 字符串資源參考 ====
+  * **名稱：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_Name]]
+  * **描述：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_Desc]]
+  * **錯誤訊息：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_NotWarrior]]
+  * **特殊動作：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_ACSpecial]]
+  * **提示：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor_Prompt]]
+
+==== 相關 ====
+  * [[zh:rpd:berserker_subclass|狂戰士]] - 可使用此護甲的專精
+  * [[zh:rpd:warrior_armor_item|戰士護甲]] - 具有共享能力的父類別
+  * [[zh:rpd:armor_kit_item|護甲改造包]] - 製作職業護甲所需的物品
+  * [[zh:rpd:warrior_class|戰士]] - 可解鎖狂戰士的英雄職業
+  * [[zh:rpd:armor_item|護甲]] - 遊戲中的其他護甲類型
+  * [[zh:rpd:gladiator_armor_item|角鬥士護甲]] - 戰士專精的替代護甲
+
+{{tag> rpd items armor berserker warrior}}

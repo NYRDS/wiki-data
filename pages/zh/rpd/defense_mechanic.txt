@@ -1,0 +1,136 @@
+====== 防禦機制 ======
+
+防禦是 Remixed Dungeon 中的核心戰鬥機制，決定了成功閃避敵方攻擊的機率。
+
+==== 防禦技能公式 ====
+
+防禦技能在 ''Char.java'' 文件中作為 ''defenseSkill'' 方法的一部分計算：
+
+<code java>
+public int defenseSkill(Char enemy) {
+
+    int defenseSkill = baseDefenseSkill + lvl();
+    final int[] bf = {0};
+    forEachBuff(b -> bf[0] += b.defenceSkillBonus(this));
+
+    int bonus = bf[0];
+
+    float evasion = (float) Math.pow(1.2, bonus);
+    if (paralysed) {
+        evasion /= 2;
+    }
+
+    int aEnc = getItemFromSlot(Belongings.Slot.ARMOR).requiredSTR() - effectiveSTR();
+
+    if (aEnc > 0) {
+        return (int) (defenseSkill * evasion / Math.pow(1.5, aEnc));
+    } else {
+
+        if (getHeroClass() == HeroClass.ROGUE) {
+
+            if (getCurAction() != null && getSubClass() == HeroSubClass.FREERUNNER && !isStarving()) {
+                evasion *= 2;
+            }
+
+            return (int) ((defenseSkill - aEnc) * evasion);
+        } else {
+            return (int) (defenseSkill * evasion);
+        }
+    }
+}
+</code>
+
+==== 防禦技能組成 ====
+
+==== 基礎防禦技能 ====
+  * **定義**：角色的基礎防禦技能值
+  * **存儲**：Char 類別中的 ''baseDefenseSkill'' 欄位
+  * **示例**：
+    * 老鼠：3
+    * 戰士：5（英雄類別中）
+    * 小偷：12
+    * 粘液怪：12
+    * 國王：25
+    * Yog 之心：40
+  * **功能**：在修正前提供基礎防禦值
+
+==== 等級加成 ====
+  * **公式**：''baseDefenseSkill + lvl()''
+  * **效果**：每級增加 1 點防禦技能
+  * **實現**：計算中的 ''baseDefenseSkill + lvl()''
+
+==== 增益加成 ====
+  * **機制**：具有 ''defenceSkillBonus'' 的每個增益增加技能
+  * **公式**：加成求和並作為指數修正應用於閃避：''Math.pow(1.2, bonus)''
+  * **示例**：各種增益可提供防禦技能加成
+
+==== 麻痺懲罰 ====
+  * **條件**：角色麻痺時
+  * **效果**：閃避減半（''evasion /= 2''）
+  * **目的**：麻痺時降低防禦能力
+
+==== 護甲負重 ====
+  * **計算**：''aEnc = getItemFromSlot(Belongings.Slot.ARMOR).requiredSTR() - effectiveSTR()''
+  * **效果**：如果 ''aEnc > 0''（護甲所需力量超過可用力量），防禦按 ''Math.pow(1.5, aEnc)'' 因子減少
+  * **影響**：穿戴超過可用力量需求的護甲會顯著降低防禦
+
+==== 職業特定機制 ====
+  * **英雄職業**：非盜賊使用基礎公式 ''defenseSkill * evasion''
+  * **盜賊**：使用修改公式 ''(defenseSkill - aEnc) * evasion'' 並獲得額外加成
+  * **自由奔跑者專精**：未飢餓且移動時，閃避加倍（''evasion *= 2''）
+
+==== 戰鬥計算 ====
+  * **命中率**：攻擊者的攻擊技能與防禦者的防禦技能比較
+  * **計算**：''Random.Float(attacker.attackSkill(defender)) >= Random.Float(defender.defenseSkill(attacker))''（見 CharUtils.hit）
+  * **結果**：若為真，攻擊命中；若為假，攻擊落空
+  * **隱身**：隱身攻擊者總是命中
+  * **魔法攻擊**：魔法傷害的精度判定加倍
+
+==== 英雄防禦技能增強 ====
+Hero 類別對防禦技能應用簡單難度加成（Hero.java）：
+
+<code java>
+public int defenseSkill(Char enemy) {
+    float skillFactor = 1;
+    if (getDifficulty() == 0) {
+        skillFactor *= 1.2f;
+    }
+    return (int) (super.defenseSkill(enemy) * skillFactor);
+}
+</code>
+
+==== 戰鬥中的防禦 ====
+  * **閃避**：避免傷害的主要手段是通過防禦技能系統
+  * **命中計算**：''Random.Float(attacker.attackSkill(defender)) >= Random.Float(defender.defenseSkill(attacker))''
+  * **結果**：若攻擊者的擲骰較高，命中成功；否則防禦者閃避
+
+==== 相關字符串資源 ====
+  * ''Char_StaDodged''：角色成功閃避攻擊時顯示的文本
+
+==== 代碼參考 ====
+  * Java：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]]
+  * Java：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]]
+  * Java：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]]
+
+==== 數據驗證 ====
+  * 防禦公式（Java）：Char.java 中的 ''defenseSkill'' 方法計算防禦，包含 baseDefenseSkill + lvl() + 增益加成
+  * 閃避乘數：''Math.pow(1.2, bonus)''，其中 bonus 來自具有 ''defenceSkillBonus'' 方法的增益
+  * 護甲負重：''aEnc = getItemFromSlot(Belongings.Slot.ARMOR).requiredSTR() - effectiveSTR()''
+  * 負重減少因子：當護甲所需 STR 超過可用時為 ''Math.pow(1.5, aEnc)''
+  * 麻痺效果：角色麻痺時 ''evasion /= 2''
+  * 自由奔跑者加成：未飢餓且移動時 ''evasion *= 2''
+  * 戰鬥命中計算：''Random.Float(attacker.attackSkill(defender)) >= Random.Float(defender.defenseSkill(attacker))''
+  * 字符串資源：strings_all.xml 中的 ''Char_StaDodged'' 數組提供閃避文本消息
+
+==== 相關 ====
+  * [[zh:rpd:attack_skill_mechanic|攻擊技能機制]]
+  * [[zh:rpd:evasion_mechanic|閃避機制]]
+  * [[zh:rpd:combat_mechanic|戰鬥機制]]
+  * [[zh:rpd:accuracy_mechanic|精度機制]]
+  * [[zh:rpd:armor_item|護甲物品]]
+  * [[zh:rpd:strength|力量]] - 力量如何影響護甲需求
+  * [[zh:rpd:buffs|增益]] - 增益如何影響防禦技能
+  * [[zh:rpd:paralysis_buff|麻痺]] - 麻痺時對防禦的影響
+  * [[zh:rpd:freerunner_subclass|自由奔跑者]] - 具有特殊防禦機制的專精
+
+{{tag> rpd mechanics combat defense skill }}

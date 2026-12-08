@@ -1,0 +1,60 @@
+====== 角鬥士護甲 ======
+
+{{ rpd:images:gladiator_armor_item.png|角鬥士護甲 }}
+
+**角鬥士護甲** 是 Remixed Dungeon 中 [[zh:rpd:gladiator_subclass|角鬥士]] 專精的特殊職業護甲。它繼承自 [[zh:rpd:warrior_armor_item|戰士護甲]] 並提供相同的跳躍特殊能力。
+
+==== 物品概覽 ====
+  * **類型：** [[zh:rpd:class_armor_item|職業護甲]]
+  * **專精：** [[zh:rpd:gladiator_subclass|角鬥士]]（戰士專精）
+  * **特殊效果：** 啟用跳躍能力（從戰士護甲繼承）
+  * **用途：** 作為身體護甲裝備
+  * **限制：** 僅限角鬥士專精的角色裝備
+  * **[[zh:rpd:identification|鑑定]]：** 穿戴時或在背包中查看時自動鑑定
+
+==== 特殊機制 ====
+  * **跳躍能力：** 允許佩戴者跳向目標位置
+  * **眩暈效果：** 落地時將相鄰敵人眩暈 3 回合
+  * **技能點消耗：** 使用需要技能點（消耗 = 最大技能點 / 3 + 1）
+  * **專精限制：** 僅限角鬥士專精裝備 - 嘗試無專精裝備將失敗並顯示警告
+  * **護甲防護：** 除特殊效果外提供標準護甲防護
+  * **繼承屬性：** 繼承戰士護甲基礎類別的所有屬性
+
+==== 獲取方式 ====
+  * 在作為角鬥士專精時，對任何常規護甲使用 [[zh:rpd:armor_kit_item|護甲改造包]]
+  * 將基礎護甲轉化為具有特殊屬性的角鬥士護甲
+  * 護甲保留原始護甲的所有屬性（防禦、附魔、等級）
+  * 護甲改造包在城市關卡獲得，由國王首領掉落
+
+==== 效果 ====
+當 [[zh:rpd:gladiator_subclass|角鬥士]] 專精的角色穿戴時，護甲啟用跳躍特殊能力。此能力允許跳向目標位置並將相鄰敵人眩暈 3 回合。
+
+根據遊戲字符串資源（從戰士護甲繼承）：「這套輕量護甲使戰士能夠執行特殊的跳躍攻擊。」
+
+==== 連擊機制（專精） ====
+注意：角鬥士專精還有一個獨立的連擊系統，與此護甲無關：
+  * **連擊系統：** 每次成功的近戰命中增加連擊計數器
+  * **傷害加成：** 連擊計數器在 3+ 次命中後增加下一次攻擊的傷害
+  * **連擊超時：** 連擊計數器在一定回合後重置
+  * **專精徽章：** 達到連擊計數 7 時授予「專精連擊」徽章
+
+==== 代碼參考 ====
+  * **Lua 實現：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GladiatorArmor.lua|GladiatorArmor.lua]]（從 Java 遷移）
+  * **父類別：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WarriorArmor.lua|WarriorArmor.lua]] - 具有跳躍能力的基礎戰士護甲
+  * **職業護甲基礎：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ClassArmor.lua|ClassArmor.lua]] - 職業護甲基礎實現
+  * **護甲改造包：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorKit.lua|ArmorKit.lua]] - 將常規護甲轉化為職業護甲
+  * **專精檢查：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GladiatorArmor.lua|GladiatorArmor.lua]] - 角鬥士專精驗證
+  * **連擊增益：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Combo.lua|Combo.lua]] - 專精連擊機制（獨立於護甲）
+  * **英文字符串資源：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|WarriorArmor 字符串]]（繼承的名稱、描述和動作文本）
+  * **俄文字符串資源：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|WarriorArmor 字符串]]（俄語本地化）
+  * **mr: 命名空間：** 查看 [[mr:gladiator_armor_item]] 獲取機器可讀數據
+
+==== 相關物品 ====
+  * [[zh:rpd:armor_kit_item|護甲改造包]] - 用於創建職業護甲的物品
+  * [[zh:rpd:warrior_armor_item|戰士護甲]] - 具有跳躍能力的基礎護甲
+  * [[zh:rpd:warrior_class|戰士職業]] - 角鬥士專精的基礎職業
+  * [[zh:rpd:gladiator_subclass|角鬥士專精]] - 可裝備此護甲的專精
+  * [[zh:rpd:combo_buff|連擊效果]] - 跟蹤連擊進度的增益（專精機制）
+  * [[zh:rpd:melee_combat_mechanic|近戰戰鬥]] - 關於近身戰鬥的信息
+
+{{tag> rpd items armor gladiator warrior class_armor}}

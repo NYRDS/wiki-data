@@ -1,0 +1,68 @@
+====== 護甲等級 ======
+
+護甲等級代表 Remixed Dungeon 中可用的不同護甲層級。
+
+==== 描述 ====
+Remixed Dungeon 中的護甲分為五個等級，每個更高等級提供更好的防護，但也有更大的重量和力量需求。每個等級代表防護與實用性之間的不同平衡。
+
+==== 護甲等級 ====
+  * **1 級** - [[zh:rpd:cloth_armor_item|布甲]]
+    * 最輕的護甲，提供最小防護
+    * **力量需求**：9（典型值）
+    * **基礎 DR**：2
+    * 最低耐久度消耗
+    * 價格：10 金幣
+  * **2 級** - [[zh:rpd:leather_armor_item|皮甲]]
+    * 平衡重量的基礎防護
+    * **力量需求**：11（典型值）
+    * **基礎 DR**：4
+    * 適合早期遊戲進程
+    * 價格：20 金幣
+  * **3 級** - [[zh:rpd:mail_armor_item|鎖甲]]
+    * 中等防護和重量
+    * **力量需求**：13（典型值）
+    * **基礎 DR**：6
+    * 適合中盤的良好全能護甲
+    * 價格：40 金幣
+  * **4 級** - [[zh:rpd:scale_armor_item|鱗甲]]
+    * 較高重量下的良好防護
+    * **力量需求**：15（典型值）
+    * **基礎 DR**：8
+    * 中後期的強力護甲
+    * 價格：80 金幣
+  * **5 級** - [[zh:rpd:plate_armor_item|板甲]]
+    * 最高防護但非常重
+    * **力量需求**：17（典型值）
+    * **基礎 DR**：10
+    * 為能承受重量者提供最佳防護
+    * 價格：160 金幣
+
+==== 等級特徵 ====
+  * **防護（基礎 DR）**：更高等級提供更多基礎防禦等級（2/4/6/8/10）
+  * **有效 DR**：隨護甲等級縮放：`tier * 2 + level * tier + (glyph ? tier : 0)`
+  * **力量需求**：典型 STR = `7 + tier * 2`（9/11/13/15/17）
+  * **重量**：更高等級通常更重
+  * **耐久度**：所有等級有相似的耐久度機制
+  * **可附魔性**：所有等級都可接受護甲符文
+  * **價格**：基礎價格 = `10 * 2^(tier-1)`（10/20/40/80/160 金幣）；符文增加 50% 價格
+
+==== 等級考量 ====
+  * **力量管理**：確保有足夠力量穿戴護甲等級
+  * **重量影響**：考慮重量如何影響移動速度
+  * **防護需求**：平衡防護與其他需求
+  * **資源分配**：不同等級提供不同的升級價值
+
+==== 代碼參考 ====
+  * 護甲等級系統：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorTemplate.lua|ArmorTemplate.lua]] - 護甲等級如何定義
+  * 等級實現：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorTemplate.lua|typicalSTR, DR 和價格公式]] - 每個等級如何指定
+  * 有效 DR：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorTemplate.lua|ArmorTemplate.effectiveDr()]] - 有效防禦等級計算
+  * 物品系統：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - 一般物品機制
+  * 字符串資源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - 所有護甲相關文本
+
+==== 另見 ====
+  * [[zh:rpd:armor_item|護甲]]
+  * [[zh:rpd:armor_glyphs|護甲符文]]
+  * [[zh:rpd:equipment|裝備]]
+  * [[zh:rpd:strength|力量]]
+
+{{tag> rpd items armor tiers }}
