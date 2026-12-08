@@ -30,25 +30,23 @@
   * Лучше всего работает при агрессивном стиле игры, когда герой наносит больше урона, чем получает
 
 ==== Реализация ====
-Меч Хаоса реализован как Java-класс, наследуемый от MeleeWeapon:
+Меч Хаоса реализован как Lua-скрипт (ранее был Java-классом, мигрирован в Lua):
 
-  * Реализован в ''RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java''
-  * Наследуется от ''MeleeWeapon'' класса
-  * Имеет специальную обработку в методах ''ownerTakesDamage()'' и ''ownerDoesDamage()''
-  * ''ownerTakesDamage()'' уменьшает заряды при получении урона владельцем
-  * ''ownerDoesDamage()'' увеличивает заряды при успешном нанесении урона владельцем (если не проклят)
-  * ''slot()'' определяет ячейку инвентаря (WEAPON)
-  * ''blockSlot()'' определяет блокируемую ячейку (LEFT_HAND)
+  * Реализован в ''RemixedDungeon/src/main/assets/scripts/items/ChaosSword.lua''
+  * Логика зарядов в ''RemixedDungeon/src/main/assets/scripts/lib/weapon.lua'' (функция ``weapon.chaosState()``)
+  * ''weapon.chaosState()'' управляет зарядами: увеличивает при нанесении урона, уменьшает при получении урона владельцем
+  * На уровне 4+ потеря всех зарядов приводит к деградации и потере зачарования
+  * Изображение меняется в зависимости от уровня
 
 ==== Проверка данных ====
-  * Источник информации: Java-класс [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java|ChaosSword.java]]
-  * Реализация: На основе класса MeleeWeapon
+  * Источник информации: Lua-скрипт [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosSword.lua|ChaosSword.lua]] (мигрирован из Java)
+  * Логика зарядов: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
   * Строковые ресурсы: ''ChaosSword_Name'', ''ChaosSword_Gender'' и ''ChaosSword_Info'' из strings_all.xml (строки 422-424)
-  * Последнее обновление: Декабрь 2025, источник: Remixed Dungeon 1.9.3
+  * Последнее обновление: Декабрь 2026, источник: Remixed Dungeon (миграция Java → Lua)
 
 ==== Ссылки на код ====
-  * Java-код: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java|ChaosSword.java]]
-  * Базовый класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
+  * Lua-код: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosSword.lua|ChaosSword.lua]]
+  * Логика зарядов: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
   * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1220-L1225|ChaosSword строковые ресурсы (ru)]]
 
 ==== Строковые ресурсы ====

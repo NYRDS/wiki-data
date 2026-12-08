@@ -28,12 +28,12 @@ The Chaos Sword's level increases as the wielder deals damage. At certain levels
 Chaos Sword is a unique weapon that converts any melee weapon into a chaotic variant. The chaotic energy within makes it extremely effective but difficult to control. Unlike other weapons, it doesn't have a static enchantment but constantly evolves through combat.
 
 ==== Source Code References ====
-  * Core implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java|ChaosSword.java]]
-  * Level increase mechanism: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java#L54-L65|ownerDoesDamage() method]] - Increases level when dealing damage
-  * Level downgrade mechanism: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java#L42-L52|ownerTakesDamage() method]] - Downgrades to +0 at level 4+ when charge reaches 0
-  * Charge calculation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java#L38-L40|chargeForLevel() method]] - Calculated as `5 * (current_level^1.5)`
-  * Image selection: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosSword.java#L77-L79|selectImage() method]] - Changes sprite based on level
-  * Creation mechanism: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosCrystal.java|ChaosCrystal.java]] (Fuse action)
+  * Core implementation (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosSword.lua|ChaosSword.lua]] — migrated from Java class
+  * Level increase mechanism: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua#L54-L70|weapon.chaosState() function]] - Increases charge when dealing damage
+  * Level downgrade mechanism: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua#L54-L70|weapon.chaosState() function]] - Downgrades to +0 at level 4+ when charge reaches 0
+  * Charge calculation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]] - Calculated as `5 * (current_level^1.5)`
+  * Image selection: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosSword.lua|ChaosSword.lua]] - Changes sprite based on level
+  * Creation mechanism: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosCrystal.lua|ChaosCrystal.lua]] (Fuse action)
   * Item factory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]
   * **String Resources (English):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1177-L1179|strings_all.xml#L1177-L1179]] - ChaosSword_Name, ChaosSword_Info, ChaosSword_Gender
   * **String Resources (Russian):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1163-L1165|strings_all.xml#L1163-L1165]] - ChaosSword_Name, ChaosSword_Info, ChaosSword_Gender
