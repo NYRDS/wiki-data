@@ -1,0 +1,71 @@
+====== Poção de Congelamento ======
+
+{{ rpd:images:potion_of_frost_item.png|Poção de Congelamento }}
+
+A Poção de Congelamento é um tipo de poção no Remixed Dungeon que cria um efeito de congelamento quando exposta ao ar.
+
+==== Efeito ====
+Quando quebrada, a poção cria uma nuvem congelante que afeta todas as criaturas a até 2 ladrilhos do ponto de impacto:
+  * **Congelamento:** Criaturas são congeladas no lugar, impossibilitadas de mover ou agir
+  * **Área de Efeito:** A nuvem congelante afeta todas as criaturas a até 2 ladrilhos do ponto de impacto
+  * **Duração:** Criaturas permanecem congeladas até o efeito passar ou ser removido
+  * **Mecanismo:** Usa o blob [[pt-rBR:rpd:freezing_buff|Congelamento]] para aplicar o efeito de congelamento
+
+==== Propriedades ====
+  * **Raridade:** Comum
+  * **Peso:** 1
+  * **Preço:** 50 moedas de ouro (preço base)
+  * **Identificação:** Um uso para identificar (quebrar para aprender o efeito)
+  * **Tipo:** Poção Arremessável
+  * **Classe de Melhoria:** UpgradablePotion
+  * **Raio de Efeito:** (int)(DISTÂNCIA * qualityFactor()) onde DISTÂNCIA é 2
+
+==== Mecânicas ====
+  * Ao ser quebrada em qualquer local, cria uma área de efeito baseada em mapa de distância
+  * Usa PathFinder.buildDistanceMap para calcular a área afetada
+  * Afeta todas as células dentro do mapa de distância calculado
+  * Efeito de congelamento é aplicado a cada ladrilho afetado usando Freezing.affect()
+  * Segundo recursos de strings: "Após a exposição ao ar este produto químico vai evaporar em uma nuvem de congelamento, fazendo com que qualquer criatura em contato com ele seja congelado no lugar incapaz de agir e se movimentar."
+
+==== Função ====
+  * **Quebrar:** Quando arremessada em um alvo ou no chão, cria a nuvem de efeito congelante
+  * **Umidecer Flechas:** Pode ser usada para umidecer flechas, transformando-as em [[pt-rBR:rpd:frost_arrow_item|Flechas de Gelo]]
+  * **Utilidade:** Eficaz para parar inimigos perigosos ou criar barreiras temporárias
+  * **Interação Ambiental:** Pode apagar fogos no impacto
+
+==== Estratégia ====
+  * Use para desabilitar temporariamente inimigos perigosos durante o combate
+  * Particularmente eficaz contra inimigos poderosos individuais que são difíceis de combater
+  * Pode ser usada para criar espaço temporário durante encontros difíceis
+  * Tenha cuidado para não congelar a si mesmo ou aliados importantes
+  * Útil para controle de multidão quando enfrentando múltiplos inimigos
+  * Excelente para controle de multidão em corredores e espaços fechados
+  * Eficaz contra inimigos baseados em fogo para dano extra
+  * Pode ser usada para interromper conjurações ou habilidades especiais de inimigos
+  * Combine com outros itens de controle de multidão para efeito máximo
+  * Inestimável para criar Flechas de Gelo através do processo de umidecimento
+  * Particularmente eficaz contra criaturas baseadas em fogo
+
+==== Obtenção ====
+  * Encontrada como drop aleatório em níveis da masmorra
+  * Disponível em lojas
+  * Às vezes encontrada em baús
+  * Dropada por certos inimigos
+
+==== Verificação de Conteúdo ====
+  * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfFrost.lua|PotionOfFrost.lua]] (migrado de Java)
+  * Localização do Código Fonte: RemixedDungeon/src/main/assets/scripts/items/PotionOfFrost.lua
+  * Recurso de Strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L1684|PotionOfFrost_Name]] e [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L1685|PotionOfFrost_Info]]
+  * Efeitos: Usa [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Freezing.java|Freezing.java]] blob para aplicar efeito de congelamento
+  * Implementação: Registrada via ItemFactory kind factories como poção de dados
+  * Entity Kind: potion_of_frost (via getEntityKind())
+  * Dados legíveis por máquina: [[mr:potion_of_frost_item|mr:potion_of_frost_item]]
+
+==== Itens Relacionados ====
+  * [[pt-rBR:rpd:potion_item|Poções]] - Outras poções no jogo
+  * [[pt-rBR:rpd:frost_arrow_item|Flechas de Gelo]] - Flechas umidecidas com esta poção
+  * [[pt-rBR:rpd:frost_buff|Efeito de Status Congelado]] - O efeito de congelamento aplicado às criaturas
+  * [[pt-rBR:rpd:potion_of_liquid_flame_item|Poção de Chama Líquida]] - Efeito oposto baseado em fogo
+  * [[pt-rBR:rpd:freezing_buff|Congelamento]] - Efeito de status aplicado pela poção
+
+{{tag> rpd itens poções congelamento utilidade}}
