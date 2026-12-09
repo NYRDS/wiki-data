@@ -1,0 +1,64 @@
+====== Search Mechanic ======
+
+The Search mechanic allows the hero to reveal hidden traps, secret doors, and other concealed level objects. It is a core exploration tool for navigating the dungeon safely.
+
+==== How Search Works ====
+Search can be triggered in two ways:
+
+  * **Intentional Search**: Player-initiated via the Search button on the toolbar (or `S` key). Uses the full awareness formula for maximum detection chance.
+  * **Passive Search**: Automatic search performed each turn by the hero. Uses a reduced awareness formula.
+
+==== Search Algorithm ====
+The search process follows this logic:
+
+```
+distance = 1 + buffLevel(RING_OF_DETECTION)
+
+if intentional:
+  searchLevel = 2 * awareness - awareness^2
+else:
+  searchLevel = awareness
+
+if distance <= 0:
+  searchLevel /= 2 - distance
+  distance = 1
+
+For each cell in radius 'distance':
+  if cell is visible:
+    if intentional: add CheckedCell visual effect
+    if intentional OR Random.Float() < searchLevel:
+      if cell has secret (trap/secret door):
+        reveal secret
+        return true
+```
+
+==== Awareness ====
+  * Base awareness depends on hero class and level
+  * Awareness increases with hero level
+  * **Ring of Detection**: When equipped, adds its buff level to the search distance
+
+==== Items That Enhance Search ====
+  * **Ring of Detection**: Automatically triggers search each turn and increases search distance
+  * **Magic Mapping Scroll**: Reveals the full level layout including hidden doors
+  * **Mind Vision**: Reveals hidden rooms and secret areas
+
+==== Source Code ====
+  * **Hero.java** - `search()` method (lines 666-710): Core search implementation
+  * **GameScene.java** - Calls `hero.search(true)` for intentional search (line 707)
+  * **Toolbar.java** - Search button handler (line 67)
+  * **RingOfDetection.java** - Triggers search on equip (line 16)
+  * **BuffFactory.java** - `RING_OF_DETECTION` constant (line 100)
+
+==== String Resources ====
+<code xml>
+<string name="Search_Button">Search</string>
+<string name="Search_Desc">Look around carefully for hidden traps and secret doors</string>
+</code>
+
+==== See Also ====
+  * [[en:rpd:ring_of_detection_item|Ring of Detection]]
+  * [[en:rpd:trap_mechanic|Traps]]
+  * [[en:rpd:secrets|Secrets]]
+  * [[en:rpd:hero_class|Hero Class]]
+
+{{tag> rpd mechanics exploration search traps secrets}}
