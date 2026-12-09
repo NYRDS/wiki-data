@@ -1,0 +1,68 @@
+====== Offerzwaard ======
+
+{{ rpd:images:sacrificial_sword_item.png|Offerzwaard }}
+
+==== Beschrijving ====
+Op het eerste gezicht ziet dit vergulde zwaard, bedekt met patina-vlekken, er volledig nutteloos uit. Maar er sluimert een of andere oude, archaïsche kracht in. Die kracht kan bijna elk wezen veranderen in een willeloze slaaf. Je hoeft alleen de juiste manier te vinden om ze te wekken...
+
+==== Basis Statistieken ====
+  * **Schade:** 2 (basisschade)
+  * **Snelheid:** 1.0x (normale aanvalsnelheid)
+  * **Precisie:** 1.0x (normale precisie)
+  * **Vereiste Kracht:** 13 (basis, schaalt met upgrades)
+  * **Duurzaamheid:** Normale wapenduurzaamheid
+  * **Betovering:** Kan niet bezoeven worden
+  * **Sprite:** Zwaarden sprite sheet, afbeeldingsindex 4
+  * **Upgradeerbaar:** Ja
+  * **Aanvalsanimatie:** Zweepslag animatie
+
+==== Speciale Eigenschappen ====
+Bij het aanvallen van een vijand met het Offerzwaard is er een kans om de vijand om te zetten in een huisdier dat voor de speler vecht:
+
+  * **Omzettingskansformule:**
+    * Basiskans = (0.25 + (heldenniveau × 4 + zwaardniveau²) × 0.01) × klassebonus / pantserboete
+    * Pantserboete = **heldens** pantser DR / 8
+    * Klassebonussen: Necromancer **of Doctor** (×3.0), Shaman (×2.0), Warden (×1.5), anderen (×1.0)
+    * Extra modificatoren: - (vijand verdedigingsvaardigheid × 0.01 × vijand snelheid) - (vijand HP × 0.01)
+
+==== Beperkingen ====
+  * Kan bazen niet omzetten
+  * Kan NPC's niet omzetten
+  * Werkt alleen op mobs
+  * Lagere kans bij hogere vijand verdedigingsvaardigheid en snelheid
+  * Lagere kans tegen vijanden met hogere HP
+  * Trigger alleen bij directe treffers (niet bij gemiste aanvallen)
+
+==== Mechanica ====
+  * Het zwaard straalt een rode gloed (0xFF4466) uit die pulserend is met een periode van max(0.1, 0.1/basiskans) die toeneemt naarmate de omzettingskans toeneemt
+  * De gloed pulserend sneller naarmate de omzettingskans toeneemt
+  * De gloedperiode is omgekeerd evenredig met de basiskans om te zetten
+  * Succesvol omzetten van een vijand trigger de [[nl:rpd:pet_mechanic|huisdier]] creatie mechanica
+  * Werkt niet op vijanden die al huisdieren zijn
+
+==== Strategie ====
+  * Draag geen pantser of licht pantser om omzettingskansen te maximaliseren (**uw pantser's DR verlaagt de succeskans**) — zie [[nl:rpd:armor_mechanic|Pantser Mechanica]]
+  * Heldensubklassen zoals Shaman of Necromancer, **en de Doctor klasse**, hebben significant hogere omzettingskansen
+  * Probeer vijanden te verzwakken voordat je probeert ze om te zetten (lagere HP verhoogt kansen)
+  * Vermijd gebruik tegen snelle vijanden met hoge verdediging
+  * De pulserende gloed kan de huidige omzettingskans visueel aangeven
+  * Overweeg debuffs te gebruiken om vijandelijke verdediging te verlagen voordat je probeert om te zetten
+
+==== Code Referenties ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/SacrificialSword.java|SacrificialSword.java]] - Hoofd implementatie
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java#L442-L448|Mob.makePet()]] - Huisdier creatie implementatie
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Belongings.java|Belongings.java]] - Voor toegang tot heldens pantser DR
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - Heldensklasse definities
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Heldensubklasse definities
+
+==== String Resource Referenties ====
+  * **Naam:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml|SacrificialSword_Name]] (automatisch gegenereerde naam)
+  * **Informatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml|SacrificialSword_Info]]
+
+==== Gerelateerd ====
+  * [[nl:rpd:pet_mechanic|Huisdieren]] - Informatie over huisdieren gemaakt door dit wapen
+  * [[nl:rpd:hero_subclass|Heldensubklassen]] - Hoe verschillende subklassen de omzettingskans beïnvloeden
+  * [[nl:rpd:armor_mechanic|Pantser]] - Hoe pantser schadereductie de omzettingskans beïnvloedt
+  * [[nl:rpd:weapons|Wapens]] - Andere wapens in het spel
+
+{{tag> rpd items wapens artefacten melee warden shaman necromancer doctor}}

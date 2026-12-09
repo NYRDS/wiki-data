@@ -1,0 +1,72 @@
+====== Bezitsbetovering ======
+
+{{ rpd:images:possess_spell.png|Bezitsbetovering Spreuk Icoon }}
+
+**Bezitsbetovering** is een spreuk in Remixed Pixel Dungeon (Necromancy Affiniteit).
+
+==== Beschrijving ====
+De donkere kunst van geestelijke controle stelt de spreker in staat de wil van de meeste wezens te buigen. Deze spreuk verandert het doelwit in een controleerbaar huisdier dat voor de speler vecht. Het bezette wezel zal je commando's opvolgen en kan strategisch in gevecht worden gebruikt.
+
+==== Statistieken ====
+  * **Magische Affiniteit:** Necromancy
+  * **Doelwit:** char_not_self (doelt op elk karakter behalve de spreker)
+  * **Niveau:** 4
+  * **Manakosten:** 15
+  * **Zendtijd:** 0.5 (halve beurt)
+  * **Afbeeldingsbestand:** spellsIcons/possession.png
+
+==== Mechanica ====
+  * **Huisdiercreatie:** Verandert het doelwit in een controleerbaar huisdier met RPD.Mob:makePet()
+  * **Gecontroleerde AI:** Stelt de staat van het doelwit in op ControlledAi
+  * **Controle Doelwit:** Maakt het doelwit het controle-doelwit van de speler met RPD.Dungeon.hero:setControlTarget()
+  * **Mislukkingsvoorwaarde:** Spreuk mislukt als het doelwit geen huisdier kan zijn (doelwit:canBePet() retourneert false)
+  * **Misluktbericht:** "Wil van %s is te sterk" wanneer bezitting mislukt
+  * **Succesbericht:** "%s wacht op jouw commando's" wanneer bezitting slaagt
+
+==== Gebruik ====
+De Bezitsbetovering spreuk kan gebruikt worden voor:
+  * **Primaire effect:** Vijanden omzetten in controleerbare bondgenoten
+  * **Gevechtsvoordeel:** Krachtige vijanden gebruiken tegen andere vijanden
+  * **Strategische Beweging:** Controleren waar het bezette wezen heen beweegt
+  * **Bastactieken:** Krachtige vijanden omzetten in bondgenoten tijdens moeilijke confrontaties
+
+==== Beperkingen ====
+  * **Kan Zelf Niet Bezitten:** Je kunt jezelf niet bezitten (doelwit:canBePet() retourneert false voor speler)
+  * **Immune Doelwitten:** Sommige wezens hebben canBePet() ingesteld op false en kunnen niet bezeten worden:
+    * Mimics (inclusief Pasty-Mimic)
+    * Kristal mobs
+    * Andere bazen en speciale wezens
+
+==== Klassen ====
+Klassen die deze spreuk kunnen gebruiken zijn:
+  * Klassen met Necromancy affiniteit - automatisch beschikbaar via het spreukaffiniteitssysteem
+  * Andere klassen kunnen toegang krijgen via speciale middelen tijdens gemodde gameplay
+
+==== Strategie ====
+Hoe de Bezitsbetovering spreuk effectief te gebruiken:
+  * **Beste situaties:** Gebruik op sterke vijanden om ze om te zetten in bondgenoten tijdens moeilijke gevechten
+  * **Synergieën:** Combineer met andere Necromancy spreuken voor maximale controle
+  * **Timing overwegingen:** Beste gebruikt wanneer het doelwit verzwakt is maar nog steeds sterkt genoeg om nuttig te zijn
+  * **Positionering:** Na bezitting kun je de beweging en aanvallen van het wezen controleren
+
+==== Technische Details ====
+  * **Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Possess.lua|Possess.lua]]
+  * **Implementatie:** Lua-gebaseerde spreuk met het spreuk-bibliotheeksysteem
+  * **Doelwitcontrole:** Gebruikt canBePet() methode om te bepalen of bezitting mogelijk is
+  * **Huisdiersysteem:** Integreert met de huisdier/mob-controlemechanica van het spel
+
+==== Bericht Strings ====
+  * **Naam:** "Bezitting"
+  * **Info:** "De donkere kunst van geestelijke controle stelt de spreker in staat de wil van de meeste wezens te buigen"
+  * **Mislukt:** "Wil van %s is te sterk"
+  * **Succes:** "%s wacht op jouw commando's"
+  * **Zelf-Bezit Fout:** "Je kunt jezelf niet bezitten"
+
+==== Zie Ook ====
+  * [[nl:rpd:spells_overview|Spreuken]]
+  * [[nl:rpd:necromancy|Necromancy Affiniteit]]
+  * [[nl:rpd:raise_dead_spell|Doden Opwekken]] - Een andere Necromancy huisdier-creerende spreuk
+  * [[nl:rpd:exhumation_spell|Exhumatie]] - Een andere Necromancy spreuk
+  * [[nl:rpd:mobs|Vijanden]] - Lijst van wezens die bezeten kunnen worden
+
+{{tag> rpd spreuken necromancy }}
