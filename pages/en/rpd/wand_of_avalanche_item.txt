@@ -1,0 +1,40 @@
+====== Wand of Avalanche ======
+
+{{ rpd:images:wand_of_avalanche_item.png|Wand of Avalanche }}
+
+The **Wand of Avalanche** is a battle wand that causes a rockfall when its discharge hits a wall or solid obstacle, damaging and stunning all creatures in the affected area.
+
+==== Description ====
+When fired at a wall, the wand's energy triggers an avalanche of stones around the impact point. The area of effect expands with wand level, dealing damage and potentially stunning enemies caught in the rockfall.
+
+==== Mechanics ====
+  * **Trigger**: Activates when the beam hits a wall or solid obstacle (not when hitting a creature directly)
+  * **Area of Effect**: Radius of `1 + level/3` tiles around impact point
+  * **Damage**: Random `2-6 + (size - distance) × 2` per creature, where size is the AoE radius
+  * **Stun Chance**: Each affected creature has a `1/(2+distance)` chance to be stunned for 2-6 turns
+  * **Range**: Maximum distance of `8 + level` tiles
+  * **Self-Harm Warning**: If the hero kills themselves with the avalanche, the run ends
+
+==== Strategy ====
+  * **Crowd Control**: Excellent against groups of enemies in corridors or near walls
+  * **Wall Targeting**: Aim at walls behind or beside enemies to catch them in the blast radius
+  * **Stun Potential**: Higher wand levels increase both damage radius and stun duration
+  * **Risk Management**: Avoid firing at point-blank range on walls — the hero can be caught in their own avalanche
+
+==== Acquisition ====
+  * **Wandmaker Reward**: Available as a **Battle Wand** choice from the [[en:rpd:wandmaker_npc|Wandmaker]] (1 of 5 options)
+  * **Random Loot**: Can be found in chests, dropped by enemies, or purchased from shops
+  * **Treasury Weight**: Standard battle wand rarity (weight 5 in level treasury)
+
+==== Code References ====
+  * **Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/ItemUtils.java#L254-L285|ItemUtils.avalancheZap()]]
+  * **Treasury Config**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|levelsDesc/Treasury.json]]
+  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2439-L2441|WandOfAvalanche strings]]
+
+==== Related ====
+  * [[en:rpd:wandmaker_npc|Wandmaker]] — Source of upgraded Battle Wands
+  * [[en:rpd:wands|Wands]] — All wand types
+  * [[en:rpd:wand_of_disintegration_item|Wand of Disintegration]] — Other piercing battle wand
+  * [[en:rpd:stun_buff|Stun]] — Status effect applied
+
+{{tag> rpd items wands battle offensive}}

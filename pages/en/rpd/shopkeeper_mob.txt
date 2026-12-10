@@ -1,0 +1,42 @@
+====== Shopkeeper ======
+
+{{ rpd:images:shopkeeper_mob.png|Shopkeeper }}
+
+The **Shopkeeper** is a friendly [[en:rpd:npc|NPC]] found in shops throughout the dungeon. He sells various items including food, potions, scrolls, weapons, and armor. Shopkeepers are protected by magic and cannot be harmed — attacking them results in instant death for the shopkeeper.
+
+==== Variants ====
+  * **Shopkeeper** — Standard shopkeeper found in regular shop rooms
+  * **Town Shopkeeper** — Found in the Town level, functionally identical to the regular shopkeeper
+  * **Imp Shopkeeper** — Found in the Last Shop level, uses an Imp sprite and has a unique greeting
+
+==== Mechanics ====
+  * **Invulnerability**: Shopkeepers are completely immune to damage. Any attack instantly destroys them (they do not fight back).
+  * **Trading**: Interacting opens a trade window where you can buy and sell items.
+  * **Stock**: Shopkeepers carry a randomized selection of items from the level's treasury, plus guaranteed food supplies on lower difficulties.
+  * **Bag Sales**: May offer a bag the hero hasn't acquired yet (once per game).
+  * **Persistence**: Shopkeepers persist through level resets.
+
+==== Interaction ====
+Approach and interact to open the trade interface. The shopkeeper identifies all items in your inventory when you sell to him. Prices are based on item value and your hero's stats.
+
+==== Special Behavior ====
+  * **Imp Shopkeeper Greeting**: The Imp Shopkeeper variant greets the hero once per run when first seen.
+  * **Azuterron NPC**: A special NPC in the City level that reuses the shopkeeper interaction logic after its quest phase completes.
+
+==== Code References ====
+  * **Base Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Shopkeeper.lua|scripts/npc/Shopkeeper.lua]] — Shared Lua script for all shopkeeper variants
+  * **Shopkeeper JSON**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Shopkeeper.json|mobsDesc/Shopkeeper.json]]
+  * **Town Shopkeeper JSON**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/TownShopkeeper.json|mobsDesc/TownShopkeeper.json]]
+  * **Imp Shopkeeper JSON**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/ImpShopkeeper.json|mobsDesc/ImpShopkeeper.json]]
+  * **Shop Painter**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/ShopPainter.java|ShopPainter.java]] — Places shopkeepers in shop rooms
+  * **Mob Factory**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] — Registers shopkeeper variants
+  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] — Shopkeeper dialogue and descriptions
+
+==== Related ====
+  * [[en:rpd:imp_shopkeeper_mob|Imp Shopkeeper]] — Demon variant in the Last Shop level
+  * [[en:rpd:town_shopkeeper_mob|Town Shopkeeper]] — Town level variant
+  * [[en:rpd:azuterron_npc|Azuterron NPC]] — Special City NPC extending shopkeeper logic
+  * [[en:rpd:shop|Shops]] — Shop mechanics and types
+  * [[en:rpd:npcs|NPCs]] — Other friendly NPCs in the dungeon
+
+{{tag> rpd npcs shops merchants}}

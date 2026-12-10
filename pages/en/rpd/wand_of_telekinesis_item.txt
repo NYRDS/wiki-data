@@ -1,0 +1,46 @@
+====== Wand of Telekinesis ======
+
+{{ rpd:images:wand_of_telekinesis_item.png|Wand of Telekinesis }}
+
+The **Wand of Telekinesis** is a utility wand that fires a force beam pushing creatures, grabbing items, opening chests, and triggering traps along its path. It provides unique tactical control over the battlefield and environment.
+
+==== Description ====
+A beam of telekinetic force that interacts with everything in its path — pushing enemies away, pulling items toward the caster, opening doors and chests, and discharging traps. Versatile utility for exploration and combat.
+
+==== Mechanics ====
+  * **Force Beam**: Range of `wandLevel + 4` tiles
+  * **Enemy Interaction**:
+    * **Final Target**: Takes `maxDistance - 1 - distance` damage if at beam end
+    * **Intermediate Enemies**: Pushed one tile further along beam path if space allows; otherwise damaged
+  * **Item/Heap Interaction**: Grabs heaps (including items on ground) and pulls them to the caster's position
+  * **Environment Interaction**:
+    * Opens closed doors and chests along the path
+    * Closes open doors
+    * Triggers traps (dart traps, fire traps, etc.) safely from distance
+    * Cuts high grass to regular grass
+  * **Visual Feedback**: Map updates for terrain changes, particle effects
+
+==== Strategy ====
+  * **Item Retrieval**: Safely grab items from across chasms, behind traps, or in dangerous positions
+  * **Crowd Control**: Push enemies into chasms, traps, or away from the hero
+  * **Trap Safety**: Discharge dart traps, fire traps, and alarm traps from a safe distance
+  * **Door Management**: Open doors to scout ahead, or close doors to block pursuit
+  * **Chest Access**: Open locked chests without a key (consumes a charge)
+
+==== Acquisition ====
+  * **Wandmaker Reward**: Available as a **Utility Wand** choice from the [[en:rpd:wandmaker_npc|Wandmaker]] (1 of 5 options)
+  * **Random Loot**: Can be found in chests, dropped by enemies, or purchased from shops
+  * **Treasury Weight**: Standard utility wand rarity (weight 5 in level treasury)
+
+==== Code References ====
+  * **Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/ItemUtils.java#L507-L560|ItemUtils.telekinesisZap()]]
+  * **Treasury Config**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|levelsDesc/Treasury.json]]
+  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2480-L2482|WandOfTelekinesis strings]]
+
+==== Related ====
+  * [[en:rpd:wandmaker_npc|Wandmaker]] — Source of upgraded Utility Wands
+  * [[en:rpd:wands|Wands]] — All wand types
+  * [[en:rpd:wand_of_blink_item|Wand of Blink]] — Other utility wand
+  * [[en:rpd:traps|Traps]] — Can be safely triggered from distance
+
+{{tag> rpd items wands utility control environment}}
