@@ -1,0 +1,68 @@
+====== Carcass ======
+
+**Carcass** is a special item in Remixed Dungeon representing the remains of a defeated enemy. It serves multiple purposes depending on the hero class interacting with it.
+
+==== Description ====
+The remains of a fallen foe. While most adventurers see only carrion, those with specialized knowledge can extract value from these remains — whether through necromancy, alchemy, or simple survival instinct.
+
+==== Properties ====
+  * **Type:** Special Item / Crafting Material
+  * **Stackable:** Yes
+  * **Price:** Variable (based on source mob's HP and item level)
+  * **Image:** Dynamic (uses source mob's carcass sprite); default ammo.png (index 1)
+  * **Identified:** Always identified
+  * **Composite Kind:** "Carcass of <MobKind>" (e.g., "Carcass of Rat")
+
+==== Sources ====
+  * Dropped by defeated mobs (chance based on mob's carcassChance, default 50%)
+  * Mobs that leave carcasses have the `droppedCarcass` flag set to prevent duplicate drops
+  * Cannot be purchased from shops
+
+==== Class-Specific Interactions ====
+  * **Necromancer:** Can perform **Necromancy** action to reanimate the carcass as an undead pet
+    * Costs 25% of source mob's max HP (unless by magic)
+    * Creates a leveled undead pet with HP scaled by caster level and item upgrades
+  * **Gnoll (when hungry):** Can **Devour** the carcass for nutrition and healing
+    * Heals HP based on source mob's HT and item upgrade level
+    * Satisfies hunger
+  * **Plague Doctor:** Can **Dissect** the carcass to harvest alchemical materials
+    * Yields [[en:rpd:toxic_gland_item|Toxic Gland]], [[en:rpd:rotten_organ_item|Rotten Organ]], or [[en:rpd:bone_shard_item|Bone Shard]]
+    * Number of items based on source mob's HT and item upgrade level
+    * Constructs and non-corporeal beings yield no harvestable materials
+  * **Any Class:** Can **Kick** the carcass (destroys it with a message)
+
+==== Mechanics ====
+  * **Decay:** Unowned carcasses decay after 10 turns (TTL), disappearing with a small evoke particle effect
+  * **Stacking:** Carcasses of the same mob kind stack together in inventory
+  * **Upgrade Multiplier:** Item level increases harvest/reanimation potency: (level + 1)²
+  * **Dynamic Naming:** Name and description reflect the source mob (e.g., "remains of Rat")
+  * **Dynamic Sprite:** Uses the source mob's carcass sprite when available
+
+==== Code References ====
+  * Lua Item: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Carcass.lua|Carcass.lua]]
+  * Java Factory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (makeCarcass, isCarcass)
+  * Mob Drop Logic: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] (carcassChance, droppedCarcass)
+  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml:Carcass_*]]
+
+==== String Resources ====
+<code xml>
+<string name="Carcass_Name">remains of %s</string>
+<string name="Carcass_Info">Restes de %s totalement mort.</string>
+<string name="Carcass_Kick">This %s is totally dead, no need to kick it.</string>
+<string name="Carcass_DissectFailed">You dissect the %s but find nothing of value.</string>
+<string name="Carcass_DissectMessage">You dissect the carcass and obtain a %s.</string>
+<string name="Carcass_Devoured">You devoured the carcass of %s!</string>
+<string name="Carcass_Necromancy">You raised a %s from the dead!</string>
+<string name="Carcass_Necromancy_Failed">Your attempt to raise the %s failed!</string>
+<string name="Carcass_TooFarToDissect">You need to be closer to dissect the carcass.</string>
+</code>
+
+==== Related ====
+  * [[en:rpd:rotten_organ_item|Rotten Organ]]
+  * [[en:rpd:toxic_gland_item|Toxic Gland]]
+  * [[en:rpd:bone_shard_item|Bone Shard]]
+  * [[en:rpd:doctor_class|Plague Doctor Class]]
+  * [[en:rpd:necromancer_class|Necromancer Class]]
+  * [[en:rpd:gnoll_class|Gnoll Class]]
+
+{{tag> rpd items materials plague_doctor necromancy gnoll }}

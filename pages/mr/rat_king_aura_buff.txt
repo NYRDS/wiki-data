@@ -1,11 +1,9 @@
 ====== Rat King Aura Buff - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/RatKingCrown.java|RatKingCrown.java]] - Contains the RatKingAuraBuff inner class definition
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Registers the RatKingAuraBuff class
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Artifact.java|Artifact.java]] - Base class for RatKingCrown artifact
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/ArtifactBuff.java|ArtifactBuff.java]] - Base class for RatKingAuraBuff
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Rat.java|Rat.java]] - Rat mob class that can be tamed
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] - Contains makePet method for taming rats
 
 ===== JSON Configuration =====
@@ -18,13 +16,14 @@ No specific JSON configuration file found for this buff.
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RatKingCrown.lua|RatKingCrown.lua]] - Artifact item that attaches the RatKingAuraBuff when equipped
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/RatKingAuraBuff.lua|RatKingAuraBuff.lua]] - Buff implementation: rats struck by the wearer become pets
 
 ===== Additional Information =====
   * The RatKingAuraBuff is an ArtifactBuff that belongs to the Rat King Crown artifact
   * When active, it allows the player to tame rats they defeat
-  * Buff icon: BuffIndicator.RATTNESS
+  * Buff icon: BuffIndicator.RATTNESS (icon 34)
   * Effect: When attacking a Rat mob with buff level > 0, the rat becomes a pet via Mob.makePet()
-  * Found in RatKingCrown.RatKingAuraBuff inner class
+  * Found in scripts/buffs/RatKingAuraBuff.lua (formerly common.RatKingCrown.RatKingAuraBuff inner class in Java)
   * The Rat King Crown artifact is automatically identified (isIdentified() returns true)
   * Artifact image: items/artifacts.png at index 17
