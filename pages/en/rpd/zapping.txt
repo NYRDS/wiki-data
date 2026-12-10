@@ -33,16 +33,16 @@ Zapping refers to the act of using a wand or other magical implement to direct i
   * **Charging**: Wands recharge 1 charge over time (time varies by hero class and wand level)
 
 ==== Content Verification ====
-  * Information source: Java Class [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]]
-  * Zapping mechanics verified against wandUsed(), wandEffect(), and onZap() methods in the code
-  * Charge consumption and timing extracted directly from the Wand class implementation
+  * Information source: Java Class [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] (wand family implementation)
+  * Zapping mechanics verified against zapCell(), onZap(), and act() methods in the code
+  * Charge consumption and timing extracted directly from the EquipableItem wand family implementation
   * Last updated: Based on Remixed Dungeon source code analysis
 
 ==== Code References ====
-  * Zapping System: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - How zapping is implemented
-  * Targeting: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L122-L127|getDestinationCell()]] - How zap targets are determined using Ballistica.cast()
-  * Effect Application: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L185-L204|wandEffect()]] - How zap effects are applied
-  * Charge Consumption: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L193|wandUsed()]] - How charges are consumed
+  * Zapping System: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - How zapping is implemented (wand family)
+  * Targeting: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L2604-L2612|getDestinationCell() and zapCell()]] - How zap targets are determined using Ballistica.cast()
+  * Effect Application: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L2608-L2670|onZap()]] - How zap effects are applied
+  * Charge Consumption: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L2668|curCharges(curCharges() - 1)]] - How charges are consumed
   * Actor System: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - How zaps affect characters
   * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - All zapping-related text
 
