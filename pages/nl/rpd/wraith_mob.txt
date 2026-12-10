@@ -1,0 +1,84 @@
+====== Wraith ======
+
+{{ rpd:images:wraith_mob.png|Wraith }}
+
+==== Beschrijving ====
+**Wraiths** zijn onlichamelijke ongedode wezens die moeilijker te raken zijn in gevecht. Ze zijn onder de gevaarlijker ongedode vijanden in de kerker. Een wraith is een gevaarlijk ongedood wezen, gevormd uit de geest van iemand die gewelddadig stierf of met onvoltooide zaken. Wraiths zijn spookachtige ongedoden met een doorzichtige uiterlijk. Ze zijn met name moeilijk te raken in gevecht en kunnen door bepaalde obstakels heen die andere wezens blokkeren.
+
+==== Speciale vaardigheden ====
+  * **Vlucht:** Altijd vliegend, kan over obstakels en door muren heen (walkingType = WalkingType.NORMAL (JSON: NORMAL))
+  * **Hoge Uitwijkans:** Erg moeilijk te raken door hoge verdedigingsvaardigheid
+  * **Immuniteiten:** Immune voor doodseffecten en terreur
+  * **Hoge Uitwijkans:** Aanvalsvaardigheid is erg hoog en verdediging is 5x aanvalsvaardigheid, wat ze moeilijk te raken maakt
+  * **Onlichamelijk:** Heeft vluchtvermogen, waardoor beweging door muren mogelijk is (walkingType = NORMAL, flying = true)
+  * **Ongedode Natuur:** Immune voor vergif, bloeding, en andere effecten gericht op levende wezens
+  * **Diepteschaaling:** Stats schalen met kerkerdiepte (baseAttackSkill = 10 + d, defense = 5*(10+d), dmgMax = 3 + d)
+
+==== Statistieken ====
+  * **Gezondheid:** Niet direct ingesteld in Lua (schaalt met diepte via mob framework)
+  * **Aanvalsvaardigheid:** 10 + kerkerdiepte (baseAttackSkill)
+  * **Verdedigingsvaardigheid:** 5 × (10 + kerkerdiepte) (extreem hoge uitwijkans)
+  * **Schade:** 1-4 bij lage diepte, schaalt tot 3 + d (dmgMin/dmgMax afgeleid van diepte)
+  * **Snelheid:** Snel
+  * **XP bij doden:** 0 (geen ervaringswinst)
+  * **Kadaver kans:** 0 (carcassChance = 0)
+  * **Maximaal niveau:** 26
+
+==== Kenmerken ====
+  * **Onlichamelijk:** Heeft vluchtvermogen, waardoor beweging door muren mogelijk is (walkingType = ABSOLUTE)
+  * **Moeilijk te raken:** Aanzienlijk hogere verdediging dan de meeste wezens
+  * **Ongedode eigenschappen:** Immune voor vergif, bloeding, en andere effecten gericht op levende wezens
+  * **Diepteschaaling:** Stats groeien met diepte: hogere verdediging, aanval, en schade op diepere niveaus
+
+==== Gevecht ====
+  * **Uitwijkans:** Erg moeilijk te raken door hoge verdedigingsvaardigheid
+  * **Immuniteiten:** Immune voor doodseffecten en terreur
+  * **Vlucht:** Altijd vliegend, kan over obstakels heen (walkingType = NORMAL, flying = true)
+  * **Verschenen:** Met toenemende frequentie in diepere kergerniveaus
+
+==== Locatie ====
+Wraiths kunnen gevonden worden in:
+  * Diepere kergerniveaus waar sterkere ongedoden vertoeven
+  * [[nl:rpd:halls|Halls]] van de kerker
+  * [[nl:rpd:caves|Grotten]] niveaus
+  * Gebieden met andere krachtige ongedode wezens
+
+==== Tactieken ====
+  * Gebruik gebiedsaanvallen om de raakkans te verhogen
+  * Voorwerpen of vaardigheden die uitwijkans verminderen kunnen helpen
+  * Afstandsaanvallen kunnen effectiever zijn dan nahegevecht
+  * Vuur- of heilige schade is typisch effectief tegen ongedoden
+  * Overweeg debuffs die nauwkeurigheid verminderen of blindheid veroorzaken bij je vijanden
+  * Let op: Het doden ervan levert geen ervaringspunten op
+
+==== Inhoudsverificatie ====
+  * Informatiebron: Lua script [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Wraith.lua|Wraith.lua]] (Java Wraith.java verwijderd in batch 7 migratie)
+  * Stats schalen met kerkerdiepte (d): dmgMax = 3 + d, baseAttackSkill = 10 + d, defense = 5 × (10 + d)
+  * Vlucht en onlichamelijk gedrag gedefinieerd in Wraith.lua
+  * Laatst bijgewerkt: Oktober 2026
+
+==== Implementatieklasse ====
+  * Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Wraith.lua|Wraith.lua]] (vervangt verwijderde Java Wraith.java in batch 7)
+
+==== String Resources ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1327|Wraith_Name]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1329|Wraith_Name_Objective]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1330|Wraith_Desc]]
+
+==== Gerelateerd ====
+  * Deel van de [[nl:rpd:undead_mob|Ongedode]] categorie
+  * Sterker dan basis [[nl:rpd:skeleton_mob|Skeletten]]
+  * Kunnen gevonden worden in gebieden met andere ongedode wezens
+
+==== Broncode ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Wraith.java|Wraith.java]]
+
+==== Notities ====
+Wraiths zijn met name gevaarlijke vijanden vanwege hun vermogen om door muren heen te gaan en hoge uitwijkans, wat ze moeilijk te raken of te ontvluchten maakt.
+
+==== Zie ook ====
+  * [[nl:rpd:mobs|Vijanden]] - Andere vijandige wezens
+  * [[nl:rpd:undead_mob|Ongedoden]] - Categorie van ongedode entiteiten
+  * [[nl:rpd:enemies_overview|Vijanden]] - Algemene informatie over vijandtypen
+
+{{tag> rpd mobs undead incorporeal wraith}}

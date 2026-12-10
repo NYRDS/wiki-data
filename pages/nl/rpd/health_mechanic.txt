@@ -1,0 +1,41 @@
+====== Gezondheidsmechanica ======
+
+{{ rpd:images:health_buff.png|Gezondheid }}
+
+**Gezondheid** (of Levenspunten/HP) vertegenwoordigt de hoeveelheid schade die een karakter kan doorstaan voordat het sterft. Helden beginnen met basale HP afhankelijk van de moeilijkheidsgraad: 30 HP op normale moeilijkheidsgraad en 20 HP op hogere moeilijkheidsgraden. Deze basale waarde wordt vervolgens overschreven door klassespecifieke HP-waarden uit initHeroes.json (bijv. Elf 15 HP, Jageres 15 HP, Necromancer 15 HP, Gnoll 5 HP). Maximale HP kan permanent verhoogd worden door een [[nl:rpd:potion_of_might_item|Krachtstrank]] (+5 max HP) te vinden of via andere spelmechanica.
+
+==== Mechanica ====
+  * **Maximale HP:** De bovengrens van de gezondheid die een karakter kan hebben
+  * **Huidige HP:** De hoeveelheid gezondheid die op dit moment over is
+  * **Herstel:** Gezondheid kan hersteld worden door verschillende middelen:
+    * [[nl:rpd:potion_of_healing_item|Genezingstrank]] en vergelijkbare dranken
+    * [[nl:rpd:heal_spell|Genezingsspreuk]]
+    * [[nl:rpd:ring_of_mending_item|Ring van Herstel]]
+    * [[nl:rpd:wand_of_regrowth_item|Staf van Hergroei]]
+    * [[nl:rpd:herbalism|Kruidkunde]] (eten van rauwe groenten)
+
+==== Effecten van lage gezondheid ====
+  * Als gezondheid 0 bereikt, sterft het karakter
+
+==== Gerelateerde pagina's ====
+  * [[nl:rpd:potion_of_healing_item|Genezingstrank]]
+  * [[nl:rpd:potion_of_might_item|Krachtstrank]]
+  * [[nl:rpd:heal_spell|Genezingsspreuk]]
+  * [[nl:rpd:ring_of_mending_item|Ring van Herstel]]
+  * [[nl:rpd:hunger|Honger]]
+
+==== Code referenties ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Basiskarakterklasse met gezondheidsmechanica (hp(), ht() methodes)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]] - Held-specifieke gezondheidsimplementatie inclusief start-HP
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L137-L147|Hero.java#L137-L147]] - Start-HP gebaseerd op moeilijkheidsgraad
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java#L192|HeroClass.java#L192]] - Klasspecifieke HP uit initHeroes.json
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L1312-L1320|Char.java#L1312-L1320]] - HP en HT getter/setter methodes
+
+==== JSON Configuratie ====
+  * Verschillende mob-configuratiebestanden in ''RemixedDungeon/src/main/assets/mobsDesc/'' definiëren HP-waarden voor vijanden
+  * ''RemixedDungeon/src/main/assets/hero/initHeroes.json'' - Definieert startgezondheid voor heldenklassen
+
+==== String Resources ====
+  * Gezondheidsgerelateerde strings kunnen gevonden worden in ''RemixedDungeon/src/main/res/values-nl/strings_all.xml'' en andere taalbestanden
+
+{{tag> rpd mechanics stats}}
