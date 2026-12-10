@@ -1,15 +1,21 @@
 ====== Rogue Armor Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/RogueArmor.java|RogueArmor.java]] - Main class implementing rogue-specific armor behavior
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]] - Parent class for all class-specific armors
+  * This entity has been migrated to Lua. Former Java class: `com/watabou/pixeldungeon/items/armor/RogueArmor.java` (no longer exists)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]] - Parent class for all class-specific armors (Java)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/AssasinArmor.java|AssasinArmor.java]] - Rogue subclass (Assassin) armor variant
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/FreeRunnerArmor.java|FreeRunnerArmor.java]] - Rogue subclass (Freerunner) armor variant
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]] - Base armor class
 
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RogueArmor.lua|RogueArmor.lua]] - Current class-armor data kind implementation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/armor.lua|armor.lua]] - Armor library
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]] - Class armor special abilities (blink/smoke bomb)
+
 ===== JSON Configuration =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|hero/initHeroes.json]] - Rogue class starting equipment configuration
   * Armor sprite is defined in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/items/armor.png|items/armor.png]] sprite sheet (image index 8)
+  * Hero desc: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/heroesDesc/ROGUE.json|heroesDesc/ROGUE.json]] (armorKind: "RogueArmor")
 
 ===== String Resources =====
   * **Name:** RogueArmor_Name = "rogue garb"
@@ -20,15 +26,14 @@
   * **Prompt:** RogueArmor_Prompt = "Choose a location to jump to"
   * Source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
 
-===== Lua Scripts =====
-This entity is implemented entirely in Java, no Lua script exists
-
 ===== Implementation Details =====
   * **Image Index:** 8 (in armor.png sprite sheet)
-  * **Special Ability:** Smoke Bomb - blinds enemies and teleports rogue to visible empty cell
+  * **Tier:** 6 (class armor tier)
+  * **Special Ability:** Smoke Bomb - blinds enemies and teleports rogue to visible empty cell (via classArmorSpecials.blink)
   * **Class Restriction:** Only usable by HeroClass.ROGUE
-  * **Special Cost Modifier:** 3 (from ClassArmor parent)
-  * **Inherits:** ClassArmor -> Armor
+  * **Upgradable:** false
+  * **Identified:** true
+  * **Price:** 0 (class armor, not purchased)
 
 ===== Related mr Entities =====
   * [[mr:assasin_armor_item|Assasin Armor (Item)]] - Rogue subclass armor
