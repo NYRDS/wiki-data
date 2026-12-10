@@ -2,13 +2,17 @@
 
 {{ rpd:images:potion_of_might_item.png|Potion of Might }}
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfMight.java|PotionOfMight.java]] - Main class implementation
-  * **Parent:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfStrength.java|PotionOfStrength.java]] - This class extends PotionOfStrength
+===== Lua Script =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfMight.lua|PotionOfMight.lua]] - Main implementation (migrated from Java)
+  * Uses `require "scripts/lib/potion"` library
+
+===== Java Classes (Historical) =====
+  * Previously implemented in: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfMight.java|PotionOfMight.java]] - Now removed, migrated to Lua
+  * **Parent:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfStrength.java|PotionOfStrength.java]] - This class extended PotionOfStrength (Java implementation)
   * Related: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion.java]] - Base potion class
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources (All Languages) =====
   * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2215-L2218|PotionOfMight_Name, PotionOfMight_Info, PotionOfMight_Apply, PotionOfMight_StaApply]]
@@ -31,23 +35,24 @@ This entity is implemented in Java, no JSON configuration exists
   * Hungarian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-hu/strings_all.xml#L1430-L1433|PotionOfMight_Name, PotionOfMight_Info, PotionOfMight_Apply, PotionOfMight_StaApply (magyar)]]
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfMight.lua|PotionOfMight.lua]] - Main implementation (migrated from Java)
+  * Uses `require "scripts/lib/potion"` library
 
 ===== Implementation Details =====
   * **Type:** item (potion)
-  * **Package:** com.watabou.pixeldungeon.items.potions
-  * **Base Class:** PotionOfStrength
+  * **Package:** scripts/items (Lua)
+  * **Library:** scripts/lib/potion
   * **Base Price:** 200 gold
   * **Effect:** Permanently increases strength by +1 and health by +5
 
 ===== Behavior =====
   * **On Apply:**
-    - Increases hero STR by +1: `hero.STR(hero.STR() + 1)`
-    - Increases hero max HP by +5: `hero.ht(hero.ht() + 5)`
-    - Heals hero by 5: `hero.heal(5, this)`
+    - Increases hero STR by +1: `chr:STR(chr:STR() + 1)`
+    - Increases hero max HP by +5: `chr:ht(chr:ht() + 5)`
+    - Heals hero by 5: `chr:heal(5, item)`
     - Shows status: "+1 str, +5 ht"
     - Displays: "Newfound strength surges through your body."
-  * **Badge:** Triggers Badges.validateStrengthAttained(hero)
+  * **Badge:** Triggers Badges.validateStrengthAttained(chr)
 
 ===== Usage in Code =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L391|ItemFactory.java]] - Registered item class

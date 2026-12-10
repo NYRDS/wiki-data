@@ -1,13 +1,34 @@
 ====== Moisten Mechanic ======
 
-Moistening is a process in which a potion is applied to an arrow or scroll to enhance it.
+Moistening is a process in which a potion is applied to an arrow or scroll to enhance it, or to rotten food to purify it.
 
 ==== Details ====
-  * Uses a potion and an arrow/scroll
-  * Creates enhanced ammunition or effects
+  * **Time Cost**: Takes 1 turn (TIME_TO_MOISTEN) to perform
+  * **Valid Targets**:
+    - Arrows (any EquipableItem that is an arrow kind) - uses up to 10 × qualityFactor arrows
+    - Scrolls (any item in the scroll family) - uses all scrolls in the stack
+    - Rotten Food (any food item that is rotten) - purifies it
+  * **Mechanism**: The potion's Lua script defines `moistenArrow`, `moistenScroll`, and/or `moistenRottenFood` functions that return the resulting item name
+  * **Failure**: If the potion has no applicable moisten function for the target, the potion is wasted with the message "Looks like you just wasted this potion."
+  * **Success**: On successful moistening, the potion is consumed (identified) and the message "You successfully moist arrows." (for arrows) or similar is shown
+
+==== Examples ====
+  * **Potion of Liquid Flame** + Arrows → Fire Arrows (sets target on fire on hit)
+  * **Potion of Invisibility** + Scroll → Scroll of Invisibility (creates invisibility cloud when read)
+  * **Potion of Purity** + Rotten Food → Purified food (removes rotten status)
 
 ==== Related ====
   * [[en:rpd:potion_of_liquid_flame_item|Potion of Liquid Flame]]
+  * [[en:rpd:potion_of_invisibility_item|Potion of Invisibility]]
+  * [[en:rpd:potion_of_purity_item|Potion of Purity]]
   * [[en:rpd:alchemy_mechanic|Alchemy]]
+  * [[en:rpd:rotten_food_item|Rotten Food]]
 
-{{tag> rpd mechanic alchemy potion arrow }}
+==== Code References ====
+  * **Java Base Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L631|Item.moisten()]] - Main moisten logic
+  * **Arrow Moistening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L782|Item.moistenArrow()]]
+  * **Scroll Moistening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L766|Item.moistenScroll()]]
+  * **Rotten Food Moistening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L758|Item.moistenRottenFood()]]
+  * **Lua Hooks:** Potions implement `moistenArrow`, `moistenScroll`, `moistenRottenFood` in their Lua scripts
+
+{{tag> rpd mechanic alchemy potion arrow scroll }}

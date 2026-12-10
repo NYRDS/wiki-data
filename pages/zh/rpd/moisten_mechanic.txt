@@ -1,13 +1,34 @@
 ====== 浸润机制 ======
 
-浸润是将药水应用于箭矢或卷轴以增强其效果的过程。
+浸润是将药水应用于箭矢或卷轴以增强其效果，或应用于腐烂食物以净化它的过程。
 
 ==== 详情 ====
-  * 使用一种药水和一支箭矢/卷轴
-  * 创建增强型弹药或效果
+  * **时间成本**：执行需要 1 回合 (TIME_TO_MOISTEN)
+  * **有效目标**：
+    - 箭矢（任何属于箭矢类的可装备物品） - 最多使用 10 × qualityFactor 支箭矢
+    - 卷轴（任何卷轴类物品） - 使用整叠卷轴
+    - 腐烂食物（任何腐烂的食物物品） - 净化它
+  * **机制**：药水的 Lua 脚本定义 `moistenArrow`、`moistenScroll` 和/或 `moistenRottenFood` 函数，返回结果物品名称
+  * **失败**：如果药水没有针对目标的适用浸润函数，药水会浪费并显示"看起来你只是浪费了这瓶药水。"
+  * **成功**：成功浸润时，药水被消耗（被识别）并显示"你成功浸润了箭矢。"（针对箭矢）或类似消息
+
+==== 示例 ====
+  * **液态火焰药水** + 箭矢 → 火焰箭（命中时点燃目标）
+  * **隐身药水** + 卷轴 → 隐身卷轴（阅读时创建隐身云雾）
+  * **纯净药水** + 腐烂食物 → 净化食物（移除腐烂状态）
 
 ==== 相关 ====
   * [[zh:rpd:potion_of_liquid_flame_item|液态火焰药水]]
+  * [[zh:rpd:potion_of_invisibility_item|隐身药水]]
+  * [[zh:rpd:potion_of_purity_item|纯净药水]]
   * [[zh:rpd:alchemy_mechanic|炼金术]]
+  * [[zh:rpd:rotten_food_item|腐烂食物]]
 
-{{tag> rpd 机制 炼金术 药水 箭矢 }}
+==== 代码参考 ====
+  * **Java 基础实现：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L631|Item.moisten()]] - 主要浸润逻辑
+  * **箭矢浸润：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L782|Item.moistenArrow()]]
+  * **卷轴浸润：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L766|Item.moistenScroll()]]
+  * **腐烂食物浸润：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L758|Item.moistenRottenFood()]]
+  * **Lua 钩子：** 药水在其 Lua 脚本中实现 `moistenArrow`、`moistenScroll`、`moistenRottenFood`
+
+{{tag> rpd 机制 炼金术 药水 箭矢 卷轴 }}

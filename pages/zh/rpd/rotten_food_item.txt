@@ -1,0 +1,62 @@
+====== 腐烂食物 ======
+
+{{ rpd:images:rotten_ration_item.png|腐烂食物 }}
+
+**腐烂食物** 是 Remixed Dungeon 中一种已经变质并变得对食用者有害的食物物品。当食物物品放置过久未食用或以其他方式受到污染时，就会产生这些物品。
+
+==== 描述 ====
+根据游戏描述："恶心！"
+
+==== 代码中的类 ====
+  * **Java 类：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]]
+  * **继承自：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]]
+  * **抽象类：** RottenFood 是一个抽象类，其他腐烂食物物品继承自它
+
+==== 属性 ====
+  * **饱食度满足：** (Hunger.STARVING - Hunger.HUNGRY)/2 单位（60 单位）
+  * **价格：** 每单位 1 金币
+  * **类型：** 食物物品
+  * **可堆叠：** 是（继承自 Food）
+  * **营养：** 提供极少的饱食度但有负面效果
+
+==== 食用效果 ====
+  * 显示消息："恶心！"
+  * 在玩家位置随机生成危险气体云雾：
+    * 迷惑气体：25% 几率（效力 150 + 10 × 地牢深度）
+    * 麻痹气体：25% 几率（效力 500）
+    * 剧毒气体：25% 几率（效力 500）
+    * 无效果：25% 几率
+
+==== 子类型 ====
+  * [[zh:rpd:rotten_meat_item|腐烂肉]] - 变质的神秘肉
+  * [[zh:rpd:rotten_ration_item|腐烂铁配给]] - 变质的铁配给
+  * [[zh:rpd:rotten_pumpkin_pie_item|腐烂南瓜派]] - 变质的南瓜派
+
+==== 机制 ====
+  * 投掷时，可能在着陆位置生成气体云雾（如果不在影响物品的关卡对象中）
+  * 可使用 [[zh:rpd:potion_of_purity_item|纯净药水]] 净化
+
+==== 内容验证 ====
+  * 信息来源：Java 类 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]]
+  * 效果：基于 RottenFood.java 中的实现
+  * 字符串资源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1855|RottenFood_Message]]
+
+==== 相关物品 ====
+  * [[zh:rpd:food_item|食物]] - 食物物品概览
+  * [[zh:rpd:mystery_meat_item|神秘肉]] - 可变为腐烂肉
+  * [[zh:rpd:ration_item|铁配给]] - 可变为腐烂铁配给
+  * [[zh:rpd:potion_of_purity_item|纯净药水]] - 可净化腐烂食物
+  * [[zh:rpd:chargrilled_meat_item|炭烤肉]] - 神秘肉的安全替代品
+
+==== 相关页面 ====
+  * [[zh:rpd:hunger_buff|饥饿]] - 详细饥饿机制
+  * [[zh:rpd:confusion_gas_buff|迷惑气体]] - 可导致的气体效果
+  * [[zh:rpd:paralytic_gas_buff|麻痹气体]] - 可导致的气体效果
+  * [[zh:rpd:toxic_gas_buff|剧毒气体]] - 可导致的气体效果
+
+==== 其他语言 ====
+  * [[ru:rpd:rotten_food_item|Русский]]
+  * [[es:rpd:rotten_food_item|Español]]
+  * [[pt:rpd:rotten_food_item|Português]]
+
+{{tag> rpd items food rotten }}
