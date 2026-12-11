@@ -1,12 +1,36 @@
 ====== War Hammer Item - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/WarHammer.java|WarHammer.java]]
+===== Lua Implementation =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WarHammer.lua|scripts/items/WarHammer.lua]] - Main weapon implementation (was WarHammer.java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]] - Base weapon library
+
+===== Lua Code Content =====
+<code lua>
+--- WarHammer: data weapon kind (was weapon/melee/WarHammer.java / guts / common).
+local RPD      = require "scripts/lib/commonClasses"
+local itemLib  = require "scripts/lib/item"
+local weapon   = require "scripts/lib/weapon"
+
+return weapon.init{
+    family = "melee",
+    desc = function()
+        return {
+            tier      = 5,
+            acu       = 1.2,
+            dly       = 1.0,
+            image     = 23,
+            twoHanded = true,
+        }
+    end,
+
+    anim = function(self, item)
+        return "heavy"
+    end,
+}
+</code>
 
 ===== JSON Configuration =====
-This entity may have JSON configuration, but no matching config was found. Check: 
-  * RemixedDungeon/src/main/assets/itemsDesc/*.json
-  * RemixedDungeon/src/main/assets/spritesDesc/war_hammer.json
+  * No direct JSON configuration - WarHammer is implemented entirely in Lua
 
 ===== String Resources =====
 <code xml>
@@ -15,5 +39,24 @@ This entity may have JSON configuration, but no matching config was found. Check
 <string name="WarHammer_Gender">masculine</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+===== Weapon Properties =====
+  * **Family:** melee
+  * **Tier:** 5
+  * **Accuracy (acu):** 1.2
+  * **Delay (dly):** 1.0
+  * **Image Index:** 23 (ItemSpriteSheet)
+  * **Two-Handed:** true
+  * **Animation:** "heavy"
+
+===== Code Usage =====
+  * Registered via weapon.init() in Lua
+  * ItemFactory handles creation via entity kind "WarHammer"
+  * ShopPainter.java adds WarHammer to shop stock (randomly with Glaive)
+  * WaterOfTransmutation.lua pairs WarHammer with Glaive for transmutation
+
+===== Related mr Entities =====
+  * [[mr:glaive_item|Glaive (Item)]] - Paired weapon for transmutation
+  * [[mr:battleaxe_item|Battle Axe (Item)]] - Other tier 5 melee weapon
+  * [[mr:claymore_item|Claymore (Item)]] - Other tier 5 melee weapon
+
+{{tag> mr item weapon melee reference code}}

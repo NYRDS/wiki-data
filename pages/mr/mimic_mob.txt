@@ -8,33 +8,42 @@ This page contains machine-readable reference information about the Mimic mob en
   * **Entity Kind:** Mimic
   * **Entity Type:** Mob (Monster)
   * **Namespace:** mr: (machine-readable/metadata reference)
-  * **Implementation:** Java class
+  * **Implementation:** JSON configuration + Lua script (migrated from Mimic.java)
 
-===== Entity Stats (from Java) =====
-  * **HP/HT:** Scales with dungeon depth: (3 + level) * 4
-  * **Base Defense Skill:** 9 + level/2
-  * **Base Attack Skill:** 9 + level
-  * **Damage:** HT/10 to HT/4
-  * **EXP for Kill:** 2 + 2 * (level - 1) / 5
-  * **Max Level:** Varies by dungeon depth
-  * **Carcass Chance:** 0% (no corpse drops)
+===== Entity Stats (from mobsDesc/Mimic.json) =====
+  * **HT (Base HP):** 52 (scales with dungeon depth)
+  * **Attack Skill:** 19 (scales with dungeon depth)
+  * **Defense Skill:** 14 (scales with dungeon depth)
+  * **Damage:** 5–13 (scales with level)
+  * **DR:** 0
+  * **STR:** 13
+  * **EXP:** 5 (scales with dungeon depth)
+  * **Base Speed:** 1
+  * **Attack Delay:** 1
+  * **View Distance:** 8
+  * **Walking Type:** NORMAL
+  * **Flying:** false
+  * **Carcass Chance:** 0
+  * **Can Be Pet:** false
+  * **Friendly:** false
+  * **Fraction:** DUNGEON
+  * **Has Body Parts:** false
+  * **Immunities:** ["ScrollOfPsionicBlast"]
+  * **AI State:** Hunting
+  * **Sprite Desc:** spritesDesc/Mimic.json
+  * **Script File:** scripts/mobs/Mimic
 
-===== Special Abilities (from Java) =====
-  * **Gold Steal:** 33% chance on attack to drop 1-HP worth of gold from hero
-  * **Psionic Blast Immunity:** Immune to ScrollOfPsionicBlast effects
-  * **Spawn from Heaps:** Can spawn from Mimic-type heaps when opened
-
-===== Loot Table (from Java) =====
-  * No standard loot - drops gold stolen from hero during combat
-
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mimic.java|Mimic.java]] - Main Mimic class
-    * Used in: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Heap.java|Heap.java]] - Spawns from mimic heaps
-    * Used in: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - Beckons when hero attacks
-    * Used in: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] (Line 199) - Mob class registration
+===== Special Abilities (from scripts/mobs/Mimic.lua) =====
+  * **Gold Drop on Attack:** 33% chance when attacking Hero to drop 1 to (hp-1) gold at own position
+  * **Disguise:** Appears as chest until attacked (handled by level object / heap logic)
 
 ===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Mimic.json|Mimic.json]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Mimic.json|mobsDesc/Mimic.json]] - Mob stats and properties
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Mimic.json|spritesDesc/Mimic.json]] - Sprite configuration
+
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Mimic.lua|scripts/mobs/Mimic.lua]] - attackProc for gold drop behavior
+  * Referenced in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/alchemy.lua|scripts/lib/alchemy.lua]] - NON_RESURRECTABLE list (Mimic cannot be resurrected via alchemy)
 
 ===== String Resources =====
 <code xml>
@@ -53,17 +62,19 @@ This page contains machine-readable reference information about the Mimic mob en
 <string name="Heap_Mimic">This is a mimic!</string>
 </code>
 
-===== Lua Scripts =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.lua|alchemy_recipes.lua]] - Contains alchemy recipe for mimics (Lines 52-56): 1 Gold + 1 Iron Key = Mimic
+===== Java References (Legacy/Factory) =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - spawnMimicAt() factory method
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Mob registration (MIMIC constant)
 
 ===== Related mr Entities =====
   * [[mr:mimic_pie_mob|Mimic Pie (Mob)]] - Variant that looks like a pasty
   * [[mr:mimic_amulet_mob|Mimic Amulet (Mob)]] - Variant that looks like an amulet
-  * [[mr:heap_item|Heap (Item)]] - Mimics can spawn from mimic-type heaps
   * [[mr:gold_item|Gold (Item)]] - Mimics drop gold stolen from heroes
+  * [[mr:chests_mechanic|Chests (Mechanic)]] - Mimics disguise as chests
 
 ===== See Also =====
   * [[en:rpd:mimic_mob|Mimic (English wiki)]]
   * [[ru:rpd:mimic_mob|Мимик (Russian wiki)]]
+  * [[ar:rpd:mimic_mob|المقلد (Arabic wiki)]]
 
 {{tag> mr mob mimic reference code}}

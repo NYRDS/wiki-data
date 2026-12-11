@@ -3,20 +3,25 @@
 {{ rpd:images:compound_bow_item.png|Arco Compuesto }}
 
 ==== Descripción ====
-El Arco Compuesto es un arma a distancia poderosa en Remixed Dungeon. Ofrece una salida de daño más alta y una precisión mejorada en comparación con los arcos básicos, pero a costa de la velocidad de ataque.
+El Arco Compuesto es un arma a distancia poderosa en Remixed Dungeon. Ofrece una salida de daño más alta y una precisión mejorada en comparación con los arcos básicos, pero a costa de la velocidad de ataque. Las flechas lanzadas desde este arco compuesto infligen una gran cantidad de daño y tienen mejor precisión que un arco de madera, pero a costa de algo de velocidad.
 
 ==== Propiedades ====
-  * **Tipo de Arma**: Arma a distancia (MissileWeapon)
+  * **Tipo de Arma**: Arma a distancia (Bow family)
   * **Nivel**: Tier 3
-  * **Daño Base**: 1.5x multiplicador (más alto que arcos básicos)
-  * **Precisión**: Superior a los arcos de madera (aumenta con nivel: 1 + nivel * 0.2)
-  * **Velocidad de Ataque**: 0.8x base (más lento que arcos básicos)
-  * **Multiplicador de Daño**: 1 + nivel * 0.5
-  * **Factor de Retraso**: 1.1x
-  * **Clase**: MissileWeapon
+  * **Precisión Base (acu):** 0.8
+  * **Velocidad Base (dly):** 1.5
+  * **Multiplicador de Precisión por Nivel:** 1 + 0.20 × nivel
+  * **Multiplicador de Daño por Nivel:** 1 + 0.50 × nivel
+  * **Factor de Retraso por Nivel:** 1.1
+  * **Animación:** "bow"
+  * **Índice de Imagen:** 2 (ItemSpriteSheet)
+  * **Dos Manos:** No (arcos son una mano en el sistema de armas)
 
 ==== Mecánicas ====
-Cuando se usa el Arco Compuesto, las flechas lanzadas desde él infligen una gran cantidad de daño y tienen mejor precisión que un arco de madera, pero a costa de algo de velocidad. Esto lo hace efectivo para los jugadores que prefieren atacar a los enemigos desde la distancia con una salida de daño fiable.
+  * **Escalado de Precisión:** La precisión mejora significativamente con cada nivel de mejora (acuFactor = 1 + 0.20 * lvl)
+  * **Escalado de Daño:** El daño escala agresivamente con el nivel (dmgFactor = 1 + 0.50 * lvl); max damage == min damage
+  * **Velocidad:** Más lento que arcos básicos (dly base 1.5, dlyFactor 1.1)
+  * **Efectivo para:** Jugadores que prefieren atacar a los enemigos desde la distancia con una salida de daño fiable
 
 ==== Disponibilidad ====
 El Arco Compuesto puede encontrarse en habitaciones de tesoro:
@@ -24,15 +29,16 @@ El Arco Compuesto puede encontrarse en habitaciones de tesoro:
   * [[es:rpd:treasury_level|Tesoro]] - Contiene una tasa de caída de 3 unidades
 
 ==== Referencias de Código ====
-  * Implementación Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/CompoundBow.java|CompoundBow.java]]
-  * Clase Base: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Bow.java|Bow.java]]
+  * Implementación Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/CompoundBow.lua|scripts/items/CompoundBow.lua]] (era CompoundBow.java)
+  * Clase Base Bow: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
   * Fábrica de Objetos: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L337|ItemFactory.java]]
   * Ubicaciones de Drop: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L52|SpidersTreasury.json]]
+  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L614-L616|CompoundBow_Name, CompoundBow_Info, CompoundBow_Gender]]
 
 ==== Vea También ====
-  * [[en:rpd:bow_item|Bow]] (inglés)
-  * [[en:rpd:crossbow_item|Crossbow]] (inglés)
-  * [[en:rpd:weapons|Weapons]] (inglés)
-  * [[en:rpd:ranged_weapons|Ranged Weapons]] (inglés)
+  * [[en:rpd:bow_item|Bow]] (English)
+  * [[en:rpd:crossbow_item|Crossbow]] (English)
+  * [[en:rpd:weapons|Weapons]] (English)
+  * [[en:rpd:ranged_weapons|Ranged Weapons]] (English)
 
 {{tag> rpd items weapons ranged}}

@@ -1,23 +1,43 @@
 ====== Compound Bow Item - Machine Readable Reference ======
 
-===== Description =====
-The **Compound Bow** is a ranged weapon that offers superior damage and accuracy compared to standard bows, though at the expense of attack speed.
+===== Lua Implementation =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/CompoundBow.lua|scripts/items/CompoundBow.lua]] - Main weapon implementation (was CompoundBow.java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]] - Base weapon library
 
-===== Entity Information =====
-  * **Entity Kind:** CompoundBow
-  * **Type:** Weapon (Ranged)
-  * **Class:** [[mr:bow_class|Bow]]
-  * **Category:** Ranged Weapons
+===== Lua Code Content =====
+<code lua>
+--- CompoundBow: data bow/crossbow kind (was guts/weapon/ranged or melee bow class).
+--- The arrow-scaling factors take the bow level; max damage == min.
+local RPD      = require "scripts/lib/commonClasses"
+local itemLib  = require "scripts/lib/item"
+local weapon   = require "scripts/lib/weapon"
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/CompoundBow.java|CompoundBow.java]] - Main item implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Bow.java|Bow.java]] - Base class for bow weapons
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L337|ItemFactory.java]] - Item registration
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java|MissileWeapon.java]] - Base class for ranged weapons
+return weapon.init{
+    family = "bow",
+    desc = function()
+        return {
+            tier      = 3,
+            acu       = 0.8,
+            dly       = 1.5,
+            image     = 2,
+            anim      = "bow",
+        }
+    end,
+        acuFactor = function(self, item, lvl)
+        return 1 + 0.20 * lvl
+    end,
+        dmgFactor = function(self, item, lvl)
+        return 1 + 0.50 * lvl
+    end,
+        dlyFactor = function(self, item, lvl)
+        return 1.1
+    end,
+}
+</code>
 
 ===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L52|SpidersTreasury.json]] - Contains drop rate information ("CompoundBow": 3)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L52|Treasury.json]] - Contains drop rate information ("CompoundBow": 3)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|levelsDesc/SpidersTreasury.json]] - Drop rate: "CompoundBow": 3
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|levelsDesc/Treasury.json]] - Drop rate: "CompoundBow": 3
 
 ===== String Resources =====
 <code xml>
@@ -36,43 +56,33 @@ The **Compound Bow** is a ranged weapon that offers superior damage and accuracy
 <string name="CompoundBow_Info">Las flechas disparadas con un arco compuesto hacen gran cantidad de daño y van mejor dirigidas, a costa de ser más lentas.</string>
 </code>
 
-===== Lua Scripts =====
-No custom Lua scripts exist for this item; implemented in Java
+===== Weapon Properties =====
+  * **Family:** bow
+  * **Tier:** 3
+  * **Base Accuracy (acu):** 0.8
+  * **Base Delay (dly):** 1.5
+  * **Image Index:** 2 (ItemSpriteSheet)
+  * **Animation:** "bow"
+  * **Accuracy Factor:** 1 + 0.20 × level
+  * **Damage Factor:** 1 + 0.50 × level (max damage == min damage)
+  * **Delay Factor:** 1.1
 
-===== Properties =====
-<code java>
-// Weapon Stats (from CompoundBow.java constructor)
-tier = 3;
-ACU = 0.8f;      // Base accuracy
-DLY = 1.5f;      // Attack delay (slower than basic bow)
+===== Damage Calculation (with Common Arrow base 2–5) =====
+  * Level 0: MIN=2, MAX=5
+  * Level 1: MIN=3, MAX=7
+  * Level 2: MIN=4, MAX=10
+  * Level 3: MIN=5, MAX=12
 
-// Damage calculation (via Arrow.dmgFactor):
-//   dmgFactor() = 1 + level() * 0.5
-//   With Common Arrow (baseMin=2, baseMax=5):
-//     Level 0: MIN=2, MAX=5
-//     Level 1: MIN=3, MAX=7
-//     Level 2: MIN=4, MAX=10
-//     Level 3: MIN=5, MAX=12
+===== Code Usage =====
+  * Registered via weapon.init() in Lua (family="bow")
+  * ItemFactory handles creation via entity kind "CompoundBow"
+  * Dropped in SpidersTreasury and Treasury levels (rate 3)
+  * Compatible with standard arrow mechanics
 
-// Accuracy calculation (via Arrow.acuFactor):
-//   acuFactor() = 1 (inherited from KindOfBow)
-//   Arrow ACU = baseAcu * acuFactor() = 1 * 1 = 1
-//   Bow ACU for hero attacks = 0.8f
-</code>
+===== Related mr Entities =====
+  * [[mr:bow_class|Bow (Class)]] - Base weapon class
+  * [[mr:common_arrow_item|Common Arrow (Item)]] - Ammunition type
+  * [[mr:bow_item|Bow (Item)]] - Basic bow weapon
+  * [[mr:crossbow_item|Crossbow (Item)]] - Other ranged weapon
 
-===== Modding Considerations =====
-  * Extends the base [[mr:bow_class|Bow]] class
-  * Compatible with arrow-based mechanics
-  * Can be enhanced with standard weapon upgrades
-  * Suitable for DEX-based hero classes
-
-===== Related Entities =====
-  * [[mr:bow_class|Bow]] - Base weapon class
-  * [[mr:common_arrow_item|Arrow]] - Ammunition type
-  * Ranged Weapons Category
-  * Archery Mechanic
-
-===== Implementation Notes =====
-  * Uses the getEntityKind() method with value "CompoundBow" to connect Java code with JSON configs
-  * Follows standard weapon upgrade mechanics
-  * Balancing: higher damage/accuracy at cost of speed
+{{tag> mr item weapon ranged bow reference code}}

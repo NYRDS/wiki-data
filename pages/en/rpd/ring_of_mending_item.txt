@@ -3,20 +3,21 @@
 {{ rpd:images:ring_of_mending_item.png|Ring of Mending }}
 
 ==== Description ====
-The **Ring of Mending** is a magical ring in Remixed Dungeon that periodically heals the wearer of minor damage. It provides a steady regenerative effect that becomes more powerful with upgrades.
+The **Ring of Mending** is a magical ring in Remixed Dungeon that enhances the wearer's natural regeneration. It works by boosting the **Rejuvenation** buff — the higher the ring's upgrade level, the more HP the Rejuvenation buff restores per tick.
 
 ==== Mechanics ====
-  * Provides periodic healing while worn
-  * Healing rate increases with ring level
-  * Does not work while the wearer is starving
-  * Base effect: Heals 1 HP every 25-35 turns (average ~30)
-  * Higher levels provide faster healing
+  * Enhances the **Rejuvenation** buff's regeneration rate
+  * Bonus regeneration = ring's upgrade level (level 0: no bonus, level +1: +1 HP/tick, etc.)
+  * Does not work while the wearer is starving (Rejuvenation buff is suppressed)
+  * Base effect scales with upgrade level via `regenerationBonus = buff:level()`
+  * Cursed rings decrease or halt natural regeneration instead
 
 ==== Stats ====
   * **Type:** Ring
-  * **Effect:** Periodic healing
-  * **Upgrade dependent:** Yes (higher levels = more frequent healing)
-  * **Identification:** Required to see exact healing rate
+  * **Effect:** Boosts Rejuvenation buff regeneration
+  * **Upgrade dependent:** Yes (bonus = ring level)
+  * **Price:** 80 gold
+  * **Identification:** Required to see exact effect
 
 ==== Acquisition ====
   * Found in various chests throughout the dungeon
@@ -30,19 +31,21 @@ The **Ring of Mending** is a magical ring in Remixed Dungeon that periodically h
   * Works well with classes that have high durability
   * Consider combining with other HP regen methods for powerful healing
   * Less effective if you're constantly taking high damage
+  * Cursed rings are harmful — they reduce or stop natural regeneration
 
 ==== Identification ====
-  * Requires identification to see exact healing rate
-  * Cursed rings will cause damage instead of healing
-  * Cursed rings will also disable the healing effect
+  * Requires identification to see exact regeneration bonus
+  * Cursed rings will decrease or halt natural regeneration instead of boosting it
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfMending.java|RingOfMending.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1928-L1929|String resources]]
+  * Lua Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfMending.lua|scripts/items/RingOfMending.lua]] (was RingOfMending.java)
+  * Ring Library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|scripts/lib/ring.lua]]
+  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1862-L1863|RingOfMending_Name, RingOfMending_Info]]
 
 ==== See Also ====
   * [[en:rpd:rings|Rings]] - Other rings in the game
   * [[en:rpd:ring_of_shielding_item|Ring of Shielding]] - Alternative defensive ring
   * [[en:rpd:potion_of_healing_item|Potion of Healing]] - Direct healing option
+  * [[en:rpd:rejuvenation_buff|Rejuvenation]] - The buff this ring enhances
 
 {{tag> rpd items rings healing}}
