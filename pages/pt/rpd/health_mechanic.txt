@@ -1,0 +1,41 @@
+====== Mecânica de Vida ======
+
+{{ rpd:images:health_buff.png|Vida }}
+
+**Vida** (ou Pontos de Vida/PV) representa a quantidade de dano que um personagem pode sofrer antes de morrer. Heróis começam com PV base dependendo da dificuldade: 30 PV na dificuldade normal e 20 PV nas dificuldades maiores. Este valor base é então substituído por valores de PV específicos de classe do initHeroes.json (ex: Elfo 15 PV, Caçadora 15 PV, Necromante 15 PV, Gnoll 5 PV). PV máximo pode ser permanentemente aumentado encontrando uma [[pt:rpd:potion_of_might_item|Poção de Força]] (+5 PV máximo) ou através de outras mecânicas do jogo.
+
+==== Mecânicas ====
+  * **PV Máximo**: O limite superior de vida que um personagem pode ter
+  * **PV Atual**: A quantidade de vida restante no momento
+  * **Restauração**: A vida pode ser restaurada através de vários meios:
+    * [[pt:rpd:potion_of_healing_item|Poção de Cura]] e poções similares
+    * [[pt:rpd:heal_spell|Feitiço de Cura]]
+    * [[pt:rpd:ring_of_mending_item|Anel de Reparação]]
+    * [[pt:rpd:wand_of_regrowth_item|Varinha de Regeneração]]
+    * [[pt:rpd:herbalism|Herbalismo]] (comer vegetais crus)
+
+==== Efeitos de Vida Baixa ====
+  * Se a vida chegar a 0, o personagem morre
+
+==== Páginas Relacionadas ====
+  * [[pt:rpd:potion_of_healing_item|Poção de Cura]]
+  * [[pt:rpd:potion_of_might_item|Poção de Força]]
+  * [[pt:rpd:heal_spell|Feitiço de Cura]]
+  * [[pt:rpd:ring_of_mending_item|Anel de Reparação]]
+  * [[pt:rpd:hunger|Fome]]
+
+==== Referências de Código ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Classe base de personagem com mecânicas de vida (métodos hp(), ht())
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]] - Implementação de vida específica do herói incluindo PV inicial
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L137-L147|Hero.java#L137-L147]] - PV inicial baseado no nível de dificuldade
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java#L192|HeroClass.java#L192]] - PV específico de classe do initHeroes.json
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L1312-L1320|Char.java#L1312-L1320]] - Métodos getter/setter de PV e PV máximo
+
+==== Configuração JSON ====
+  * Vários arquivos de configuração de mobs em ''RemixedDungeon/src/main/assets/mobsDesc/'' definem valores de PV para inimigos
+  * ''RemixedDungeon/src/main/assets/hero/initHeroes.json'' - Define vida inicial para classes de herói
+
+==== Recursos de String ====
+  * Strings relacionadas a vida podem ser encontradas em ''RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml'' e outros arquivos de recursos de idioma
+
+{{tag> rpd mechanics stats}}
