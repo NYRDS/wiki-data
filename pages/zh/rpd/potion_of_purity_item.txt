@@ -2,61 +2,58 @@
 
 {{ rpd:images:potion_of_purity_item.png|凈化藥水 }}
 
-**凈化藥水**是Remixed Dungeon中的一種稀有藥水，可以中和有害氣體並治癒負面狀態效果。
+**凈化藥水**是Remixed Dungeon中的一種稀有藥水，可以中和有害氣體並提供暫時的氣體免疫。
 
 ==== 物品概覽 ====
   * **類型:** 藥水
   * **稀有度:** 稀有
-  * **特殊效果:** 治癒有害狀態效果並中和氣體
-  * **用途:** 一次性物品（飲用時消耗）
-  * **基礎價格:** 50 金幣（識別後）
+  * **特殊效果:** 中和有害氣體並提供暫時氣體免疫
+  * **用途:** 一次性物品（飲用或破碎時消耗）
+  * **基礎價格:** 40 金幣（識別後）
 
 ==== 特殊機制 ====
-  * **狀態效果治癒:** 飲用時，治癒所有有害的狀態效果（中毒、麻痺、失明等）
-  * **氣體中和:** 破碎時，中和效果區域內的所有有害氣體
-  * **效果區域:** 氣體中和影響撞擊點周圍 3x3 的區域
+  * **氣體免疫:** 飲用時，獲得 5 回合的有害氣體免疫（中毒瓦斯、麻痹瓦斯、迷惑瓦斯）
+  * **氣體中和:** 破碎時，清除撞擊點周圍距離 2 格內（約 5x5 區域）的所有有害氣體（中毒瓦斯、麻痹瓦斯、迷惑瓦斯）
   * **識別:** 飲用、破碎或在識別後在背包中查看時會被識別
 
 ==== 策略 ====
   * 逃脫氣體陷阱或毒氣區域的必備物品
-  * 在受到有害狀態效果影響時非常有價值
-  * 進入已知有害氣體區域前的有用物品
-  * 保護寵物和盟友免受有害效果影響
-  * 可用於防禦性地清理危險區域
+  * 進入已知有害氣體區域前飲用可獲得暫時免疫
+  * 破碎可用於防禦性地清理危險區域
+  * 保護寵物和盟友免受有害氣體影響
 
 ==== 獲取 ====
   * 在地牢各層中發現
   * 在商店中以中等價格出售（識別後）
   * 由各種敵人掉落
   * 發現於容器和特殊房間中
-  * 在某些版本中可通過煉金術製作
 
 ==== 效果 ====
-飲用時，凈化藥水治癒所有有害狀態效果。破碎時，中和 3x3 範圍內的所有有害氣體。
+飲用時，獲得暫時的有害氣體免疫。破碎時，清除撞擊點周圍距離 2 格內的所有有害氣體。
 
-根據遊戲字符串資源："這種藥水會迅速中和掉作用區域內的一切有害氣體。飲用它將使你暫時免疫這些氣體。"
+根據遊戲字符串資源：「這種藥水會迅速中和掉作用區域內的一切有害氣體。飲用它將使你暫時免疫這些氣體。」
 
 ==== 源碼參考 ====
-  * **Java類**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfPurity.java|com.watabou.pixeldungeon.items.potions.PotionOfPurity]]
-  * **藥水系統**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/UpgradablePotion.java|UpgradablePotion 基類]]
-  * **基礎價格**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfPurity.java#L30|PotionOfPurity.java 中的 basePrice() 方法]]
+  * **Lua 腳本**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfPurity.lua|PotionOfPurity.lua]] (原為 items/potions/PotionOfPurity.java)
+  * **Java 輔助**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L684|Item.purityShatter()]] - 氣體清除邏輯
+  * **基礎價格**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfPurity.lua#L14|PotionOfPurity.lua 中的 price 字段]]
 
 ==== 字符串資源 ====
-  * 英文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2183-L2185|PotionOfPurity 字符串]] - 名稱和描述
-  * 繁體中文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rTW/strings_all.xml#L2183-L2185|PotionOfPurity 字符串]] - 繁體中文本地化
+  * 英文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1719-L1722|PotionOfPurity 字符串]] - 名稱和描述
+  * 繁體中文: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rTW/strings_all.xml#L1719-L1722|PotionOfPurity 字符串]] - 繁體中文本地化
   * 所有語言: [[https://github.com/NYRDS/remixed-dungeon/tree/master/RemixedDungeon/src/main/res/values-*/strings_all.xml|本地化字符串]]
 
 <code xml>
-<string name="PotionOfPurity_Name">凈化藥水</string>
-<string name="PotionOfPurity_Info">這種藥水會迅速中和掉作用區域內的一切有害氣體。飲用它將使你暫時免疫這些氣體。</string>
-<string name="PotionOfPurity_Freshness">你感受到了空氣中不尋常的清新氣息。</string>
-<string name="PotionOfPurity_NoSmell">你什麼也聞不到了！</string>
+<string name="PotionOfPurity_Name">Potion of Purification</string>
+<string name="PotionOfPurity_Info">This reagent will quickly neutralize all harmful gases in the area of effect. Drinking it will give you a temporary immunity to such gases.</string>
+<string name="PotionOfPurity_Freshness">You feel uncommon freshness in the air.</string>
+<string name="PotionOfPurity_NoSmell">You've stopped sensing any smells!</string>
 </code>
 
 ==== 相關物品 ====
   * [[zh:rpd:potion_of_healing_item|治療藥水]] - 另一種治療藥水
   * [[zh:rpd:regeneration_buff|再生增益]] - 可以治癒的狀態效果相關
-  * [[en:rpd:potions|Potions]] (英文) - 有關藥水的一般信息
-  * [[en:rpd:poison_buff|Poison]] (英文) - 可以治癒的狀態效果
+  * [[zh:rpd:potions|藥水]] - 有關藥水的一般信息
+  * [[zh:rpd:status_effects|狀態效果]] - 所有狀態效果總覽
 
 {{tag> rpd items potions purity healing gas}}

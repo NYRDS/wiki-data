@@ -1,0 +1,49 @@
+====== מכניקת פעולות אסורות ======
+
+מכניקת המשחק מאפשרת למחלקות גיבור מסוימות להיות להן פעולות אסורות. חלק מהמחלקות אינן יכולות לבצע פעולות ספציפיות במשחק.
+
+==== רשימת פעולות אפשריות לאיסור ====
+  * ''CommonActions.AC_READ'' (''Scroll_ACRead'') - קריאת מגילות
+  * ''Bag.AC_OPEN'' (''Bag_ACOpen'') - פתיחת תיקים
+  * ''CommonActions.AC_DRINK'' (''Potion_ACDrink'') - שתיית שיקויים
+  * ''DewVial'' (''CommonActions.AC_DRINK'') - שתייה מבקבוק טל
+  * ''CommonActions.AC_EQUIP'' (''EquipableItem_ACEquip'') - ציוד פריטים
+  * ''CommonActions.AC_UNEQUIP'' (''EquipableItem_ACUnequip'') - הסרת ציוד פריטים
+  * ''Item.AC_DROP'' (''Item_ACDrop'') - השלכת פריטים
+  * ''Item.AC_THROW'' (''Item_ACThrow'') - זריקת פריטים
+  * ''TomeOfMastery.AC_READ'' (''TomeOfMastery_ACRead'') - קריאת מגילת מאסטרי
+  * ''Torch.AC_LIGHT'' (''Torch_ACLight'') - הדלקת לפידים
+  * ''Weightstone.AC_APPLY'' (''Weightstone_ACAplly'') - החלת אבן משקל (הערה: שגיאת כתיב בקוד: ACAplly)
+  * ''ArmorKit.AC_APPLY'' (''ArmorKit_ACAplly'') - החלת ערכת שריון (הערה: שגיאת כתיב בקוד: ACAplly)
+  * ''Pickaxe.AC_MINE'' (''Pickaxe_ACMine'') - כרייה עם מכוש
+  * ''Plant.AC_PLANT'' - שתילת זרעים (פעולת זרע)
+  * ''Potion.AC_MOISTEN'' (''Potion_ACMoisten'') - הרטבת פריטים עם שיקויים
+  * ''ShortSword.AC_REFORGE'' (''ShortSword_ACReforge'') - חישול מחדש עם חרב קצרה
+  * ''Wand.AC_ZAP'' (''Wand_ACZap'') - שימוש בשרביטים
+  * ''WandOfMagicMissile.AC_DISENCHANT'' (''WandOfMagicMissile_ACDisenchant'') - הסרת כישוף עם שרביט חץ קסם
+  * ''Stylus.AC_INSCRIBE'' (''Stylus_ACInscribe'') - חריטה עם עט ארקני
+
+==== שימוש ====
+ניתן להגביל פעולות אלו בקובץ התצורה ''initHeroes.json'' עבור מחלקות גיבור ספציפיות באמצעות המערך ''forbiddenActions''.
+
+==== דוגמה: מחלקת גנול ====
+מחלקת הגנול אוסרת קריאת מגילות, קריאת מגילת מאסטרי, וחריטה עם עט ארקני:
+
+<code json>
+"forbiddenActions": [
+  "Scroll_ACRead",
+  "TomeOfMastery_ACRead",
+  "Stylus_ACInscribe"
+]
+</code>
+
+==== מימוש ====
+הפעולה ''HeroClass.forbidden(String action)'' ב-[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] בודקת אם פעולה נמצאת בקבוצת ה-''forbiddenActions'' של המחלקה. קבועי הפעולות מוגדרים במחלקות פריטים שונות וב-[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/CommonActions.java|CommonActions.java]].
+
+==== אימות תוכן ====
+  * **מקור מידע**: תצורה ב-''RemixedDungeon/src/main/assets/hero/initHeroes.json''
+  * **אימות מכניקה**: פעולת ''HeroClass.forbidden()'' ב-''HeroClass.java''
+  * **קבועי פעולות**: מוגדרים במחלקות פריטים וב-''CommonActions.java''
+  * **עודכן לאחרונה**: יוני 2026
+
+{{tag> rpd mechanics}}
