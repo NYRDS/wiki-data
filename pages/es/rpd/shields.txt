@@ -1,0 +1,67 @@
+====== Escudos ======
+
+{{ rpd:images:wooden_shield_item.png|Escudo }}
+
+Los **Escudos** son objetos de equipamiento defensivo que pueden equiparse en la ranura de Mano Izquierda en Remixed Pixel Dungeon.
+
+==== Visión General ====
+Los escudos proporcionan bonificaciones defensivas y capacidades de bloqueo cuando se equipan en la mano izquierda. Pueden usarse en combinación con armas en la mano principal, ofreciendo protección a costa de cierta capacidad ofensiva.
+
+==== Mecánicas de Escudos ====
+  * **Ranura:** Ranura de equipamiento de Mano Izquierda (también puede empuñarse como arma en la mano principal)
+  * **Función:** Proporciona bonificaciones defensivas y capacidades de bloqueo
+  * **Estrategia:** Ofrece protección a costa de cierta capacidad ofensiva
+  * **Compatibilidad:** Puede usarse con armas de una mano en la mano principal, o como arma cuando se coloca en la mano principal
+  * **Probabilidad de Bloqueo:** Varía según el nivel del escudo y la fuerza del personaje (30%, 40%, 40%, 50% probabilidad base para niveles 1-4)
+  * **Daño Bloqueado:** Reduce el daño entrante en una cantidad fija (4, 6, 8, 10 valores base para niveles 1-4, escala con el nivel del objeto)
+  * **Fórmula de Bloqueo:** Reducción de daño base = blockForLevel[nivelEscudo] * (1.3 ^ nivelObjeto)
+  * **Tiempo de Recarga:** Tras bloquear, los escudos requieren tiempo para recargarse antes del siguiente bloqueo (base 5 turnos + penalización de fuerza)
+  * **Fuerza Requerida:** Cada nivel de escudo requiere una fuerza mínima (Madera: 12, Reforzado: 14, Fuerte: 16, Real: 18)
+  * **Penalización de Peso:** Si la FUE del personaje está por debajo de la FUE requerida, la probabilidad de bloqueo se reduce en 10% por punto de déficit
+  * **Fórmula de Recarga:** Tiempo de recarga = 5 + max(FUE requerida - FUE efectiva, 0)
+  * **Mecánicas de Daño:** Cuando se empuña como arma, el daño se calcula como valor aleatorio entre las funciones damageMin y damageMax basadas en fuerza y nivel del escudo
+
+==== Tipos de Escudos ====
+  * [[es:rpd:wooden_shield_item|Escudo de Madera]] - Escudo básico (Nivel 1)
+  * [[es:rpd:tough_shield_item|Escudo Reforzado]] - Escudo reforzado (Nivel 2)
+  * [[es:rpd:strong_shield_item|Escudo Fuerte]] - Escudo pesado (Nivel 3)
+  * [[es:rpd:royal_shield_item|Escudo Real]] - Escudo de élite (Nivel 4)
+  * [[es:rpd:chaos_shield_item|Escudo del Caos]] - Escudo especial creado fusionando un Cristal del Caos con un escudo regular
+
+==== Estrategia de Combate ====
+Usar escudos cambia significativamente el enfoque del combate:
+
+  * **Defensa:** Mayor reducción de daño y capacidades de bloqueo
+  * **Ofensiva:** Potencial de ataque reducido comparado con empuñadura dual
+  * **Versatilidad:** Puede usar la mano principal para armas mientras mantiene defensa
+  * **Tácticas:** Mejor para estilos de juego defensivos o al enfrentar numerosos enemigos peligrosos
+  * **Tiempo de Bloqueo:** Los escudos deben recargarse tras cada bloqueo, por lo que el tiempo es crucial
+  * **Uso Dual:** Puede equiparse como arma en la mano principal (con mecánicas de daño diferentes)
+
+==== Verificación de Contenido ====
+  * Fuente de información: Librería de Scripts Lua (lib/shields.lua, stats/shields.lua)
+  * Estadísticas verificadas: Sí (desde arrays strForLevel, chanceForLevel, blockForLevel)
+  * Mecánicas verificadas: Sí (desde funciones de escudo en shields.lua)
+  * Última actualización: Diciembre 15, 2025
+  * Implementación Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/shields.lua|shields.lua]]
+  * Implementación de Estadísticas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/stats/shields.lua|stats de escudos]]
+  * Scripts de Escudos Individuales: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WoodenShield.lua|WoodenShield.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ToughShield.lua|ToughShield.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/StrongShield.lua|StrongShield.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RoyalShield.lua|RoyalShield.lua]]
+  * Subclase Guardián: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/GuardianArmor.java|GuardianArmor.java]] para interacción de la subclase Guardián con escudos
+
+==== Referencia de Estadísticas de Escudos ====
+  * **Requisitos de Fuerza**: { 12, 14, 16, 18 } para niveles 1-4 (array strForLevel)
+  * **Probabilidades de Bloqueo**: { 30%, 40%, 40%, 50% } para niveles 1-4 (array chanceForLevel)
+  * **Valores de Bloqueo**: { 4, 6, 8, 10 } reducción de daño base para niveles 1-4 (array blockForLevel)
+  * **Daño al Empuñar como Arma**: Valor aleatorio entre damageMin(fue, nivelEscudo) y damageMax(fue, nivelEscudo)
+
+==== Soporte para Modding ====
+El sistema de modding de Remixed Dungeon soporta escudos personalizados con varias propiedades y efectos especiales, permitiendo una amplia personalización de equipamiento usando la librería de escudos.
+
+==== Ver También ====
+  * [[es:rpd:equipment_slots_mechanic|Ranuras de Equipamiento]]
+  * [[es:rpd:equipment_mechanic|Mecánica de Equipamiento]]
+  * [[es:rpd:items|Objetos]]
+  * [[es:rpd:dual_wielding|Empuñadura Dual]]
+  * [[es:rpd:guardian_subclass|Subclase Guardián]]
+
+{{tag> rpd shields equipment defensive}}

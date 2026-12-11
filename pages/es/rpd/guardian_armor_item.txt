@@ -1,0 +1,49 @@
+====== Armadura de Guardián ======
+
+{{ rpd:images:guardian_armor_item.png|Armadura de Guardián }}
+
+La **Armadura de Guardián** es la armadura específica de clase para la clase [[es:rpd:gnoll_class|Gnoll]], particularmente asociada con la subclase [[es:rpd:guardian_subclass|Guardián]]. Aunque el código indica que estaba destinada para la subclase Guardián (comprobación comentada), actualmente solo la clase Gnoll puede equiparla. Hereda la habilidad especial **Dominación** de su implementación padre.
+
+==== Visión General del Objeto ====
+  * **Tipo:** Armadura de Clase
+  * **Clase:** [[es:rpd:gnoll_class|Gnoll]]
+  * **Subclase:** [[es:rpd:guardian_subclass|Guardián]] (prevista, pero no forzada en el código actual)
+  * **Efecto Especial:** **Dominación** — encanta a los enemigos hostiles cercanos en la línea de visión (hasta nivel del héroe / 6 enemigos)
+  * **Visual:** Tiene casco, cubre el cabello (diferente de la Armadura Gnoll base)
+  * **Índice de sprite:** 26 (vs 25 para la Armadura Gnoll base)
+  * **Implementación:** Script Lua (migrado desde Java)
+
+==== Habilidad Especial: Dominación ====
+Implementada en `scripts/lib/classArmorSpecials.lua` mediante `domination()`:
+  * **Efecto:** Encanta enemigos hostiles dentro de la línea de visión y distancia máxima de proyección de sombras
+  * **Límite:** Máximo de enemigos encantados = nivel del héroe / 6
+  * **Visual:** Efecto de sprite de hechizo de dominación en el héroe, efecto de destello en los enemigos encantados
+  * **Sonido:** Sonido de dominancia (SND_DOMINANCE)
+  * **Enfriamiento:** Un turno (user.spend(Actor.TICK))
+  * **Nota:** La armadura NO tiene "mecánicas únicas de protección/defensa" o "sinergia con escudos" — estas eran descripciones incorrectas. Usa la misma habilidad de Dominación que la Armadura Gnoll base.
+
+==== Obtención ====
+  * Disponible como armadura de clase para la clase Gnoll mediante el [[es:rpd:the_soulbringer_item|Traealmas]] que permite elegir entre la subclase [[es:rpd:guardian_subclass|Guardián]] y la subclase [[es:rpd:witch_doctor_subclass|Médico Brujo]]
+  * Se puede fabricar usando un [[es:rpd:armor_kit_item|Kit de Armadura]] en una armadura regular del mismo nivel
+
+==== Estrategia ====
+  * Efectiva para controlar grupos de enemigos convirtiéndolos en aliados temporales
+  * Sinergia con builds que se benefician de tener mascotas enemigas
+  * Nota: La implementación actual en código solo permite a la clase Gnoll equiparla, aunque el código comentado sugiere que estaba destinada específicamente para la subclase Guardián
+
+==== Verificación de Contenido ====
+  * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GuardianArmor.lua|GuardianArmor.lua]] - Implementación actual
+  * Librería Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]] - Implementación de la habilidad Dominación
+  * Anteriormente Java: GuardianArmor.java, GnollArmor.java (migrado a Lua)
+  * Enum HeroSubClass: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Referencia a la cadena "GuardianArmor" en el enum GUARDIAN
+  * Recursos de cadena reutilizan las de Armadura Gnoll (GnollArmor_Name, GnollArmor_Info, GnollArmor_ACSpecial, GnollArmor_NotGnoll)
+
+==== Objetos Relacionados ====
+  * [[es:rpd:gnoll_class|Clase Gnoll]] - La clase que puede equipar esta armadura (implementación actual)
+  * [[es:rpd:guardian_subclass|Subclase Guardián]] - La subclase prevista para esta armadura
+  * [[es:rpd:witch_doctor_subclass|Subclase Médico Brujo]] - Subclase alternativa para la clase Gnoll
+  * [[es:rpd:armor_kit_item|Kit de Armadura]] - Usado para fabricar armadura de clase desde armadura regular
+  * [[es:rpd:class_armor_item|Armadura de Clase]] - Información general sobre armaduras específicas de clase
+  * [[es:rpd:gnoll_armor_item|Armadura Gnoll]] - Armadura de clase base con la misma habilidad de Dominación
+
+{{tag> rpd items armor class_armor gnoll }}
