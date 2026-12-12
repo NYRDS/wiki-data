@@ -1,0 +1,46 @@
+====== Horror Enchantment - Code References ======
+
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Horror.lua|scripts/enchants/Horror.lua]] - Horror enchantment implementation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Enchantment.java|Enchantment.java]] - Enchantment framework class
+
+===== JSON Configuration =====
+This enchantment is implemented in Lua, no JSON configuration exists.
+
+===== String Resources =====
+<code xml>
+<!-- English (values/strings_all.xml) -->
+<string name="Horror_Name_0">Eldritch %s</string>
+<string name="Horror_Name_1">Eldritch %s</string>
+<string name="Horror_Name_2">Eldritch %s</string>
+
+<!-- Russian (values-ru/strings_all.xml) -->
+<string name="Horror_Name_0">Жахливе %s</string>
+<string name="Horror_Name_1">Жахливий %s</string>
+<string name="Horror_Name_2">Жахлива %s</string>
+
+<!-- Dutch (values-nl/strings_all.xml) -->
+<string name="Horror_Name_0">Ontzettend %s</string>
+<string name="Horror_Name_1">Griezelige %s</string>
+<string name="Horror_Name_2">Griezelige %s</string>
+</code>
+
+===== Implementation Details =====
+  * **Kind**: "Horror" (registered via Enchantment framework)
+  * **Chance Weight**: 2 (from Horror.lua desc.chance)
+  * **Glowing Color**: 0x222222 (dark gray)
+  * **Proc Logic**: On hit, if Random.Int(weaponLevel + 5) >= 4:
+    - Hero defender: applies Vertigo buff for 10 turns × duration factor
+    - Other defenders: applies Terror buff for 10 turns
+  * **Weapon Level Scaling**: Level 0 = 20%, Level 1 = 33%, Level 2 = 43% proc chance
+
+===== Related mr Entities =====
+  * [[mr:terror_buff|Terror Buff]]
+  * [[mr:vertigo_buff|Vertigo Buff]]
+  * [[mr:weapon_enchantments|Weapon Enchantments]]
+
+===== Human-Readable Pages =====
+  * [[en:rpd:horror_enchantment|Horror Enchantment (English)]]
+  * [[nl:rpd:horror_enchantment|Horror Betovering (Nederlands)]]
+  * [[ru:rpd:horror_enchantment|Ужас (Русский)]]
+  * [[es:rpd:horror_enchantment|Horror (Español)]]
