@@ -1,0 +1,54 @@
+====== 中毒 ======
+{{ rpd:images:poison_buff.png|中毒 }}
+
+中毒增益是Remixed Dungeon中一種有害的狀態效果，會對受影響的角色造成持續的傷害。
+
+==== 效果 ====
+  * **持續傷害:** 每回合結束時造成傷害
+  * **持續時間:** 持續直到被治癒或持續時間結束
+  * **強度:** 傷害不隨角色最大生命值縮放，而是根據冷卻時間（根據代碼：(int)(timeLeft / 3) + 1）
+  * **視覺:** 受影響角色顯示中毒視覺效果
+
+==== 獲取途徑 ====
+中毒增益可由以下方式造成：
+  * [[zh:rpd:potion_of_toxic_gas_item|劇毒瓦斯藥水]] - 創造劇毒瓦斯雲
+  * [[zh:rpd:poison_trap|毒陷阱]] - 環境危害
+  * 淬毒武器和攻擊
+  * 擁有中毒能力的某些敵人
+  * 其他毒性效果和物品
+
+==== 機制 ====
+  * **傷害公式:** floor(timeLeft / 3) + 1（根據代碼：target.damage(math.floor(timeLeft / 3) + 1, this)）
+  * **衰減:** 隨著持續時間倒計時，中毒強度逐漸降低
+  * **持續時間:** 根據目標的Poison.durationFactor縮放；例如毒箭施加 durationFactor * (1 + 弓等級)
+  * **抗性:** 某些角色和物品提供中毒抗性
+  * **免疫:** 某些角色和物品提供完全的中毒免疫
+  * **疊加:** 根據來源不同，多重中毒效果可能疊加
+
+==== 策略 ====
+  * **治癒:** 使用[[zh:rpd:potion_of_purity_item|純淨藥水]]或類似物品治癒中毒
+  * **避免:** 儘可能避開中毒來源
+  * **抗性:** 裝備提供中毒抗性的物品
+  * **時機:** 注意中毒傷害在每回合結束時發生
+  * **戰術:** 可通過淬毒武器對敵人使用
+
+==== 對策 ====
+  * [[zh:rpd:potion_of_purity_item|純淨藥水]] - 治癒中毒和其他有害效果
+  * [[zh:rpd:ring_of_elements_item|元素之戒]] - 提供包括中毒在內的元素抗性
+  * 某些護甲刻紋提供中毒抗性
+  * 某些職業和子職業擁有中毒抗性
+
+==== 數據來源 ====
+  * **Lua實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Poison.lua|Poison.lua]] - 中毒增益實現（原為Poison.java）
+  * **劇毒瓦斯實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java|ToxicGas.java]] - 通過瓦斯雲造成中毒的來源
+  * **機器可讀數據**: [[mr:poison_buff|mr:poison_buff]]
+
+==== 相關 ====
+  * [[zh:rpd:potion_of_toxic_gas_item|劇毒瓦斯藥水]] - 通過瓦斯雲造成中毒的來源
+  * [[zh:rpd:potion_of_purity_item|純淨藥水]] - 治癒中毒效果
+  * [[zh:rpd:toxic_gas_buff|劇毒瓦斯]] - 造成中毒的瓦斯
+  * [[zh:rpd:buffs|增益]] - 其他狀態效果
+  * [[zh:rpd:buff_mechanics|增益機制]] - 一般增益信息
+  * [[zh:rpd:traps|陷阱]] - 包括毒陷阱在內的環境危害
+
+{{tag> rpd buffs debuffs status_effects poison damage}}
