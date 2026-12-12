@@ -1,0 +1,66 @@
+====== Houweel Item ======
+
+{{ rpd:images:pickaxe_item.png|Houweel }}
+
+De **Houweel** is een quest item in Remixed Dungeon dat fungeert als gereedschap voor het mijnen van donker goud aderen in de grotten. De Smit geeft de **RemixedHouweel** (RemixedPickaxe) variant die in meerdere niveaus werkt.
+
+==== Item Overzicht ====
+  * **Type:** Quest Gereedschap / Wapen
+  * **Zeldzaamheid:** Quest Item
+  * **Speciaal Effect:** Stelt mijnen van donker goud (en andere resources) mogelijk
+  * **Gebruik:** Mijnen, quest mechanieken, en als wapen
+
+==== Beschrijving ====
+Dit is een groot en stevig gereedschap om rotsen te breken. Het kan waarschijnlijk ook als wapen worden gebruikt. De houweel is essentieel voor het voltooien van de Smit quest waarbij je of 15 donker goud stukken moet mijnen of een vleermuis moet doden met de houweel om vleermuis bloed op het hoofd te krijgen.
+
+==== Statistieken ====
+  * **Vereiste Kracht:** 14 STR
+  * **Schade:** 2-10 (schaalt met level: 2+lvl tot 10+2*lvl)
+  * **Duurzaamheid:** Normaal
+  * **Animatie:** ZWAARD_AANVAL (sword)
+  * **Slot:** Wapen (tweehandig)
+  * **Prijs:** 20
+
+==== Speciale Mechanieken ====
+  * **Mijn Actie:** De houweel heeft een speciale "MIJN" actie (Pickaxe_ACMine) die gebruikt kan worden om aderen te mijnen
+  * **Mijn Tijd:** Neemt 1 beurt om een ader te mijnen (time_to_mine = 1)
+  * **Mijnbare Niveaus:** Werkt in Grotten (CavesLevel, CavesBossLevel), IJsgrotten (IceCavesLevel, IceCavesBossLevel), en Darmen (GutsLevel)
+  * **Mijn Resultaten:**
+    - Grotten: Levert [[nl:rpd:dark_gold_item|Donker Goud]] op
+    - IJsgrotten: Levert Gnoll kadaver op
+    - Darmen: Levert Mystery Meat op
+  * **Bloed Bevlekking:** Wordt bevlekt bij het doden van een vleermuis ermee, wat het uiterlijk verandert (rood glow 0x550000)
+  * **Niet Upgradeerbaar:** Kan niet geüpgraded worden (upgradable = false)
+  * **Altijd Geïdentificeerd:** Geen identificatie nodig (identified = true)
+  * **Honger Effect:** Mijnen vult honger in met 40 (HUNGER_STARVING / 10)
+
+==== Gebruik ====
+  * **Mijnen:** Gebruikt om aderen (WALL_DECO) in mijnbare niveaus te mijnen; duurt 1 beurt en levert resource op per level type
+  * **Smit Quest:** Essentieel voor het voltooien van de smit's quest voor ofwel donker goud (15 stuks) ofwel vleermuis bloed (bloedbevlekte houweel)
+  * **Wapen:** Kan gebruikt worden als wapen met fatsoenlijke schade (2-10 bij level 0)
+
+==== Verwerving ====
+  * Gegeven door de smit als onderdeel van de quest (RemixedPickaxe variant)
+  * Verloren als de smit aangevallen wordt of als de houweel niet op tijd teruggegeven wordt
+
+==== Strategie ====
+  * Essentieel voor de Smit questlijn (zowel goud- als bloed-variant)
+  * De bloedbevlekte houweel heeft visuele onderscheid (rode glow) maar dezelfde functionaliteit
+  * Mijnen van donker goud is vereist voor de smit's herstelmogelijkheid (reforge)
+  * Goed reserve wapen door fatsoenlijk schade bereik dat schaalt met level
+  * Werkt in meerdere level types, niet alleen grotten
+
+==== Gerelateerde Items ====
+  * [[nl:rpd:blacksmith_npc|Smit]] - NPC die de houweel quest geeft
+  * [[nl:rpd:dark_gold_item|Donker Goud]] - Item verkregen door mijnen in grotten
+  * [[nl:rpd:bat_mob|Vleermuizen]] - Wezens voor de alternatieve bloed quest
+  * [[nl:rpd:gnoll_mob|Gnollen]] - Kregen uit mijnen in ijjsgrotten
+  * [[nl:rpd:mystery_meat_item|Mystery Meat]] - Kregen uit mijnen in darmen
+
+==== Code Referenties ====
+  * **Pickaxe (basis)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Pickaxe.lua|scripts/items/Pickaxe.lua]] (was quest/Pickaxe.java)
+  * **RemixedPickaxe (gegeven door Smit)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RemixedPickaxe.lua|scripts/items/RemixedPickaxe.lua]] - uitgebreide mijnmogelijkheden
+  * **Smit Quest**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Blacksmith.lua|scripts/npc/Blacksmith.lua]] - geeft RemixedPickaxe (regel 139), controleert op bloodStained of 15 DarkGold
+  * **Item Factory**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - kind alias "Pickaxe" -> "com.watabou.pixeldungeon.items.quest.Pickaxe"
+
+{{tag> rpd items quest_gereedschappen mijnen wapens }}

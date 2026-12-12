@@ -1,0 +1,52 @@
+====== Donker Goud Item ======
+
+{{ rpd:images:dark_gold_item.png|Donker Goud }}
+
+==== Beschrijving ====
+**Donker Goud** is een quest item dat alleen in de Grotten gevonden kan worden. Het heet "donker" niet vanwege zijn kleur (het verschilt niet van normaal goud), maar omdat het smelt in het daglicht, waardoor het op de oppervlakte nutteloos is.
+
+==== Statistieken ====
+  * **Zeldzaamheid**: Quest item
+  * **Gewicht**: 1
+  * **Stapelbaar**: Ja
+  * **Quest Item**: Ja
+  * **Prijs**: 1 per stuk
+
+==== Mechanieken ====
+  * **Smelten op oppervlakte**: Wanneer op de oppervlakte gevallen of gegooid (Dungeon.depth <= 0), smelt het direct terug naar de heap
+  * **Smelt effect**: Produceert een puff geluid (snd_puff) en een splash effect (kleur 0xa38d1c)
+  * **Quest vereiste**: Wordt gebruikt voor de Smit quest - vereist het verzamelen van 15 stukken
+  * **Mijnen**: Kan gemind worden met de [[nl:rpd:pickaxe_item|Houweel]] in de grotten (WALL_DECORatie wordt omgezet in Donker Goud)
+  * **Niet verkrijgbaar elders**: Verschijnt niet in winkels of als mob drops
+
+==== Verwerving ====
+  * Alleen te vinden in de [[nl:rpd:caves_level|Grotten]] (CavesLevel en CavesBossLevel)
+  * Kan gemind worden uit muurdecoratie (WALL_DECO) met een [[nl:rpd:pickaxe_item|Houweel]]
+  * Wordt niet in winkels verkocht
+
+==== Gebruik ====
+  * **Smit Quest**: Vereist om de quest van de Smit te voltooien (15 stukken nodig voor de goud-questvariant)
+  * **Quest Voltooid**: Essentieel voor het ontgrendelen van de herstelmogelijkheid (reforge) van de Smit
+
+==== Code Referentie ====
+  * **Implementatie (Lua)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/DarkGold.lua|scripts/items/DarkGold.lua]] (was items/quest/DarkGold.java)
+  * **Smelt Gedrag**: doDrop() en onThrow() handlers in DarkGold.lua - handelen smelten op oppervlakte (depth <= 0)
+  * **Smit Quest**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Blacksmith.lua|scripts/npc/Blacksmith.lua]] - controleert op 15+ Donker Goud (regels 165-178)
+  * **String Bronnen**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml|strings_all.xml (NL)]] - DarkGold_Name ("donker gouderts") en DarkGold_Info
+
+==== Opmerkingen ====
+  * Kan niet in winkels verkocht worden (prijs 1 maar quest item)
+  * Smelt direct als meegenomen naar de oppervlakte (depth <= 0)
+  * Cruciaal onderdeel voor de questlijn van de Smit (goud-questvariant)
+  * Alleen verkrijgbaar in Grotten levels (CavesLevel, CavesBossLevel)
+  * Het smelt effect treedt op of het nu gevallen of gegooid wordt op de oppervlakte
+  * Stackable: ja, stapelt in inventaris
+
+==== Zie Ook ====
+  * [[nl:rpd:quest_items|Quest Items]] - Andere quest-gerelateerde items
+  * [[nl:rpd:blacksmith_npc|Smit]] - NPC die donker goud gebruikt
+  * [[nl:rpd:pickaxe_item|Houweel]] - Gereedschap voor het mijnen van donker goud
+  * [[nl:rpd:quests|Quests]] - Algemene informatie over quests
+  * [[nl:rpd:shops|Winkels]] - Informatie over het verkopen van items
+
+{{tag> rpd items quest donker_goud smit grotten }}
