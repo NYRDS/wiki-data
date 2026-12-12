@@ -2,40 +2,64 @@
 
 {{ rpd:images:stylus_item.png|Arcane Stylus }}
 
+===== Lua Script Implementation =====
+This item is implemented entirely in Lua. The main implementation file is:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Stylus.lua|scripts/items/Stylus.lua]]
+
+**Item Configuration (from Lua):**
+<code lua>
+image     = 80 -- ItemSpriteSheet.STYLUS
+imageFile = "items.png"
+name      = "Stylus_Name"
+info      = "Stylus_Info"
+stackable = true
+price     = 50
+</code>
+
+**Item Behavior:**
+  * Action: "Stylus_ACInscribe" (inscribe)
+  * Allows player to select an armor or blank scroll from backpack
+  * On armor: rerolls a random glyph (uses `RPD.ItemUtils:inscribeRandomGlyph`)
+  * On blank scroll: converts to a random scroll (uses `RPD.Scroll.createRandomScroll`)
+  * Consumes one stylus from stack on successful inscription
+  * Visual effect: Purple particle burst, burning sound
+  * Time cost: 2 time units (TIME_TO_INSCRIBE)
+
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Stylus.java|Stylus.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/ItemUtils.java|ItemUtils.java]] - Contains `inscribeRandomGlyph()` static method (was Stylus.inscribeArmor)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - Armor glyph inscription logic
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/BlankScroll.java|BlankScroll.java]] - Blank scroll conversion
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] - Random scroll creation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor$Glyph.java|Armor.Glyph.java]] - Armor glyphs
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java|Level.java]] - Stylus spawn configuration
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
-<string name="Stylus_Name">arcane stylus</string>
+<string name="Stylus_ACInscribe">INSCRIBE</string>
 <string name="Stylus_Info">This arcane stylus is made of some dark, very hard stone. Using it you can inscribe a glyph or a rune, but you have no power over choosing what it will be, the stylus will decide it for you.</string>
+<string name="Stylus_Inscribed">you inscribed the %1$s on your %2$s</string>
+<string name="Stylus_Name">arcane stylus</string>
+<string name="Stylus_SelectArmor">Select an item to inscribe on</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
-
 ===== Entity Implementation Details =====
-  * **Package:** com.watabou.pixeldungeon.items
-  * **Base Class:** Item
+  * **Lua Script:** scripts/items/Stylus.lua
+  * **Base Class:** CustomItem (via itemLib)
   * **Entity Kind:** Stylus
-  * **Type:** Item (tool for inscribing)
+  * **Type:** Item (tool for inscribing glyphs/runes)
   * **Stackable:** Yes
   * **Price:** 50 gold per unit
   * **Purpose:** Used to inscribe random glyphs on armor or convert blank scrolls into random scrolls
   * **Actions:** inscribe (select armor or blank scroll)
-
-===== Related Files =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]] - armor glyph inscription
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/BlankScroll.java|BlankScroll.java]] - blank scroll conversion
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] - random scroll creation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor$Glyph.java|Armor.Glyph.java]] - armor glyphs
+  * **Sprite:** ItemSpriteSheet.STYLUS (index 80 in items.png)
 
 ===== Related mr Entities =====
   * [[mr:armor_glyphs|Armor Glyphs]] - Glyphs that can be inscribed
   * [[mr:blank_scroll_item|Blank Scroll (Item)]] - Can be converted to random scroll
   * [[mr:armor_kit_item|Armor Kit (Item)]] - Another armor modification item
+  * [[mr:item_utils|ItemUtils (Class)]] - Java utility class with inscribeRandomGlyph()
 
 {{tag> mr items tools inscription}}

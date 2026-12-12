@@ -1,0 +1,74 @@
+====== item_utils - Code References ======
+
+===== Java Classes =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/ItemUtils.java|ItemUtils.java]] - Utility class for item-related operations exposed to Lua
+
+===== Key Methods (Lua-Exposed via @LuaInterface) =====
+  * `useItemAction(Item, Char, String)` - Runs item action through UseItem wrapper
+  * `isItem(Object)` - Checks if object is an Item
+  * `throwItemAway(int pos)` - Throws item from heap at position
+  * `dropAt(String itemKind, int pos, String heapType)` - Drops item by kind with heap type
+  * `evoke(Char)` - Visual evoke effect on character
+  * `imbueWeapon(Item, boolean forSpeed)` - Imbues weapon for speed or accuracy
+  * `isBag(Item)` - Checks if item is a Bag
+  * `isFood(Item)` - Checks if item is food
+  * `isMeleeWeapon(Item)` - Checks if item is melee weapon family
+  * `isWand(Item)` - Checks if item is wand family
+  * `pushMob(Char, int from, int to)` - Pushes mob between cells
+  * `dropItemSprite(Item, int pos)` - Drops item sprite at position
+  * `inscribeRandomGlyph(Item candidate)` - Inscribes random glyph on armor (was Stylus.inscribeArmor)
+  * `equipCursed(Char)` - Equips cursed item visual/sound effects
+  * `usableAsArmor(EquipableItem)` - Checks if item can be equipped as armor
+  * `usableAsWeapon(EquipableItem)` - Checks if item can be equipped as weapon
+  * `statueWeaponCandidate(Item)` - Filters weapon candidates for statue drops
+  * `enchantStatueWeapon(EquipableItem)` - Enchants statue weapon with random enchantment
+  * `statueArmorCandidate(Item)` - Filters armor candidates for statue drops
+  * `inscribeStatueArmor(EquipableItem)` - Inscribes random glyph on statue armor
+  * `tintBackground(Item, ColorBlock)` - Tints item background for cursed/unidentified
+  * `random(Item)` - Randomly upgrades/degrades/curses item
+  * **Wand Zap Bridges:**
+    * `avalancheZap(EquipableItem, int)` - WandOfAvalanche zap effect
+    * `regrowthZap(EquipableItem, int)` - WandOfRegrowth zap effect
+    * `disintegrationZap(EquipableItem, int)` - WandOfDisintegration zap effect
+    * `fireboltZap(EquipableItem, int)` - WandOfFirebolt zap effect
+    * `flockZap(EquipableItem, int)` - WandOfFlock zap effect
+    * `lightningArc(EquipableItem, int, Callback)` - WandOfLightning arc effect
+    * `telekinesisZap(EquipableItem, int, Char)` - WandOfTelekinesis zap effect
+  * **Artifact Buff Bridges:**
+    * `attachArtifactBuff(Char, Item, String)` - Attaches buff to target with item as source
+    * `detachArtifactBuff(Char, Item)` - Detaches all buffs sourced by item
+  * **SpellBook Bridges:**
+    * `spellBookSpell(Item)` - Gets raw spell kind from SpellBook
+    * `spellBookResolveSpell(Item)` - Resolves and persists spell kind in SpellBook
+  * `chaosFuseResult(Item)` - Returns fused counterpart for Chaos Crystal
+  * `heapSeedChances(Heap)` - Returns per-seed brew weights for Alchemy Pot
+  * `transmutationClass(Item)` - Returns transmutation class for Well of Transmutation
+
+===== Related Java Classes =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - Base class for equippable items
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - Base item class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Heap.java|Heap.java]] - Item heap management
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]] - Base buff class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Spell.java|Spell.java]] - Base spell class
+
+===== JSON Configuration =====
+This entity is a Java utility class, no JSON configuration exists
+
+===== Lua Scripts =====
+This entity is a Java class, no Lua script exists. Methods are exposed to Lua via @LuaInterface annotation.
+
+===== Related mr Entities =====
+  * [[mr:stylus_item|Stylus (Item)]] - Uses inscribeRandomGlyph()
+  * [[mr:wand_of_avalanche_item|Wand of Avalanche]] - Uses avalancheZap()
+  * [[mr:wand_of_regrowth_item|Wand of Regrowth]] - Uses regrowthZap()
+  * [[mr:wand_of_disintegration_item|Wand of Disintegration]] - Uses disintegrationZap()
+  * [[mr:wand_of_firebolt_item|Wand of Firebolt]] - Uses fireboltZap()
+  * [[mr:wand_of_flock_item|Wand of Flock]] - Uses flockZap()
+  * [[mr:wand_of_lightning_item|Wand of Lightning]] - Uses lightningArc()
+  * [[mr:wand_of_telekinesis_item|Wand of Telekinesis]] - Uses telekinesisZap()
+  * [[mr:spell_book_item|Spell Book (Item)]] - Uses spellBookSpell() and spellBookResolveSpell()
+  * [[mr:chaos_crystal_item|Chaos Crystal (Item)]] - Uses chaosFuseResult()
+  * [[mr:alchemy_pot_level_object|Alchemy Pot (Level Object)]] - Uses heapSeedChances()
+  * [[mr:well_of_transmutation_level_object|Well of Transmutation (Level Object)]] - Uses transmutationClass()
+
+{{tag> mr java utils items}}
