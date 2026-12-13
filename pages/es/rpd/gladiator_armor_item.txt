@@ -1,0 +1,72 @@
+====== Armadura de Gladiador ======
+
+{{ rpd:images:gladiator_armor_item.png|Armadura de Gladiador }}
+
+La **Armadura de Gladiador** es una armadura de clase especial para la subclase [[es:rpd:gladiator_subclass|Gladiador]] en Remixed Dungeon. Utiliza la habilidad especial de la Armadura de Guerrero (Salto) a través del sistema compartido de especiales de armadura de clase.
+
+==== Resumen del Objeto ====
+
+  * **Tipo:** [[es:rpd:class_armor_item|Armadura de Clase]]
+  * **Subclase:** [[es:rpd:gladiator_subclass|Gladiador]] (subclase del Guerrero)
+  * **Efecto Especial:** Habilita la habilidad Salto (compartida con Armadura de Guerrero y Armadura de Berserker)
+  * **Uso:** Se equipa como armadura corporal
+  * **Restricción:** Solo puede ser equipada por personajes con la subclase Gladiador
+  * **[[es:rpd:identification|Identificación]]:** Pre-identificada (identified = true en desc)
+
+==== Mecánicas Especiales ====
+
+  * **Habilidad Salto:** Permite al portador saltar a una ubicación objetivo dentro de la línea de visión
+  * **Efecto Aturdimiento:** Aterriza y aturde a enemigos adyacentes durante **3 turnos** (efecto de parálisis)
+  * **Costo de Acción:** Cuesta **1 turno de acción** para ejecutar (``user:spend(1)`` en ``leapShock``)
+  * **Alcance:** Limitado por ``RPD.Ballistica:cast`` — se detiene en paredes o celdas ocupadas
+  * **Restricción de Subclase:** Solo equipable por la subclase Gladiador — intentar equipar sin la subclase fallará con un mensaje de advertencia
+  * **Protección de Armadura:** Armadura de nivel 6 (nivel más alto), proporciona protección estándar además de efectos especiales
+  * **Propiedades Heredadas:** Usa los ``specials.leap``/``leapTo``/``leapShock`` compartidos de ``scripts/lib/classArmorSpecials.lua``
+
+==== Obtención ====
+
+  * Usa un [[es:rpd:armor_kit_item|Kit de Armadura]] en cualquier armadura regular mientras juegas como subclase Gladiador
+  * Transforma la armadura base en Armadura de Gladiador con propiedades especiales
+  * La armadura retiene todas las propiedades de la armadura original (defensa, encantamiento, nivel)
+  * El Kit de Armadura se encuentra en el nivel Ciudad, dejado por el jefe Rey
+
+==== Detalles del Efecto (desde ``classArmorSpecials.lua``) ====
+
+Cuando se activa, la armadura pide una celda objetivo (``WarriorArmor_Prompt``). El salto:
+1. Calcula el destino vía ``Ballistica:cast`` (raycast con colisión)
+2. Desplaza al héroe a la celda destino
+3. Al aterrizar, aplica **Parálisis por 3 turnos** a las 8 celdas vecinas alrededor del **origen** (punto de despegue)
+4. Emite partículas de polvo y vibración de cámara
+5. Cuesta 1 turno de acción (``user:spend(1)``)
+
+==== Mecánicas de Combo (Subclase, Separado de la Armadura) ====
+
+Nota: La subclase Gladiador también tiene un sistema de combo separado que no está vinculado a esta armadura:
+
+  * **Sistema de Combo:** Cada golpe cuerpo a cuerpo exitoso añade al contador de combo
+  * **Bonificación de Daño:** El contador de combo aumenta el daño del siguiente ataque tras 3+ golpes
+  * **Tiempo Límite de Combo:** El contador se reinicia tras un cierto número de turnos
+  * **Insignia de Maestría:** La insignia "Maestría Combo" se otorga al alcanzar combo de 7
+
+==== Referencias de Código ====
+
+  * **Implementación en Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GladiatorArmor.lua|GladiatorArmor.lua]]
+  * **Especiales Compartidos:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]] (``specials.leap``, ``leapTo``, ``leapShock``)
+  * **Base de Armadura de Clase (Java):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] (manejo de familia de armadura de clase)
+  * **Kit de Armadura:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/ArmorKit.java|ArmorKit.java]] — Transforma armadura regular en armadura de clase
+  * **Configuración de Clase Héroe:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/heroesDesc/GLADIATOR.json|GLADIATOR.json]] (armorKind = "GladiatorArmor")
+  * **Recursos de Texto en Inglés:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2515-L2519|Strings WarriorArmor]] (nombre heredado, descripción, texto de acción, prompt)
+  * **Recursos de Texto en Ruso:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2516-L2520|Strings WarriorArmor]] (localización rusa)
+  * **Espacio de nombres mr:** Ver [[mr:gladiator_armor_item]] para datos legibles por máquina
+
+==== Objetos Relacionados ====
+
+  * [[es:rpd:armor_kit_item|Kit de Armadura]] — Objeto usado para crear armadura de clase
+  * [[es:rpd:warrior_armor_item|Armadura de Guerrero]] — Armadura base de clase Guerrero (mismo especial de salto)
+  * [[es:rpd:berserker_armor_item|Armadura de Berserker]] — Armadura de subclase Berserker (mismo especial de salto)
+  * [[es:rpd:warrior_class|Clase Guerrero]] — Clase base para la subclase Gladiador
+  * [[es:rpd:gladiator_subclass|Subclase Gladiador]] — Subclase que puede equipar esta armadura
+  * [[es:rpd:combo_buff|Efecto Combo]] — El buff que rastrea el progreso del combo (mecánica de subclase)
+  * [[es:rpd:melee_combat_mechanic|Combate Cuerpo a Cuerpo]] — Información sobre combate a corta distancia
+
+{{tag> rpd items armor gladiator warrior class_armor}}

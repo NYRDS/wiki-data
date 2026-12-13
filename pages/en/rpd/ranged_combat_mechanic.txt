@@ -1,0 +1,77 @@
+====== Ranged Combat Mechanic ======
+
+{{ rpd:images:dart_item.png|Ranged Weapon }}
+
+**Ranged Combat Mechanic** covers the technical implementation of distance-based combat in Remixed Dungeon, including the Ballistica line-of-sight system, projectile mechanics, and ranged weapon behavior.
+
+==== Ballistica System ====
+
+The [[en:rpd:ballistica_mechanic|Ballistica]] system is the core line-of-sight and projectile trajectory engine used for all ranged combat:
+
+  * **Line of Sight Calculation** — Determines if a clear path exists between attacker and target
+  * **Obstacle Detection** — Walls, closed doors, and solid objects block ranged attacks
+  * **Projectile Types** — Different calculation modes for projectiles, death rays, light, and other effects
+  * **Implementation** — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]]
+
+==== Ranged Weapon Mechanics ====
+
+Ranged weapons are implemented through the `MissileWeapon` class hierarchy:
+
+  * **Base Class** — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java|MissileWeapon.java]]
+  * **Attack Method** — `cast(user, targetPos)` handles projectile creation and trajectory
+  * **Ammunition** — Each weapon type requires specific ammo (arrows, bolts, darts, etc.)
+  * **Range** — Maximum distance varies by weapon type and upgrades
+
+==== Weapon Categories ====
+
+  * **Bows** — Standard ranged weapons using arrows; `Bow.java` and subclasses
+  * **Crossbows** — Higher damage, slower attack speed; `Crossbow.java`
+  * **Throwing Weapons** — Single-use projectiles (shurikens, darts, javelins); no separate weapon needed
+  * **Special Weapons** — Boomerangs (returning), wands (magical charges)
+
+==== Attack Resolution ====
+
+1. **Line of Sight Check** — Ballistica verifies clear path to target
+2. **Accuracy Calculation** — Attacker's accuracy vs target's evasion (same as melee)
+3. **Damage Roll** — Weapon damage + modifiers; see [[en:rpd:damage|Damage]]
+4. **Projectile Effects** — On-hit effects (enchantments, poison, elemental damage)
+5. **Ammunition Consumption** — One unit consumed per attack (except special weapons)
+
+==== Wands as Ranged Weapons ====
+
+Wands function as ranged magical weapons:
+
+  * **Charges** — Limited uses before depletion
+  * **Targeting** — Cell-targeted or direction-targeted
+  * **Effects** — Spell-like effects (bolts, beams, area effects)
+  * **Implementation** — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Wand.java|Wand.java]]
+
+==== Ranged-Specific Enchantments ====
+
+  * **Piercing** — Projectiles pass through multiple targets
+  * **Seeking** — Improved accuracy against evasive targets
+  * **Knockback** — Pushes targets away on hit
+  * **Elemental** — Adds fire, ice, lightning, or poison damage
+
+==== Technical Implementation ====
+
+  * **Char.actBowAttack()** — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L741-L757|Char.java:741-757]] — Handles bow/crossbow attacks with fallback to melee
+  * **Char.attackProc()** — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L768-L783|Char.java:768-783]] — Processes weapon on-hit effects for both melee and ranged
+  * **MissileWeapon.attackDelayFactor()** — Determines attack speed for ranged weapons
+
+==== String Resources ====
+
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] — Ranged weapon names, descriptions, and combat messages
+
+==== See Also ====
+
+  * [[en:rpd:ranged_combat|Ranged Combat]] — General overview and strategy
+  * [[en:rpd:melee_combat_mechanic|Melee Combat Mechanic]] — Close combat technical details
+  * [[en:rpd:ballistica_mechanic|Ballistica Mechanic]] — Line-of-sight system
+  * [[en:rpd:missile_weapons|Missile Weapons]] — List of ranged weapons
+  * [[en:rpd:wands|Wands]] — Magical ranged weapons
+  * [[en:rpd:throwing_weapons|Throwing Weapons]] — Consumable projectile weapons
+  * [[en:rpd:accuracy|Accuracy]] — Hit chance mechanics
+  * [[en:rpd:evasion|Evasion]] — Dodge mechanics
+
+{{tag> rpd mechanics combat ranged }}
