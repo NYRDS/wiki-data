@@ -1,0 +1,103 @@
+====== Bijgevecht ======
+
+**Bijgevecht** in Remixed Dungeon betreft kortafstandsgevecht tussen de held en kerkerwezens. Dit is de meest basismethode van gevecht in het spel.
+
+==== Bijgevecht Mechanica ====
+  * **Aanvalsvaardigheid**: Bepaalt de kans om een vijand te raken
+  * **Verdedigingsvaardigheid**: Bepaalt de kans om een aanval te ontwijken
+  * **Schade**: Het bedrag aan schade dat toegepast wordt wanneer een aanval raakt
+  * **Pantser**: Vermindert binnenkomende fysieke schade op basis van pantser niveau en glyphs
+  * Al het bijgevecht vindt plaats op aangrenzende tegels (één tegel afstand)
+
+==== Aanvalssysteem ====
+In bijgevecht wordt de kans om te raken berekend als:
+  * Raakkans = Aanvalsvaardigheid / (Aanvalsvaardigheid + Verdedigingsvaardigheid)
+  * Minimum raakkans is 5% (altijd mogelijk om te raken)
+  * Maximum raakkans is 95% (altijd mogelijk om te missen)
+
+==== Schadeberekening ====
+  * **Wapenschade**: Basisschadebereik van uitgerust wapen
+  * **Held Kracht**: Extra schade gebaseerd op de kracht van de held
+  * **Wapenupgrades**: Elk upgrade-niveau voegt +1 toe aan schadebereik
+  * Eindoelschade = Willekeurige waarde in wapen's schadebereik + krachtbonus
+
+==== Wapentypen ====
+  * **Zwaarden**: Uitgebalanceerde wapens met goede schade en snelheid
+  * **Bijl**: Hoge schade maar langzamere aanvallen
+  * **Hamers**: Matige schade met speciale eigenschappen
+  * **Speeren**: Bereikwapens die op afstand kunnen aanvallen
+  * **Dolkens**: Snelle aanvallen met lagere schade
+  * **Speciale Wapens**: Unieke wapens met speciale eigenschappen
+
+==== Defensieve Acties ====
+  * **Ontwijken**: Gebaseerd op Verdedigingsvaardigheid en kan alle schade van een aanval voorkomen
+  * **Blokkeren**: Pantser vermindert binnenkomende schade met een percentage
+  * **Uitwijken**: Speciale vaardigheden en items kunnen de kans op ontwijken verhogen
+  * **Resistenties**: Bepaalde buffs en uitrusting bieden resistentie tegen specifieke schadetypen
+
+==== Bijgevecht Voordelen ====
+  * **Duurzaamheid**: Geen verbruikbare hulpbronnen nodig (in tegenstelling tot gevecht op afstand)
+  * **Betrouwbaarheid**: Kan onbeperkt gebruikt worden zonder munitiezorgen
+  * **Consistentie**: Vereist geen zichtlijn zoals aanvallen op afstand
+  * **Upgraden**: Wapens kunnen direct geüpgraded worden voor permanente verbeteringen
+
+==== Bijgevecht Nadelen ====
+  * **Risico**: Vereist in de nabijheid van vijanden te zijn
+  * **Kwetsbaarheid**: Aanvallen zetten de held bloot aan tegenaanvallen
+  * **Verrassing**: Vijanden kunnen eerst aanvallen als de held gevecht initieert
+  * **Positionering**: Moeilijk om meerdere vijanden tegelijk te bestrijden
+
+==== Gevechtspositionering ====
+  * **Deurgevecht**: Gebruik deuren om vijanden te scheiden en ze individueel te bestrijden
+  * **Ganggevecht**: Gebruik smalle gangen om vijanden één voor één te bestrijden
+  * **Kiting**: Beweeg na elke aanval om tegenaanvallen te ontwijken
+  * **Verrassingsaanval**: Achtersteken van vijanden voor bonusschade
+
+==== Wapenbetooveringen ====
+Naiwapens kunnen betoverd worden met speciale eigenschappen:
+  * **Vuur**: Kans om extra vuurschade toe te passen
+  * **Gif**: Kans om de vijand te vergiftigen
+  * **Schok**: Kans om elektriciteitsschade toe te passen op aangrenzende vijanden
+  * **Instabiliteit**: Willekeurig effect bij elke aanval
+  * **Geluk**: Aanvallen doen vaker maximaal schade
+  * **Offer**: Toepassen schade aan jezelf om de vijand harder te raken
+  * En nog veel meer betoveringen met verschillende effecten
+
+==== Gevechtsgerelateerde Buffs ====
+  * **Woede**: Verhoogt schadeoutput tijdelijk
+  * **Onzichtbaarheid**: Staat aanvallen toe zonder tegenaanval
+  * **Verlamming**: Schakelt vijandelijke acties uit
+  * **Angst**: Dwingt vijanden te vluchten
+  * **Bloedingen**: Veroorzaakt lopende schade
+  * **Branden**: Veroorzaakt lopende vuurschade
+
+==== Bijgevecht Strategie ====
+  * **Initiatief**: Overweeg of je eerst aanvalt of wacht tot vijanden naderen
+  * **Gezondheidsbeheer**: Zorg voor voldoende gezondheid voordat je je in gevecht begeeft
+  * **Uitrusting**: Kies wapens en pantser passend voor je vijand
+  * **Positionering**: Gebruik de niveaugeometrie ten goede
+  * **Besparing**: Bespaar gezondheid en hulpbronnen voor moeilijkere vijanden
+  * **Upgrades**: Prioriteer het upgraden van je wapen voor verbeterde prestaties
+
+==== Speciale Bijgevecht Vaardigheden ====
+  * **Doorslaan**: Raak meerdere aangrenzende vijanden in één aanval
+  * **Achterstek**: Bonusschade wanneer aanvallen vanaf achteren
+  * **Combo**: Extra schade na opeenvolgende treffers
+  * **Ontwapen**: Verwijder vijandelijk wapen voor een beurt
+
+==== Technische Details ====
+  * Kerngevechtslogica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java|Actor.java]]
+  * Aanvalsmechanica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java#L125-L180|Aanvalsimplementatie]]
+  * Schadeberekeningen: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java#L150-L175|Schadeberekening]]
+  * Wapenbetooveringen: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Enchantment.java|Betoveringssysteem]]
+
+==== Zie Ook ====
+  * [[nl:rpd:ranged_combat|Gevecht op Afstand]] - Mechanica voor gevecht op afstand
+  * [[nl:rpd:combat|Gevecht]] - Algemene gevechtsinformatie
+  * [[nl:rpd:combat_mechanic|Gevechtsmechanica]] - Gedetailleerde gevechtsmechanica
+  * [[nl:rpd:weapons|Wapens]] - Lijst met wapens en hun eigenschappen
+  * [[nl:rpd:weapon_enchantments|Wapenbetooveringen]] - Speciale wapeneffecten
+  * [[nl:rpd:enemies_overview|Vijanden]] - Informatie over kerkerwezens
+  * [[nl:rpd:buffs|Buffs en Debuffs]] - Statuseffecten in gevecht
+
+{{tag> rpd gevecht mechanica bijgevecht }}

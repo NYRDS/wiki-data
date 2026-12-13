@@ -1,0 +1,67 @@
+====== Chaosboog ======
+
+{{ rpd:images:chaos_bow_item.png|Chaosboog }}
+
+De **Chaosboog** is een uniek wapen op afstand met chaotische eigenschappen en zelf-verbeterende mechanica. Het is onderdeel van de [[nl:rpd:chaos_set_item|Chaos Set]].
+
+==== Beschrijving ====
+De Chaosboog is een tier-3 wapen op afstand gevuld met de kracht van Chaos. Elke pijl die het afschiet draagt een stukje chaotische energie in zich. De boog heeft speciale mechanica waarbij het zichzelf kan verbeteren en verslechteren op basis van gevechtsprestaties.
+
+==== Statistieken ====
+  * **Tier:** 3
+  * **Nauwkeurigheid:** 1.0
+  * **Vertraging:** 1.0
+  * **Schade:** Gebaseerd op niveau (dmgFactor functie: 1 + niveau * 0.3)
+  * **Afbeeldingsbestand:** items/chaosBow.png
+  * **Upgradeerbaar:** Nee (upgrades worden automatisch afgehandeld)
+
+==== Speciale Mechanica ====
+  * **Zelf-Verbeterend:** De boog verbetert zichzelf wanneer de eigenaar schade doet, met charge += 1 bij succesvolle treffers
+  * **Ladingsdrempel:** Verbetert wanneer charge > chargeForLevel() waar chargeForLevel() = (int)(5 * Math.pow(niveau(), 1.5))
+  * **Zelf-Verslechterend:** Lading neemt met 1 af wanneer de eigenaar schade oploopt (nooit onder 0)
+  * **Niveau 6+ Verslechtering:** Op niveau 6 en hoger, als de lading 0 bereikt, verslechtert de boog, verliest zijn betovering
+  * **Chaos Merk:** Bij het missen van een doel, activeert de boog Chaos Merk op de positie van de gebruiker met intensiteit: charge + 3*niveau()
+  * **Afbeeldingsselectie:** Afbeelding varieert op basis van niveau (image = Math.max(0, Math.min(niveau()/3, 4)))
+  * **Schadeberekening:** Schadefactor neemt toe met niveau volgens formule: 1 + niveau() * 0.3
+
+==== Code Mechanica ====
+De Chaosboog implementeert verschillende override methodes:
+  * **ownerDoesDamage():** Verhoogt lading wanneer de eigenaar schade doet
+  * **ownerTakesDamage():** Verlaagt lading wanneer de eigenaar schade oploopt, handelt verslechtering af op niveau 6+
+  * **dmgFactor():** Berekent schadevermenigvuldiger op basis van niveau
+  * **onMiss():** Activeert Chaos Merk wanneer de boog mist
+  * **isUpgradable():** Retourneert false om handmatige upgrades te voorkomen
+  * **restoreFromBundle():** Handelt opslaan/laden af met juiste afbeeldingsselectie
+
+==== Gebruik ====
+De Chaosboog is effectief voor spelers die regelmatig gevechten aangaan, aangezien het actief gebruik vereist om zijn effectiviteit te behouden. De chaotische eigenschappen maken het een krachtig maar veeleisend wapen.
+
+==== Klassen ====
+Hoewel elke klasse de Chaosboog technisch kan gebruiken, werkt het het beste met klassen die sterke capaciteiten voor gevecht op afstand hebben.
+
+==== Strategie ====
+  * Gebruik frequent om het niveau en de betoveringen van het wapen te behouden
+  * Wees je bewust van de zelf-verslechteringsmechanica als je het niet vaak gebruikt
+  * Het Chaos Merk effect bij missen kan gevaarlijk zijn, dus doel zorgvuldig
+  * De schade van de boog neemt aanzienlijk toe met elk niveau
+  * Hogere niveaus vereisen meer lading om te verbeteren (chargeForLevel groeit met niveau^1.5)
+
+==== Code Referenties ====
+  * Lua Implementatie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosBow.lua|ChaosBow.lua]]
+  * Wapen Bibliotheek: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]] (chaos mechanica)
+  * Chaos Effecten: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/chaos/ChaosCommon.java|ChaosCommon.java]]
+  * Item Systeem: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/KindOfBow.java|KindOfBow.java]]
+
+==== Inhoudsverificatie ====
+  * Informatiebron: Lua Script in Remixed Dungeon codebase (gemigreerd vanuit Java in Nov 2026)
+  * Statistieken geverifieerd: Ja, rechtstreeks geëxtraheerd uit ChaosBow.lua en weapon.lua
+  * Effectbeschrijvingen: Gegenereerd vanuit codeanalyse en string resources
+  * Laatst bijgewerkt: Gebaseerd op ChaosBow.lua (gemigreerd vanuit ChaosBow.java)
+
+==== Zie Ook ====
+  * [[nl:rpd:chaos_set_item|Chaos Set]]
+  * [[nl:rpd:items|Items]]
+  * [[nl:rpd:ranged_weapons|Wapens op Afstand]]
+  * [[nl:rpd:bow_item|Boog]]
+
+{{tag> rpd items wapens op_afstand chaos }}

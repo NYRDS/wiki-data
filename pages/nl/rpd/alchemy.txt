@@ -2,51 +2,57 @@
 
 {{ rpd:images:firebloom_seed_item.png|Alchemie Zaden }}
 
-**Alchemie** is een systeem in Remixed Dungeon waarmee spelers nuttige voorwerpen kunnen maken door ingrediënten te combineren. Het wordt meestal gevonden in de [[nl:rpd:sewers_level|Riolen]] en omvat het brouwen van drankjes, het maken van voedsel en diverse andere voorwerpen.
+**Alchemie** in Remixed Dungeon is een systeem voor het brouwen van drankjes door zaden in de alchemiepot te werpen die in de [[nl:rpd:sewers_level|Riolen]] gevonden wordt. In tegenstelling tot vaste recepten, selecteert het systeem willekeurig een drankje op basis van de ingeworpen zaden.
 
 ==== Alchemie Mechanieken ====
-  * Alchemie wordt uitgevoerd bij een alchemiepot gevonden op het [[nl:rpd:sewers_level|Riolen Niveau]]
-  * Spelers moeten ingrediënten verzamelen om alchemie recepten te gebruiken
-  * Verschillende combinaties van ingrediënten produceren verschillende voorwerpen
-  * Veelvoorkomende alchemie omvat het brouwen van drankjes uit zaden en andere ingrediënten
-  * Sommige recepten vereisen specifieke combinaties van voorwerpen
+  * Alchemie wordt uitgevoerd bij een alchemiepot (ketel) gevonden in de [[nl:rpd:sewers_level|Riolen Niveau]]
+  * Werp 3 of meer zaden in de pot om transmutatie te activeren
+  * De pot kiest willekeurig één zaad (gewogen op hoeveelheid) en brouwt het bijbehorende drankje
+  * Als het gekozen zaad geen alchemieklasse heeft, wordt een willekeurig drankje gemaakt uit de treasury
+  * Elk zaadtype heeft een **alchemyClass** eigenschap die zijn drankje definieert (bijv. Zonnegras → Drankje van Genezing)
+  * Zaden zonder alchemieklasse (bijv. Rotbes) geven een willekeurig drankje
 
-==== Veelvoorkomende Alchemie Recepten ====
-  * [[nl:rpd:potion_of_might_item|Drankje van Kracht]] - Van [[nl:rpd:rat_tail_item|rattenstaart]] en [[nl:rpd:firebloom_seed_item|vuurplantzaad]]
-  * [[nl:rpd:potion_of_frost_item|Drankje van Vorst]] - Van [[nl:rpd:icecap_plant|ijskapplant]] en water
-  * [[nl:rpd:potion_of_liquid_flame_item|Drankje van Vloeibare Vlam]] - Van [[nl:rpd:firebloom_seed_item|vuurplantzaad]] en water
-  * [[nl:rpd:potion_of_paralytic_gas_item|Drankje van Verlammend Gas]] - Van [[nl:rpd:sorrowmoss_seed_item|treurmossenzaad]] en water
-  * [[nl:rpd:potion_of_toxic_gas_item|Drankje van Giftig Gas]] - Van [[nl:rpd:earthroot_seed_item|aardwortelzaad]] of [[nl:rpd:fadeleaf_seed_item|verwelkbladzaad]] en water
-  * [[nl:rpd:potion_of_healing_item|Drankje van Genezing]] - Van [[nl:rpd:sungrass_seed_item|zonnegrazzaad]] en water
-  * [[nl:rpd:potion_of_invisibility_item|Drankje van Onzichtbaarheid]] - Van [[nl:rpd:sorrowmoss_seed_item|treurmossenzaad]] en water
-  * [[nl:rpd:potion_of_mind_vision_item|Drankje van Geesteszicht]] - Van [[nl:rpd:dreamweed_seed_item|droomkruidzaad]] en water
-  * [[nl:rpd:potion_of_purity_item|Drankje van Zuiverheid]] - Van [[nl:rpd:rotberry_seed_item|rotbeszaad]] en water
-  * [[nl:rpd:potion_of_strength_item|Drankje van Kracht]] - Van [[nl:rpd:starflower_seed_item|sterbloemzaad]] en water
+==== Zaad-naar-Drankje Mapping ====
+  * **Zonnegraszaad** → [[nl:rpd:potion_of_healing_item|Drankje van Genezing]]
+  * **Vuurplantzaad** → [[nl:rpd:potion_of_liquid_flame_item|Drankje van Vloeibare Vlam]]
+  * **Treurmossenzaad** → [[nl:rpd:potion_of_paralytic_gas_item|Drankje van Verlammend Gas]] of [[nl:rpd:potion_of_invisibility_item|Drankje van Onzichtbaarheid]] (willekeurig)
+  * **Droomkruidzaad** → [[nl:rpd:potion_of_mind_vision_item|Drankje van Geesteszicht]]
+  * **Aardwortelzaad** / **Vervagbladzaad** → [[nl:rpd:potion_of_toxic_gas_item|Drankje van Giftig Gas]]
+  * **Ijskapzaad** → [[nl:rpd:potion_of_frost_item|Drankje van Vorst]]
+  * **Rotbeszaad** → [[nl:rpd:potion_of_purity_item|Drankje van Zuiverheid]] (geen alchemyClass, willekeurige treasury keuze)
+  * **Maangraszaad** → Willekeurig drankje (geen alchemyClass gedefinieerd)
+
+==== Pijl Creatie ====
+  * Gespecialiseerde pijlen kunnen gemaakt worden door gewone pijlen te combineren met drankjes:
+    * [[nl:rpd:fire_arrow_item|Vuurpijl]] - Van pijlen en [[nl:rpd:potion_of_liquid_flame_item|Drankje van Vloeibare Vlam]]
+    * [[nl:rpd:health_arrow_item|Genezende Pijl]] - Van pijlen en [[nl:rpd:potion_of_healing_item|Drankje van Genezing]]
+    * [[nl:rpd:paralysis_arrow_item|Verlammingspijl]] - Van pijlen en [[nl:rpd:potion_of_paralytic_gas_item|Drankje van Verlammend Gas]]
+    * [[nl:rpd:poison_arrow_item|Giftpijl]] - Van pijlen en [[nl:rpd:potion_of_toxic_gas_item|Drankje van Giftig Gas]]
 
 ==== Alchemie Ingrediënten ====
-  * [[nl:rpd:seed_item|Zaden]] - Meest voorkomende ingrediënt, verkregen van planten
-  * [[nl:rpd:rat_tail_item|Rattenstaarten]] - Gedropt door rioolratten
-  * [[nl:rpd:rotberry_seed_item|Rotbeszaad]] - Van rotbesplanten
-  * Water - Basis ingrediënt voor de meeste drankjes
+  * [[nl:rpd:seed_item|Zaden]] - Primaire ingrediënt, verkregen van planten
+  * Water - Impliciete ingrediënt (geen item) voor de meeste drankjebrouwen
 
-==== Alchemie Voordelen ====
-  * Biedt toegang tot drankjes die mogelijk zeldzaam zijn op kerkerverdiepingen
-  * Maakt productie van nuttige pijlen voor gevecht op afstand mogelijk
-  * Maakt efficiënt gebruik van verzamelde zaden mogelijk
-  * Kan noodgenezing bieden wanneer nodig
-  * Biedt een manier om ongewenste zaden te gebruiken
-
-==== Uitdagingen ====
-  * Vereist het vinden van de alchemiepot in de riolen
-  * Heeft specifieke ingrediënten nodig die mogelijk zeldzaam of moeilijk te verkrijgen zijn
-  * Sommige recepten vereisen meerdere ingrediënten die tegelijkertijd moeilijk te verkrijgen zijn
+==== Strategie ====
+  * Verzamel meerdere zaden van hetzelfde type om de kans op het gewenste drankje te vergroten
+  * Zonnegraszaden zijn het meest waardevol voor betrouwbare genezingsdranken
+  * Het werpen van gemengde zaden geeft gewogen willekeurige resultaten
+  * De alchemiepot in de Riolen is de enige vaste locatie; sommige niveaus kunnen extra potten hebben
 
 ==== Code Referenties ====
-  * Alchemie implementatie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Alchemy.java|Alchemy.java]] - De kern alchemie blob mechanieken
+  * Alchemie implementatie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Alchemy.java|Alchemy.java]] - Kern transmutatie mechanieken
+  * Recept logica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Alchemy.java#L66-L100|Alchemy.java transmute()]] - Zaad selectie en drankje creatie
+  * Alchemiepot object: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/features/AlchemyPot.java|AlchemyPot.java]] - Speler interactie met de ketel
+  * Zaad alchemie klassen: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Seed.java#L39|Seed.alchemyClass]] - Elke plant definieert zijn gebrouwen drankje
+  * Voorbeeld (Zonnegras): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Sungrass.java|Sungrass.java]] - alchemyClass = PotionOfHealing.class
+  * Treasury systeem: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/Treasury.java|Treasury.java]] - Willekeurige drankje selectie fallback
+  * Statistieken: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Statistics.java|Statistics.potionsCooked]] - Houdt gebrouwen drankjes bij
 
 ==== Zie Ook ====
-  * [[nl:rpd:potions|Drankjes]] - Informatie over drankjes
-  * [[nl:rpd:items|Voorwerpen]] - Andere voorwerpen in het spel
-  * [[nl:rpd:sewers_level|Riolen Niveau]] - Waar alchemie wordt uitgevoerd
+  * [[nl:rpd:potions|Drankjes]] - Alle drankjetypes en effecten
+  * [[nl:rpd:seeds_mechanic|Zaden]] - Zaadtypes en eigenschappen
+  * [[nl:rpd:sewers_level|Riolen Niveau]] - Waar de alchemiepot zich bevindt
+  * [[nl:rpd:alchemy_mechanic|Alchemie Mechanica]] - Gedetailleerde technische mechanica
+  * [[nl:rpd:plants|Planten]] - Bronnen van zaden voor alchemie
 
-{{tag> rpd alchemy potions recipes crafting seeds }}
+{{tag> rpd alchemie drankjes recepten zaden }}
