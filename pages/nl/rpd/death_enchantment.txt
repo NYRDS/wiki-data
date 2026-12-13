@@ -1,0 +1,50 @@
+====== Dood Betovering ======
+
+{{ rpd:images:enchantment.png|Dood Betovering }}
+
+De **Dood Betovering** is een krachtige betovering voor wapens in Remixed Dungeon die vijanden onder specifieke omstandigheden direct kan doden.
+
+==== Beschrijving ====
+De **Dood Betovering** is een krachtige betovering voor wapens in Remixed Dungeon die vijanden onder specifieke omstandigheden direct kan doden.
+
+==== Mechanieken ====
+  * **Directe Dood Kans:** De kans om een vijand direct te doden wordt berekend op basis van het wapenniveau: ongeveer 8,9% basiskans bij niveau 0, met ~1% toename per niveau (formule: `(wapenniveau + 9) / (wapenniveau + 101)` van `RPD.Random:Int(niveau + 100) >= 92`)
+  * **Maximale Effectiviteit:** Heeft een vaste kans ongeacht de gezondheid van de vijand
+  * **Weerstand:** Sommige vijanden (zoals de Warlock) hebben weerstand tegen dood-gerelateerde effecten
+
+==== Betrokken Items ====
+  * Kan worden toegepast op elk wapen dat betoveringen ondersteunt
+
+==== Verwerving ====
+  * **Schrift van Upgrade:** Kan op geüpgrade wapens verschijnen
+  * **Schrift van Betovering:** Beschikbaar als mogelijke betovering via betoveringsschriften
+  * **Winkels:** Kan verschijnen in winkels op willekeurig gegenereerde betoverde wapens
+
+==== Strategie ====
+  * Meest effectief bij gevechten met verzwakte vijanden
+  * Combineert goed met andere schade-over-tijd effecten om vijanden te verzwakken voor de eindstoot
+  * Overweeg te gebruiken wanneer je beschadigde vijanden tegenkomt
+  * Wees je bewust dat sommige vijanden weerstand hebben tegen dood-effecten
+
+==== Implementatie ====
+  * **Lua Script:** `scripts/enchants/Death.lua` (gemigreerd van Java `com.watabou.pixeldungeon.items.weapon.enchantments.Death`)
+
+==== Codeverwijzingen ====
+  * **Lua Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua|Death.lua]]
+  * **Betoveringsoort Constanten:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - `KIND_DEATH = "Death"`
+  * **Kansberekening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L16-L22|Lua proc() functie (8% basis + 1% per niveau)]]
+  * **Vijandelijke Weerstand:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Warlock.java#L36|Warlock weerstand tegen Dood betovering]]
+  * **String Bronnen:**
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Death_Name (Grim %s)]]
+  * **Directe Dood Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L19-L26|Lua proc functie]]
+  * **Doelwit Weerstand Systeem:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|Char.resist() methode]] - verwerkt weerstand tegen dood-effecten
+  * **Machine-leesbare data:** [[mr:death_enchantment|mr:death_enchantment]]
+  * **Badge Tracking:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Grim wapen badge validatie]]
+
+==== Zie Ook ====
+  * [[nl:rpd:enchantments|Wapen Betoveringen]]
+  * [[nl:rpd:weapon_enchantments|Wapen Betoveringen Overzicht]]
+  * [[nl:rpd:warlock_mob|Warlock]] - Vijand met weerstand tegen dood-effecten
+  * [[nl:rpd:enchantments_mechanic|Betoveringsmechanieken]]
+
+{{tag> rpd items weapons enchantments death instant_kill}}

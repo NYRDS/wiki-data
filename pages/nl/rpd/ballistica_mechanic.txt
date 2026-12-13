@@ -1,0 +1,42 @@
+====== Ballistica Systeem ======
+
+Het **Ballistica Systeem** is het zichtlijn- en padvindingssysteem dat in Remixed Dungeon wordt gebruikt om te bepalen of een afstandsaanval zijn doelwit kan raken.
+
+==== Beschrijving ====
+Het Ballistica systeem wordt gebruikt om de zichtlijn tussen twee punten in de kerker te berekenen en om geldige paden voor afstandsaanvallen, projectielen en zapping-vaardigheden te bepalen. Het is vernoemd naar het Italiaanse woord "ballistica" dat ballistiek betekent.
+
+==== Mechanieken ====
+  * **Zichtlijn (LoS):** Bepaalt of er een ongeblokkeerd pad bestaat tussen aanvaller en doelwit
+  * **Padberekening:** Vindt een potentiële pad voor directe afstandsaanvallen
+  * **Bereikbeperking:** Stelt het maximale effectieve bereik van afstandsvaardigheden in
+  * **Obstakelverwerking:** Rekening houdend met muren, deuren en andere omgevingsobstakels
+
+==== Gebruik ====
+  * **Zapping-aanvallen:** Wordt gebruikt om te bepalen of een zapping-mob (zoals Warlock) een doelwit kan raken
+  * **Stafgebruik:** Bepaalt geldige doelwitten voor staven
+  * **Projectielwapens:** Wordt gebruikt voor het richten van afstandwapens
+  * **Valactivering:** Sommige vallen gebruiken Ballistica voor activeringsdetectie
+
+==== Technische Details ====
+  * **Padlengte:** Geeft de lengte van het berekende pad terug
+  * **Obstakeldetectie:** Stopt padvinding bij blokkerend terrein
+  * **Rechtlijnig pad:** Berekent rechtlijnige paden rekening houdend met kerkergeometrie
+
+==== Codeverwijzingen ====
+  * **Java Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]]
+  * **Padberekening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java#L50-L80|Ballistica padberekeningsmethode]]
+  * **Gebruik in Warlock:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Warlock.java#L70-L72|canAttack methode met Ballistica]]
+  * **Gebruik in Tengu:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L58-L60|Tengu gebruikt Ballistica voor afstandsaanvallen]]
+  * **Ballistica Constructor:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java#L25-L45|Ballistica initialisatie]]
+  * **Terreinblokkering:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java#L85-L90|Hoe blokkerend terrein wordt verwerkt]]
+  * **Zichtsveld Integratie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L200-L210|Integratie met zichtsveldsysteem]]
+  * **Machine-leesbare data:** [[mr:ballistica_mechanic|mr:ballistica_mechanic]]
+
+==== Zie Ook ====
+  * [[nl:rpd:zapping|Zapping Mechanieken]]
+  * [[nl:rpd:warlock_mob|Warlock]] - Gebruikt Ballistica voor afstandsaanvallen
+  * [[nl:rpd:tengu_mob|Tengu]] - Gebruikt Ballistica voor afstandsaanvallen
+  * [[nl:rpd:wands|Staven]] - Gebruiken Ballistica voor richten
+  * [[nl:rpd:mechanics|Spelmechanieken]]
+
+{{tag> rpd mechanics ballistica zichtlijn bereik padvinding}}
