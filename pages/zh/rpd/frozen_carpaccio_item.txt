@@ -1,0 +1,54 @@
+====== 凍生魚片 ======
+{{ rpd:images:frozen_carpaccio_item.png|凍生魚片 }}
+
+凍生魚片是 Remixed Dungeon 中的食物物品，食用時提供隨機有益效果。
+
+==== 描述 ====
+這是一塊凍結的生肉。食用它的唯一方法是將其切成薄片。這樣吃起來出奇地好。食用時，它會提供四種隨機有益效果之一。
+
+==== 效果 ====
+食用時，凍生魚片以各 20% 的機率提供四種隨機效果之一（Random.Int(5)）：
+  * **隱身 (case 0)：** 使英雄隱身，持續時間等於 `Invisibility.DURATION`
+  * **樹皮術 (case 1)：** 提供樹皮術效果，等級為英雄最大 HP 除以 4（`chr.ht() / 4`）
+  * **淨化 (case 2)：** 移除中毒、殘廢、虛弱和流血減益
+  * **治療 (case 3)：** 治療英雄，數值等於英雄當前 HP 加上最大 HP 的 25%（`chr.hp() + chr.ht() / 4`）
+
+==== 獲取方式 ====
+  * 由 [[zh:rpd:ice_elemental_mob|冰元素]] 以 10% 機率掉落
+  * 由 [[zh:rpd:ice_guardian_mob|冰守護者]] 以 20% 機率掉落
+  * 可透過燃燒 [[zh:rpd:mystery_meat_item|神秘肉]] 獲得（透過 `burn()` 方法）
+
+==== 屬性 ====
+  * **能量：** 從飢餓恢復到飢餓等級（`Hunger.STARVING - Hunger.HUNGRY`）
+  * **價格：** 每個 10 金幣
+  * **燃燒：** 遇火時變成 [[zh:rpd:mystery_meat_item|神秘肉]]
+  * **精靈：** `ItemSpriteSheet.CARPACCIO`
+
+==== 策略 ====
+  * 由於隨機但總是有益的效果，非常有價值的物品
+  * 在危險情況下移除負面狀態效果特別有用
+  * 治療效果在緊急情況下可能是救命稻草（治療量超過滿 HP）
+  * 隱身效果有助於脫離危險情況
+  * 樹皮術效果提供暫時傷害減免
+
+==== 技術細節 ====
+  * **Java 類別：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java|com.watabou.pixeldungeon.items.food.FrozenCarpaccio]]
+  * **實作：** 繼承 Food 基礎類別
+  * **精靈 ID：** `ItemSpriteSheet.CARPACCIO`
+  * **效果選擇：** 使用 `Random.Int(5)` 從 4 種可能效果中選擇（case 0-3）
+  * **燃燒轉換：** 燃燒時呼叫 `morphTo(MysteryMeat.class)`
+
+==== 內容驗證 ====
+  * 資訊來源：Java 類別 `com.watabou.pixeldungeon.items.food.FrozenCarpaccio`
+  * 屬性驗證：直接從類別實作提取
+  * 效果描述：基於遊戲機制和字串資源
+  * 原始碼：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java|FrozenCarpaccio.java]]
+
+==== 相關條目 ====
+  * [[zh:rpd:food_item|食物]] — 遊戲中其他可食用物品
+  * [[zh:rpd:mystery_meat_item|神秘肉]] — 可透過火轉換為凍生魚片
+  * [[zh:rpd:ice_elemental_mob|冰元素]] — 掉落此物品的生物
+  * [[zh:rpd:ice_guardian_mob|冰守護者]] — 掉落此物品的生物
+  * [[zh:rpd:ice_caves_level|冰洞層級]] — 常見此物品的區域
+
+{{tag> rpd items food}}

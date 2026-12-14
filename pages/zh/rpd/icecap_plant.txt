@@ -1,0 +1,51 @@
+====== 冰帽植物 ======
+{{ rpd:images:icecap_plant.png|冰帽植物 }}
+
+==== 描述 ====
+**冰帽** 是 Remixed Dungeon 中的魔法 [[zh:rpd:plants|植物]] 之一，可以從其種子（[[zh:rpd:icecap_seed_item|冰帽種子]]）生長。啟動時，它會釋放花粉雲凍結附近的生物。
+
+遊戲內描述：「觸碰冰帽時會排出花粉，凍結其周圍的一切。」（''Icecap_Desc'', strings_all.xml#L1103）
+
+==== 屬性 ====
+  * **種子：** [[zh:rpd:icecap_seed_item|冰帽種子]]（物品種類 `Icecap.Seed`）
+  * **外觀：** 小型藍色花朵（根據 `plantsDesc/Icecap.json` 的精靈幀索引 1）
+  * **效果範圍：** 植物格子加上所有 8 個相鄰格子
+  * **主要效果：** 範圍內所有非視線阻擋格子上的 [[zh:rpd:frost_buff|凍結]]
+  * **煉金術類別：** 霜凍藥水（''IcecapSeed.java'' 設定 `alchemyClass = PotionOfFrost.class`）
+
+==== 效果 ====
+  * 任何角色踩上去時釋放凍結效果
+  * 影響來源格子和所有八個鄰居；被視線阻擋的格子會被跳過
+  * 效果與 [[zh:rpd:potion_of_frost_item|霜凍藥水]] 相同
+  * 食用時：治療並施加雙倍持續時間的 [[zh:rpd:frost_buff|霜凍]] 增益（持續時間 `5 x durationFactor x 2`）
+
+==== 機制 ====
+  * 在地牢中自然生長，包括在金庫和蜘蛛金庫層級
+  * 透過種植 [[zh:rpd:icecap_seed_item|冰帽種子]] 生長
+  * 任何角色（英雄或敵人）踩上去時啟動
+  * 效果範圍：1 格半徑（緊鄰格子，排除視線阻擋的格子）
+  * 食用時：治療 `Random.Int(0, max((maxHP - currentHP) / 4, 10))` 並施加 2 倍持續時間的霜凍增益
+
+==== 策略 ====
+  * 在狹窄空間凍結敵人群體極為有效
+  * 對難以命中的快速移動敵人有用
+  * 可食用以獲得緊急治療和長效霜凍增益
+  * 考慮在走廊種植，在戰鬥前凍結敵人
+  * 阻擋視線的地形（牆壁、巨石）可保護相鄰格子免受凍結
+
+==== 程式碼參考 ====
+  * 行為：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Icecap.lua|Icecap.lua]] — Lua 遷移取代了原本的 `plants/Icecap.java`
+  * 精靈/精靈幀設定：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/plantsDesc/Icecap.json|Icecap.json]]
+  * 種子實作：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/IcecapSeed.java|IcecapSeed.java]]
+  * 註冊：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/LevelObjectsFactory.java#L84|LevelObjectsFactory.java#L84]] — `registerObjectClassByName("Icecap", Plant.class)`
+  * 字串資源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1103-L1104|Icecap_Name, Icecap_Desc]]
+
+==== 相關條目 ====
+  * [[zh:rpd:icecap_seed_item|冰帽種子]] — 生長成此植物的種子
+  * [[zh:rpd:plants|植物]] — 遊戲中其他植物
+  * [[zh:rpd:seeds_mechanic|種子]] — 可種植生長有用植物的種子
+  * [[zh:rpd:frost_buff|霜凍]] — 冰帽施加的狀態效果
+  * [[zh:rpd:freezing_buff|凍結]] — 凍結機制和效果
+  * [[mr:icecap_plant|冰帽植物 — 程式碼參考]]
+
+{{tag> rpd plants items icecap frost }}

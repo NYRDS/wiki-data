@@ -1,0 +1,79 @@
+====== Magiër Klasse ======
+{{ rpd:images:mage_hero.png|Magiër Klasse Sprite }}
+
+De **Magiër** is een van de start [[nl:rpd:hero_class|heldklassen]] in Remixed Dungeon. De Magiër gespecialiseerd in magisch gevecht, met een [[nl:rpd:wand_of_magic_missile_item|Staf van Magische Raket]] als startwapen en diverse rollen om vijanden te overwinnen.
+
+==== Beschrijving ====
+De Magiër is een magie-gefocuste klasse die zich richt op staven en rollen voor gevechtseffectiviteit. De klasse is ontworpen rond magisch energiegebruik en toveren, met een focus op utiliteit en magisch afstandsgevecht. De Magiër begint met een Staf van Magische Raket en een verhoogde magische capaciteit.
+
+==== Startuitrusting ====
+  * [[nl:rpd:wand_of_magic_missile_item|Staf van Magische Raket]] (geïdentificeerd)
+  * [[nl:rpd:cloth_armor_item|Stof Pantser]] (geïdentificeerd, vereist 1 STR)
+  * [[nl:rpd:ration_item|Rantsoen Voedsel]] (op moeilijkheidsgraad < 3)
+  * 100 [[nl:rpd:gold_item|Goudmunten]]
+  * [[nl:rpd:scroll_of_identify_item|Identificerol]] is **geïdentificeerd vanaf start** (bekend in encyclopedie, niet in inventaris)
+  * Sneltoets 1: [[nl:rpd:wand_of_magic_missile_item|Staf van Magische Raket]]
+  * Sneltoets 2: [[nl:rpd:wind_gust_spell|Windstoot]] spreuk
+
+==== Statistieken ====
+  * **Startsterkte:** 10 (standaard)
+  * **Start HP:** 20 (standaard)
+  * **Start SP:** 15 (vs 10 voor andere klassen)
+  * **Max SP:** 15 (vs 10 voor andere klassen)
+  * **Magische Affiniteit:** [[nl:rpd:elemental_spell_affinity|Elemental]]
+
+==== Klassevoordelen (uit string resources) ====
+  * **Unieke Staf:** Start met een unieke [[nl:rpd:wand_of_magic_missile_item|Staf van Magische Raket]] die ontladen kan worden om een andere staf te upgraden
+  * **Snellere Stafoplader:** Staven laden sneller op voor de Magiër (TIME_TO_CHARGE / sqrt(1 + staf_level)) — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L416|Wand.java:416]]
+  * **Voedsel Herstelt Staf-ladingen:** Het eten van elk voedsel herstelt 1 lading aan alle staven in inventaris — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L816|Hero.java:816]]
+  * **Staven als Naarwapens:** Staven kunnen als naarwapens gebruikt worden (bereik 1)
+  * **Elementale Spreuken:** Gebruikt Spreukpunten (SP) om [[nl:rpd:elemental_spell_affinity|Elementale spreuken]] te werpen zoals [[nl:rpd:ignite_spell|Ontbranden]], [[nl:rpd:magic_arrow_spell|Magische Pijl]], [[nl:rpd:freeze_glob_spell|Bevriesbal]], etc.
+  * **Geïdentificeerde Rollen:** [[nl:rpd:scroll_of_identify_item|Identificatierollen]] zijn vanaf het begin geïdentificeerd
+
+==== Subklassen ====
+De Magiër kan na het verslaan van Tengu (baas #2) met een [[nl:rpd:tome_of_mastery_item|Meesterwerkboek]] kiezen uit twee Meesterwoordingspaden:
+  * [[nl:rpd:warlock_subclass|Warlock]]
+  * [[nl:rpd:battlemage_subclass|Battlemage]]
+
+==== Voordelen ====
+  * Uniek stafprogressiesysteem (ontladen om andere staven te upgraden)
+  * Sterke afstandsgevechtscapaciteit met staven
+  * Goede utiliteit met diverse rollen
+  * Hogere Spreukpunten-pool (15 vs 10)
+  * Toegang tot magische items
+  * Snellere stafoplader
+  * Voedselconsumptie herstelt staf-ladingen
+
+==== Nadelen ====
+  * Lagere gezondheid dan Krijger klasse (standaard gelijk)
+  * Staf-ladingen zijn beperkt en moeten opgeladen worden
+  * Sterk afhankelijk van verbruikitems (rollen, voedsel voor staf-ladingen)
+  * Kwetsbaar op korte afstand zonder goede voorbereiding
+
+==== Strategie ====
+  * Bewaar je Staf van Magische Raket omdat deze krachtiger wordt met gebruik en andere staven kan upgraden
+  * Eet voedsel strategisch om staf-ladingen te herstellen
+  * Identificeer staven vroeg om te bepalen hoe ze effectief gebruikt kunnen worden
+  * Prioriteer het vinden en upgraden van staven voor gevecht
+  * Gebruik rollen strategisch voor hun utiliteit
+  * Focus op spreuk-gebaseerde progressie voor elementaire magische affiniteit
+
+==== Inhoudsverificatie ====
+  * **Startuitrusting & stats**: ''RemixedDungeon/src/main/assets/hero/initHeroes.json'' (MAGE sectie)
+  * **Klasse-implementatie**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]]
+  * **Snellere stafoplader**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L416|Wand.java:416]]
+  * **Voedsel herstelt staf-ladingen**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L816|Hero.java:816]]
+  * **Klassevoordelen**: String resources in ''RemixedDungeon/src/main/res/values/strings_all.xml'' (HeroClass_MagPerks_0-5)
+  * **Staf van Magische Raket**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java|WandOfMagicMissile.java]]
+
+==== Zie Ook ====
+  * [[nl:rpd:hero_class|Heldklassen]]
+  * [[nl:rpd:cloth_armor_item|Stof Pantser]]
+  * [[nl:rpd:wand_of_magic_missile_item|Staf van Magische Raket]]
+  * [[nl:rpd:wind_gust_spell|Windstoot]]
+  * [[nl:rpd:warlock_subclass|Warlock Subklasse]]
+  * [[nl:rpd:battlemage_subclass|Battlemage Subklasse]]
+  * [[nl:rpd:hero_subclasses|Heldensubklassen]]
+  * [[nl:rpd:elemental_spell_affinity|Elementaire Magie]]
+
+{{tag> rpd classes mage hero}}

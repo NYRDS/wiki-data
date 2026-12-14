@@ -1,0 +1,75 @@
+====== 狗頭人冰法師 ======
+{{ rpd:images:kobold_icemancer_mob.png|狗頭人冰法師 }}
+
+**狗頭人冰法師** 是在冰洞層級發現的使用魔法的怪物。它是普通狗頭人的升級版本，使用冰系攻擊。
+
+==== 描述 ====
+狗頭人冰法師是社會的精英。著名的戰士、巫師，最重要的是科學家。古代冰系大師掌握了指揮冰的藝術，創造了用特殊法術強化的複雜機制。
+
+==== 屬性 ====
+  * **HP/HT**：70
+  * **防禦技能**：18
+  * **攻擊技能**：25
+  * **傷害**：15-17
+  * **傷害減免 (DR)**：11
+  * **擊殺經驗值**：11
+  * **最大等級**：21
+
+==== 能力 ====
+  * **遠程攻擊**：可使用基於 [[zh:rpd:ballistica_mechanic|Ballistica]] 的視線計算進行遠程攻擊
+  * **緩速效果**：遠程攻擊命中時有 50% 機率對敵人施加 1 回合的 [[zh:rpd:slow_buff|緩速]] 狀態效果
+  * **死亡抗性**：免疫 [[zh:rpd:death_enchantment|死亡]] 附魔和瞬間死亡效果
+  * **死亡報告**：當狗頭人冰法師殺死敵人時顯示自訂訊息
+
+==== 戰鬥機制 ====
+  * **光束攻擊**：使用經由 [[zh:rpd:ballistica_mechanic|Ballistica.cast]] 方法計算的遠程攻擊（視線）
+  * **命中檢測**：光束命中目標時，有 50% 機率施加緩速效果
+  * **緩速持續**：目標敵人被緩速恰好 1 回合
+  * **死亡訊息**：使用字串資源 'KoboldIcemancer_Killed'："%s 的冰箭殺死了你..."
+
+==== 掉落 ====
+  * **藥水類別**：死亡時有 83% 機率從藥水類別掉落隨機藥水
+
+==== 位置 ====
+位於 [[zh:rpd:ice_caves_level|冰洞層級]]（基於 Bestiary.json 設定的 ice2-ice4 樓層）：
+  * **ice2**：1 隻生成（相對 2 隻普通狗頭人）
+  * **ice3**：1 隻生成（相對 2 隻普通狗頭人，1 隻 [[zh:rpd:cold_spirit_mob|冰靈]]）
+  * **ice4**：1 隻生成（相對 2 隻普通狗頭人，1 隻 [[zh:rpd:cold_spirit_mob|冰靈]]，0.6 隻 [[zh:rpd:ice_elemental_mob|冰元素]]）
+
+==== 程式碼參考 ====
+  * Java 類別：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/KoboldIcemancer.java|KoboldIcemancer.java]] — 核心實作
+  * 實體類型：Java 程式碼中 getEntityKind() 回傳 "KoboldIcemancer"
+  * 基礎類別：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] — 一般怪物行為
+  * 光束介面：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/IZapper.java|IZapper.java]] — 遠程攻擊介面
+  * 視線：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]] — 遠程攻擊路徑計算
+  * 屬性驗證：直接從 KoboldIcemancer.java 建構函數提取（hp/ht: 70, defense skill: 18, attack skill: 25, damage: 15-17, dr: 11, exp: 11, maxLvl: 21）
+  * 光束方法：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/KoboldIcemancer.java#L30-L40|zap method]] — 遠程攻擊和緩速效果實作
+  * 攻擊範圍檢查：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/KoboldIcemancer.java#L26-L28|canAttack method]] — 使用 Ballistica 進行視線檢查
+  * 緩速效果實作：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow class]] — 緩速效果的持續時間和機制
+  * 隨機機率：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/KoboldIcemancer.java#L32|Random.Int(2) == 0]] — 50% 緩速效果機率
+  * 死亡抗性：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/KoboldIcemancer.java#L24|addResistance(Death.class)]] — 免疫死亡附魔
+  * 掉落系統：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/KoboldIcemancer.java#L23|loot(Treasury.Category.POTION, 0.83f)]] — 83% 藥水掉落機率
+  * 財庫系統：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/Treasury.java|Treasury class]] — 管理隨機掉落
+  * 死亡報告：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/KoboldIcemancer.java#L48|checkDeathReport]] — 追蹤冰法師何時殺死敵人
+  * 字串資源：
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1020-L1024|英文字串]] — 名稱、性別、目標、描述、擊殺訊息
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1006-L1010|俄文字串]] — 俄文本地化
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-de/strings_all.xml#L978-L981|德文字串]] — 德文本地化
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml#L1007-L1011|法文字串]] — 法文本地化
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L976-L979|西班牙文字串]] — 西班牙文本地化
+  * 怪物工廠：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java#L229|MobFactory]] — KoboldIcemancer 類別註冊
+  * 生成率：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json#L74-L76|Bestiary.json]] — 定義冰洞各樓層的生成率
+  * Lua 腳本參考：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/PlagueDoctor.lua#L70|PlagueDoctor.lua]] — 用於 NPC 任務需求（5 隻狗頭人冰法師的屍體）
+
+==== 相關條目 ====
+  * [[zh:rpd:gnoll_mob|豺狼人]] — 相關怪物家族（狗頭人是精英豺狼人）
+  * [[zh:rpd:ice_caves_level|冰洞層級]] — 此怪物生成的層級
+  * [[zh:rpd:mobs|怪物]] — 地牢中的其他生物
+  * [[zh:rpd:slow_buff|緩速增益]] — 此怪物施加的狀態效果
+  * [[zh:rpd:ballistica_mechanic|Ballistica]] — 視線計算系統
+  * [[zh:rpd:death_enchantment|死亡附魔]] — 此怪物抗性的附魔
+  * [[zh:rpd:ice_elemental_mob|冰元素]] — 其他冰系怪物
+  * [[zh:rpd:cold_spirit_mob|冰靈]] — 其他冰系怪物
+  * [[zh:rpd:ice_guardian_core_mob|冰守護者核心]] — 冰洞首領
+
+{{tag> rpd mobs magic ice icecaves}}
