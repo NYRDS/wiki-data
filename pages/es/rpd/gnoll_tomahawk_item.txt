@@ -1,0 +1,83 @@
+====== Hacha Arrojadiza Gnoll ======
+
+{{ rpd:images:gnoll_tamahawk_item.png|Hacha Arrojadiza Gnoll }}
+
+La **Hacha Arrojadiza Gnoll** (//GnollTamahawk// en el código) es un arma arrojadiza única específicamente asociada con la clase jugable [[es:rpd:gnoll_class|Gnoll]]. Es el arma inicial para la clase [[es:rpd:gnoll_class|Gnoll]] y representa su estilo de combate distintivo.
+
+==== Descripción ====
+La Hacha Arrojadiza Gnoll es un hacha de lanzar especializada que representa el arma nativa de los gnolls. Combina la funcionalidad de un arma tanto de cuerpo a cuerpo como arrojadiza, aunque destaca en esta última. Creada por maestros gnolls, cada clan tiene su propio diseño único. Este Tomahawk es ligeramente más ligero que sus contrapartes. En el código del juego, este objeto se implementa como una subclase de [[es:rpd:tomahawk_item|Hacha Arrojadiza]] con diferencias específicas.
+
+==== Estadísticas ====
+  * **Daño:** 3-17 puntos (del código: MIN=3, MAX=17)
+  * **Fuerza Requerida:** 15 (del código: setSTR(15))
+  * **Durabilidad:** Normal (no se rompe al lanzar)
+  * **Velocidad:** 1.0x (hereda la velocidad base del arma)
+  * **Precisión:** 1.0x (hereda la precisión base)
+  * **Imagen:** Seleccionada aleatoriamente de 8 sprites diferentes (del código: Random.Int(0,8))
+
+==== Propiedades ====
+  * **Tipo:** Arma arrojadiza/cuerpo a cuerpo (hereda de [[es:rpd:tomahawk_item|Hacha Arrojadiza]])
+  * **Clase:** [[es:rpd:gnoll_class|Gnoll]] (arma inicial específica)
+  * **Daño Base:** Moderado a alto para el inicio del juego
+  * **Durabilidad:** A diferencia de las [[es:rpd:tomahawk_item|Hachas Arrojadizas]] regulares, no se rompe al ser lanzada contra un objetivo
+  * **Precisión:** Alta precisión al lanzar
+  * **Mejorable:** Sí, puede mejorarse con Pergaminos de Mejora (del código: isUpgradable() devuelve true)
+
+==== Propiedades Especiales ====
+  * Arma inicial única para la clase [[es:rpd:gnoll_class|Gnoll]]
+  * Arma arrojadiza con buen alcance
+  * A diferencia de las [[es:rpd:tomahawk_item|Hachas Arrojadizas]] regulares, no se rompe al ser lanzada contra un objetivo (del código: implementación del método onThrow)
+  * Puede usarse en combate cuerpo a cuerpo (del código: notUsableInMelee() devuelve false)
+  * Cada copia tiene una de 8 imágenes seleccionadas aleatoriamente (del código: imageIndex = Random.Int(0,8))
+
+==== Características Especiales ====
+  * **Funcionalidad Dual:** Puede usarse tanto para lanzar como para combate cuerpo a cuerpo (a diferencia de las Hachas Arrojadizas regulares que son solo para lanzar)
+  * **Equipamiento Inicial:** Exclusiva de la clase [[es:rpd:gnoll_class|Gnoll]]
+  * **Durabilidad:** A diferencia de las Hachas Arrojadizas regulares, no se rompe al lanzar
+  * **Capacidad Cuerpo a Cuerpo:** Devuelve false para notUsableInMelee(), permitiendo su uso en combate cuerpo a cuerpo
+
+==== Uso en Combate ====
+  * **A Distancia:** Efectiva a distancia cuando se lanza
+  * **Cuerpo a Cuerpo:** Puede usarse en combate cercano si es necesario (a diferencia de las Hachas Arrojadizas regulares)
+  * **Daño:** Buena salida de daño para su nivel (3-17 vs 4-20 de la Hacha Arrojadiza regular)
+  * **Req. Fuerza:** Requisito de FUE más bajo (15 vs 17 de la Hacha Arrojadiza regular)
+
+==== Implementación ====
+  * Extiende la clase [[es:rpd:tomahawk_item|Hacha Arrojadiza]] con estadísticas y comportamiento modificados
+  * Sobrescribe el método onThrow() para comportamiento de lanzamiento personalizado
+  * Sobrescribe notUsableInMelee() para devolver false (permitiendo uso cuerpo a cuerpo)
+  * Sobrescribe isUpgradable() para devolver true
+  * Selección aleatoria de imagen de 8 sprites diferentes
+
+==== Ver También ====
+  * [[es:rpd:gnoll_class|Gnoll]] - La clase que comienza con esta arma
+  * [[es:rpd:throwing_weapons|Armas Arrojadizas]] - Categoría general
+  * [[es:rpd:tomahawk_item|Hacha Arrojadiza]] - Tipo de arma general (clase padre)
+  * [[es:rpd:missile_weapons|Armas de Proyectil]] - Categoría base de armas
+  * [[es:rpd:playable_class_mechanic|Clases Jugables]] - Parte del sistema de equipamiento específico de clase
+
+==== Estrategia ====
+  * Úsala principalmente como arma arrojadiza para máxima efectividad
+  * Mantén como arma de cuerpo a cuerpo de respaldo cuando sea necesario
+  * Recolecta armas arrojadizas adicionales para complementar la Hacha Arrojadiza
+  * Aprovecha su durabilidad para conservar otros objetos arrojadizos
+  * Mejórala para aumentar el daño y la efectividad tanto en cuerpo a cuerpo como a distancia
+
+==== Referencias de Código ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/GnollTamahawk.java|GnollTamahawk.java]] - Implementación de la Hacha Arrojadiza Gnoll
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Tamahawk.java|Tamahawk.java]] - Implementación de la clase padre
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java|MissileWeapon.java]] - Clase base para armas de proyectil
+
+==== Recursos de Cadenas ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2165-L2167|GnollTamahawk_Name]] - Nombre del arma
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2165-L2167|GnollTamahawk_Info]] - Descripción del arma
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L2166-L2168|Cadenas españolas]] - Localización al español
+
+==== Archivos de Configuración ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L435|ItemFactory.java]] - Registro de la clase del objeto
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json#L164|initHeroes.json]] - Equipamiento inicial para la clase héroe Gnoll
+
+==== Notas ====
+La Hacha Arrojadiza Gnoll es el arma característica de la clase [[es:rpd:gnoll_class|Gnoll]], proporcionando una poderosa opción a distancia para estos guerreros hiena. A diferencia de la Hacha Arrojadiza regular, no se rompe al ser lanzada y puede usarse en combate cuerpo a cuerpo, convirtiéndola en un arma versátil para la clase Gnoll.
+
+{{tag> rpd items weapons throwing melee gnoll}}
