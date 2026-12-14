@@ -1,0 +1,34 @@
+====== Bevochtigingsmechanisme ======
+
+Bevochtigen is een proces waarbij een drank op een pijl of schrift wordt toegepast om het te verbeteren, of op bedorven voedsel om het te zuiveren.
+
+==== Details ====
+  * **Tijdskost**: Kost 1 beurt (TIME_TO_MOISTEN) om uit te voeren
+  * **Geldige Doelen**:
+    - Pijlen (elk EquipableItem dat een pijl-type is) - gebruikt maximaal 10 × qualityFactor pijlen
+    - Schriftjes (elk item in de schrift-familie) - gebruikt alle schriftjes in de stapel
+    - Bedorven Voedsel (elk voedselitem dat bedorven is) - zuivert het
+  * **Mechanisme**: Het Lua-script van de drank definieert `moistenArrow`, `moistenScroll`, en/of `moistenRottenFood` functies die de resulterende itemnaam retourneren
+  * **Mislukking**: Als de drank geen toepasbare bevochtigingsfunctie heeft voor het doel, wordt de drank verspild met het bericht "Lijkt alsof je deze drank hebt verspild."
+  * **Succes**: Bij succesvolle bevochtiging wordt de drank verbruikt (geïdentificeerd) en het bericht "Je hebt de pijlen succesvol bevochtigd." (voor pijlen) of vergelijkbaar getoond
+
+==== Voorbeelden ====
+  * **Drank van Vloeibare Vlam** + Pijlen → Vuurpijlen (steken doel in brand bij raak)
+  * **Drank van Onzichtbaarheid** + Schrift → Schrift van Onzichtbaarheid (creëert onzichtbaarheidswolk bij lezen)
+  * **Drank van Zuiverheid** + Bedorven Voedsel → Gezuiverd voedsel (verwijdert bedorven status)
+
+==== Gerelateerd ====
+  * [[nl:rpd:potion_of_liquid_flame_item|Drank van Vloeibare Vlam]]
+  * [[nl:rpd:potion_of_invisibility_item|Drank van Onzichtbaarheid]]
+  * [[nl:rpd:potion_of_purity_item|Drank van Zuiverheid]]
+  * [[nl:rpd:alchemy_mechanic|Alchemie]]
+  * [[nl:rpd:rotten_food_item|Bedorven Voedsel]]
+
+==== Code Referenties ====
+  * **Java Basis Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L631|Item.moisten()]] - Hoofd bevochtigingslogica
+  * **Pijl Bevochtigen:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L782|Item.moistenArrow()]]
+  * **Schrift Bevochtigen:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L766|Item.moistenScroll()]]
+  * **Bedorven Voedsel Bevochtigen:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L758|Item.moistenRottenFood()]]
+  * **Lua Hooks:** Dranken implementeren `moistenArrow`, `moistenScroll`, `moistenRottenFood` in hun Lua-scripts
+
+{{tag> rpd mechaniek alchemie drank pijl schrift }}

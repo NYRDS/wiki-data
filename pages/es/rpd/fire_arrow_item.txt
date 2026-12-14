@@ -1,0 +1,78 @@
+====== Flecha de Fuego ======
+
+{{ rpd:images:fire_arrow_item.png|Flecha de Fuego }}
+
+La **Flecha de Fuego** es un tipo especial de [[es:rpd:missile_weapons|arma de proyectil]] que causa el efecto de estado [[es:rpd:burning_buff|Quemadura]] cuando impacta un objetivo.
+
+==== Descripción ====
+Una flecha de madera con la punta empapada en material inflamable. Cuando esta flecha impacta un enemigo, lo incendia. Según los recursos de cadena: "Parece una flecha normal, pero su punta emite una cálida luz roja."
+
+==== Estadísticas ====
+  * **Daño**: 1-6
+  * **Retraso**: 0.75 (baseDly: 0.75)
+  * **Fuerza Mínima Requerida**: 9
+  * **Precio**: 5 de oro por flecha
+  * **Peso**: 1
+
+==== Habilidades Especiales ====
+  * **Efecto de Quemadura:** Cuando la flecha impacta un objetivo, aplica el efecto de estado [[es:rpd:burning_buff|Quemadura]]. Cuando se dispara desde un arco, el efecto siempre se activa. Cuando se lanza a mano, tiene un 25% de probabilidad de activarse.
+  * **Mecanismo:** Usa `activateSpecial()` que devuelve `true` cuando se dispara desde un arco (siempre se activa), o `Random.Float() < 0.25` cuando se lanza a mano. Al activarse, llama a `RPD.CharUtils:ignite(defender)` desde el script Lua.
+  * **Mejora con Arco:** Los valores de daño se modifican por el factor de daño del arco equipado (dmgFactor()) cuando se dispara desde un arco
+  * **Daño Extra:** Si la fuerza efectiva supera la fuerza requerida en más de 2 puntos, añade daño extra: MAX += (MIN + (fuerzaEfectiva - fuerzaRequerida - 2))
+  * **Bonus de Clase Elfo:** Cuando es usada por un Elfo, la precisión aumenta en 10% y el retraso se reduce en 10%
+
+==== Propiedades ====
+  * **Tipo:** [[es:rpd:missile_weapons|Arma de Proyectil]]/Munición (Especial)
+  * **Uso:** Para uso con armas de distancia como arcos
+  * **Consumible:** Cada flecha se consume tras ser disparada
+  * **Apilable:** Puede apilarse en cantidades muy altas
+
+==== Creación ====
+Las Flechas de Fuego pueden crearse usando una [[es:rpd:potion_of_liquid_flame_item|Poción de Llama Líquida]] en [[es:rpd:common_arrow_item|Flechas Comunes]] regulares. Este proceso se llama "[[es:rpd:moisten_mecanic|humedecer]]" y transforma la flecha básica en una con propiedades especiales.
+
+==== Obtención ====
+  * Pueden encontrarse en varias ubicaciones de tesoros por la mazmorra
+  * La cantidad típicamente varía de 15-30 cuando se genera aleatoriamente (definido en el método random() de Arrow.java)
+  * Encontradas en Treasury.json y SpidersTreasury.json con probabilidad de 2
+  * **Creación:** Pueden crearse mediante [[es:rpd:alchemy|alquimia]] humedeciendo flechas comunes con Poción de Llama Líquida
+
+==== Mecánica ====
+  * Al impactar un enemigo, aplica el efecto de estado Quemadura (siempre cuando se dispara desde arco, 25% cuando se lanza a mano)
+  * La Quemadura causa daño con el tiempo hasta extinguirse o morir el enemigo
+  * Puede incendiar terreno inflamable como hierba cuando se dispara en él
+  * Los enemigos ardiendo reciben daño y pueden incendiar terreno inflamable adyacente
+  * No se apila con otros efectos de estado como Veneno o Parálisis
+
+==== Estrategia ====
+  * Efectiva contra enemigos vulnerables al daño de fuego
+  * Particularmente útil contra grupos ya que la quema puede propagarse a casillas adyacentes
+  * Buena para infligir daño adicional con el tiempo
+  * El efecto de quemadura siempre se activa cuando se dispara desde un arco; solo 25% de probabilidad cuando se lanza a mano
+  * Excelente para infligir daño sostenido a grupos de enemigos
+  * Puede usarse para crear ventajas ambientales incendiando terreno
+  * Ten cuidado al usar en áreas con terreno inflamable que pueda propagarse hacia ti
+  * Efectiva contra enemigos que no te matan inmediatamente, permitiendo que el fuego actúe
+  * Buena contra no-muertos y enemigos basados en frío que típicamente reciben daño extra de fuego
+
+==== Referencias de Código ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FireArrow.java|FireArrow.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (clase base)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] (efecto aplicado)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FireArrow.lua|FireArrow.lua]] (tipo de datos Lua)
+  * [[mr:fire_arrow_item|Flecha de Fuego - Referencias de Código]]
+
+==== Recursos de Cadena ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L856|FireArrow_Name]]: "fire arrow"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L857|FireArrow_Info]]: "This arrow looks just like a normal one, other than a warm red light radiating from its head."
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L858|FireArrow_Gender]]: "feminine"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L844-L846|Recursos de Cadena en Español]]: "flecha ígnea", "Parece una flecha normal, pero su punta emite una cálida luz roja.", "feminine"
+
+==== Véase También ====
+  * [[es:rpd:burning_buff|Quemadura]] - El efecto de estado aplicado por esta flecha
+  * [[es:rpd:common_arrow_item|Flecha Común]] - Flecha base para humedecer
+  * [[es:rpd:potion_of_liquid_flame_item|Poción de Llama Líquida]] - Requerida para la creación
+  * [[es:rpd:arrows_item|Flechas]] - Otros tipos de flechas
+  * [[es:rpd:missile_weapons|Armas de Proyectil]] - Otras armas de lanzamiento
+  * [[es:rpd:alchemy|Alquimia]] - Creación de items especiales
+
+{{tag> rpd items munición distancia llama_líquida fuego quemadura flechas misiles }}
