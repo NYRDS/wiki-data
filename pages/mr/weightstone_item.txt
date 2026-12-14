@@ -1,12 +1,12 @@
 ====== Weightstone Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Weightstone.java|Weightstone.java]]
+This entity is implemented as a Lua CustomItem, no Java class exists.
+  * Shop stocking: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/ShopPainter.java|ShopPainter.java]] (lines 57, 62, 67, 81)
 
 ===== JSON Configuration =====
-This entity may have JSON configuration, but no matching config was found. Check: 
-  * RemixedDungeon/src/main/assets/itemsDesc/*.json
-  * RemixedDungeon/src/main/assets/spritesDesc/weightstone.json
+This entity is implemented via Lua script, no JSON configuration exists.
+  * Sprite configuration: RemixedDungeon/src/main/assets/spritesDesc/weightstone.json (not found, sprite uses ItemSpriteSheet.WEIGHT index 123 from items.png)
 
 ===== String Resources =====
 <code xml>
@@ -28,4 +28,18 @@ This entity may have JSON configuration, but no matching config was found. Check
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * Main item script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Weightstone.lua|Weightstone.lua]]
+    - desc(): image=123 (ItemSpriteSheet.WEIGHT), imageFile="items.png", name=Weightstone_Name, info=Weightstone_Info, stackable=true, price=40
+    - actions(): returns { Weightstone_ACApply }
+    - execute(): opens item selector for weapons, shows weightBalance window
+  * Balance window: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/windows/weightBalance.lua|weightBalance.lua]]
+  * Item selector: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/itemSelector.lua|itemSelector.lua]]
+  * Item library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/item.lua|item.lua]]
+
+===== Related mr Entities =====
+  * [[mr:weight_balance_window|Weight Balance Window]] - UI for choosing speed/accuracy balance
+  * [[mr:item_selector_lib|Item Selector Library]] - Used for weapon selection
+  * [[mr:item_lib|Item Library]] - Base item functionality
+  * [[mr:melee_weapon_framework|Melee Weapon Framework]] - Weapons that can be balanced
+
+{{tag> mr items weightstone consumable lua-reference}}

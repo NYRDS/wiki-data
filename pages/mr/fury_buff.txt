@@ -1,5 +1,4 @@
 ====== mr:fury_buff ======
-
 Machine-readable reference page for Fury buff in Remixed Dungeon.
 
 ==== Lua Implementation ====
@@ -13,16 +12,19 @@ Machine-readable reference page for Fury buff in Remixed Dungeon.
 ==== Buff Properties ====
 
 **Basic Stats**:
-  * Duration: 20 turns
+  * Trigger HP Threshold: 40% of max HP (0.4)
+  * Check Interval: 10 ticks (Actor.TICK * 10)
   * Level: 0
   * Stacks: No
+  * Buff Icon: 18 (BuffIndicator.FURY)
 
 **Lua Definition**:
 ```lua
 desc = function()
     return {
-        name = "FuryBuff",
-        -- ...
+        icon          = 18,
+        name          = "FuryBuff_Name",
+        info          = "FuryBuff_Info",
     }
 end
 ```
@@ -30,38 +32,54 @@ end
 ==== Effects ====
 
 **Primary Effects**:
-  * Increases attack speed by 50%
-  * Increases damage by 50%
-  * Decreases defense by 25%
+  * **Damage Multiplier:** Doubles attack damage (2x) via attackProc()
+  * **HP Threshold Trigger:** Automatically applies when HP drops below 40% of max HP (while HP > 0)
+  * **Auto-removal:** Detaches when HP rises above 40% of max HP (checked in act())
+  * **Visual:** Shows "enraged" status with CharSprite.NEGATIVE, displays Brute_Enraged message
+  * **Healing Prevention:** Natural healing (Dewdrops, Resting, Regeneration) is prevented while active
 
 **Implementation**:
   * File: Fury.lua
-  * Applies damage multiplier
-  * Applies speed multiplier
-  * Applies defense penalty
+  * attackProc: returns damage * 2
+  * act: checks if target:hp() > target:ht() * 0.4, detaches if true; buff:spend(10)
+  * attachVisual: shows status message using Brute_Enraged and Brute_StaEnraged strings
 
 ==== String Resources ====
 
 **English (values/strings_all.xml)**:
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|FuryBuff_Name]] - Buff name
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|FuryBuff_Info]] - Buff description
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|FuryBuff_Name]] - "Fury"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|FuryBuff_Info]] - "The eyes went bloody red from all that fury inside."
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Brute_Enraged]] - "%s becomes enraged!"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Brute_StaEnraged]] - "enraged"
 
 **Russian (values-ru/strings_all.xml)**:
   * FuryBuff_Name - Russian buff name
   * FuryBuff_Info - Russian description
+  * Brute_Enraged - Russian enraged message
+  * Brute_StaEnraged - Russian enraged status text
 
 ==== Wiki Pages ====
 
 **English**:
-  * [[en:rpd:fury_buff|Fury Buff]] - Main wiki page
+  * [[en:rpd:fury_buff|Fury]] - Main wiki page
 
 **Russian**:
   * [[ru:rpd:fury_buff|Ярость]] - Russian wiki page
 
+**Spanish**:
+  * [[es:rpd:fury_buff|Furia]] - Spanish wiki page
+
 ==== Code References ====
 
   * Main implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua|Fury.lua]]
-  * Buff description: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua#L11-L18|Fury.lua:desc()]]
+  * Buff description: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua#L8-L14|Fury.lua:desc()]]
+  * Attack proc: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua#L24-L26|Fury.lua:attackProc()]]
+  * Act method: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua#L16-L22|Fury.lua:act()]]
+  * Attach visual: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua#L28-L32|Fury.lua:attachVisual()]]
   * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml:FuryBuff]]
+
+==== Related Entities ====
+
+  * [[mr:berserker_subclass|Berserker Subclass]] - Warrior subclass that gains this buff when HP < 40%
 
 {{tag> mr buffs fury reference machine-readable}}

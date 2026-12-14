@@ -7,20 +7,25 @@
 
 ==== Stats ====
   * **HP:** 1000
+  * **Strength:** 18
   * **Defense Skill:** 30
   * **Attack Skill:** 30
   * **Damage:** 20-30
   * **EXP for Kill:** 50
-  * **Immovable:** Cannot move from its position
+  * **Maximum Level:** 50
+  * **Speed:** 1.0x (standard)
+  * **Immovable:** Cannot move from its position (movable: false)
+  * **Boss:** Yes (isBoss: true)
   * **Gender:** Masculine
+  * **Battle Music:** ost_boss_6_fight (fallback: ost_boss_fight)
 
 ==== Special Abilities ====
-  * **Death Ray:** Attacks with a ray that passes through all enemies in a straight line from its position, damaging all characters in its path
-  * **Organ Spawning:** At the start of the Yog-Dzewa battle, spawns 2-3 secondary organs randomly from: [[en:rpd:rotting_fist_mob|Rotting Fist]], [[en:rpd:burning_fist_mob|Burning Fist]], [[en:rpd:yogs_brain_mob|Yog's Brain]], [[en:rpd:yogs_heart_mob|Yog's Heart]], [[en:rpd:yogs_teeth_mob|Yog's Teeth]]
+  * **Death Ray:** Attacks with a ray that passes through all enemies in a straight line from its position, damaging all characters in its path (zapProc with beamStrike)
+  * **Organ Spawning:** At the start of the Yog-Dzewa battle, spawns 2-3 secondary organs randomly from: [[en:rpd:rotting_fist_mob|Rotting Fist]], [[en:rpd:burning_fist_mob|Burning Fist]], [[en:rpd:yogs_brain_mob|Yog's Brain]], [[en:rpd:yogs_heart_mob|Yog's Heart]], [[en:rpd:yogs_teeth_mob|Yog's Teeth]] (difficulty > 2: 3 organs, else 2)
   * **Organ Protection:** Damage taken is reduced by right-shifting for each other living Yog organ (damage >>= number of other organs)
   * **Larva Spawn:** When damaged, spawns Larva mobs scaled to 10x difficulty factor
   * **Beckon Immunity:** Cannot be beckoned (overridden beckon method does nothing)
-  * **Organ Coordination:** When damaged, calls all other Yog organs to its position
+  * **Organ Coordination:** When damaged, calls all other Yog organs to its position (beckon)
 
 ==== Immunities ====
 Immune to:
@@ -33,26 +38,31 @@ Immune to:
   * Toxic Gas
   * Psionic Blast (Scroll of Psionic Blast)
 
+Resistances (reduced damage):
+  * Death enchantment
+  * Psionic Blast
+
 ==== Behavior ====
   * Remains stationary throughout the entire battle
   * Automatically spawns secondary bosses when the Yog-Dzewa fight begins
-  * Uses a death ray attack that affects all enemies in a line
-  * When killed, awards the "Yog-Dzewa Slain" badge
+  * Uses a death ray attack that affects all enemies in a line (checks via Ballistica.trace)
+  * When killed, awards the "Yog-Dzewa Slain" badge (YOG_SLAIN)
   * Cannot be turned into a pet
 
 ==== Drops ====
-  * **Skeleton Key** - Always drops a Skeleton Key upon death
+  * **Skeleton Key** - Always drops a Skeleton Key upon death (as boss)
   * 50 EXP
 
 ==== Strategy ====
   * **Prioritize Secondary Organs:** Since Yog's Eye takes reduced damage while other organs are alive, focus on killing the secondary organs first
   * **Avoid Line of Sight:** The death ray attacks in a straight line - avoid positioning yourself in line with other enemies when Yog's Eye is present
-  * **Watch for Larva:** When damaging Yog's Eye, it spawns dangerous Larva mobs
+  * **Watch for Larva:** When damaging Yog's Eye, it spawns dangerous Larva mobs (up to 10 × difficulty factor)
   * **Area Attacks:** Since it's immobile, area-effect abilities can be effective
   * **Death Ray Danger:** The death ray hits everything in its path - don't let allies or pets stand in the line of fire
 
 ==== Code References ====
-  * Java Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/YogsEye.java|YogsEye.java]]
+  * JSON Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/YogsEye.json|YogsEye.json]]
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/YogsEye.lua|YogsEye.lua]]
   * String Resources (English): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2833-L2836|YogsEye strings]]
   * String Resources (Russian): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2842-L2845|YogsEye strings (Russian)]]
   * Badge Award: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java#L460|Badges.java]]

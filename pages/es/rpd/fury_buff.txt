@@ -1,0 +1,56 @@
+====== Furia ======
+
+{{ rpd:images:fury_buff.png|Furia }}
+
+**Furia** es un efecto de estado en Remixed Dungeon que aumenta significativamente el daño de ataque pero impide la curación natural.
+
+==== Descripción ====
+Cuando un personaje con la subclase Berserker baja del 40% de su salud máxima (mientras aún tiene algo de HP), automáticamente entra en un estado de furia. Este beneficio duplica su daño de ataque y sus ojos adquieren un aspecto rojo sangriento.
+
+==== Mecánicas ====
+  * **Bonificación de Daño:** El daño de ataque se duplica (multiplicado por 2) vía attackProc()
+  * **Prevención de Curación:** La curación natural de Gotas de Rocío, Descanso y Regeneración se impide
+  * **Indicador Visual:** Los ojos del personaje se vuelven rojos (CharSprite.NEGATIVE) con el texto de estado "enfurecido"
+  * **Activación:** Se aplica automáticamente cuando la salud baja del 40% de la máxima (THRESHOLD = 0.4) mientras aún tiene HP
+  * **Desactivación:** Se desactiva cuando la salud sube por encima del 40% de la máxima (verificado en el método act())
+  * **Duración:** Beneficio continuo que verifica el HP del objetivo cada 10 ticks (TICK * 10)
+  * **Icono de Beneficio:** Usa el icono BuffIndicator.FURY (icon 18)
+
+==== Referencias de Código ====
+  * **Script Lua**: `scripts/buffs/Fury.lua` (entidad migrada desde `Fury.java`; no existe archivo de clase Java)
+  * **Biblioteca Principal**: `scripts/lib/buff`
+  * **Métodos Clave**:
+    * act() - Verifica si HP > 40% HP máx y se desactiva si es verdadero
+    * attachTo() - Muestra mensaje de estado cuando se aplica el beneficio (usa string Brute_Enraged)
+    * attackProc() - Duplica el daño infligido
+    * icon() - Retorna ID de icono de beneficio (18 = BuffIndicator.FURY)
+
+==== Recursos de Strings ====
+  * **FuryBuff_Name**: "Furia" - Nombre del beneficio
+  * **FuryBuff_Info**: "Los ojos se volvieron rojos sangrientos por toda esa furia interior." - Descripción del beneficio
+  * **Brute_Enraged**: "¡%s se enfurece!" - Mensaje mostrado cuando se aplica el beneficio
+  * **Brute_StaEnraged**: "enfurecido" - Texto de estado mostrado en el sprite
+  * Referencia: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+
+==== Afectado Por ====
+  * [[es:rpd:berserker_subclass|Berserker]] - La subclase de Guerrero que automáticamente gana este efecto cuando la salud es baja
+
+==== Contramedidas ====
+  * Los objetos de curación como Pociones de Curación siguen funcionando bajo el efecto
+  * La restauración de salud por otros medios (como ciertos objetos o habilidades) hará que el beneficio expire
+
+==== Estrategia ====
+  * Aprovecha la bonificación de daño atacando enemigos cuando estás en estado de furia
+  * Ten cuidado con la prevención de curación - planifica con antelación si necesitas retirarte
+  * Intenta mantener la salud baja (pero no demasiado) para permanecer en estado de furia durante combate prolongado
+  * Usa pociones de curación cuando el estado de furia termine para restaurar salud de forma segura
+
+==== Referencia de Código Fuente ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Fury.lua|Fury.lua (Lua)]]
+
+==== Véase También ====
+  * [[es:rpd:berserker_subclass|Berserker]] - Subclase que se beneficia de este beneficio
+  * [[es:rpd:status_effects|Efectos de Estado]] - Otros efectos de estado en el juego
+  * [[es:rpd:buffs|Beneficios]] - Lista de todos los beneficios
+
+{{tag> rpd buffs efectos_estado berserker furia daño}}
