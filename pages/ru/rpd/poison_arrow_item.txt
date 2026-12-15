@@ -29,9 +29,28 @@
   * [[ru:rpd:poison_buff|Отрава]]
   * [[ru:rpd:missile_weapons|Метательное оружие]]
 
-==== Источники ====
-  * Java класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java|PoisonArrow.java]]
-  * JSON-конфигурация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] и [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]]
-  * Строковые ресурсы (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1604-L1606|PoisonArrow strings (line 1604-1606)]]
+==== Реализация ====
+  * **Скрипт**: ''scripts/items/PoisonArrow.lua'' (мигрирован из Java класса)
+  * **Семейство**: Arrow (использует weapon библиотеку)
+  * **Спрайт**: item_PoisonArrow.png (индекс изображения 9)
+  * **Урон**: Мин 3, Макс 4 (база, увеличивается с уровнем лука при выстреле)
+  * **Задержка**: Базовая задержка 0.75
+  * **Цена**: 5 золота за единицу (на основе количества)
+  * **Применение яда**: Обрабатывается в ''attackProc'' - применяет бафф Яд с фактором длительности
+  * **Длительность яда**: ''RPD.CharUtils:durationFactor(defender) * poisonFactor'' где poisonFactor = 1 + firedFrom:level() если выстрелено из лука
+  * **Специальная активация**: ''activateSpecial(attacker, defender, damage)'' вызывается перед применением яда
+
+==== Исходный код ====
+  * Lua скрипт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]] (основная реализация)
+  * Базовая стрела (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfToxicGas.java|PotionOfToxicGas.java]] - механизм создания
+  * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1713-L1715|PoisonArrow_Name, PoisonArrow_Info, PoisonArrow_Gender]]
+  * Русские строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1666-L1668|PoisonArrow строки]]
+  * JSON конфигурация: Treasury.json и SpidersTreasury.json (loot таблицы)
+  * Механика яда: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]]
+  * Рецепт создания: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Moistening.java#L64-L66|Moistening.java]]
+  * Базовые статы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L13-L20|PoisonArrow.lua desc()]]
+  * Механика атаки: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L22-L30|PoisonArrow.lua attackProc]]
+  * Расчёт цены: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L17|PoisonArrow.lua pricePerUnit]]
 
 {{tag> rpd items missiles ranged poison}}

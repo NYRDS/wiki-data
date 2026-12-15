@@ -35,15 +35,15 @@ Poison Arrows can be created by using a [[en:rpd:potion_of_toxic_gas_item|Potion
   * Does not stack with other status effects like [[en:rpd:paralysis_buff|Paralysis]] or [[en:rpd:burning_buff|Burning]]
 
 ==== Implementation Details ====
-  * **Class**: ''com.watabou.pixeldungeon.items.weapon.missiles.PoisonArrow''
-  * **Parent Class**: Extends ''Arrow'' class
-  * **Sprite**: item_PoisonArrow.png
-  * **Damage**: Min 3, Max 4 (updated in constructor)
-  * **Delay**: Base delay 0.75 (updated in constructor)
+  * **Script**: ''scripts/items/PoisonArrow.lua'' (migrated from Java class)
+  * **Family**: Arrow (uses weapon library)
+  * **Sprite**: item_PoisonArrow.png (image index 9)
+  * **Damage**: Min 3, Max 4 (base, increases with bow level when fired)
+  * **Delay**: Base delay 0.75
   * **Price**: 5 gold per arrow (quantity-based)
-  * **Poison Application**: Handled in the ''attackProc'' method using ''Buff.affect(defender, Poison.class, ...)''
-  * **Poison Duration**: ''Poison.durationFactor(defender) * poisonFactor'' where poisonFactor = 1 + firedFrom.level() if fired from a bow
-  * **Special Activation**: ''activateSpecial(attacker, defender, damage)'' is called before applying poison
+  * **Poison Application**: Handled in ''attackProc'' - applies Poison buff with duration factor
+  * **Poison Duration**: ''RPD.CharUtils:durationFactor(defender) * poisonFactor'' where poisonFactor = 1 + firedFrom:level() if fired from a bow
+  * **Special Activation': ''activateSpecial(attacker, defender, damage)'' is called before applying poison
 
 ==== Availability ====
   * **Creation Only:** Cannot be found as random loot; must be created by moistening
@@ -67,17 +67,16 @@ Poison Arrows can be created by using a [[en:rpd:potion_of_toxic_gas_item|Potion
   * [[en:rpd:poison_buff|Poison Status Effect]] - Detailed information about poison mechanics
 
 ==== Source Code ====
-  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java|PoisonArrow.java]]
-  * Base Arrow: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]] (main implementation)
+  * Base Arrow (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfToxicGas.java|PotionOfToxicGas.java]] - Creation mechanism
   * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L859-L860|PoisonArrow_Name and PoisonArrow_Info strings]]
   * Russian String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L846-L847|Russian PoisonArrow strings]]
-  * JSON Configuration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/itemsDesc/missiles/Arrow.json|Arrow.json]]
   * Poison mechanics: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]]
   * Creation recipe: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Moistening.java#L64-L66|Moistening recipe]]
-  * Base stats: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java#L13-L20|Constructor with stats]]
-  * Attack mechanics: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java#L31-L41|attackProc method]]
-  * Price calculation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java#L27-L29|price() method]]
+  * Base stats: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L13-L20|PoisonArrow.lua desc() function]]
+  * Attack mechanics: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L22-L30|PoisonArrow.lua attackProc]]
+  * Price calculation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L17|PoisonArrow.lua pricePerUnit]]
 
 ==== Notes ====
 Poison Arrows are a key part of the alchemy system, allowing players to create powerful ammunition from common resources. They're particularly effective when fighting multiple enemies or in situations where you can maintain distance. The poison effect has a base duration of 5 turns, with additional duration based on the level of the bow used to fire them.

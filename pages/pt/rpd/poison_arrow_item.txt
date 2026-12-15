@@ -35,19 +35,27 @@ Flechas de Veneno podem ser criadas usando uma Poção de Gás Tóxico em [[pt:r
   * Não acumula com outros efeitos de status como Paralisia ou Queimadura
 
 ==== Detalhes de Implementação ====
-  * **Classe**: ''com.watabou.pixeldungeon.items.weapon.missiles.PoisonArrow''
-  * **Classe Pai**: Estende a classe ''Arrow''
-  * **Sprite**: item_PoisonArrow.png
+  * **Script**: ''scripts/items/PoisonArrow.lua'' (migrado da classe Java)
+  * **Família**: Arrow (usa biblioteca weapon)
+  * **Sprite**: item_PoisonArrow.png (índice de imagem 9)
+  * **Dano**: Mín 3, Máx 4 (base, aumenta com nível do arco quando disparado)
+  * **Atraso**: Atraso base 0.75
+  * **Preço**: 5 de ouro por flecha (baseado em quantidade)
+  * **Aplicação de Veneno**: Tratado no ''attackProc'' - aplica buff Veneno com fator de duração
+  * **Duração do Veneno**: ''RPD.CharUtils:durationFactor(defender) * poisonFactor'' onde poisonFactor = 1 + firedFrom:level() se disparado de um arco
+  * **Ativação Especial**: ''activateSpecial(attacker, defender, damage)'' é chamado antes de aplicar veneno
 
 ==== Validação de Conteúdo ====
-  * **Fonte de informação**: Classe Java [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java|PoisonArrow.java]]
-  * **Verificação de estatísticas**: Extraído diretamente do construtor de PoisonArrow e da classe base Arrow
-  * **Descrições de efeitos**: Baseadas na implementação do método attackProc no código
+  * **Fonte de informação**: Script Lua [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]]
+  * **Verificação de estatísticas**: Extraído diretamente da função desc() de PoisonArrow.lua
+  * **Descrições de efeitos**: Baseadas na implementação do método attackProc no script Lua
   * **Recursos de string**: Verificado contra values/strings_all.xml
 
 ==== Código Fonte ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java|PoisonArrow.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] - Classe base
+  * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]]
+  * Flecha Base (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfToxicGas.java|PotionOfToxicGas.java]] - Mecanismo de criação
+  * Recursos de String: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1713-L1715|PoisonArrow_Name, PoisonArrow_Info, PoisonArrow_Gender]]
 
 ==== Outros Idiomas ====
   * [[en:rpd:poison_arrow_item|English]]
