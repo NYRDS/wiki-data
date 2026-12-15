@@ -5,26 +5,29 @@
 ===== Entity Kind =====
 GoldenSword
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/GoldenSword.java|GoldenSword.java]]
+===== Lua Implementation =====
+  * **Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GoldenSword.lua|GoldenSword.lua]]
+  * **Library:** weapon (scripts/lib/weapon.lua)
+  * **Item Library:** scripts/lib/item.lua
 
 ===== Class Details =====
-  * **Parent Class**: MeleeWeapon
-  * **Package**: com.nyrds.pixeldungeon.items.common
-  * **Image**: items/swords.png (index 5)
-  * **Enchantable**: No (enchatable = false)
-  * **Animation Class**: SWORD_ATTACK
-  * **Base Damage**: 3
-  * **Attack Speed**: 1.1f
-  * **Damage Factor**: 0.8f
+  * **Type:** Melee Weapon (family = "melee")
+  * **Tier:** 3
+  * **Accuracy:** 1.1
+  * **Delay:** 0.8
+  * **Image:** items/swords.png (index 5)
+  * **Enchantable:** No (enchatable = false)
+  * **Animation Class:** SWORD_ATTACK
+  * **Base Damage:** Tier 3 scaling
 
 ===== Special Properties =====
-  * **Glowing Effect**: Yes (yellow glow, color 0xFFFF66, period 1)
-  * **Gold Drop Chance**: 10% on attack
-  * **Gold Drop Amount**: price() / 10 (max 500 gold)
+  * **Glowing Effect:** Yes (yellow glow, color 0xFFFF66, period 1)
+  * **Gold Drop Chance:** 10% on attack (1 in 10 hits)
+  * **Gold Drop Amount:** price() / 10 (max 500 gold)
+  * **On Hit Proc:** Spills victim's purse (gold drop)
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
@@ -33,8 +36,10 @@ This entity is implemented in Java, no JSON configuration exists
 <string name="GoldenSword_Gender">masculine</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+===== Legacy Java References (for migration history) =====
+  * **Former Java Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/GoldenSword.java|GoldenSword.java]] (migrated to Lua)
+  * **Package:** com.nyrds.pixeldungeon.items.common
+  * **Migration:** Moved from Java class to Lua script in scripts/items/GoldenSword.lua
 
 ===== Related mr Entities =====
   * [[mr:gold_item|Gold (Item)]]

@@ -1,0 +1,78 @@
+====== Imp NPC ======
+
+{{ rpd:images:imp_sprite.png|Imp Sprite }}
+
+**Imp Ambicioso** — um [[pt:rpd:npcs|NPC]] em Remixed Dungeon que oferece missões ao jogador na Cidade (5º nível da masmorra).
+
+===== Informações Gerais =====
+  * **Tipo:** [[pt:rpd:npcs|NPC]]
+  * **Comportamento:** [[pt:rpd:npcs|NPC]] amigável, oferece missões
+
+===== Descrição =====
+Imps são demônios de nível baixo. Não são conhecidos por sua força ou poder mágico, mas são bastante inteligentes e sociáveis. Muitos imps preferem viver com não-demônios. O Imp Ambicioso quer começar um negócio na masmorra mas enfrenta problemas com [[pt:rpd:golem_mob|golems]] ou [[pt:rpd:monk_mob|monges]].
+
+===== Missões =====
+O Imp Ambicioso oferece duas missões possíveis:
+  * **Missão [[pt:rpd:golem_mob|Golem]]:** Mate 6 [[pt:rpd:golem_mob|golems]] na Cidade (5º nível da masmorra)
+  * **Missão [[pt:rpd:monk_mob|Monge]]:** Mate 8 [[pt:rpd:monk_mob|monges]] na Cidade (5º nível da masmorra)
+
+Após completar a missão, o jogador recebe um anel no nível +2, encantado mas amaldiçoado (a maldição pode ser removida com um [[pt:rpd:scroll_of_remove_curse_item|pergaminho de remover maldição]]).
+
+==== Mecânicas ====
+  * **Tipo:** NPC (Personagem Não-Jogador)
+  * **Localização:** Nível [[pt:rpd:city_level|Cidade]] (profundidade 17-22)
+  * **Chance de Spawn:** Chance aleatória (maior em profundidades menores da cidade)
+  * **Condição de Spawn:** Profundidade da masmorra > 16 com chance aleatória de (20 - profundidade)
+  * **Tipo de Missão:** Missão de matar com 2 variações possíveis:
+    * **Missão Golem:** Mate 6 [[pt:rpd:golem_mob|Golems]] e colete seus tokens
+    * **Missão Monge:** Mate 8 [[pt:rpd:monk_mob|Monges]] e colete seus tokens
+  * **Habilidade Defensiva:** Não pode ser ferido (habilidade de defesa 1000, nenhum dano recebido)
+  * **Recompensa:** Um anel especial melhorado (nível 2, mas amaldiçoado)
+
+==== Comportamento ====
+  * Aproxima-se do herói e oferece uma missão quando visto pela primeira vez
+  * Reage de forma diferente dependendo se o herói tem tokens dos inimigos requeridos
+  * Desaparece após completar a missão, dizendo "Até mais, [Nome do Herói]!"
+  * Se o herói tem tokens suficientes ao falar com o Imp, a janela de recompensa aparece
+  * A missão só está ativa quando o Imp deu a missão e ela não foi completada
+  * Não ataca o jogador
+  * Interage com o jogador quando abordado
+  * Respawna na Cidade após matar [[pt:rpd:golem_mob|golems]] ou [[pt:rpd:monk_mob|monges]] dependendo da missão
+  * Pode desaparecer após completar a missão
+
+==== Mecânicas da Missão ====
+  * **Opção Missão Golem:** Missão alternativa requerendo 6 tokens de [[pt:rpd:golem_mob|Golem]]
+  * **Opção Missão Monge:** Missão alternativa requerendo 8 tokens de [[pt:rpd:monk_mob|Monge]]
+  * Cada vez que um inimigo alvo é morto durante uma missão ativa do Imp, um [[pt:rpd:dwarf_token_item|Token de Anão]] será dropado
+  * Recompensa é um anel aleatório do tesouro do nível, melhorado para +2 mas amaldiçoado
+
+==== Estratégia ====
+  * Esta missão geralmente vale a pena completar pois a recompensa do anel é valiosa apesar de ser amaldiçoada
+  * A missão é frequentemente mais fácil se você puder evitar o tipo de inimigo requerido até ficar mais forte
+  * O anel amaldiçoado pode ser desaconselhadod depois com um [[pt:rpd:scroll_of_remove_curse_item|Pergaminho de Remover Maldição]]
+  * Como Imps não podem ser mortos, são seguros para interagir mesmo com pouca vida
+
+==== Verificação de Conteúdo ====
+  * Fonte de Informação: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua|Imp.lua]]
+  * Estatísticas e comportamento extraídos diretamente do código fonte
+  * Diálogos de recursos de string: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1845-L1853|strings_all.xml]]
+  * Última Atualização: Dezembro 2025
+
+===== Referência de Código =====
+  * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua|Imp.lua]]
+  * Classe base NPC: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java|NPC.java]] (classe pai)
+  * Recursos de string: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1845-L1853|Strings do Imp (linhas 1845-1853)]]
+  * Implementação da missão: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua#L43-L61|Imp.Quest callback onDie]]
+  * Mecânica de recompensa: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua#L28-L39|Criação do anel de recompensa]]
+  * Local de spawn: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/CityLevel.java#L219-L221|CityLevel.spawnMobs()]]
+  * Entrada do diário: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Journal.java#L31|Journal.Feature.IMP.desc()]]
+
+==== Relacionado ====
+  * [[pt:rpd:npcs|NPCs]] — Outros personagens não-jogadores
+  * [[pt:rpd:golem_mob|Golem]] — Inimigo para uma das variações da missão
+  * [[pt:rpd:monk_mob|Monge]] — Inimigo para uma das variações da missão
+  * [[pt:rpd:dwarf_token_item|Token de Anão]] - O item de missão que dropa dos alvos da missão
+  * [[pt:rpd:scroll_of_remove_curse_item|Pergaminho de Remover Maldição]] — Para remover maldição da recompensa
+  * [[pt:rpd:city_level|Cidade]] - O nível onde o Imp aparece
+
+{{tag> rpd npcs questgivers demons quest city }}
