@@ -1,0 +1,47 @@
+====== Токсичная Газовая Ловушка ======
+{{ rpd:images:toxic_trap_level_object.png|Токсичная Газовая Ловушка }}
+
+Уровневой объект-ловушка, выпускающий токсичный газ при срабатывании.
+
+==== Детали ====
+  * **Тип:** Ловушка / Уровневой объект
+  * **Вид ловушки:** `ToxicTrap` (определен в `Trap.TRAP_KINDS`)
+  * **Эффект:** Размещает блоб ToxicGas в центре клетки ловушки
+  * **Размер газа:** `300 + 20 * глубина_подземелья` (масштабируется с глубиной)
+  * **Использования:** 1 (одноразовая)
+  * **Скрытая:** Может быть скрытой (secret=true)
+  * **Активация:** Срабатывает при наступании героя, мобов или предметов
+  * **Спрайт:** Из `levelObjects/traps.png` (индекс зависит от темы уровня)
+
+==== Механика ====
+При активации ловушка выполняет Lua-скрипт `scripts/traps/ToxicTrap.lua`, который вызывает:
+```lua
+RPD.placeBlob(RPD.Blobs.ToxicGas, cell, 300 + 20 * RPD.Dungeon.depth)
+```
+
+Это создает облако токсичного газа, которое:
+  * Наносит урон ядом существам внутри каждую ход
+  * Распространяется на соседние клетки со временем
+  * Существует в течение времени, зависящего от объема газа
+  * Может быть избежано с иммунитетом к газу (сопротивление/иммунитет к ToxicGas)
+
+==== Появление ====
+  * Встречается в различных уровнях подземелья как размещенные ловушки
+  * Может быть сгенерировано в JSON-конфигурациях уровней с `\"trapKind\": \"ToxicTrap\"`
+  * Также существует как ловушка ландшафта (Terrain.TOXIC_TRAP), использующая тот же Lua-модуль
+
+==== Ссылки на код ====
+  * Java класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/Trap.java|Trap.java]] - `TRAP_KINDS` включает "ToxicTrap"
+  * Lua скрипт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/ToxicTrap.lua|ToxicTrap.lua]] - Логика срабатывания ловушки
+  * Поведение газа: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ToxicGas.lua|ToxicGas.lua]] - Механика блоба
+  * Строковый ресурс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1334|Level_TileToxicTrap]] - "Toxic gas trap"
+
+==== Связанное ====
+  * [[ru:rpd:toxic_gas_buff|Токсичный Газ (Бафф)]] - Эффект состояния от газа
+  * [[ru:rpd:traps|Ловушки]] - Все типы ловушек
+  * [[ru:rpd:level_objects|Уровневые объекты]] - Все уровневые объекты
+  * [[ru:rpd:paralytic_gas_trap_level_object|Паралитическая Газовая Ловушка]] - Похожая газовая ловушка
+  * [[ru:rpd:fire_trap|Огненная Ловушка]] - Огненный вариант
+  * [[ru:rpd:poison_trap|Ловушка Яда]] - Вариант с ядом
+
+{{tag> rpd traps hazards level_objects }}
