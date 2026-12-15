@@ -1,13 +1,13 @@
 ====== Health Buff (Sungrass.Health) - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Sungrass.java#L68-L112|Sungrass.java]] - Health buff implementation (nested class Sungrass.Health)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Sungrass.java#L68-L112|Sungrass.java]] - Health buff implementation (nested class Sungrass.Health, legacy Java)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java#L139|BuffFactory.java]] - Buff registration (line 139)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/SummoningSpell.java#L55|SummoningSpell.java]] - Buff detachment in summoning spells (line 55)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/Carcass.java#L219|Carcass.java]] - Buff detachment when using carcass item (line 219)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/spiders/SpiderMind.java#L30|SpiderMind.java]] - Referenced in spider mind control system (line 30)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/SpiderCharm.java#L12|SpiderCharm.java]] - Import for spider charm mechanics (line 12)
-  * Actual buff class: com.watabou.pixeldungeon.plants.Sungrass$Health
+  * Actual legacy buff class: com.watabou.pixeldungeon.plants.Sungrass$Health
 
 ===== JSON Configuration =====
 No specific JSON configuration exists for this buff as it's part of the Sungrass plant effect.
@@ -19,10 +19,10 @@ No specific JSON configuration exists for this buff as it's part of the Sungrass
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Health.lua|scripts/buffs/Health.lua]] - Current buff implementation (migrated from Java)
 
 ===== Usage in Code =====
-  * **Sungrass.java** (lines 68-112): Main implementation of Health buff as nested class
+  * **Sungrass.java** (lines 68-112): Legacy Java implementation of Health buff as nested class
   * **BuffFactory.java** (line 139): Buff registration for the buff system
   * **SummoningSpell.java** (line 55): Buff detachment in summoning spells
   * **Carcass.java** (line 219): Buff detachment when using carcass item
@@ -35,8 +35,9 @@ This entity is implemented in Java, no Lua script exists.
 ===== Buff Mechanics =====
   * Heals Math.max(target.ht() / 10, 1) health points every 5 turns
   * Detaches when character moves from original position or reaches full health
-  * Uses BuffIndicator.HEALING icon
+  * Uses BuffIndicator.HEALING icon (icon 19)
   * Applied by stepping on Sungrass plant or eating Sungrass seed
+  * Implementation migrated from Java nested class to Lua script (scripts/buffs/Health.lua)
 
 ===== Related Entities =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Sungrass.java|Sungrass Plant]] - Parent plant entity

@@ -4,120 +4,144 @@
 
 Machine-readable reference page for Albino mob in Remixed Dungeon.
 
-==== Java Implementation ====
+==== JSON Configuration ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Albino.json|mobsDesc/Albino.json]] - Main mob configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Albino.json|spritesDesc/Albino.json]] - Sprite animation configuration
 
-**Class File:**
-  * File: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Albino.java|Albino.java]]
-  * Package: com.watabou.pixeldungeon.actors.mobs
-  * Extends: Rat
-  * Entity Kind: Albino
-
-**Stats:**
-  * HP: 15 (fixed)
-  * Defense: Inherits from Rat
-  * Damage: Inherits from Rat
-
-**Special Abilities:**
-  * Bleeding Attack: 50% chance on hit to apply Bleeding buff
-  * Bleeding level: Equals damage dealt
-
-==== Code Implementation ====
-
-```java
-public class Albino extends Rat {
-    {
-        hp(ht(15));
-    }
-
-    @Override
-    public int attackProc(@NotNull Char enemy, int damage) {
-        if (Random.Int(2) == 0) {
-            Buff.affect(enemy, Bleeding.class).level(damage);
-        }
-        return damage;
-    }
+<code json>
+{
+   "name"          : "Albino_Name",
+   "name_objective": "Albino_Name_Objective",
+   "description"   : "Albino_Desc",
+   "gender"        : "Albino_Gender",
+   "attackSkill"   : 8,
+   "defenseSkill"  : 3,
+   "dmgMin"        : 1,
+   "dmgMax"        : 5,
+   "dr"            : 1,
+   "str"           : 10,
+   "ht"            : 15,
+   "exp"           : 1,
+   "maxLvl"        : 7,
+   "baseSpeed"     : 1,
+   "attackDelay"   : 1,
+   "viewDistance"  : 8,
+   "walkingType"   : "NORMAL",
+   "flying"        : false,
+   "spriteDesc"    : "spritesDesc/Albino.json",
+   "scriptFile"    : "scripts/mobs/Albino",
+   "canBePet"      : true,
+   "friendly"      : false,
+   "fraction"      : "DUNGEON"
 }
-```
+</code>
 
-==== Spawn Location ====
-
-**Dungeon Depth:**
-  * Sewers (depth 1-5)
-  * Rare spawn variant of Rat
-
-**Spawn Conditions:**
-  * Random chance replacement for normal Rat
-  * No special spawn requirements
+==== Stats ====
+  * **HP:** 15
+  * **Attack Skill:** 8
+  * **Defense Skill:** 3
+  * **Damage:** 1-5
+  * **DR:** 1
+  * **STR:** 10
+  * **EXP:** 1
+  * **Max Level:** 7
+  * **Attack Delay:** 1
+  * **View Distance:** 8
 
 ==== String Resources ====
 
 **English (values/strings_all.xml):**
   * Albino_Name - Display name
-  * Albino_Info - Description text
+  * Albino_Name_Objective - Objective case name
+  * Albino_Desc - Description text
+  * Albino_Gender - Gender
 
 **Russian (values-ru/strings_all.xml):**
   * Albino_Name - Russian name
-  * Albino_Info - Russian description
+  * Albino_Name_Objective - Russian objective case
+  * Albino_Desc - Russian description
+  * Albino_Gender - Russian gender
+
+==== Lua Scripts ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/Albino.lua|scripts/mobs/Albino.lua]] - Custom behavior (inherits Rat's RatterAura fear, adds bleeding attack)
+
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local mob = require "scripts/lib/mob"
+
+return mob.init{
+    act = function(self)
+        -- albino is a rat: the rat skull's ratter aura panics it too
+        -- (inherited from java Rat.canAttack before batch 6)
+        local enemy = self:getEnemy()
+
+        if enemy ~= nil and enemy:hasBuff("RatterAura") then
+            RPD.setAi(self, "Fleeing")
+            if not self:hasBuff("Terror") then
+                RPD.affectBuff(self, "Terror", 10)
+            end
+        end
+    end,
+
+    attackProc = function(self, enemy, dmg)
+        -- 1/2 chance to inflict bleeding as strong as the hit
+        if enemy ~= nil and math.random(2) == 1 then
+            local bleeding = RPD.Buffs.Buff:affect(enemy, "Bleeding")
+            bleeding:level(dmg)
+        end
+        return dmg
+    end
+}
+</code>
+
+==== Special Abilities ====
+  * **Bleeding Attack:** 50% chance on hit to apply [[mr:bleeding_buff|Bleeding]] buff with level equal to damage dealt
+  * **RatterAura Fear:** Flees from characters with RatterAura buff (from Rat Skull), also applies Terror
+
+==== Spawn Location ====
+  * **Dungeon Depth:** Sewers (depth 1-5)
+  * **Spawn Weight:** 0.03 (rare variant of Rat, per Bestiary.json)
+  * **Spawn Conditions:** Random chance replacement for normal Rat
 
 ==== Game Integration ====
 
 **Badge System:**
   * File: Badges.java
   * Badge: RARE_ALBINO
-  * Validation: validateRare(Mob mob) checks for instanceof Albino
+  * Validation: validateRare(Mob mob) checks for instanceof Albino (legacy Java) / entityKind == "Albino" (current)
 
 **Mob Factory Registration:**
   * File: MobFactory.java
-  * Registered via: registerMobClass(Albino.class)
-  * Entity Kind: "Albino"
+  * Registered via CustomMob with entityKind "Albino"
+  * Spawn configuration in Bestiary.json
 
 ==== Drops ====
-
-**Loot Table:**
-  * Inherits from Rat parent class
+  * Inherits loot from Rat base configuration
   * No unique drops
 
 ==== Behavior ====
-
-**AI Pattern:**
-  * Inherits from Rat
-  * Standard melee aggression
-  * No special AI behaviors
+  * **AI Pattern:** Inherits from Rat (standard melee aggression)
+  * **Special AI:** Flees from RatterAura, applies Terror when fleeing
+  * **No other special AI behaviors**
 
 ==== Resistances ====
-
-**Immunities:**
-  * Inherits from Rat
-  * No unique immunities
-
-**Weaknesses:**
-  * No unique weaknesses
+  * **Immunities:** Inherits from Rat (none unique)
+  * **Weaknesses:** None unique
 
 ==== Related Entities ====
-
-**Parent Class:**
-  * [[mr:rat_mob|mr:rat_mob]] - Rat base mob
-
-**Similar Mobs:**
-  * [[mr:gnoll_mob|mr:gnoll_mob]] - Sewers mob
-  * [[mr:crab_mob|mr:crab_mob]] - Sewers mob
-
-**Buffs Applied:**
-  * [[mr:bleeding_buff|mr:bleeding_buff]] - Bleeding damage over time
-
-==== Wiki Pages ====
-
-**English:**
-  * [[en:rpd:albino_rat_mob|Albino Rat]] - Main wiki page
-
-**Russian:**
-  * [[ru:rpd:albino_rat_mob|Крыса-альбинос]] - Russian wiki page
+  * **Base Mob:** [[mr:rat_mob|mr:rat_mob]] - Rat base mob (shared JSON structure)
+  * **Similar Mobs:**
+    * [[mr:gnoll_mob|mr:gnoll_mob]] - Sewers mob
+    * [[mr:crab_mob|mr:crab_mob]] - Sewers mob
+  * **Buffs Applied:**
+    * [[mr:bleeding_buff|mr:bleeding_buff]] - Bleeding damage over time
 
 ==== Code References ====
-
-  * Class implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Albino.java|Albino.java]]
+  * JSON Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Albino.json|Albino.json]]
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/Albino.lua|Albino.lua]]
   * Badge validation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java#L792|Badges.java:792]]
   * Mob factory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java#L148|MobFactory.java:148]]
   * Bleeding buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Bleeding.java|Bleeding.java]]
+  * Bestiary: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]]
 
 {{tag> mr mobs albino sewers reference machine-readable}}

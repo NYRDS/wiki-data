@@ -3,54 +3,54 @@
 Machine-readable reference page for the Speed buff entity in Remixed Dungeon.
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Speed.java|Speed.java]] - Main implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/FlavourBuff.java|FlavourBuff.java]] - Parent class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L205|Char.java]] - Movement speed calculation uses hasteLevel()
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
-<!-- String resources would be defined in strings_all.xml -->
-<!-- Name and description strings for the Speed buff -->
+<string name="SpeedBuff_Name">Speed</string>
+<string name="SpeedBuff_Info">You are moving much faster than normal.</string>
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Speed.lua|scripts/buffs/Speed.lua]] - Main buff implementation
 
 ===== Implementation Details =====
-  * **Package**: com.watabou.pixeldungeon.actors.buffs
-  * **Extends**: FlavourBuff (flavor buff with no negative effects)
-  * **Duration Constant**: DURATION = 10f (10 seconds / 100 game ticks)
+  * **Package**: scripts/buffs
+  * **Buff Type**: Positive buff (no negative effects)
   * **Haste Multiplier**: 7.27254f (approximately 7.27x movement/attack speed)
-  * **Method Override**: hasteLevel(Char chr) returns 7.27254f
-  * **Buff Type**: Positive buff (FlavourBuff subclass)
+  * **Method**: hasteLevel() returns 7.27254f
+  * **Duration**: Not explicitly set in buff (varies by source)
   * **Target**: Applied to Char (character/actor)
 
 ===== Code Fragment =====
-<code java>
-package com.watabou.pixeldungeon.actors.buffs;
+<code lua>
+local RPD  = require "scripts/lib/commonClasses"
+local buff = require "scripts/lib/buff"
 
-import com.watabou.pixeldungeon.actors.Char;
+return buff.init{
+    desc  = function ()
+        return {
+            icon          = -1, -- no indicator icon
+            name          = "SpeedBuff_Name",
+            info          = "SpeedBuff_Info",
+        }
+    end,
 
-public class Speed extends FlavourBuff {
-
-    public static final float DURATION = 10f;
-
-    @Override
-    public float hasteLevel(Char chr) {
-        return 7.27254f;
-    }
+    hasteLevel = function(self, buff)
+        return 7.27254
+    end
 }
 </code>
 
 ===== Related Entities =====
-  * [[mr:flavourbuff|FlavourBuff]] - Parent buff class
-  * [[mr:buff|Buff]] - Base buff system
-  * [[mr:haste_spell|haste]] - Speed-related mechanic
+  * [[mr:haste_spell|haste]] - Speed-related spell mechanic
+  * [[mr:char|Char]] - Character class using hasteLevel()
 
 ===== Usage in Game =====
   * Applied by various sources (potions, spells, equipment)
   * Increases movement and attack speed by 7.27x
-  * Lasts for 10 seconds (100 game ticks)
-  * No negative side effects (FlavourBuff)
+  * Duration varies by source
+  * No negative side effects

@@ -20,6 +20,7 @@ Albino rats are much rarer variants of the common Marsupial Rat. While still rel
 
 ==== Abilities ====
   * **Bleeding Attack**: When the Albino Rat successfully hits the player, it has a 50% chance to inflict [[en:rpd:bleeding_buff|Bleeding]] damage equal to the original attack damage
+  * **RatterAura Fear**: Like normal rats, they flee from characters with the Rat Skull's RatterAura buff and gain the Terror effect
   * **Aggressive Behavior**: Like common rats, they are aggressive but weak individually
 
 ==== Combat Tactics ====
@@ -27,7 +28,7 @@ Albino rats follow the same simple AI patterns as regular rats, moving toward th
 
 ==== Occurrence ====
   * **Primary Location**: Found in Sewers level
-  * **Spawn Frequency**: Rare variant
+  * **Spawn Frequency**: Rare variant (3% spawn weight per Bestiary.json)
   * **Group Behavior**: Usually found alone or in small groups
   * **Variant Type**: Albino rats are the bleeding variant of the common rat
 
@@ -45,11 +46,19 @@ Albino rats follow the same simple AI patterns as regular rats, moving toward th
   * They follow the same basic AI as common rats but with the added danger of bleed damage
   * Defeating an Albino Rat earns a special badge (RARE_ALBINO)
 
+==== Implementation (JSON + Lua) ====
+  * **JSON Config:** `mobsDesc/Albino.json` (stats: HP 15, ATK 8, DEF 3, DMG 1-5, DR 1)
+  * **Lua Script:** `scripts/mobs/Albino.lua` (attackProc: 50% bleed; act: inherits Rat's RatterAura fear)
+  * **Note:** Former Java class `Albino.java` was deleted; entity is now data-only (JSON + Lua)
+  * **String resources:** English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1207-L1210|Albino strings]]
+
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Albino.java|Albino.java]] - Primary implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Rat.java|Rat.java]] - Base class implementation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Albino.json|Albino.json]] - Mob configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/Albino.lua|Albino.lua]] - Behavior script
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1207-L1210|Albino strings]] - Name and description (English)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java#L148|Badge.RARE_ALBINO]] - Badge earned for killing an albino rat
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]] - Spawn configuration
+  * [[mr:albino_mob]] - Machine-readable entity reference
 
 ==== Related ====
   * [[en:rpd:rat_mob|Marsupial Rat]] - Basic rat variant this is based on
