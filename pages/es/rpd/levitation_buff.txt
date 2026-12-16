@@ -1,0 +1,54 @@
+====== Levitación ======
+
+{{ rpd:images:levitation_buff.png|Levitación }}
+
+**Levitación** es un efecto de estado beneficioso en Remixed Dungeon que permite al personaje afectado flotar sobre el suelo.
+
+==== Descripción del Efecto ====
+  * **Tipo:** Efecto de Estado Beneficioso (Buff)
+  * **Efecto:** Permite flotar sobre el nivel del suelo
+  * **Duración:** 20 turnos (duración base de la [[es:rpd:potion_of_levitation_item|Poción de Levitación]])
+  * **Fuente:** Principalmente al beber una [[es:rpd:potion_of_levitation_item|Poción de Levitación]]
+
+==== Cómo se Obtiene ====
+  * Al beber una [[es:rpd:potion_of_levitation_item|Poción de Levitación]]
+  * De ciertos hechizos o habilidades de clase
+  * De objetos especiales o efectos ambientales
+
+==== Mecánicas ====
+  * Permite moverse sobre trampas sin activarlas
+  * Permite el paso sobre terrenos especiales que normalmente impedirían el movimiento
+  * Previene que ciertos efectos basados en el suelo afecten al personaje
+  * Bloquea el efecto de estado [[es:rpd:roots_buff|Enraizado]] (desprende cualquier enraizado que afecte al personaje)
+  * Cuando el efecto termina, el juego llama a Dungeon.level.press() lo que puede activar efectos de suelo en la posición del personaje
+  * El sprite del personaje se muestra como CharSprite.State.LEVITATING
+  * Usa BuffIndicator.LEVITATION para el icono en la UI
+
+==== Estrategia ====
+  * Excelente para cruzar áreas llenas de trampas de forma segura
+  * Permite evitar ciertos obstáculos o terrenos difíciles
+  * Útil para evitar efectos dañinos basados en el suelo
+  * Bueno para navegar por baldosas de suelo peligrosas
+  * Es importante calcular el final del efecto para evitar aterrizar en áreas peligrosas
+
+==== Referencias de Código ====
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Levitation.lua|Levitation.lua]]
+  * Duración definida en: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLevitation.java#L22|PotionOfLevitation.java#L22]] (20f duración base * factor de calidad)
+  * Clases Relacionadas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] (desprendido cuando comienza la levitación)
+  * Extensión: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/FlavourBuff.java|FlavourBuff.java]]
+  * Indicador UI: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/ui/BuffIndicator.java#L25|BuffIndicator.LEVITATION]]
+  * Estado Sprite: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/CharSprite.java#L86|CharSprite.State.LEVITATING]]
+
+==== Recursos de String ====
+  * Español: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L1342|LevitationBuff_Info]] ("El cuerpo se eleva sobre el suelo, evitando trampas y otros peligros terrestres.")
+  * Español: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L1343|LevitationBuff_Name]] ("Levitando")
+
+==== Véase También ====
+  * [[es:rpd:status_effects|Efectos de Estado]] - Otros cambios de estado
+  * [[es:rpd:potion_of_levitation_item|Poción de Levitación]] - Fuente principal de levitación
+  * [[es:rpd:roots_buff|Enraizado]] - Efecto que la Levitación contrarresta
+  * [[es:rpd:mechanics_mechanic|Mecánicas de Juego]] - Otros sistemas principales
+  * [[es:rpd:traps|Trampas]] - Trampas que se pueden evitar con levitación
+  * [[es:rpd:buffs|Buffs]] - Otros efectos de estado beneficiosos
+
+{{tag> rpd mechanics status_effects buffs levitation}}
