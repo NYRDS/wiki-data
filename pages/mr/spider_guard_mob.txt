@@ -1,10 +1,12 @@
 ====== Spider Guard Mob - Code References ======
 
+{{ rpd:images:spider_guard_mob.png|Spider Guard }}
+
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/spiders/SpiderGuard.java|SpiderGuard.java]]
+Note: SpiderGuard migrated from Java (`SpiderGuard.java`) to JSON data (`mobsDesc/SpiderGuard.json`) + Lua (`scripts/mobs/SpiderGuard.lua`).
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/spiders/SpiderGuard.java|SpiderGuard.java]] (historical, migrated)
 
 ===== JSON Configuration =====
-Note: SpiderGuard migrated from Java (`SpiderGuard.java`) to JSON data (`mobsDesc/SpiderGuard.json`) + Lua (`scripts/mobs/SpiderGuard.lua`).
 <code json>
 {
    "name"          : "SpiderGuard_Name",
@@ -35,32 +37,10 @@ Note: SpiderGuard migrated from Java (`SpiderGuard.java`) to JSON data (`mobsDes
 <string name="SpiderGuard_Desc">Much like soldiers, spider guards are sworn to protect their kingdom. The guard's venom is used to immobilize their target, causing paralysis and making them an easy prey.</string>
 </code>
 
-===== JSON Configuration =====
-<code json>
-{
-   "name"          : "SpiderGuard_Name",
-   "entityKind"    : "SpiderGuard",
-   "attackSkill"   : 17,
-   "defenseSkill"  : 15,
-   "dmgMin"        : 8,
-   "dmgMax"        : 14,
-   "dr"            : 7,
-   "str"           : 12,
-   "ht"            : 35,
-   "exp"           : 4,
-   "maxLvl"        : 10,
-   "baseSpeed"     : 1.2,
-   "attackDelay"   : 1,
-   "lootChance"    : 0.067,
-   "loot"          : { "kind": "MysteryMeat" },
-   "scriptFile"    : "scripts/mobs/SpiderGuard",
-   "canBePet"      : true
-}
-</code>
-
 ===== Lua Scripts =====
-  * `scripts/mobs/SpiderGuard.lua` — stun proc (10% chance for 3 turns)
+  * `scripts/mobs/SpiderGuard.lua` — stun proc (10% chance for 3 turns) + sungrass medic behavior (heals allies while standing in foliage via `scripts/mobs/SpiderHealer.lua`)
 
 ===== Related mr Entities =====
-  * [[mr:spider_soldier_mob|Spider Soldier (Mob)]]
   * [[mr:spider_elite_mob|Spider Elite (Mob)]]
+  * [[mr:spider_servant_mob|Spider Servant (Mob)]]
+  * [[mr:spider_exploding_mob|Spider Exploding (Mob)]]
