@@ -17,7 +17,7 @@
   * **Loot**: [[en:rpd:gold_item|Gold]] with 50% chance (loot(Gold.class, 0.5f))
 
 ==== Special Abilities ====
-  * **Quest Trigger**: When killed, Gnolls trigger both [[en:rpd:ghost_npc|Ghost]] and [[en:rpd:scarecrow_npc|ScarecrowNPC]] quests as evidenced by the die() method in the source code
+  * **Quest Trigger**: When killed, Gnolls trigger both [[en:rpd:ghost_npc|Ghost]] and [[en:rpd:scarecrow_npc|ScarecrowNPC]] quests via Lua onDie callbacks (rat/gnoll/crab kills)
 
 ==== Tactics ====
   * Common early-game enemies found primarily in the sewers
@@ -28,9 +28,9 @@
   * Information source: JSON configuration [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Gnoll.json|mobsDesc/Gnoll.json]] (CustomMob system)
   * Stats verification: Extracted directly from Gnoll.json configuration
   * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L891-L892|Gnoll string resources]] (Gnoll_Name, Gnoll_Desc)
-  * Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/CustomMob.java|CustomMob.java]] handles JSON-defined mob properties
-  * Special mechanics: Death triggers [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java|Ghost]] and [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/npc/ScarecrowNPC.java|ScarecrowNPC]] quests
-  * Last updated: November 27, 2026
+  * Implementation: Base Mob class handles JSON-defined mob properties
+  * Special mechanics: Death triggers quests via [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/Ghost.lua|Ghost.lua]] and [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/ScarecrowNPC.lua|ScarecrowNPC.lua]] (onDie callbacks for rat/gnoll/crab)
+  * Last updated: December 2026
 
 ==== Related ====
   * [[en:rpd:sewers_level|Sewers Level]] - Common location for Gnoll Scouts

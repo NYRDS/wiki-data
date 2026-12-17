@@ -17,7 +17,7 @@
   * **Добыча**: [[ru:rpd:gold_item|Золото]] с вероятностью 50% (loot(Gold.class, 0.5f))
 
 ==== Особенности ====
-  * **Триггер квестов**: При смерти гноллы запускают квесты [[ru:rpd:ghost_npc|Призрака]] и [[ru:rpd:scarecrow_npc|Страшилы]], как показано в методе die() в исходном коде
+  * **Триггер квестов**: При смерти гноллы запускают квесты [[ru:rpd:ghost_npc|Призрака]] и [[ru:rpd:scarecrow_npc|Страшилы]] через Lua onDie колбэки (убийства rat/gnoll/crab)
 
 ==== Тактика ====
   * Обычные враги ранней игры, встречаются преимущественно в канализации
@@ -28,9 +28,9 @@
   * Источник информации: JSON конфигурация [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Gnoll.json|mobsDesc/Gnoll.json]] (система CustomMob)
   * Проверка статистики: извлечено напрямую из конфигурации Gnoll.json
   * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L891-L892|Gnoll string resources]] (Gnoll_Name, Gnoll_Desc)
-  * Реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/CustomMob.java|CustomMob.java]] обрабатывает свойства мобов, заданные в JSON
-  * Специальные механики: Смерть запускает квесты [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java|Ghost]] и [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/npc/ScarecrowNPC.java|ScarecrowNPC]]
-  * Последнее обновление: 27 ноября 2026
+  * Реализация: Базовый класс Mob обрабатывает свойства мобов, заданные в JSON
+  * Специальные механики: Смерть запускает квесты через [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/Ghost.lua|Ghost.lua]] и [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/ScarecrowNPC.lua|ScarecrowNPC.lua]] (onDie колбэки для rat/gnoll/crab)
+  * Последнее обновление: Декабрь 2026
 
 ==== См. также ====
   * [[ru:rpd:sewers_level|канализации]] — обычное место встречи с гноллами-разведчиками
