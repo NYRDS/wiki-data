@@ -1,0 +1,48 @@
+====== القبضة المتعفنة ======
+
+{{ rpd:images:rotting_fist_mob.png|القبيضة المتعفنة }}
+
+==== الوصف ====
+**القبيضة المتعفنة** هي واحدة من حراس يوغ، إله الموت. تُواجه في [[ar:rpd:guts_level|أحشاء يوغ]] وهي واحدة من الزعماء الثانويين الذين يحمون يوغ جنباً إلى جنب مع [[ar:rpd:burning_fist_mob|القبيضة المحترقة]]، [[ar:rpd:yogs_brain_mob|دماغ يوغ]]، [[ar:rpd:yogs_heart_mob|قلب يوغ]]، و [[ar:rpd:yogs_teeth_mob|أسنان يوغ]].
+
+==== الإحصائيات ====
+  * **الصحة (HP):** 500
+  * **الصحة القصوى (HT):** 500
+  * **مهارة الدفاع:** 25
+  * **مهارة الهجوم:** 36
+  * **الضرر:** 34-46
+  * **مقاومة الضرر (DR):** 15
+  * **الخبرة عند القتل:** 0 (لا تمنح خبرة)
+
+==== القدرات ====
+  * **هجوم العفن:** فرصة 33% (Random.Int(3) == 0) لإلحاق تأثير حالة [[ar:rpd:ooze_buff|العفن]] عند الضرب
+  * **الاستدعاء:** عند تلقي الضرر، تستدعي جميع [[ar:rpd:mobs|الوحوش]] القريبة إلى موقعها
+  * **التجدد:** تشفى 10 نقاط صحة عند الوقوف في الماء (إذا كانت الصحة أقل من القصوى)
+  * **المناعات:** مناعة ضد [[ar:rpd:amok_buff|الهيجان]]، [[ar:rpd:sleep_buff|النوم]]، [[ar:rpd:terror_buff|الرعب]]، [[ar:rpd:poison_buff|السم]]، و [[ar:rpd:burning_buff|الاحتراق]]
+  * **المقاومة:** مقاومة لـ [[ar:rpd:toxic_gas_level_object|الغاز السام]]
+  * **لا حيوان أليف:** لا يمكن تحويلها إلى [[ar:rpd:pet_mechanic|حيوان أليف]]
+
+==== ميكانيكيات خاصة ====
+  * ستستدعي القبيضة المتعفنة المساعدة من [[ar:rpd:mobs|الوحوش]] القريبة عند تلقي الضرر
+  * تتجدد صحتها عند الوقوف في الماء، مما يجعلها أكثر خطورة في تضاريس معينة
+
+==== الغنائم ====
+  * لا توجد غنائم قياسية (بصفها حارسة ليوغ)
+
+==== الموقع ====
+  * توجد في [[ar:rpd:guts_level|أحشاء يوغ]] (المستوى الأخير) كواحدة من حراس يوغ
+
+==== التنفيذ (JSON + Lua) ====
+  * **تكوين JSON:** `mobsDesc/RottingFist.json` (الإحصائيات: HP 500، ATK 36، DEF 25، DMG 34-46، DR 15)
+  * **سكريبت Lua:** `scripts/mobs/RottingFist.lua` (attackProc: عفن 1/3؛ damage: تستدعي جميع الوحوش القريبة؛ act: تشفى 10 في الماء)
+  * **ملاحظة:** تم حذف فئة Java (الدفعة 17d-2)؛ الكيان يعتمد على البيانات فقط.
+  * **موارد النصوص:** الروسية: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1358|RottingFist_Name]]، [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1361|RottingFist_Desc]]
+
+==== مراجع الكود ====
+  * `mobsDesc/RottingFist.json` - الإحصائيات و spriteDesc
+  * `scripts/mobs/RottingFist.lua` - سكريبتات السلوك (attackProc، act، damage)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1358|RottingFist_Name]] - مورد النص الروسي
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1361|RottingFist_Desc]] - مورد وصف الروسي
+  * [[mr:rotting_fist_mob]] - مرجع كيان قابل للقراءة آلياً
+
+{{tag> rpd mobs boss guts }}

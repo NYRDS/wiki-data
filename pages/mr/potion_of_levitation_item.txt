@@ -1,16 +1,15 @@
 ====== Potion Of Levitation Item - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLevitation.java|PotionOfLevitation.java]] - Main potion class extending UpgradablePotion
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/UpgradablePotion.java|UpgradablePotion.java]] - Base class for upgradeable potions
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Levitation.java|Levitation.java]] - Buff applied by this potion
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion.java]] - Base potion class (registers PotionOfLevitation)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers PotionOfLevitation class (line 280)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/elementals/AirElemental.java|AirElemental.java]] - Air Elemental can drop this potion (10% chance)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/TrapsPainter.java|TrapsPainter.java]] - Spawns this potion in trap rooms
+===== Lua Implementation =====
+  * **Script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLevitation.lua|PotionOfLevitation.lua]] - Main potion script extending potion library
+  * **Library**: `scripts/lib/potion.lua` - Potion base library
+  * **Buff**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Levitation.java|Levitation.java]] - Buff applied by this potion
+  * **Item Factory**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers PotionOfLevitation class (line 280)
+  * **Drop Source**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/AirElemental.json|AirElemental.json]] - Air Elemental has 10% chance to drop this potion
+  * **Treasury**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Potion weight 10
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
@@ -20,18 +19,14 @@ This entity is implemented in Java, no JSON configuration exists
 <string name="Potion_ItemFliesAway">Used when moistening other items</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
-
 ===== Implementation Details =====
   * **Base Price**: 35 gold
   * **Label Index**: 2 (used for potion identification)
-  * **Extends**: UpgradablePotion (can be upgraded to improve effects)
-  * **Primary Effect**: Applies Levitation buff with duration based on quality: `Levitation.DURATION * qualityFactor()`
+  * **Primary Effect**: Applies Levitation buff with duration based on quality: `20 * qualityFactor()`
   * **Moisten Effects**:
-    - Arrows: Detaches 10 * qualityFactor items, makes them fly away
-    - Scrolls: Detaches 3 * qualityFactor items, makes them fly away
-    - Rotten Food: Detaches 1 * qualityFactor items, makes them fly away
+    - Arrows: Detaches `floor(10 * qualityFactor)` items, makes them fly away
+    - Scrolls: Detaches `floor(3 * qualityFactor)` items, makes them fly away
+    - Rotten Food: Detaches `floor(1 * qualityFactor)` items, makes them fly away
   * **Drop Source**: Air Elemental has 10% chance to drop this potion
 
 ===== Related mr Entities =====
