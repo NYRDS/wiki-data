@@ -1,0 +1,82 @@
+====== Mecânica de Fogo ======
+
+**Fogo** é um perigo ambiental em Remixed Dungeon que danifica personagens e se espalha para terreno inflamável.
+
+==== Descrição ====
+Fogo é um efeito ambiental prejudicial que danifica qualquer personagem que entre em células em chamas. O fogo origina-se de várias fontes e se espalha para terreno inflamável adjacente a cada turno. Quando o fogo expira em terreno natural, torna-se [[pt:rpd:embers_level_object|brasas]].
+
+==== Mecânicas ====
+  * **Dano:** Fogo danifica personagens a cada turno que permaneçam na célula em chamas
+  * **Espalhamento:** Fogo se espalha para terreno inflamável adjacente a cada turno
+  * **Duração:** Fogo queima por 4 turnos em cada local (diminui 1 a cada turno)
+  * **Mudança de Terreno:** Quando o fogo expira em terreno natural, torna-se [[pt:rpd:embers_level_object|brasas]]
+  * **Queima de Itens:** Fogo queima itens em pilhas e itens carregados de personagens afetados
+  * **Efeito de Status:** Personagens no fogo recebem o efeito de status [[pt:rpd:burning_buff|Queimando]] com duração de 8 turnos
+  * **Objetos de Nível:** Fogo afeta [[pt:rpd:level_objects|objetos de nível]] (baús, estátuas, etc.) assim como personagens
+
+==== Fontes de Fogo ====
+Fogo pode ser criado por:
+  * [[pt:rpd:ignite_spell|Feitiço Ignite]] - Cria blob de fogo de 5 turnos (implementação especial)
+  * [[pt:rpd:wand_of_firebolt_item|Varinha de Firebolt]] - Ataques incendeiam alvos
+  * [[pt:rpd:fire_arrow_item|Flechas de Fogo]] - Armas de projétil que incendeiam alvos
+  * [[pt:rpd:fire_enchantment|Encantamento de Fogo]] - [[pt:rpd:weapon_enchantments|Encantamento de arma]]
+  * [[pt:rpd:firebloom_plant|Firebloom]] - [[pt:rpd:plants|Plantas]] que incendeiam personagens
+  * [[pt:rpd:fire_elemental_mob|Elementais de Fogo]] - Inimigos que atacam com fogo
+  * [[pt:rpd:mage_armor_item|Armadura de Mago]] - Efeito especial de armadura
+  * [[pt:rpd:incendiary_dart_item|Dardos Incendiários]] e outros itens baseados em fogo
+  * Fontes ambientais e [[pt:rpd:traps|armadilhas]]
+
+==== Efeitos em Personagens ====
+Personagens parados no fogo recebem:
+  * Dano a cada turno enquanto estiverem no fogo
+  * O efeito de status [[pt:rpd:burning_buff|Queimando]] com duração de 8 turnos
+  * Efeitos visuais de partículas de chama em seus sprites
+  * Efeitos sonoros de queima
+  * [[pt:rpd:damage_over_time|Dano ao longo do tempo]]
+
+==== Estratégia ====
+Como usar o fogo efetivamente:
+  * **Para Jogadores:** Use para danificar inimigos e criar negação de área
+  * **Para Defesa:** Esteja ciente de que o fogo danificará você tanto quanto os inimigos
+  * **Combate:** Force inimigos para o fogo para ganhar vantagem de [[pt:rpd:damage|dano]]
+  * **Terreno:** Use em áreas inflamáveis para espalhar o efeito
+  * **Ambiental:** Incendie [[pt:rpd:high_grass|grama alta]] e outro terreno inflamável para criar obstáculos duradouros
+
+==== Contra o Fogo ====
+  * Evite ficar no fogo quando possível
+  * Use itens ou [[pt:rpd:spells_overview|feitiços]] baseados em [[pt:rpd:frost_buff|Gelo]] para extinguir o fogo
+  * Use habilidades de voo para evitar fogo no chão
+  * Remova o [[pt:rpd:burning_buff|efeito de status queimando]] com itens apropriados
+
+==== Imunidades ====
+  * [[pt:rpd:fire_elemental_mob|Elementais de Fogo]] - Imunes a fogo e [[pt:rpd:burning_buff|queimando]]
+  * [[pt:rpd:ice_elemental_mob|Elementais de Gelo]] - Podem ser resistentes
+  * Alguns [[pt:rpd:undead_mob|mortos-vivos]] podem ter resistência
+  * Criaturas [[pt:rpd:mechanical_enemies_mob|mecânicas]] podem ser imunes
+  * Personagens com proteção baseada em gelo
+  * [[pt:rpd:champions_mechanic|Campeões]] com o efeito de campeão de fogo
+
+==== Verificação de Conteúdo ====
+  * Fonte de informação: Classe Java [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]]
+  * Verificação de stats: Extraído da implementação de Fire.java e Burning.java
+  * Descrições de efeitos: Baseadas em recursos de string e mecânicas do jogo
+  * Última atualização: Dezembro 2025, fonte: Remixed Dungeon 1.9.3
+
+==== Código Fonte ====
+  * Mecânicas principais: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]]
+  * Efeito de queima: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]]
+  * Recursos de string: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L541|Strings de Fogo]]
+  * Interação com terreno: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java#L23-L48|Implementação de queima em Fire.java]]
+
+==== Código Relacionado ====
+  * Itens que criam fogo: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java|IncendiaryDart.java]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Firebloom.java|Firebloom.java]]
+  * Feitiços que criam fogo: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Ignite.java|Ignite.java]]
+  * Mobs com imunidade a fogo: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/FireElemental.java#L35|FireElemental.java imunidade]]
+
+==== Ver Também ====
+  * [[pt:rpd:spells_overview|Feitiços]]
+  * [[pt:rpd:mechanics|Mecânicas do Jogo]]
+  * [[pt:rpd:burning_buff|Queimando]] - Efeito de status aplicado pelo fogo
+  * [[pt:rpd:ignite_spell|Feitiço Ignite]] - Feitiço que cria fogo
+
+{{tag> rpd efeitos_de_status ambiente }}

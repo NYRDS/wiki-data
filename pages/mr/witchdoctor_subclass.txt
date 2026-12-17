@@ -2,7 +2,7 @@
 
 ===== Java Classes =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - WITCHDOCTOR enum entry (line 48), spellCasted method (lines 235-237)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/WitchdoctorArmor.java|WitchdoctorArmor.java]] - Subclass-specific armor (extends GnollArmor)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WitchdoctorArmor.lua|WitchdoctorArmor.lua]] - Subclass-specific armor (class armor data kind)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndClass.java|WndClass.java]] - Subclass selection UI (line 115)
 
 ===== JSON Configuration =====
@@ -34,7 +34,7 @@ This entity is implemented in Java enum, no JSON configuration exists
   * Effect: Applies ManaShield buff to self
   * Duration: Equal to hero's skill level
   * Buff: "ManaShield" (custom buff)
-  * Code: `Buff.affect(caster, "ManaShield", caster.skillLevel());` in HeroSubClass.spellCasted() switch case
+  * Code: `RPD.affectBuff(caster, "ManaShield", caster:skillLevel())` in WITCHDOCTOR.lua
 
 **Class Armor:** WitchdoctorArmor (extends GnollArmor)
   * Visual: image=27, hasHelmet=true, coverHair=true, coverFacialHair=true
@@ -46,7 +46,9 @@ This entity is implemented in Java enum, no JSON configuration exists
   * Special item Tengu Liver can also provide subclass choice for Gnoll class
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no dedicated Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WitchdoctorArmor.lua|WitchdoctorArmor.lua]] - subclass armor definition
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/heroes/WITCHDOCTOR.lua|WITCHDOCTOR.lua]] - subclass behavior (magic shield on spell cast)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/TenguLiver.lua|TenguLiver.lua]] - allows selection of Guardian or Witchdoctor
 
 ===== Related mr Entities =====
   * [[mr:gnoll_class|Gnoll Class]] - Parent hero class

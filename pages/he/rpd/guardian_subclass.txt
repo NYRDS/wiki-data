@@ -1,0 +1,60 @@
+====== תת-מחלקת שומר ======
+
+{{ rpd:images:gnoll_guardian_hero.png|שומר }}
+
+==== תיאור ====
+השומר היא תת-מחלקה של מחלקת הגנול הגיבורי ב-Remixed Dungeon. שומרים מתמחים בשימוש במגנים ויכולות הגנתיות, מה שהופך אותם למצוינים בספיגת נזק והגנה על בני ברית בקרב.
+
+==== יכולות ====
+  * **מיומנות במגנים**: יעילות משופרת בעת שימוש במגנים - השתקפות נזק לאויבים בעת אחיזת מגנים (ממתודת defenceProc ב-HeroSubClass.java)
+  * **שליטה הגנתית**: יכולות שריון והגנה משופרות
+  * **סגנון קרב מיוחד**: טכניקת קרב הגנתית ייחודית בעת שימוש במגנים (ממתודת defenceProc ב-HeroSubClass.java)
+
+==== התמחות ====
+  * מתמקד בקרב הגנתי ועמידות
+  * עדיף בחסימת התקפות והפחתת נזק כשמצויד במגנים
+  * יכול להשתמש בשריון מגנים מיוחד (מתקבל דרך ArmorKit)
+  * אפקט **השתקפות נזק** מתקדם עם רמת המיומנות של הגיבור בעת שימוש במגנים
+
+==== לור ====
+תת-מחלקת השומר מייצגת את הלוחמים המגנים של חברת הגנולים, נשבעים להגן על הטריטוריה והמנהיגים שלהם בכל מחיר. השריון וטכניקות הקרב שלהם נועדו לספוג נזק תוך תמיכה בלהקה שלהם.
+
+==== רכישה ====
+תת-מחלקת השומר יכולה להיות משוחררת על ידי קריאת ספר מאסטרי לאחר הבסת הבוס השני, טנגו. זמינה רק למחלקת הגנול הגיבורית.
+
+==== ציוד ====
+  * שריון מיוחד: [[he:rpd:guardian_armor_item|שריון שומר]] ניתן להשגה על ידי שימוש ב[[he:rpd:armor_kit_item|ערכת שריון]] על כל שריון רגיל לאחר בחירת תת-מחלקת השומר (ClassArmor.upgrade מייצר את שריון התת-מחלקה; GuardianArmor מרחיב את GnollArmor וניתן לציוד רק על ידי מחלקת הגנול)
+  * נשקים מועדפים: קרב מבוסס מגנים - defenceProc מיוחד בעת שימוש במגנים
+  * פריטים הגנתיים: שיקויים ומגילות המשפרים הישרדות
+  * חריץ נשק ראשי או משני חייב להכיל פריט עם "Shield" בשם הישות שלו לאפקט בונוס
+
+==== מכניקות ====
+  * **מתודת defenceProc**: בעת שימוש במגן (נשק עם "Shield" בשם הישות), השומר משקף אחוז מהנזק שנגרם בחזרה לתוקף
+  * **נוסחה**: נזק משוקף = (Random.Float(1, skillLevel + 1) / (skillLevel + 3)) * נזק מקורי
+  * **זיהוי מגן**: בודק גם חריץ ראשי (נשק) וגם חריץ משני (יד שמאל) לפריטים המכילים "Shield" בשם הישות שלהם
+
+==== מימוש ====
+  * **Java Enum**: `com.watabou.pixeldungeon.actors.hero.HeroSubClass` - כניסת GUARDIAN enum עם defenceProc מכילה את מימוש תת-מחלקת השומר
+  * **שריון שומר**: סקריפט Lua `scripts/items/GuardianArmor.lua` (הועבר מ-Java `com.watabou.pixeldungeon.items.armor.GuardianArmor`)
+
+==== הפניות קוד ====
+  * **Java Enum**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - כניסת GUARDIAN enum ו-defenceProc מכילים את מימוש השומר
+  * **שריון שומר (Lua)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/GuardianArmor.lua|GuardianArmor.lua]] - תצורת שריון מחלקה
+  * **מחלקת שריון**: "GuardianArmor" מוגדרת ב-HeroSubClass enum
+  * **משאבי מחרוזת**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|HeroSubClass_NameGuardian ו-HeroSubClass_DescGuardian]]
+
+==== אסטרטגיה ====
+  * התמקד בפריטים הגנתיים, במיוחד מגנים לתועלת מרבית
+  * השתמש בציוד מבוסס מגנים כדי להפעיל את יכולת השתקפות הנזק
+  * נצל יכולות הגנתיות כדי לשרוד ריצות כלא ארוכות יותר
+  * השתקפות הנזק מתקדמת עם רמת המיומנות של הגיבור, מה שהופך אותה ליעילה יותר ברמות גבוהות
+  * תעדף פריטים עם "Shield" בשם הישות שלהם כדי להפעיל את יתרונות התת-מחלקה
+
+==== ראו גם ====
+  * [[he:rpd:gnoll_class|מחלקת גנול]] - מחלקת האב
+  * [[he:rpd:witch_doctor_subclass|רופא אליל]] - תת-מחלקה חלופית של גנול
+  * [[he:rpd:armor_kit_item|ערכת שריון]] - משמשת להשגת שריון תת-מחלקה
+  * [[he:rpd:hero_subclasses|תת-מחלקות גיבור]] - מידע כללי על תת-מחלקות
+  * [[he:rpd:shields|מגנים]] - פריטים שעובדים היטב עם תת-מחלקת השומר
+
+{{tag> rpd subclasses gnoll }}

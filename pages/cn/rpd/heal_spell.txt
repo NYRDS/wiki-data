@@ -8,7 +8,7 @@
 治疗法术立即恢复目标部分生命值，使其在紧急情况下非常有价值。治疗量计算为20%目标最大生命值乘以施法者技能等级（最少恢复1点生命值）。
 
 ==== 属性 ====
-  * **魔法亲和力：** [[cn:rpd:witchcraft_affinity|巫术]]（也可在[[cn:rpd:priest_class|牧师]]和[[cn:rpd:plague_doctor_affinity|瘟疫医生]]亲和力中使用）
+  * **魔法亲和力：** [[cn:rpd:witchcraft_affinity|巫术]]（也可在[[cn:rpd:common_affinity_mechanic|通用]]、[[cn:rpd:priest_class|牧师]]和[[cn:rpd:plague_doctor_affinity|瘟疫医生]]亲和力中使用）
   * **目标：** 角色（可在地图上瞄准任何角色）
   * **等级：** 2
   * **法力消耗：** 5
@@ -38,10 +38,11 @@ Lua代码中的确切公式是：heal = target:ht() / 5. * caster:skillLevel()
   * 盟友和宠物以及你自己都可以治疗
   * 挑战性战斗中支援宠物效果良好
   * 治疗效果随你的技能等级提升
-  * 计划治疗时请注意2回合冷却时间
+  * 计划治疗时请注意3回合冷却时间
 
 ==== 亲和力 ====
 可使用此法术的亲和力包括：
+  * [[cn:rpd:common_affinity_mechanic|通用]]亲和力使用者
   * [[cn:rpd:witchcraft_affinity|巫术]]亲和力使用者
   * [[cn:rpd:priest_class|牧师]]亲和力使用者
   * [[cn:rpd:plague_doctor_affinity|瘟疫医生]]亲和力使用者
@@ -88,7 +89,7 @@ Lua代码中的确切公式是：heal = target:ht() / 5. * caster:skillLevel()
   * **最后更新：** [[https://github.com/NYRDS/remixed-dungeon/commit/|最新提交]]
 
 ==== 数据验证 ====
-  * Lua法术属性 (Heal.lua): MagicAffinity = ''Witchcraft'', TargetingType = ''char'', Level = 2, CastTime = 1, SpellCost = 5, Cooldown = 2
+  * Lua法术属性 (Heal.lua): MagicAffinity = ''Witchcraft'', TargetingType = ''char'', Level = 2, CastTime = 1, SpellCost = 5, Cooldown = 3
   * 治疗公式 (Lua): ''heal = target:ht() / 5. * caster:skillLevel()''，最少恢复1点生命值
   * 治疗效果 (Lua): ''target:heal(math.max(1, heal), caster)'' - 以最少1点生命值数量治疗
   * 字符串资源: 字符串资源中的''Heal_Name''和''Heal_Info''
