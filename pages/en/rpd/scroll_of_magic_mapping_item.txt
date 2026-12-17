@@ -21,11 +21,12 @@ When read, the Scroll of Magic Mapping reveals the entire layout of the current 
   * **Resource Management**: Best saved for important moments when mapping is needed
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/ScrollOfMagicMapping.java|ScrollOfMagicMapping.java]] - Main implementation (doRead reveals mapped[] cells, SECRET terrain, and secret level objects)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] - Base scroll class (lists ScrollOfMagicMapping.class in `scrolls[]` and `inscribableScrolls[]`)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L716|Hero.java]] - Reuses `ScrollOfMagicMapping.discover(p)` for secret door/object discovery (lines 716, 723)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L116|Tengu.java]] - Reuses `ScrollOfMagicMapping.discover(trapPos)` to mark Tengu-created trap positions
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L267|ItemFactory.java]] - Registers ScrollOfMagicMapping class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L874|Item.java (magicMappingRead)]] - Main implementation (reveals mapped[] cells, SECRET terrain, and secret level objects)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L250|Item.java (SCROLL_MAGIC_MAPPING)]] - Scroll kind constant
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] - Base scroll class (lists SCROLL_MAGIC_MAPPING in `scrolls[]` and `inscribableScrolls[]`)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L716|Hero.java]] - Reuses `Item.discoverStatic(p)` for secret door/object discovery (lines 716, 723)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L116|Tengu.java]] - Reuses `Item.discoverStatic(trapPos)` to mark Tengu-created trap positions
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L267|ItemFactory.java]] - Registers the scroll
 
 ==== String Resources ====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1913-L1915|ScrollOfMagicMapping_Name, ScrollOfMagicMapping_Info, ScrollOfMagicMapping_Layout]] - Scroll of Magic Mapping display and description strings

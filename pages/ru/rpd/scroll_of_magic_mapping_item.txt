@@ -21,11 +21,12 @@
   * **Управление ресурсами:** Лучше оставлять для важных моментов, когда нужна картография
 
 ==== Ссылки на код ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/ScrollOfMagicMapping.java|ScrollOfMagicMapping.java]] — основная реализация (doRead раскрывает клетки mapped[], SECRET-ландшафт и секретные объекты уровня)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] — базовый класс свитка (перечисляет ScrollOfMagicMapping.class в `scrolls[]` и `inscribableScrolls[]`)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L716|Hero.java]] — повторно использует `ScrollOfMagicMapping.discover(p)` для обнаружения секретных дверей/объектов (строки 716, 723)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L116|Tengu.java]] — повторно использует `ScrollOfMagicMapping.discover(trapPos)` для отметки позиций ловушек, созданных Тенгу
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L267|ItemFactory.java]] — регистрирует класс ScrollOfMagicMapping
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L874|Item.java (magicMappingRead)]] — основная реализация (раскрывает клетки mapped[], SECRET-ландшафт и секретные объекты уровня)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L250|Item.java (SCROLL_MAGIC_MAPPING)]] — константа вида свитка
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] — базовый класс свитка (перечисляет SCROLL_MAGIC_MAPPING в `scrolls[]` и `inscribableScrolls[]`)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L716|Hero.java]] — повторно использует `Item.discoverStatic(p)` для обнаружения секретных дверей/объектов (строки 716, 723)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L116|Tengu.java]] — повторно использует `Item.discoverStatic(trapPos)` для отметки позиций ловушек, созданных Тенгу
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L267|ItemFactory.java]] — регистрирует свиток
 
 ==== Строковые ресурсы ====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1913-L1915|ScrollOfMagicMapping_Name, ScrollOfMagicMapping_Info, ScrollOfMagicMapping_Layout]] — отображаемые строки и описание Свитка Магического Картографирования

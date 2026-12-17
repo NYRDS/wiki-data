@@ -33,15 +33,17 @@
 ==== Эффект ====
 При посадке в [[ru:rpd:high_grass|Высокую траву]] Семена Солнечника вырастут в растение [[ru:rpd:sungrass_level_object|Солнечник]], которое можно собрать, чтобы получить еще одно семя и предмет для алхимии (через систему [[ru:rpd:alchemy_mechanic|алхимии]]).
 
+При поедании Семена Солнечника применяется эффект [[ru:rpd:charm_buff|Очарование]] на случайную длительность (10-15 тактов, с учетом модификаторов персонажа) и частичное исцеление (случайное значение от 0 до максимума: max((макс_HP - текущее_HP) / 4, 15)).
+
 ==== Ссылки на код ====
-  * **Java реализация:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/SungrassSeed.java|SungrassSeed.java]]
-  * **Базовый класс семян:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Seed.java|Seed.java]]
-  * **Базовый класс растений:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Plant.java|Plant.java]]
-  * **Реализация растения:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/SungrassSeed.java#L39-L46|SungrassSeed.java#L39-L46]] — рецепт создания зелья (1 семя создает 1 зелье исцеления)
-  * **Алхимический рецепт:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/SungrassSeed.java#L46|SungrassSeed.java#L46]] (регистрация рецепта в системе алхимии)
+  * **Lua реализация предмета (Seed):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Sungrass.Seed.lua|Sungrass.Seed.lua]] (item kind "Sungrass.Seed")
+  * **Базовый класс семян (Java):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Seed.java|Seed.java]]
+  * **Базовый класс растений (Java):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Plant.java|Plant.java]]
+  * **Реализация растения (Lua):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Sungrass.lua|Sungrass.lua]] — посадка даёт бафф Health (регенерация)
+  * **Алхимический рецепт:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Sungrass.Seed.lua|Sungrass.Seed.lua]] (alchemyKind = "PotionOfHealing")
   * **Английские строковые ресурсы:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2685-L2686|Sungrass_Name, Sungrass_Info]]
   * **Русские строковые ресурсы:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2686-L2687|Строки Солнечника на русском]]
-  * **Проверка статов:** Извлечено напрямую из определения растения SungrassSeed.java
+  * **Проверка статов:** Извлечено напрямую из Sungrass.Seed.lua и Sungrass.lua
   * **Описание эффектов:** На основе анализа кода и строковых ресурсов
   * **mr: namespace:** Проверьте [[mr:sungrass_seed_item]] для машинно-читаемых данных
 

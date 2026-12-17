@@ -33,16 +33,17 @@ The **Sungrass Seed** is a [[en:rpd:seed_item|seed]] found in Remixed Dungeon th
 ==== Effect ====
 When planted in [[en:rpd:high_grass|High Grass]], the Sungrass Seed will grow into a [[en:rpd:sungrass_level_object|Sungrass]] plant. Stepping on the Sungrass plant applies a **Health** buff that regenerates health while the hero remains on the plant's cell (heals max(1, max HP / 10) per turn). The plant withers after being triggered.
 
+When consumed, the Sungrass Seed applies a **Charm** buff for a random duration (10-15 turns, modified by character's charm duration factor) and partially heals the hero (random value from 0 to max: max((max_HP - current_HP) / 4, 15)).
+
 ==== Code References ====
-  * **Seed Java Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/SungrassSeed.java|SungrassSeed.java]]
-  * **Seed Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Seed.java|Seed.java]]
-  * **Plant Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Plant.java|Plant.java]]
-  * **Plant Configuration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/plantsDesc/Sungrass.json|plantsDesc/Sungrass.json]]
-  * **Plant Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Sungrass.lua|scripts/plants/Sungrass.lua]]
-  * **Health Buff Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Health.lua|scripts/buffs/Health.lua]]
-  * **Alchemical Recipe:** SungrassSeed.java initializes alchemyClass = PotionOfHealing.class
+  * **Seed Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Sungrass.Seed.lua|Sungrass.Seed.lua]] (item kind "Sungrass.Seed")
+  * **Seed Base Class (Java):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Seed.java|Seed.java]]
+  * **Plant Base Class (Java):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Plant.java|Plant.java]]
+  * **Plant Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Sungrass.lua|Sungrass.lua]] — planting gives Health buff (regen)
+  * **Health Buff Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Health.lua|Health.lua]]
+  * **Alchemical Recipe:** Sungrass.Seed.lua sets alchemyKind = "PotionOfHealing"
   * **English String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2681-L2684|Sungrass_Name, Sungrass_Desc, SungrassBuff_Name, SungrassBuff_Info]]
-  * **Stats verification:** Extracted directly from SungrassSeed.java and plant scripts
+  * **Stats verification:** Extracted directly from Sungrass.Seed.lua and plant scripts
   * **Effect descriptions:** Based on code analysis and string resources
   * **mr: namespace:** Check [[mr:sungrass_seed_item]] for machine-readable data
 
