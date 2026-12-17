@@ -2,23 +2,23 @@
 
 {{ rpd:images:ration_item.png|Ração de Comida }}
 
-**Ração de Comida** é um tipo de item alimentício encontrado em Remixed Dungeon. É a ração padrão com que todos os heróis começam.
+**Ração de Comida** é um tipo de item alimentício encontrado em Remixed Dungeon. É a ração padrão com que todos os heróis começam (exceto Gnoll).
 
 ==== Descrição ====
 A Ração de Comida é o item alimentício básico que fornece sustento durante a exploração da masmorra. É o item alimentício mais comum encontrado em toda a masmorra.
 
 ==== Propriedades ====
-  * **Quantidade de Cura:** Restaura 5 pontos de fome
-  * **Nutrição:** Nutrição básica (1 ponto de fome por 20% do alimento consumido)
-  * **Efeito de Comer em Excesso:** Causa náusea breve (reduz a eficácia em 60% para consumo subsequente de alimentos)
-  * **Tipo:** Alimento básico (não apodrece)
-  * **Fome Restaurada:** 5 pontos de fome
+  * **Energia:** 280 (restaura a fome ao nível HUNGRY)
+  * **Preço:** 10 de ouro
+  * **Sprite:** ItemSpriteSheet.RATION (índice 4)
   * **Peso:** 1
+  * **Tipo:** Alimento básico (não apodrece naturalmente, mas vira Ração Apodrecida se envenenada)
+  * **Efeito de Comer em Excesso:** Causa náusea breve (reduz a eficácia em 60% para consumo subsequente de alimentos)
 
 ==== Uso ====
-  * Consumido quando a fome atinge aproximadamente 25% da fome máxima
+  * Consumido automaticamente quando a fome atinge aproximadamente 25% da fome máxima
   * Pode ser comido manualmente pelo menu de inventário
-  * Restaura a barra de fome quando consumido
+  * Restaura a barra de fome ao nível HUNGRY (280) quando consumido
   * Útil para sessões longas de exploração da masmorra
 
 ==== Disponibilidade ====
@@ -36,18 +36,20 @@ A Ração de Comida é o item alimentício básico que fornece sustento durante 
   * Comer múltiplas rações em sequência é ineficiente devido às penalidades de comer em excesso
 
 ==== Verificação de Conteúdo ====
-  * **Fonte de Informação:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Ration.java|Ration.java]]
-  * **Propriedades:** Baseado na análise de código da classe Ration
-  * **Efeitos:** Verificado a partir da mecânica do jogo e código-fonte
+  * **Fonte de Informação:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Ration.lua|Ration.lua]] (Lua)
+  * **Classe Base Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]]
+  * **Sistema de Fome:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] (HUNGER_HUNGRY = 280f)
   * **Última Atualização:** Verificado contra a base de código atual
 
 ==== Referência de Código-Fonte ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Ration.java|Ration.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Ration.lua|Ration.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RottenRation.lua|RottenRation.lua]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Classe base Food]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]]
 
 ==== Veja Também ====
-  * [[pt:rpd:food|Alimento]]
-  * [[pt:rpd:hunger|Fome]]
+  * [[pt:rpd:food_item|Alimento]]
+  * [[pt:rpd:hunger_buff|Fome]]
   * [[pt:rpd:overpriced_ration_item|Ração Superfaturada]]
   * [[pt:rpd:rotten_ration_item|Ração Apodrecida]]
   * [[pt:rpd:challenges|Desafios]]

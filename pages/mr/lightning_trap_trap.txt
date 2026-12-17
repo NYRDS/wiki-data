@@ -1,0 +1,58 @@
+====== Lightning Trap (Trap) - Code References ======
+
+===== Java Classes =====
+  * Damage type marker: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/Electricity.java|Electricity.java]] - Implements NamedEntityKind for electric damage reporting and immunities
+  * Trap base: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/Trap.java|Trap.java]] - Base trap interface
+
+===== JSON Configuration =====
+No JSON configuration; trap behavior is defined in Lua script.
+
+===== String Resources =====
+<code xml>
+<string name="Level_TileLightningTrap">Lightning trap</string>
+<string name="LightningTrap_Name">lightning trap</string>
+<string name="LightningTrap_Desc">You were killed by a discharge of a lightning trap...</string>
+</code>
+
+===== Lua Scripts =====
+  * Trap implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/LightningTrap.lua|scripts/traps/LightningTrap.lua]] - Deals electric damage (1/3 to 2/3 of target's current HP), triggers camera shake, charges/discharges hero equipment, spawns visual lightning bolts
+
+===== Entity Implementation Details =====
+  * **Package:** scripts/traps
+  * **Script:** LightningTrap.lua (uses trap library)
+  * **Entity Kind:** LightningTrap (tile name)
+  * **Type:** Trap (level object)
+  * **Damage Type:** Electricity (RPD.Electricity)
+  * **Damage Formula:** max(1, Random.Int(floor(hp/3), floor(2*hp/3)))
+  * **Damage Range:** 1/3 to 2/3 of target's current HP (minimum 1)
+  * **Visual Effect:** Lightning bolts in cross pattern (horizontal and vertical) via RPD.Lightning:spawnBolts
+  * **Camera Effect:** Camera shake (intensity 2, duration 0.3s) for hero
+  * **Particle Effect:** SparkParticle burst (3-4 particles)
+  * **Hero Equipment Effect:** Charges or discharges all equipment (ch:getBelongings():charge(false))
+  * **Death Message:** Uses LightningTrap_Name and LightningTrap_Desc string resources
+
+===== Damage Type =====
+  * **Electricity Class:** com.watabou.pixeldungeon.levels.traps.Electricity implements NamedEntityKind
+  * **Entity Kind Name:** "Electricity"
+  * **Used For:** Damage identification and resistance calculations
+
+===== Trigger Behavior =====
+  * **Activation:** Immediate when creature steps on trap
+  * **Target:** Creature at trap position (can be passed as parameter or found via RPD.Actor:findChar)
+  * **Area Effect:** Lightning extends in 4 directions (up, down, left, right) from center
+  * **Death Message:** "You were killed by a discharge of a lightning trap..."
+
+===== Related Files =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/Lightning.java|Lightning.java]] - Lightning visual effect
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/particles/SparkParticle.java|SparkParticle.java]] - Spark particle effect
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Character damage handling
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/belongings/Belongings.java|Belongings.java]] - Equipment charging
+
+===== Related mr Entities =====
+  * [[mr:traps|Traps]] - General trap mechanics
+  * [[mr:electricity_buff|Electricity (Damage Type)]] - Lightning damage type marker
+  * [[mr:shaman_mob|Shaman (Mob)]] - Has lightning resistance
+  * [[mr:yogs_brain_mob|Yog's Brain (Mob)]] - Has lightning resistance
+  * [[mr:wand_of_lightning_item|Wand of Lightning (Item)]] - Electric damage wand
+
+{{tag> mr trap lightning electricity damage}}
