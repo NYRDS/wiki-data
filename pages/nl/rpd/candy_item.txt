@@ -10,7 +10,7 @@ Een Snoepje is een zoet voedselitem dat fungeert als quest-item voor de Schrikke
 ==== Eigenschappen ====
   * **Type**: Voedselitem
   * **Prijs**: 20 goud per stuk
-  * **Energie**: Biedt standaard verzadiging bij eten
+  * **Energie**: Bezorgt **geen** verzadiging bij eten (in tegenstelling tot normaal voedsel)
   * **Doel**: Quest-item voor Schrikkelaar NPC quest
 
 ==== Verwerving ====
@@ -34,17 +34,17 @@ Een Snoepje is een zoet voedselitem dat fungeert als quest-item voor de Schrikke
   * Snoepjes zijn eenmalige quest-items, niet bedoeld voor honger management
 
 ==== Technische Details ====
-  * **Java Klasse:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/food/Candy.java|com.nyrds.pixeldungeon.items.food.Candy]]
-  * **Implementatie:** Breidt de Food basisklasse uit
+  * **Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Candy.lua|Candy.lua]] — Hoofd implementatie (geporteerd van Java)
+  * **Implementatie:** Gebruikt food.init() uit scripts/lib/food.lua
   * **Sprite:** Gebruikt image index 21 uit artifacts.png
   * **Waarschuwingsbericht:** "Zoet maar niet zo zoet!" bij consumeren
   * **Machine-leesbare data:** [[mr:candy_item|mr:candy_item]]
 
 ==== Content Verificatie ====
-  * Informatiebron: Java Klasse com.nyrds.pixeldungeon.items.food.Candy
-  * Mechanieken geverifieerd uit Candy.java broncode
-  * Prijs geverifieerd als 20 * hoeveelheid uit price() methode
-  * Quest mechanieken uit ScarecrowNPC.java
+  * Informatiebron: Lua Script scripts/items/Candy.lua
+  * Mechanieken geverifieerd uit Candy.lua broncode
+  * Prijs geverifieerd als 20 * hoeveelheid uit desc() return tabel
+  * Quest mechanieken uit ScarecrowNPC.lua
 
 ==== Gerelateerd ====
   * [[nl:rpd:scarecrow_npc|Schrikkelaar NPC]] - Questgever die snoepjes vereist
