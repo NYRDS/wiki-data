@@ -1,0 +1,70 @@
+====== Flecha Congelante ======
+
+{{ rpd:images:frost_arrow_item.png|Flecha Congelante }}
+
+A Flecha Congelante é um tipo especial de arma de projétil que causa o efeito de status **Lento** quando atinge um alvo. A flecha é criada usando uma [[pt-rBR:rpd:potion_of_frost_item|Poção de Congelamento]] em [[pt-rBR:rpd:common_arrow_item|Flechas Comuns]] em um processo conhecido como "umidecimento".
+
+==== Estatísticas ====
+  * **Dano:** 0-6 (baseMin: 0, baseMax: 6)
+  * **Atraso:** 0.75 (baseDly: 0.75)
+  * **Força Mínima Requerida:** 9 (setSTR: 9)
+  * **Preço:** 5 moedas de ouro por flecha
+  * **Imagem:** ammo.png, índice 6 (constante FROST_ARROW_IMAGE)
+  * **Quantidade Aleatória:** 15-30 flechas quando geradas aleatoriamente
+
+==== Habilidades Especiais ====
+  * **Efeito de Lentidão:** Quando a flecha atinge um alvo, há 25% de chance de aplicar o efeito de status [[pt-rBR:rpd:slow_buff|Lento]] por 5 turnos
+  * **Mecanismo:** Usa Buff.prolong(defensor, Slow.class, DURATION) onde DURATION = 5f
+  * **Ativação de Chance:** O efeito especial só dispara com 25% de probabilidade em acertos bem-sucedidos (método activateSpecial())
+  * **Arcos:** Quando disparada de um arco, dano, precisão e atraso são afetados pelas propriedades do arco
+
+==== Obtenção ====
+  * Pode ser criada usando [[pt-rBR:rpd:potion_of_frost_item|Poção de Congelamento]] em [[pt-rBR:rpd:common_arrow_item|Flechas Comuns]] (processo de umidecimento)
+  * Quantidade tipicamente varia de 15-30 quando gerada aleatoriamente
+  * Não pode ser encontrada naturalmente no chão da masmorra como item independente
+  * Preço: 5 moedas de ouro por flecha
+
+==== Estratégia ====
+  * Eficaz contra inimigos de movimento rápido para reduzir sua mobilidade
+  * Particularmente útil contra atacantes corpo a corpo perigosos
+  * Pode ser usada para ganhar tempo durante encontros difíceis
+  * O efeito de lentidão só ocorre em um acerto bem-sucedido com 25% de chance
+  * Mais eficaz contra inimigos baseados em fogo
+  * Funciona sinergicamente com equipamentos de arco que aumentam dano e precisão
+
+==== Verificação de Conteúdo ====
+  * **Fonte de informação:** Classe Java [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java|FrostArrow.java]]
+  * **Verificação de estatísticas:** Extraída diretamente do construtor FrostArrow e classe base Arrow
+  * **Descrições de efeitos:** Baseadas na implementação do método attackProc no código
+  * **Recursos de strings:** Verificados contra values/strings_all.xml
+  * **Última atualização:** Dezembro 2025
+  * **Arquivo fonte:** FrostArrow.java
+
+==== Referências de Código ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java|FrostArrow.java]] - Implementação completa da mecânica da Flecha Congelante, incluindo dano (0-6), atraso (0.75) e efeito especial (25% de chance de aplicar lentidão por 5 turnos)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (classe base) - Implementação base de projétil fornecendo funcionalidade comum
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow.java]] (efeito aplicado) - Implementação do efeito Lento com mecânicas de duração
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java#L28-L30|Arrow.java#L28-L30]] - Definição da constante FROST_ARROW_IMAGE
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java#L25-L38|FrostArrow.java#L25-L38]] - Implementação do método price (5 moedas de ouro por flecha)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java#L41-L46|FrostArrow.java#L41-L46]] - Implementação especial do attackProc com 25% de chance de aplicar efeito de lentidão
+
+==== Recursos de Strings ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml|FrostArrow_Name]]: flecha congelante
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml|FrostArrow_Info]]: Você sente uma aura congelante emanando da ponta da flecha.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml|FrostArrow_Gender]]: feminine
+
+==== Arquivos de Configuração ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (implementação base de projétil)
+
+==== Ver Também ====
+  * [[pt-rBR:rpd:slow_buff|Lento]] - O efeito de status aplicado por esta flecha
+  * [[pt-rBR:rpd:potion_of_frost_item|Poção de Congelamento]] - Usada para criar Flechas Congelantes
+  * [[pt-rBR:rpd:common_arrow_item|Flecha Comum]] - Item base para umidecimento
+  * [[pt-rBR:rpd:moisten_mechanic|Mecânica de Umidecimento]] - Processo para criar flechas especiais
+  * [[pt-rBR:rpd:arrows_item|Flechas]] - Outros tipos de flechas
+  * [[pt-rBR:rpd:missile_weapons|Armas de Projétil]] - Outras armas de arremesso
+  * [[pt-rBR:rpd:fire_arrow_item|Flecha de Fogo]] - Outro tipo especial de flecha
+  * [[pt-rBR:rpd:poison_arrow_item|Flecha de Veneno]] - Outro tipo especial de flecha
+  * [[pt-rBR:rpd:paralysis_arrow_item|Flecha de Paralisia]] - Outro tipo especial de flecha
+
+{{tag> rpd itens flechas projéteis gelo }}
