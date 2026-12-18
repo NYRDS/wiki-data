@@ -1,0 +1,63 @@
+====== Nourriture Avariée ======
+
+{{ rpd:images:rotten_ration_item.png|Nourriture Avariée }}
+
+La **Nourriture Avariée** est un type d'objet comestible dans Remixed Dungeon qui s'est gâté et devient nocif à consommer. Ces objets sont créés quand les objets de nourriture sont laissés trop longtemps sans être mangés ou sont corrompus d'une autre manière.
+
+==== Description ====
+Selon la description du jeu : « Dégoûtant ! »
+
+==== Classe dans le Code ====
+  * **Classe Java :** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]]
+  * **Hérite de :** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]]
+  * **Classe abstraite :** RottenFood est une classe abstraite dont héritent les autres objets de nourriture avariée
+
+==== Propriétés ====
+  * **Satisfaction de la faim :** (Hunger.STARVING - Hunger.HUNGRY)/2 unités (60 unités)
+  * **Prix :** 1 pièce d'or par unité
+  * **Type :** Objet alimentaire
+  * **Empilable :** Oui (hérite de Food)
+  * **Nutrition :** Fournit une satiété minimale mais a des effets négatifs
+
+==== Effets à la Consommation ====
+  * Affiche le message : « Dégoûtant ! »
+  * Crée aléatoirement des nuages de gaz dangereux à la position du joueur :
+    * Gaz de Confusion : 25 % de chance (150 + 10 * profondeur du donjon puissance)
+    * Gaz Paralysant : 25 % de chance (500 puissance)
+    * Gaz Toxique : 25 % de chance (500 puissance)
+    * Aucun effet : 25 % de chance
+
+==== Sous-types ====
+  * [[fr:rpd:rotten_meat_item|Viande Avariée]] - Viande mystérieuse gâtée
+  * [[fr:rpd:rotten_ration_item|Ration Avariée]] - Ration de fer gâtée
+  * [[fr:rpd:rotten_pumpkin_pie_item|Tarte à la Citrouille Avariée]] - Tarte à la citrouille gâtée
+
+==== Mécaniques ====
+  * Quand lancée, peut créer des nuages de gaz à l'endroit d'atterrissage (si pas dans un objet de niveau affectant les objets)
+  * Peut être purifiée en utilisant [[fr:rpd:potion_of_purity_item|Potion de Pureté]]
+
+==== Contenu Vérifié ====
+  * Source d'information : Classe Java [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]]
+  * Effets : Basés sur l'implémentation dans RottenFood.java
+  * Ressources de chaînes : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1855|RottenFood_Message]]
+
+==== Objets Connexes ====
+  * [[fr:rpd:food_item|Nourriture]] - Informations générales sur les objets alimentaires
+  * [[fr:rpd:mystery_meat_item|Viande Mystérieuse]] - Peut devenir viande avariée
+  * [[fr:rpd:ration_item|Ration de Fer]] - Peut devenir ration avariée
+  * [[fr:rpd:potion_of_purity_item|Potion de Pureté]] - Peut purifier la nourriture avariée
+  * [[fr:rpd:chargrilled_meat_item|Viande Grillée]] - Alternative sûre à la viande mystérieuse
+
+==== Pages Connexes ====
+  * [[fr:rpd:hunger_buff|Faim]] - Mécaniques détaillées de la faim
+  * [[fr:rpd:confusion_gas_buff|Gaz de Confusion]] - Effet de gaz qu'elle peut causer
+  * [[fr:rpd:paralytic_gas_buff|Gaz Paralysant]] - Effet de gaz qu'elle peut causer
+  * [[fr:rpd:toxic_gas_buff|Gaz Toxique]] - Effet de gaz qu'elle peut causer
+
+==== Autres Langues ====
+  * [[en:rpd:rotten_food_item|English]]
+  * [[ru:rpd:rotten_food_item|Русский]]
+  * [[es:rpd:rotten_food_item|Español]]
+  * [[pt:rpd:rotten_food_item|Português]]
+
+{{tag> rpd objets nourriture avarié }}
