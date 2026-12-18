@@ -1,0 +1,77 @@
+====== Verberg-in-Gras Spreuk ======
+
+{{ rpd:images:hide_in_grass_spell.png|Verberg-in-Gras Spreuk }}
+
+**Verberg-in-Gras** is een spreuk in Remixed Dungeon geassocieerd met de [[nl:rpd:elf_class|Elf klas]] die tijdelijke onzichtbaarheid biedt wanneer de spreker op grasachtig terrein staat.
+
+==== Overzicht ====
+  * **Type:** [[nl:rpd:spell|Spreuk]]
+  * **Magische Affiniteit:** [[nl:rpd:elf_class|Elf]]
+  * **Targeting:** Zelf
+  * **Niveau:** 2
+  * **[[nl:rpd:mana_mechanic|Mana Kosten]]:** 5 (spellCost)
+  * **Cooldown:** 10 beurten
+  * **Cast Tijd:** 0.1 beurten
+  * **Duur:** Spreker's vaardigheidsniveau * 5 beurten
+
+==== Speciale Mechanieken ====
+  * **Onzichtbaarheidseffect:** Past de [[nl:rpd:cloak_buff|Mantel Buff]] toe wat het personage onzichtbaar maakt (dezelfde buff als [[nl:rpd:cloak_spell|Mantel Spreuk]])
+  * **Terreinvereiste:** Kan alleen gebruikt worden wanneer de spreker op gras (GRASS) of hoog gras (HIGH_GRASS) staat
+  * **Schuilbonus:** Biedt schuilbonus: Spreker's vaardigheidsniveau + spreker's niveau / 4
+  * **Onzichtbare Status:** Personage wordt onzichtbaar met de verborgen visuele effect
+  * **Terreincontrole:** Als niet op gras terrein, faalt de spreuk met het bericht "Zelfs ik kan me niet in het zicht verstoppen." (uit string resources)
+  * **Effectduur:** Duur wordt berekend als spreker's vaardigheidsniveau * 5 beurten
+  * **Visueel Effect:** Activeert "hide_in_grass" visueel effect bij succesvolle uitvoering
+
+==== Strategie ====
+  * Positioneer jezelf in de buurt van grasachtig terrein voordat je deze spreuk nodig hebt
+  * Gebruik om te ontkomen aan vijanden door je in gras te verstoppen wanneer je achtervolgd wordt
+  * De spreuk heeft een kortere cooldown dan [[nl:rpd:cloak_spell|Mantel Spreuk]], wat het vaker beschikbaar maakt
+  * Combineer met de Elf's natuurlijke vermogen om door gras te bewegen zonder vallen te activeren
+  * Gebruik tijdens baasgevechten wanneer je in de buurt bent van grasachtige gebieden voor tijdelijke onzichtbaarheid
+  * Essentiële vaardigheid voor Elf subklas spelers om te beheersen
+  * Best gebruikt voor tactische ontlasting in plaats van offensieve doeleinden
+  * Houd rekening met de duur bij het plannen van op onzichtbaarheid gebaseerde strategieën
+  * Effectief voor het vermijden van detectie tijdens exploratie
+
+==== Verwerving ====
+  * Over het algemeen beschikbaar voor [[nl:rpd:elf_class|Elf klas]] spelers met [[nl:rpd:elf_affinity|Elf affiniteit]]
+  * Verworven via klassen-specifieke progressie systemen
+  * Deel van het [[nl:rpd:elf_affinity|Elf]] spreukensysteem
+
+==== Effect ====
+Wanneer succesvol uitgevoerd op gras of hoog gras terrein, past de Verberg-in-Gras spreuk de Mantel buff toe voor een duur van (spreker's vaardigheidsniveau * 5) beurten, wat het personage onzichtbaar maakt. De spreuk faalt als deze buiten grasachtig terrein wordt uitgevoerd met het bericht "Zelfs ik kan me niet in het zicht verstoppen." Het onzichtbaarheidseffect biedt een schuilbonus en voorkomt dat vijanden het personage targeten zolang het actief is.
+
+==== Code Referenties ====
+  * **Lua Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/HideInGrass.lua|HideInGrass.lua]]
+  * **Mantel Buff Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Cloak.lua|Cloak.lua]]
+  * **Spreuk Basisklas:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/spell.lua|spell.lua]]
+  * **Terrein Constanten:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Terrain.java|Terrain.java]] — Definieert GRASS en HIGH_GRASS constanten
+  * **Visueel Effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/HideInGrass.lua#L23|HideInGrass.lua#L23]] — RPD.topEffect(caster:getPos(),"hide_in_grass") voor visueel effect
+  * **Buff Toepassing:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/HideInGrass.lua#L24|HideInGrass.lua#L24]] — RPD.affectBuff(caster,"Cloak", duration) voor onzichtbaarheid
+  * **Terreincontrole:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/HideInGrass.lua#L20-L22|HideInGrass.lua#L20-L22]] — Verifieert gras of hoog gras terrein
+  * **Falmelding:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/HideInGrass.lua#L27|HideInGrass.lua#L27]] — Gebruikt string resource "HideInGrassSpell_NeedGrassToHide"
+  * **Duur Berekening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/HideInGrass.lua#L15|HideInGrass.lua#L15]] — Duur = caster:skillLevel() * 5
+  * **Schuilbonus:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Cloak.lua#L16-L18|Cloak.lua#L16-L18]] — stealthBonus functie in Cloak.lua
+  * **Engelse String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2689-L2691|HideInGrassSpell_Name, HideInGrassSpell_Info, HideInGrassSpell_NeedGrassToHide]] (HideInGrassSpell strings)
+  * **Russische String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2691-L2693|HideInGrassSpell strings]] (Russian localization)
+  * **Spaanse String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L2689-L2691|HideInGrassSpell strings]] (Spanish localization)
+  * **Franse String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml#L2689-L2691|HideInGrassSpell strings]] (French localization)
+  * **Duitse String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-de/strings_all.xml#L2689-L2691|HideInGrassSpell strings]] (German localization)
+  * **Chinese String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L2689-L2691|HideInGrassSpell strings]] (Chinese localization)
+  * **Stats verificatie:** Direct geëxtraheerd uit HideInGrass.lua spreuk definitie
+  * **Effect beschrijvingen:** Gebaseerd op code analyse en string resources
+  * **mr: namespace:** Check [[mr:hide_in_grass_spell]] voor machine-leesbare data
+
+==== Gerelateerde Items ====
+  * [[nl:rpd:spells_overview|Spreuken]] — Algemene informatie over spreuken
+  * [[nl:rpd:cloak_spel|Mantel Spreuk]] — Gerelateerde onzichtbaarheidsspreuk
+  * [[nl:rpd:cloak_buff|Mantel Buff]] — Het onzichtbaarheidseffect dat wordt toegepast
+  * [[nl:rpd:invisibility_buff|Onzichtbaarheid]] — Algemene onzichtbaarheidsmechanieken
+  * [[nl:rpd:elf_class|Elf Klas]] — Klas die deze spreuk typisch gebruikt
+  * [[nl:rpd:elf_affinity|Elf Affiniteit]] — Affiniteit gerelateerd aan deze spreuk
+  * [[nl:rpd:mechanics_mechanic|Spelmechanieken]] — Algemene spelmechanieken
+  * [[nl:rpd:grass_terrain|Gras Terrein]] — Terrein vereist voor de spreuk
+  * [[nl:rpd:high_grass|Hoog Gras]] — Alternatief terrein voor de spreuk
+
+{{tag> rpd spreuken elf schuil onzichtbaarheid }}
