@@ -1,0 +1,58 @@
+====== الكيمياء ======
+
+{{ rpd:images:firebloom_seed_item.png|بذور الكيمياء }}
+
+الكيمياء في Remixed Dungeon هي نظام لصنع الجرعات عن طريق رمي البذور في قدر الكيمياء الموجود في [[ar:rpd:sewers_level|الصرف الصحي]]. على عكس الوصفات الثابتة، يقوم النظام باختيار جرعة عشوائية بناءً على البذور الملقاة.
+
+==== ميكانيكية الكيمياء ====
+  * تُجرى الكيمياء في قدر كيمياء (مرجل) يوجد في [[ar:rpd:sewers_level|مستوى الصرف الصحي]]
+  * ارمِ 3 بذور أو أكثر في القدر لتحفيز التحول
+  * يختار القدر بذرة واحدة عشوائيًا (موزونة بالكمية) ويصنع جرعتها المرتبطة
+  * إذا كانت البذرة المختارة ليس لها صنف كيميائي (alchemyClass)، تُصنع جرعة عشوائية من الخزينة
+  * لكل نوع بذرة خاصية **alchemyClass** تحدد جرعتها (مثلاً: عشب الشمس → جرعة الشفاء)
+  * البذور بدون صنف كيميائي (مثل توت الفساد) تُنتج جرعة عشوائية
+
+==== ربط البذور بالجرعات ====
+  * **بذرة عشب الشمس** → [[ar:rpd:potion_of_healing_item|جرعة الشفاء]]
+  * **بذرة زهرة النار** → [[ar:rpd:potion_of_liquid_flame_item|جرعة اللهب السائل]]
+  * **بذرة طحلب الحزن** → [[ar:rpd:potion_of_paralytic_gas_item|جرعة الغاز المشل]] أو [[ar:rpd:potion_of_invisibility_item|جرعة الاختفاء]] (عشوائي)
+  * **بذرة عشب الدوار** → [[ar:rpd:potion_of_mind_vision_item|جرعة رؤية العقل]]
+  * **بذرة جذر الأرض** / **بذرة ورقة البهتان** → [[ar:rpd:potion_of_toxic_gas_item|جرعة الغاز السام]]
+  * **بذرة القلنسوة الجليدية** → [[ar:rpd:potion_of_frost_item|جرعة الصقيع]]
+  * **بذرة توت الفساد** → [[ar:rpd:potion_of_purity_item|جرعة النقاء]] (لا يوجد alchemyClass، اختيار عشوائي من الخزينة)
+  * **بذرة نعمة القمر** → جرعة عشوائية (لا يوجد alchemyClass معرّف)
+
+==== صناعة السهام ====
+  * يمكن إنشاء سهام متخصصة بدمج السهام العادية مع الجرعات:
+    * [[ar:rpd:fire_arrow_item|سهم ناري]] - من السهام و [[ar:rpd:potion_of_liquid_flame_item|جرعة اللهب السائل]]
+    * [[ar:rpd:health_arrow_item|سهم شفاء]] - من السهام و [[ar:rpd:potion_of_healing_item|جرعة الشفاء]]
+    * [[ar:rpd:paralysis_arrow_item|سهم شلل]] - من السهام و [[ar:rpd:potion_of_paralytic_gas_item|جرعة الغاز المشل]]
+    * [[ar:rpd:poison_arrow_item|سهم سم]] - من السهام و [[ar:rpd:potion_of_toxic_gas_item|جرعة الغاز السام]]
+
+==== مكونات الكيمياء ====
+  * [[ar:rpd:seed_item|البذور]] - المكون الأساسي، تُحصل من النباتات
+  * الماء - مكون ضمني (ليس عنصراً) لمعظم صناعة الجرعات
+
+==== استراتيجية ====
+  * اجمع بذوراً متعددة من نفس النوع لزيادة فرصة الجرعة المرغوبة
+  * بذور عشب الشمس هي الأكثر قيمة لجرعات الشفاء الموثوقة
+  * رمي بذور مختلطة يعطي نتائج عشوائية موزونة
+  * قدر الكيمياء في الصرف الصحي هو الموقع الثابت الوحيد؛ بعض المستويات قد تحتوي على أقدار إضافية
+
+==== مراجع الكود ====
+  * تطبيق الكيمياء: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Alchemy.java|Alchemy.java]] - ميكانيكية التحول الأساسية
+  * منطق الوصفات: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Alchemy.java#L66-L100|Alchemy.java transmute()]] - اختيار البذور وصنع الجرعات
+  * كائن قدر الكيمياء: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/features/AlchemyPot.java|AlchemyPot.java]] - تفاعل اللاعب مع المرجل
+  * أصناف البذور الكيميائية: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Seed.java#L39|Seed.alchemyClass]] - كل نبتة تحدد جرعتها المصنعة
+  * مثال (عشب الشمس): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Sungrass.java|Sungrass.java]] - alchemyClass = PotionOfHealing.class
+  * نظام الخزينة: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/Treasury.java|Treasury.java]] - اختيار عشوائي للجرعات كخيار احتياطي
+  * الإحصائيات: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Statistics.java|Statistics.potionsCooked]] - يتتبع الجرعات المصنعة
+
+==== انظر أيضاً ====
+  * [[ar:rpd:potions|الجرعات]] - جميع أنواع الجرعات وتأثيراتها
+  * [[ar:rpd:seeds_mechanic|البذور]] - أنواع البذور وخصائصها
+  * [[ar:rpd:sewers_level|مستوى الصرف الصحي]] - موقع قدر الكيمياء
+  * [[ar:rpd:alchemy_mechanic|ميكانيكية الكيمياء]] - الميكانيكية التقنية التفصيلية
+  * [[ar:rpd:plants|النباتات]] - مصادر البذور للكيمياء
+
+{{tag> rpd alchemy potions crafting seeds }}
