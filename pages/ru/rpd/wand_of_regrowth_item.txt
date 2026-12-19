@@ -1,0 +1,51 @@
+====== Палочка Роста ======
+
+{{ rpd:images:wand_of_regrowth_item.png|Палочка Роста }}
+
+**Палочка Роста** — это палочка, которая выращивает растительность вдоль траектории луча и опутывает корнями существ на целевой клетке через [[ru:rpd:regrowth_mechanic|Механику Регенерации]].
+
+==== Эффект ====
+При использовании Палочка Роста:
+  * **Рост растительности:** Преобразует тайлы EMPTY, EMBERS и EMPTY_DECO вдоль траектории луча в GRASS (Java: ItemUtils.regrowthZap)
+  * **Эффект блоба:** Высаживает [[ru:rpd:regrowth_mechanic|блоб Регенерации]] на целевой клетке (Lua: scripts/blobs/Regrowth.lua), который со временем преобразует оставшиеся открытые тайлы в GRASS/HIGH_GRASS
+  * **Бафф Корни:** Накладывается отдельными игровыми механиками (не автоматически блобом); привязывает наземных существ к месту (Lua: scripts/buffs/Roots.lua)
+  * **Неудача с рельефом:** Использование на любой нерастительной территории выдаёт сообщение «ничего не произошло»
+
+==== Свойства ====
+  * **Тип:** Палочка
+  * **Специальный эффект:** Выращивает растительность и опутывает корнями существ
+  * **Нацеливание:** Баллистическая траектория к выбранной клетке
+  * **Заряды:** Восстанавливаются со временем, как у других палочек
+
+==== Механики ====
+  * Путь луча преобразует тайлы EMPTY, EMBERS и EMPTY_DECO в GRASS (Java: ItemUtils.regrowthZap)
+  * На целевой клетке, если рельеф — EMPTY, EMBERS, EMPTY_DECO, GRASS или HIGH_GRASS, высаживается блоб Регенерации с длительностью `(effectiveLevel() + 2) * 20` (длительность масштабируется с уровнем палочки)
+  * Блоб Регенерации (Lua: scripts/blobs/Regrowth.lua) по мере развития завершает преобразование открытых тайлов в GRASS/HIGH_GRASS
+  * Бафф Корни (Lua: scripts/buffs/Roots.lua) привязывает цель к месту — не влияет на летающих персонажей; накладывается отдельными источниками (не автоматически блобом Регенерации)
+  * Использование на любой другой рельеф выводит «ничего не произошло» и не высаживает блоб
+
+==== Стратегия ====
+  * Используйте для блокировки линии огня и движения в коридорах
+  * Эффективно для временной иммобилизации врагов пока блоб Регенерации активен
+  * Можно использовать defensивно для создания барьеров
+  * Полезно для природных билдов или персонажей
+  * Хорошо для контроля поля боя путём изменения рельефа
+
+==== Проверка контента ====
+  * Lua скрипт палочки: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfRegrowth.lua|WandOfRegrowth.lua]] (ранее был Java класс)
+  * Java метод рельефа: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/ItemUtils.java#L302|ItemUtils.regrowthZap()]] — преобразует рельеф вдоль луча
+  * Lua скрипт блоба: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/Regrowth.lua|Regrowth.lua]] — преобразует тайлы в траву/высокую траву
+  * Бафф Корни: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] — привязывает цель к месту (не влияет на летающих)
+  * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#WandOfRegrowth_Info|Строки WandOfRegrowth]] (Info, Info1, Name)
+  * Реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|registerItemClass]] (через Lua фабрику)
+  * Машиночитаемые данные: [[mr:wand_of_regrowth_item|mr:wand_of_regrowth_item]]
+
+==== Связанные предметы ====
+  * [[ru:rpd:wands|Палочки]] - Другие палочки в игре
+  * [[ru:rpd:regrowth_mechanic|Регенерация]] - Эффект блоба, создаваемый этой палочкой
+  * [[ru:rpd:roots_buff|Корни]] - Эффект, применяемый к существам
+  * [[ru:rpd:elf_armor_item|Эльфийская Мантия]] - Похожий природный эффект
+  * [[ru:rpd:wand_of_firebolt_item|Палочка Огненной Стрелы]] - Другая палочка, меняющая рельеф
+  * [[ru:rpd:grass_terrain|Трава]] - Рельеф, создаваемый этой палочкой
+
+{{tag> rpd items wands utility nature}}

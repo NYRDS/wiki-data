@@ -1,0 +1,59 @@
+====== Воспламеняющий Дротик ======
+
+{{ rpd:images:incendiary_dart_item.png|Воспламеняющий Дротик }}
+
+**Воспламеняющий Дротик** — специальный тип [[ru:rpd:throwing_weapons|метательного оружия]] в Remixed Dungeon. Это модифицированный дротик с огненными свойствами, поджигающий цели при попадании.
+
+==== Обзор предмета ====
+  * **Тип:** Метательное Оружие (Missile) — [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java|IncendiaryDart.java]]
+  * **Уровень:** 1 (самый низкий уровень метательного оружия со спец. эффектом)
+  * **Урон:** 1-2 (как определено в [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java#L18-L19|IncendiaryDart.java:18-19]])
+  * **Прочность:** Одноразовый (потребляется после броска)
+  * **Стекается:** Да, обычно находится в количестве 3-6 (как определено в [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java#L44-L46|IncendiaryDart.java:44-46]])
+  * **Вес:** Очень лёгкий
+  * **Цена:** 10 золота за дротик (как определено в [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java#L48-L50|IncendiaryDart.java:48-50]])
+  * **Требуемая СИЛА:** 12 (как определено в [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java#L16|IncendiaryDart.java:16]])
+
+==== Специальная Механика ====
+  * **Эффект Горения:** При успешном попадании накладывает [[ru:rpd:burning_buff|горение]] на цель (Lua: `RPD.CharUtils:ignite(defender)` в attackProc)
+  * **Создание Огня:** При промахе по цели может создавать огонь на горючем рельефе (Java: EquipableItem.java обрабатывает флаг `incendiary = true`)
+  * **Одноразовый:** Каждый дротик потребляется после броска по врагу
+  * **Дальний Бой:** Позволяет атаковать врагов на расстоянии без вступления в [[ru:rpd:melee_combat|ближний бой]]
+  * **Стекается:** Несколько дротиков можно нести и использовать в ходе исследования подземелья
+  * **Низкий Урон:** Наносит минимальный прямой урон (1-2) но выделяется накладыванием статус-эффектов
+
+==== Стратегия ====
+  * Отлично подходит для накладывания горения с уроном со временем на врагов
+  * Полезен для создания огня на горючем рельефе для блокировки движения врагов
+  * Хорош для ослабления врагов перед ближним боем
+  * Эффективен против групп врагов (может вызывать цепное горение)
+  * Полезен против врагов, уязвимых к урону огнём
+  * Больше количества находится в уровнях Сокровищницы (как определено в [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L160|Treasury.json:160]])
+
+==== Получение ====
+  * Находится в случайных количествах 3-6 (как определено в [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java#L44-L46|IncendiaryDart.java:44-46]])
+  * Доступен в [[ru:rpd:shops|магазинах]]
+  * Выпадает у некоторых [[ru:rpd:enemy|врагов]]
+  * Находится в [[ru:rpd:chests_mechanic|сундуках]] и других контейнерах
+  * Больше количества доступно в уровнях Сокровищницы (как определено в [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L160-L161|Treasury.json:160-161]])
+
+==== Связанные Предметы ====
+  * [[ru:rpd:dart_item|Дротик]] — Базовый класс дротика
+  * [[ru:rpd:throwing_weapons|Метательное Оружие]] — Другое дальнобойное оружие
+  * [[ru:rpd:curare_dart_item|Дротик Кураре]] — Специальный дротик с эффектом паралича
+  * [[ru:rpd:fire|Огонь]] — Связанный элемент и механики
+  * [[ru:rpd:burning_buff|Горение]] — Статус-эффект, накладываемый этим дротиком
+
+==== Ссылки на Код ====
+  * Lua скрипт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/IncendiaryDart.lua|IncendiaryDart.lua]] (ранее был Java класс)
+  * Базовый класс оружия: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
+  * Java обработка промахов: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L2050|EquipableItem.java]] — создание блоба огня при попадании в горючий рельеф
+  * Родительский класс (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Dart.java|Dart.java]]
+  * Строковые ресурсы:
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1161-L1163|IncendiaryDart_Name, IncendiaryDart_Info, IncendiaryDart_Gender]]
+  * Конфигурация Сокровищницы:
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L160|Treasury.json:160]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L157|SpidersTreasury.json:157]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json#L14|TownShopTreasury.json:14]]
+
+{{tag> rpd items weapons throwing missile dart fire burning }}

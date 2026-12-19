@@ -1,0 +1,56 @@
+====== Custom Buff - Code References ======
+
+===== Java Classes =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]] - Unified buff base class (formerly separate CustomBuff class, folded into Buff.java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Central registry for all buff kinds, handles Lua buff discovery
+
+===== Key Implementation Details =====
+The former `CustomBuff` Java class has been merged into `Buff.java`. Lua-defined buffs are now instantiated directly via the `Buff(String scriptFile)` constructor:
+
+  * **Constructor**: `Buff(String scriptFile)` — Loads buff descriptor from `scripts/buffs/<Kind>.lua`
+  * **Descriptor Function**: `buffDesc()` in Lua returns table with `icon`, `name`, `info` fields
+  * **Icon**: Integer referencing BuffIndicator constants
+  * **Name String**: String resource key (e.g., `AmokBuff_Name`)
+  * **Info String**: String resource key (e.g., `AmokBuff_Info`)
+  * **Visual Status**: `CharSprite.State` enum value for status display
+
+===== Core Lua API Functions =====
+  * `desc()` — Returns buff descriptor table
+  * `attachTo(target)` — Called when buff is applied; returns boolean success
+  * `detach()` — Called when buff is removed
+  * `act()` — Called each turn for periodic effects
+  * `attachVisual()` — Shows status text on target sprite
+  * `charSpriteStatus()` — Returns `CharSprite.State` for visual indicator
+  * `name()` / `info()` — Override name/description (optional)
+  * `defenceProc()`, `attackProc()`, `damage()` — Combat modifiers
+  * `speedMultiplier()`, `hasteLevel()`, `stealthBonus()`, `drBonus()` — Stat modifiers
+  * `resistances()`, `immunities()` — Returns sets of resistance/immunity kinds
+  * `satisfy(energy)`, `isHungry()`, `isStarving()`, `getHungerLevel()` — Hunger model (Hunger.lua)
+  * `onHeroDeath()` — Called when hero dies while buff is active
+  * `dontPack()` — Whether to exclude from save serialization
+  * `textureLarge()`, `textureSmall()` — Custom icon textures
+
+===== Save/Restore =====
+  * `saveData()` — Returns string for persistence
+  * `loadData(data)` — Restores from saved string
+
+===== Java Integration =====
+  * `BuffFactory.getBuffByName(String kind)` — Resolves buff by kind string; falls back to Lua buff via `Buff(scriptFile)` constructor
+  * `BuffFactory.tryByName(String)` — Safe resolver for save/restore; returns null if unknown
+  * `BuffFactory.hasBuffForName(String)` — Checks if buff kind is known (Java or Lua)
+  * Lua buff kinds discovered by scanning `scripts/buffs/` directory at static initialization
+  * Discovered Lua buff kinds added to `customBuffs` set in BuffFactory
+
+===== JSON Configuration =====
+This entity is implemented in Lua/Java, no JSON configuration exists
+
+===== String Resources =====
+String resource keys follow pattern `<Kind>Buff_Name` and `<Kind>Buff_Info` (e.g., `AmokBuff_Name`, `AmokBuff_Info`)
+Status text key: `Char_Sta<Kind>` (e.g., `Char_StaAmok`)
+
+===== Related mr Entities =====
+  * [[mr:buff_factory|Buff Factory]] — Central registry and discovery mechanism
+  * [[mr:buff_indicator|Buff Indicator]] — Visual icon system
+  * Individual buff pages (e.g., [[mr:amok_buff|Amok Buff]], [[mr:roots_buff|Roots Buff]])
+
+{{tag> mr buffs custom }}
