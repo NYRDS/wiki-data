@@ -6,45 +6,47 @@ This page contains machine-readable information about Armor Glyphs in Remixed Du
   * **Entity Kind:** armor_glyphs
   * **Type:** item_enchantment_category
   * **Namespace:** rpd
-  * **Base Class:** Armor.Glyph (com.watabou.pixeldungeon.items.armor.Armor.Glyph)
-  * **Parent Class:** Buff
-  * **Interfaces:** Bundlable, NamedEntityKind, Doom
+  * **Base Class:** Glyph (com.watabou.pixeldungeon.items.armor.Glyph) extends KindEnchantment
+  * **Implements:** Doom, Bundlable, NamedEntityKind
+  * **Script Directory:** scripts/glyphs/ (data-driven since 2026-11-27)
 
 ==== Known Armor Glyphs ====
-The following 10 glyphs are defined in Armor.java:
-  * **Bounce** - Reflects melee damage back to attacker
-  * **Affection** - Applies Charm buff to attacker and defender on hit (pink glow)
+The following 10 glyphs are defined as Lua scripts in scripts/glyphs/:
+  * **Affection** - Charms attacker and defender on hit (pink glow)
   * **AntiEntropy** - Transfers burning/freezing between attacker and defender
-  * **Multiplicity** - Creates mirror images or duplicates
-  * **Potential** - Generates energy/charge on hit
-  * **Metabolism** - Converts damage to healing or vice versa
+  * **Bounce** - Reflects ranged damage back to attacker
+  * **Displacement** - Teleports attacker away on hit (not on boss levels)
+  * **Entanglement** - Applies roots/immobilization, may grant herbal armor
+  * **Metabolism** - Converts damage to healing, increases hunger
+  * **Multiplicity** - Creates mirror images, damages hero
+  * **Potential** - Generates lightning blast against attacker
   * **Stench** - Releases toxic gas cloud on hit (green glow)
-  * **Viscosity** - Slows attacker or applies debuffs
-  * **Displacement** - Teleports attacker away on hit
-  * **Entanglement** - Applies roots/immobilization effects
+  * **Viscosity** - Defers incoming damage over multiple turns
 
 ==== Code References ====
-  * **Java Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/|Glyphs directory]]
-  * **Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L242|Armor.Glyph inner class]]
-  * **Individual Glyphs:**
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Affection.java|Affection.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/AntiEntropy.java|AntiEntropy.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Bounce.java|Bounce.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Displacement.java|Displacement.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Entanglement.java|Entanglement.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Metabolism.java|Metabolism.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Multiplicity.java|Multiplicity.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Potential.java|Potential.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Stench.java|Stench.java]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Viscosity.java|Viscosity.java]]
+  * **Java Framework:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java|Glyph.java]] (extends KindEnchantment)
+  * **Shared Machinery:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/KindEnchantment.java|KindEnchantment.java]]
+  * **Lua Scripts:** [[https://github.com/NYRDS/remixed-dungeon/tree/master/RemixedDungeon/src/main/assets/scripts/glyphs|scripts/glyphs/]] directory
+  * **Individual Glyph Scripts:**
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Affection.lua|Affection.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/AntiEntropy.lua|AntiEntropy.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Bounce.lua|Bounce.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Displacement.lua|Displacement.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Entanglement.lua|Entanglement.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Metabolism.lua|Metabolism.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Multiplicity.lua|Multiplicity.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Potential.lua|Potential.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Stench.lua|Stench.lua]]
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Viscosity.lua|Viscosity.lua]]
 
 ==== Glyph Distribution ====
   * All 10 glyphs have equal spawn chances (1.0 each)
-  * Random glyph selection: Armor.Glyph.random() method
-  * Glyphs can be applied to armor using Arcane Stylus
+  * Random glyph selection: Glyph.random() returns null on empty pool (mods only)
+  * Glyphs can be applied to armor using [[mr:arcane_stylus_item|Arcane Stylus]]
+  * Armor random generation: 10% chance to inscribe a random glyph
 
 ==== Configuration Files ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/itemsDesc/|Item descriptions]]
+  * No JSON configuration - glyphs are entirely data-driven via Lua scripts
 
 ==== String Resources ====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
@@ -56,5 +58,6 @@ The following 10 glyphs are defined in Armor.java:
   * [[mr:stench_glyph_item|mr:stench_glyph_item]]
   * [[mr:armor_item|mr:armor_item]]
   * [[mr:stylus_item|Arcane Stylus (Item)]]
+  * [[mr:weapon_enchantments|Weapon Enchantments]]
 
-{{tag> mr rpd items armor glyphs}}
+{{tag> mr rpd items armor glyphs }}

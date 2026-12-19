@@ -1,45 +1,49 @@
 ====== Glyphs ======
 
-{{ rpd:images:body_armor_buff.png|Glyph Example }}
-<!-- Note: Awaiting sprite generation for detailed glyph images -->
+{{ rpd:images:armor_buff.png|Armor Glyphs }}
 
-**Glyphs** are special enchantments that can be applied to armor in Remixed Dungeon, providing various passive effects and bonuses.
+**Glyphs** are special armor enchantments in Remixed Dungeon that provide passive benefits when inscribed on armor. Unlike weapon enchantments which often affect attacks, glyphs typically offer defensive or utility benefits. Glyph kinds are data-driven (scripts/glyphs/<Kind>.lua) since the 2026-11-27 refactor.
 
-==== Description ====
-Glyphs are special armor enchantments that provide passive benefits to the wearer. Unlike weapon enchantments which often affect attacks, glyphs typically offer defensive or utility benefits.
-
-==== Types of Glyphs ====
-  * [[en:rpd:glyph_of_anti_entropy_item|Glyph of Anti-Entropy]] - Protection against energy-disrupting effects
-  * [[en:rpd:glyph|Glyph of Bounce]] - Reflects damage back to attackers
-  * [[en:rpd:glyph|Glyph of Displacement]] - Teleports wearer away when damaged
-  * [[en:rpd:glyph|Glyph of Entanglement]] - Creates rooted earth armor when damaged
-  * [[en:rpd:glyph|Glyph of Metabolism]] - Converts damage taken into healing
-  * [[en:rpd:glyph|Glyph of Multiplicity]] - Creates mirror images occasionally
-  * [[en:rpd:glyph|Glyph of Potential]] - Generates energy for wands based on damage taken
-  * [[en:rpd:glyph|Glyph of Stench]] - Releases toxic gas when damaged
-  * [[en:rpd:glyph|Glyph of Viscosity]] - Stores damage taken for later slow release
+==== List of Glyphs ====
+  * [[en:rpd:glyph_of_affection_item|Glyph of Affection]] - Charms the attacking enemy for a few turns
+  * [[en:rpd:glyph_of_anti_entropy_item|Glyph of Anti-Entropy]] - Sets the attacker on fire while freezing the hero
+  * [[en:rpd:glyph_of_bounce_item|Glyph of Bounce]] - Deflects ranged attacks back to enemies
+  * [[en:rpd:glyph_of_displacement_item|Glyph of Displacement]] - Teleports the wearer when attacked (not on boss levels)
+  * [[en:rpd:glyph_of_entanglement_item|Glyph of Entanglement]] - May grant herbal armor but also roots the wearer
+  * [[en:rpd:glyph_of_metabolism_item|Glyph of Metabolism]] - Partially heals the hero before enemy damage, increases hunger
+  * [[en:rpd:glyph_of_multiplicity_item|Glyph of Multiplicity]] - Creates a mirror image, damaging the hero
+  * [[en:rpd:glyph_of_potential_item|Glyph of Potential]] - Unleashes lightning against the attacker
+  * [[en:rpd:glyph_of_stench_item|Glyph of Stench]] - Releases toxic gas clouds when hit
+  * [[en:rpd:glyph_of_viscosity_item|Glyph of Viscosity]] - Defers incoming damage over multiple turns
 
 ==== Mechanics ====
-  * **Armor Requirement**: Applied to high-tier armor pieces
-  * **Passive Effects**: Benefits activate automatically when conditions are met
-  * **Single Application**: Each armor can only have one glyph
-  * **Permanent**: Glyphs are permanently applied to armor once added
+  * **Application**: Inscribed on armor using an [[en:rpd:arcane_stylus_item|Arcane Stylus]] (consumes the stylus)
+  * **Passive Effects**: Benefits activate automatically when conditions are met (on hit/blocked)
+  * **Single Application**: Each armor can only have one glyph at a time
+  * **Replacement**: New glyph replaces the existing one
+  * **Data-Driven**: Glyph behaviors defined in `scripts/glyphs/<Kind>.lua`, weights from `desc.chance`
 
 ==== Acquisition ====
-  * **Found on**: High-level armor drops
-  * **Crafting**: Potentially craftable if recipes exist
-  * **Special Locations**: Found in specific dungeon areas
+  * **Random Drop**: Armor can generate with a random glyph (10% chance on random armor generation)
+  * **Arcane Stylus**: Inscribe a random glyph onto armor (consumes the stylus)
+  * **Shops/Chests**: May appear on armor in shops or chests
 
 ==== Strategy ====
-  * **Class Match**: Select glyphs that complement your hero class
+  * **Class Match**: Select glyphs that complement your hero class and playstyle
   * **Situational Awareness**: Consider typical threats when choosing glyphs
   * **Armor Selection**: Higher defense base armor benefits more from defensive glyphs
   * **Risk vs Reward**: Some glyphs have activation conditions that may be disadvantageous
 
+==== Source Code ====
+  * **Framework**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java|Glyph.java]] (extends KindEnchantment)
+  * **Scripts**: [[https://github.com/NYRDS/remixed-dungeon/tree/master/RemixedDungeon/src/main/assets/scripts/glyphs|scripts/glyphs/]] directory
+  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (Armor_Glyph, individual glyph names/descriptions)
+
 ==== Related ====
   * [[en:rpd:armor_mechanic|Armor]]
   * [[en:rpd:enchantments|Weapon Enchantments]]
-  * [[en:rpd:armor_glyphs_mechanic|Armor Glyphs (Detailed)]]
+  * [[en:rpd:armor_glyphs|Armor Glyphs (Detailed)]]
   * [[en:rpd:equipment|Equipment]]
+  * [[mr:armor_glyphs|Machine-readable reference]]
 
 {{tag> rpd mechanics glyphs armor }}
