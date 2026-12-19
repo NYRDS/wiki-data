@@ -3,43 +3,41 @@
 ====== rat_king_mob - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/RatKing.json|RatKing.json]] - JSON configuration
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/RatKing.json|RatKing sprite config]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java|NPC.java]] - Parent NPC class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] - CustomMob hooks (onBlockDamage, onAllowBuff)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Registered in factory (RAT_KING constant)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java|RatKingPainter.java]] - Paints the level where Rat King appears
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Registered in factory
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/SewerBossLevel.java|SewerBossLevel.java]] - Where Rat King appears
 
 ===== Entity Properties =====
-  * **getEntityKind():** Returns "RatKing" (class name)
-  * **Type:** NPC / Boss mob
-  * **HP:** 30 (ht(30))
+  * **getEntityKind():** Returns "RatKing"
+  * **Type:** NPC / Boss mob (CustomMob with npc=true)
+  * **HP:** 30 (ht=30)
   * **Base Defense Skill:** 20
   * **Base Attack Skill:** 15
   * **Damage:** 4-10 (dmgMin=4, dmgMax=10)
   * **Damage Reduction:** 5 (dr=5)
-  * **Speed:** 2.0 (fast)
+  * **Speed:** 2.0 (fast, baseSpeed=2)
   * **EXP for Kill:** 1
-  * **Initial State:** Sleeping
+  * **Initial State:** Sleeping (aiState="Sleeping")
   * **Gender:** Male
-  * **Fraction:** Changes from friendly to DUNGEON when angered
+  * **Fraction:** NEUTRAL initially, changes to DUNGEON when angered
 
 ===== Implementation Details =====
-The RatKing class extends NPC and implements unique behavior:
-  * Starts in Sleeping state
-  * Has an anger counter (starts at 0)
-  * Friendly to hero when anger < 2
-  * First interaction: Wakes up and says greeting (R.string.RatKing_Info1)
-  * Second interaction: Becomes angry, mentions treasure (R.string.RatKing_Info2)
-  * Third interaction: Becomes hostile, changes fraction to DUNGEON, summons guards (R.string.RatKing_Info3)
-  * On death: Says final words (R.string.RatKing_Died)
-  * Automatically collects RatKingCrown item on spawn
-  * Immune to buffs while friendly to hero
-  * Always resets (reset() returns true)
-  * Cannot be damaged by hero while friendly (anger set to 2 instead)
+The RatKing is implemented as a CustomMob with Lua script (scripts/npc/RatKing.lua):
+  * Starts in Sleeping state (aiState="Sleeping")
+  * Has an anger counter (starts at 0, stored in mob data)
+  * Friendly to hero when anger < 2 (fraction=NEUTRAL)
+  * First interaction: Wakes up, sets AI to Wandering, says greeting (R.string.RatKing_Info1)
+  * Second interaction: Anger increases, says warning (R.string.RatKing_Info2)
+  * Third interaction (anger >= 2): Becomes hostile, changes fraction to DUNGEON, sets AI to Hunting, yells (R.string.RatKing_Info3)
+  * On death: Says final words (R.string.RatKing_Died), drops RatKingCrown item at position
+  * Damage immunity while friendly (anger < 2): blockDamage returns true, sets anger to 2
+  * Buff immunity while friendly (anger < 2): allowBuff returns false
+  * Always persists on reset (persistOnReset=true)
 
 ===== JSON Configuration =====
-This entity is configured in JSON (mobsDesc/RatKing.json) with optional Lua behavior; no standalone Java class remains.
+Configured in mobsDesc/RatKing.json with Lua script scripts/npc/RatKing. No standalone Java class exists.
 
 ===== String Resources =====
 <code xml>
@@ -58,7 +56,7 @@ This entity is configured in JSON (mobsDesc/RatKing.json) with optional Lua beha
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+Implemented in Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/RatKing.lua|scripts/npc/RatKing.lua]] - CustomMob behavior script handling interaction, anger progression, damage/buff immunity, and death.
 
 ===== Drops =====
   * [[mr:rat_king_crown_item|Rat King Crown (Item)]] - Item dropped on death

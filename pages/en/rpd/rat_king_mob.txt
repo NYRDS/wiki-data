@@ -1,59 +1,60 @@
-====== Rat King Mob ======
+====== Rat King ======
 
 {{ rpd:images:rat_king_mob.png|Rat King }}
 
-The Rat King is a unique boss mob in Remixed Dungeon. Despite its simple appearance, it commands great power and is often found in the sewers level.
+The **Rat King** is a unique boss NPC in Remixed Dungeon encountered in the Sewers. He sits on a throne in a hidden room, initially sleeping and neutral. Disturbing him progresses his anger through three stages before he becomes hostile.
 
 ==== General Information ====
-  * **Type:** [[en:rpd:bosses_mechanic|Boss]] / [[en:rpd:mob|Mob]]
-  * **Classification:** [[en:rpd:gnoll_mob|Gnoll]]-like creature
-  * **Habitat:** Sewers level
-  * **Behavior:** Stationary, summons rats, uses special attacks
-
-==== Description ====
-The Rat King is a special creature that is treated like a Gnoll for gameplay purposes but appears as a distinctive large rat. It sits on a throne and commands a small army of rats. While not as powerful as other dungeon bosses, it presents a significant challenge to early-game players.
+  * **Type:** [[en:rpd:bosses_mechanic|Boss]] / [[en:rpd:mob|Mob]] (NPC, CustomMob)
+  * **Classification:** Rat-like creature
+  * **Habitat:** Sewers level (hidden throne room)
+  * **Behavior:** Stationary NPC; wakes on interaction, becomes hostile after 3 interactions or if damaged
 
 ==== Stats ====
-  * **HP:** High for early game
-  * **Accuracy:** Moderate
-  * **Evasion:** Low
-  * **Damage:** Moderate to high
-  * **Defense:** Moderate
-  * **Speed:** Slow
+  * **HP:** 30
+  * **Accuracy (Attack Skill):** 15
+  * **Evasion (Defense Skill):** 20
+  * **Damage:** 4-10
+  * **Defense (DR):** 5
+  * **Speed:** 2.0 (fast)
+  * **EXP:** 1
 
 ==== Abilities ====
-  * **Rat Summoning:** Periodically summons additional rats to fight alongside it
-  * **Throne Aura:** May have special effects due to sitting on a special throne
-  * **Gnoll Mechanics:** Benefits from any Gnoll-specific mechanics or interactions
+  * **Anger Mechanic:** Three interaction stages:
+    1. **First talk:** Wakes up, says "I'm not sleeping!", begins wandering
+    2. **Second talk:** Says "What is it? I have no time for this nonsense. My kingdom won't rule itself!"
+    3. **Third talk or any damage:** Becomes hostile, yells "How dare you, puny creature, disturb Our Ratness?!", hunts the player
+  * **Damage Immunity (while friendly):** Any damage sets anger to maximum instantly
+  * **Buff Immunity (while friendly):** Cannot receive buffs until hostile
+  * **Persistence:** Remains on level reset
 
 ==== Combat Strategy ====
-  * Prioritize eliminating summoned rats to avoid being overwhelmed
-  * Keep distance to avoid multiple enemies at once
-  * Use area-effect abilities carefully to avoid clearing too many summoned rats at once
-  * Focus damage on the Rat King to prevent continued summoning
+  * Avoid interacting with him until ready to fight
+  * Once hostile, he moves fast (speed 2.0) and hunts the player
+  * His damage (4-10) and defense (DR 5, Defense Skill 20) make him tough for early game
+  * Defeat him quickly to prevent being cornered in his throne room
 
 ==== Drops ====
-  * **[[en:rpd:giant_rat_skull_item|Giant Rat Skull]]** - Used for the Imp quest
-  * **[[ru:rpd:rat_king_crown|Rat King's Crown]]** ([[ru:rpd:rat_king_crown|RU]]) - Special artifact
-  * **[[en:rpd:keys|Throne Key]]** - Unique key type
-  * **[[en:rpd:gold_item|Gold]]** - Substantial gold reward
-  * **[[en:rpd:food_ration|Food rations]]** or other useful items
+  * **[[en:rpd:rat_king_crown_item|Crown of Rat King]]** - Dropped on death (100%), grants "Ratness" buff making rats friendly
+  * **Gold** - Substantial amount from chests in his room (mimics and regular chests)
 
 ==== Quest Connections ====
-  * **Imp Quest:** Requires giant rat skulls, which the Rat King drops
-  * Part of the early-game progression chain
+  * Not directly tied to main quests; the Crown provides a unique mechanic for rat interactions
 
 ==== Code Reference ====
-  * Java Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/RatKing.java|RatKing.java]] - NPC implementation in the npcs package
-  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1862-L1867|Rat King strings (lines 1862-1867)]]
-  * Factory Registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java#L152|MobFactory.java]]
-  * Level Painter: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java|RatKingPainter.java]]
+  * JSON Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/RatKing.json|mobsDesc/RatKing.json]]
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/RatKing.lua|scripts/npc/RatKing.lua]] - Anger mechanic, interaction, damage/buff immunity, death drop
+  * Sprite Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/RatKing.json|spritesDesc/RatKing.json]]
+  * Level Painter: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java|RatKingPainter.java]] - Generates his throne room with chests
+  * Level Gen: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/SewerBossLevel.java|SewerBossLevel.java]] - Places the Rat King room
+  * Factory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - RAT_KING constant
+  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (RatKing_*)
 
 ==== Related ====
   * [[en:rpd:bosses_mechanic|Bosses]] - Other bosses in the game
   * [[en:rpd:rat_mob|Rats]] - Related common enemies
-  * [[en:rpd:sewers_level|Sewers Level]] - Where it's encountered
-  * [[en:rpd:imp_npc|Imp NPC]] - For quest involving its skull drops
-  * [[en:rpd:gnoll_mob|Gnolls]] - Related to its special mechanics
+  * [[en:rpd:sewers_level|Sewers Level]] - Where he's encountered
+  * [[en:rpd:rat_king_crown_item|Crown of Rat King]] - Unique drop
+  * [[en:rpd:modding_custom_mobs|CustomMob]] - Technical implementation
 
-{{tag> rpd mobs boss rats sewers questgiver}}
+{{tag> rpd mobs boss npc rats sewers}}
