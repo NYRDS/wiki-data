@@ -1,0 +1,60 @@
+====== Alquimia ======
+
+{{ rpd:images:pot_level_object.png|Olla de Alquimia }}
+
+La Alquimia es el sistema para crear objetos usando la Olla de Alquimia en Remixed Dungeon. La olla aparece en el nivel de la Prisión y en niveles más profundos, burbujeando cuando hay ingredientes que pueden ser preparados.
+
+==== Descripción ====
+La Alquimia permite a los jugadores crear nuevos objetos combinando ingredientes en una Olla de Alquimia. El sistema usa recetas definidas en archivos de datos (recetas principales en `scripts/alchemy_recipes.json`, recetas de resurrección en `scripts/alchemy_resurrection.json`) y soporta recetas añadidas por mods. La olla coloca un blob de Alquimia que maneja el flujo de transmutación — 3+ semillas preparan una poción aleatoria o una preparación alquímica específica de la semilla ponderada por cantidad.
+
+==== Ubicaciones de Alquimia ====
+  * **Olla de Alquimia** - Encontrada en el nivel de la Prisión y áreas más profundas
+  * **Fuentes de Agua** - No requeridas; el blob interno de la olla maneja el flujo de preparación
+  * **Ingredientes** - Semillas, cadáveres, Esencia Víl, carne podrida, fragmentos de hueso, y otros objetos
+
+==== Recetas Principales (de alchemy_recipes.json) ====
+  * **Armadura de Rata**: 1 Esencia Víl + 5 Cadáveres de Rata
+  * **Rata Sospechosa**: 5 Cadáveres de Rata + 10 Esencia Víl
+  * **Rata Pseudo**: 5 Cadáveres de Rata + 100 Esencia Víl
+  * **Armadura de Araña**: 1 Esencia Víl + 20 Cadáveres de Guardia Araña
+  * **Poción de Gas Tóxico**: 3 Carne Podrida + 1 Esencia Víl
+  * **Poción de Gas Parálisis**: 3 Carne Podrida + 1 Esencia Víl
+  * **Zombis**: 10 Carne Podrida + 5 Fragmentos de Hueso → 3 Zombis
+  * **Esencia Víl**: 1 Fragmento de Hueso + 1 Órgano Podrido + 1 Glándula Tóxica
+  * **Espada Sacrificial**: 10 Fragmentos de Hueso + 5 Esencia Víl
+  * **Poción de Poder**: 1 Semilla de Rotberry + 10 Esencia Víl
+  * **Zombis**: 1 Polvo Cadavérico + 10 Esencia Víl → 10 Zombis
+  * **Bruto**: 5 Cadáveres de Gnoll + 1 Escudo (cualquier nivel) + 1 Esencia Víl
+  * **Gnoll Zombi**: 5 Cadáveres de Gnoll + 5 Cadáveres de Zombi + 1 Esencia Víl
+  * **Moco**: 5 cada uno de Cadáveres de Babosa, Rata, Gnoll, Cangrejo + 10 Esencia Víl
+
+==== Mecánicas de Alquimia ====
+  * **Basada en Blob**: La olla coloca un blob de Alquimia; `affectCell` maneja la transmutación (no se necesita estado persistente del blob)
+  * **Coincidencia de Recetas**: Coincidencia exacta de entradas (las cantidades se respetan, los cadáveres se normalizan al tipo de mob)
+  * **Escaneo de Inventario**: Se escanea el inventario del héroe por ingredientes; los cadáveres mejorados cuentan su `upgradeMultiplier`
+  * **Resurrección**: 5 cadáveres + Esencia Víl (cantidad según nivel del mob: 3–20) resucita al mob como mascota; no resucitables: Mimico, Estatua, NPCs, etc.
+  * **Soporte de Mods**: Los mods registran recetas vía `RPD.AlchemyRecipes.registerRecipeFromLua` al cargar
+
+==== Referencias de Código ====
+  * Modelo de Alquimia: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/alchemy.lua|scripts/lib/alchemy.lua]] - Registro de recetas, ejecución, escaneo de inventario
+  * Blob de Alquimia: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/Alchemy.lua|scripts/blobs/Alchemy.lua]] - Flujo de transmutación (era Alchemy.java)
+  * Objeto Olla: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/objects/pot.lua|scripts/objects/pot.lua]] - Coloca blob de Alquimia al chocar
+  * Recetas Principales: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.json|scripts/alchemy_recipes.json]] - Recetas autorizadas
+  * Datos de Resurrección: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_resurrection.json|scripts/alchemy_resurrection.json]] - Recetas de resurrección confirmadas
+  * Recursos de Texto: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|strings_all.xml]] - Texto relacionado con alquimia (ej. `AlchemyPot_SelectSeed`)
+
+==== Ingredientes de Alquimia ====
+  * **Semillas**: Usadas en preparaciones específicas de semillas (ponderadas por cantidad cuando 3+ semillas)
+  * **Cadáveres**: Cuerpos de mobs (5 por resurrección); cadáveres mejorados valen más
+  * **Esencia Víl**: Catalizador para la mayoría de recetas
+  * **Carne Podrida / Fragmentos de Hueso / Órganos**: Objetos componentes para recetas específicas
+
+==== Ver También ====
+  * [[es:rpd:potions|Pociones]]
+  * [[es:rpd:consumables|Consumibles]]
+  * [[es:rpd:items|Objetos]]
+  * [[es:rpd:seeds_mechanic|Semillas]]
+  * [[es:rpd:vile_essence_item|Esencia Víl]]
+  * [[es:rpd:carcass_item|Cadáver]]
+
+{{tag> rpd mecánicas alquimia crafting }}

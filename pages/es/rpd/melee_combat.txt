@@ -1,0 +1,103 @@
+====== Combate Cuerpo a Cuerpo ======
+
+El **Combate Cuerpo a Cuerpo** en Remixed Dungeon involucra combate a corta distancia entre el héroe y las criaturas de la mazmorra. Esta es la forma más básica de combate en el juego.
+
+==== Mecánicas de Combate Cuerpo a Cuerpo ====
+  * **Habilidad de Ataque:** Determina la probabilidad de golpear a un enemigo
+  * **Habilidad de Defensa:** Determina la probabilidad de esquivar un ataque
+  * **Daño:** La cantidad de daño infligido cuando un ataque conecta
+  * **Armadura:** Reduce el daño físico entrante basado en el nivel de armadura y glifos
+  * Todo el combate cuerpo a cuerpo ocurre en casillas adyacentes (distancia de una casilla)
+
+==== Sistema de Ataque ====
+En el combate cuerpo a cuerpo, la probabilidad de golpe se calcula como:
+  * Probabilidad de golpe = Habilidad de Ataque / (Habilidad de Ataque + Habilidad de Defensa)
+  * Probabilidad mínima de golpe es 5% (siempre posible golpear)
+  * Probabilidad máxima de golpe es 95% (siempre posible fallar)
+
+==== Cálculo de Daño ====
+  * **Daño del Arma:** Rango de daño base del arma equipada
+  * **Fuerza del Héroe:** Daño adicional basado en la fuerza del héroe
+  * **Mejoras de Arma:** Cada nivel de mejora añade +1 al rango de daño
+  * Daño final = Valor aleatorio en el rango de daño del arma + bonificación de fuerza
+
+==== Tipos de Armas ====
+  * **Espadas:** Armas equilibradas con buen daño y velocidad
+  * **Hachas:** Alto daño pero ataques más lentos
+  * **Mazas:** Daño moderado con propiedades especiales
+  * **Lanzas:** Armas de alcance que pueden atacar desde la distancia
+  * **Dagas:** Ataques rápidos con menor daño
+  * **Armas Especiales:** Armas únicas con propiedades especiales
+
+==== Acciones Defensivas ====
+  * **Esquivar:** Basado en Habilidad de Defensa y puede evitar todo el daño de un ataque
+  * **Bloqueo:** La armadura reduce el daño entrante en un porcentaje
+  * **Evasión:** Habilidades y objetos especiales pueden aumentar la probabilidad de esquivar
+  * **Resistencias:** Ciertos buffs y equipamiento proporcionan resistencia a tipos de daño específicos
+
+==== Ventajas del Combate Cuerpo a Cuerpo ====
+  * **Sostenibilidad:** No se necesitan recursos consumibles (a diferencia del combate a distancia)
+  * **Fiabilidad:** Puede usarse indefinidamente sin preocupaciones de munición
+  * **Consistencia:** No requiere línea de visión como los ataques a distancia
+  * **Mejora:** Las armas pueden mejorarse directamente para mejoras permanentes
+
+==== Desventajas del Combate Cuerpo a Cuerpo ====
+  * **Riesgo:** Requiere estar en proximidad cercana a enemigos
+  * **Vulnerabilidad:** Atacar pone al héroe en riesgo de represalia
+  * **Sorpresa:** Los enemigos pueden atacar primero si el héroe inicia el combate
+  * **Posicionamiento:** Difícil luchar contra múltiples enemigos simultáneamente
+
+==== Posicionamiento en Combate ====
+  * **Combate en Puertas:** Usar puertas para separar enemigos y luchar individualmente
+  * **Guerra en Corredores:** Usar corredores estrechos para luchar contra enemigos uno a uno
+  * **Kiting:** Moverse después de cada ataque para evitar represalia
+  * **Ataque Sorpresa:** Apuntar por la espalda a enemigos para daño extra
+
+==== Encantamientos de Armas ====
+Las armas cuerpo a cuerpo pueden ser encantadas con propiedades especiales:
+  * **Fuego:** Probabilidad de infligir daño de fuego adicional
+  * **Veneno:** Probabilidad de envenenar al enemigo
+  * **Choque:** Probabilidad de infligir daño eléctrico a enemigos adyacentes
+  * **Inestabilidad:** Efecto aleatorio en cada ataque
+  * **Suerte:** Los ataques infligen daño máximo más a menudo
+  * **Sacrificio:** Infliges daño a ti mismo para dañar al enemigo más
+  * Y muchos más encantamientos con diferentes efectos
+
+==== Buffs Relacionados con Combate ====
+  * **Furia:** Aumenta el daño de salida temporalmente
+  * **Invisibilidad:** Permite ataques sin represalia
+  * **Parálisis:** Deshabilita acciones enemigas
+  * **Terror:** Fuerza a los enemigos a huir
+  * **Sangrado:** Causa daño continuo
+  * **Quemadura:** Causa daño de fuego continuo
+
+==== Estrategia de Combate Cuerpo a Cuerpo ====
+  * **Iniciativa:** Considerar si atacar primero o esperar a que los enemigos se acerquen
+  * **Gestión de Salud:** Asegurar salud suficiente antes de entrar en combate
+  * **Equipamiento:** Elegir armas y armadura apropiadas para tu enemigo
+  * **Posicionamiento:** Usar la geometría del nivel a tu ventaja
+  * **Conservación:** Guardar salud y recursos para enemigos más difíciles
+  * **Mejoras:** Priorizar mejorar tu arma para rendimiento mejorado
+
+==== Habilidades Especiales de Combate Cuerpo a Cuerpo ====
+  * **Cleave:** Golpear múltiples enemigos adyacentes en un solo ataque
+  * **Backstab:** Daño extra al atacar por la espalda
+  * **Combo:** Daño adicional después de golpes consecutivos
+  * **Desarmar:** Remover el arma del enemigo por un turno
+
+==== Detalles Técnicos ====
+  * Lógica de combate central: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java|Actor.java]]
+  * Mecánicas de ataque: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java#L125-L180|Implementación de ataque]]
+  * Cálculos de daño: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Actor.java#L150-L175|Cálculo de daño]]
+  * Encantamientos de armas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Enchantment.java|Sistema de encantamientos]]
+
+==== Ver También ====
+  * [[es:rpd:ranged_combat|Combate a Distancia]] - Mecánicas de combate a distancia
+  * [[es:rpd:combat|Combate]] - Información general de combate
+  * [[es:rpd:combat_mechanic|Mecánicas de Combate]] - Mecánicas de combate detalladas
+  * [[es:rpd:weapons|Armas]] - Lista de armas y sus propiedades
+  * [[es:rpd:weapon_enchantments|Encantamientos de Armas]] - Efectos especiales de armas
+  * [[es:rpd:enemies_overview|Enemigos]] - Información sobre criaturas de la mazmorra
+  * [[es:rpd:buffs|Buffs y Debuffs]] - Efectos de estado en combate
+
+{{tag> rpd combat mechanics melee }}
