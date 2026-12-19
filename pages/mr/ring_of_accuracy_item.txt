@@ -1,13 +1,12 @@
 ====== RingOfAccuracy Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfAccuracy.java|RingOfAccuracy.java]] - Main item class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]] - Base ring class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.RingBuff.java#L19-L24|Ring.RingBuff.java]] - Base buff class for rings
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfAccuracy.java#L17-L21|RingOfAccuracy.Accuracy]] - Specific buff class that increases attack skill bonus
+  * No dedicated Java class exists. This item is implemented via Lua script.
+  * Base ring class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]]
+  * Ring library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|scripts/lib/ring.lua]]
 
 ===== JSON Configuration =====
-There are no specific JSON configuration files for this ring in the current assets directory. The ring is defined through Java code.
+This entity does not use JSON configuration. It is implemented through a Lua script.
 
 ===== String Resources =====
 <code xml>
@@ -16,17 +15,26 @@ There are no specific JSON configuration files for this ring in the current asse
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfAccuracy.lua|scripts/items/RingOfAccuracy.lua]] - Main item implementation
+  * Uses ring library: require "scripts/lib/ring"
+  * Provides attack skill bonus equal to ring level via attackSkillBonus function
+  * Price: 80 gold
+  * Buff type: "Accuracy"
 
 ===== Item Mechanics =====
   * Provides attack skill bonus equal to ring level: level() bonus to attackSkill
-  * Implemented through the Accuracy nested buff class
-  * The buff returns level() as the attack skill bonus (line 19 in RingOfAccuracy.java)
-  * Description is shown only when the ring is identified (isKnown() check on line 15)
+  * Implemented through the ring library's attackSkillBonus callback
+  * The bonus returns buff:level() as the attack skill bonus (line 14 in RingOfAccuracy.lua)
+  * Description is shown when the ring is identified (handled by base ring class)
 
 ===== Implementation Details =====
-  * Extends Ring base class
-  * Contains nested Accuracy class that extends RingBuff
-  * Overrides buff() method to return Accuracy instance
-  * Overrides desc() method to provide conditional description
+  * Implemented as a Lua scripted item (CustomItem pattern via ring library)
+  * Extends base ring functionality through scripts/lib/ring.lua
+  * Uses attackSkillBonus callback to provide accuracy enhancement
   * Uses StringsManager for localization support
+
+===== Related mr Entities =====
+  * **Ring Base**: [[mr:ring_item|ring_item]]
+  * **Accuracy Mechanic**: [[mr:accuracy_mechanic|accuracy_mechanic]]
+
+{{tag> rpd items rings mr}}

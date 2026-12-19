@@ -1,62 +1,68 @@
 ====== Wandmaker NPC - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/WandMaker.java|WandMaker.java]] - Main NPC implementation including Rotberry and Rotberry.Seed inner classes
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java|NPC.java]] - Base NPC class
+  * Main class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/WandMaker.java|WandMaker.java]] - Extends NPC, implements wand maker quest mechanics (legacy Java implementation)
+  * NPC base class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java|NPC.java]]
+  * Mob factory registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Loads from JSON
+  * Quest window: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndWandmaker.java|WndWandmaker.java]] - Dialog for wand selection (legacy)
+  * Level objects factory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/LevelObjectsFactory.java|LevelObjectsFactory.java]] - Registers Rotberry.class
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/WandMaker.json|mobsDesc/WandMaker.json]] - Current NPC configuration (friendly, movable, defenseSkill 1000, HT 1, NPC=true, fraction NEUTRAL, scriptFile scripts/npc/WandMaker)
 
 ===== String Resources =====
-  * **WandMaker_Name** - "Wandmaker"
-  * **WandMaker_Rotberry_Name** - "Rotberry"
-  * **WandMaker_Rotberry_Info** - "Berries of this shrub taste like sweet, sweet death."
-  * **WandMaker_Rotberry_Effect** - "The rotberry releases a cloud of toxic gas and drops a seed."
-  * Various dialogue strings for Wandmaker interactions
-
 <code xml>
-<string name="WandMaker_Name">Wandmaker</string>
-<string name="WandMaker_Rotberry_Name">Rotberry</string>
-<string name="WandMaker_Rotberry_Info">Berries of this shrub taste like sweet, sweet death.</string>
-<string name="WandMaker_Rotberry_Effect">The rotberry releases a cloud of toxic gas and drops a seed.</string>
+<string name="WandMaker_Name">old wandmaker</string>
+<string name="WandMaker_Desc">This old but hale gentleman wears a slightly confused expression. He is protected by a magic shield.</string>
+<string name="WandMaker_Defense">absorbed</string>
+<string name="WandMaker_Berry1">Oh, what a pleasant surprise to meet a decent person in such place! I came here for a rare ingredient - a _Rotberry seed_. Being a magic user, I'm quite able to defend myself against local monsters, but I'm getting lost in no time, it's very embarrassing. Probably you could help me? I would be happy to pay for your service with one of my best wands.</string>
+<string name="WandMaker_Berry2">Any luck with a Rotberry seed, %s? No? Don't worry, I'm not in a hurry.</string>
+<string name="WandMaker_Dust1">Oh, what a pleasant surprise to meet a decent person in such place! I came here for a rare ingredient - _corpse dust_. It can be gathered from skeletal remains and there is an ample number of them in the dungeon. Being a magic user, I'm quite able to defend myself against local monsters, but I'm getting lost in no time, it's very embarrassing. Probably you could help me? I would be happy to pay for your service with one of my best wands.</string>
+<string name="WandMaker_Dust2">Any luck with corpse dust, %s? Bone piles are the most obvious places to look through.</string>
+<string name="WandMaker_RotberryName">Rotberry</string>
+<string name="WandMaker_RotberryDesc">Berries of this shrub taste like sweet, sweet death.</string>
+<string name="WandMaker_RotberryInfo">The seed emits a roar that echoes throughout the dungeon!</string>
 </code>
 
+Available in multiple languages:
+  * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+  * Russian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|values-ru/strings_all.xml]]
+  * And other languages in the respective resource files
+
 ===== Lua Scripts =====
-No dedicated Lua script; NPC behavior implemented in Java (WandMaker.java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/WandMaker.lua|scripts/npc/WandMaker.lua]] - Current NPC behavior implementation (migrated from Java)
+  * Uses mob library: require "scripts/lib/mob"
+  * Uses quest library: require "scripts/lib/quest"
+  * Quest state stored under "wandmaker" key
 
-===== Mechanics =====
-**Encounter:**
-  * Spawns in Prison level (depths 6-9) with 1 in (10 - depth) chance
-  * Single encounter per game
-  * Protected by magic shield (invulnerable to damage)
+===== Implementation Details =====
+  * **Entity Type**: NPC (mobsDesc/WandMaker.json has "npc": true)
+  * **Parent Class**: CustomMob (JSON-driven, com.nyrds.pixeldungeon.mobs.common.CustomMob)
+  * **Defense**: Immune to damage (defenseSkill 1000 in JSON)
+  * **HT**: 1 (minimal, damage is absorbed)
+  * **Spawn Location**: PrisonLevel, in a random room
+  * **Spawn Condition**: Dungeon depth > 6, random chance (10 - depth)
+  * **Quest Types**:
+    - Alternative 0: Collect Corpse Dust from skeletons
+    - Alternative 1: Collect Rotberry Seed (plant grows when placed)
+  * **Rewards**:
+    - Battle wand (random from: Avalanche, Disintegration, Firebolt, Lightning, Poison) - upgraded once
+    - Non-battle wand (random from: Amok, Blink, Regrowth, Slowness, Telekinesis) - upgraded once
+  * **Persistence**: persistOnReset = true (survives level reset)
 
-**Services:**
-  * **Wand Upgrading:** Enhances wand quality in exchange for Rotberry Seed
-  * **Free Identification:** Identifies all wands in inventory when upgrading
-  * **Quest Rewards:** Offers choice between Battle Wands and Utility Wands
-
-**Quest Types:**
-  * Rotberry quest: Requires Rotberry Seed
-  * Corpse Dust quest: Requires Corpse Dust
-
-**Rewards:**
-  * Battle Wands: Firebolt, Lightning, Poison, Frost, Magic Missile
-  * Utility Wands: Amok, Regrowth, Slowness, Flock
-  * All reward wands are randomly upgraded before giving
+===== Related Files =====
+  * NPC base class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java|NPC.java]]
+  * CustomMob implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/CustomMob.java|CustomMob.java]]
+  * Corpse Dust item: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/CorpseDust.java|CorpseDust.java]]
+  * Rotberry plant: Java inner class (Rotberry) - out of migration scope
+  * Prison Level: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/PrisonLevel.java|PrisonLevel.java]]
+  * Journal feature: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Journal.java|Journal.java]]
+  * Quest library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/quest.lua|scripts/lib/quest.lua]]
 
 ===== Related mr Entities =====
-  * [[mr:rotberry_level_object|Rotberry Level Object]]
-  * [[mr:rotberry_seed_item|Rotberry Seed (Item)]]
-  * [[mr:corpse_dust_item|Corpse Dust (Item)]]
-  * [[mr:wand_of_firebolt_item|Wand of Firebolt (Item)]]
-  * [[mr:wand_of_lightning_item|Wand of Lightning (Item)]]
-  * [[mr:wand_of_poison_item|Wand of Poison (Item)]]
-  * [[mr:wand_of_frost_item|Wand of Frost (Item)]]
-  * [[mr:wand_of_magic_missile_item|Wand of Magic Missile (Item)]]
-  * [[mr:wand_of_amok_item|Wand of Amok (Item)]]
-  * [[mr:wand_of_regrowth_item|Wand of Regrowth (Item)]]
-  * [[mr:wand_of_slowness_item|Wand of Slowness (Item)]]
-  * [[mr:wand_of_flock_item|Wand of Flock (Item)]]
-  * [[mr:prison_level|Prison Level]]
+  * **Rotberry Seed**: [[mr:rotberry_seed_item|rotberry_seed_item]]
+  * **Corpse Dust**: [[mr:corpse_dust_item|corpse_dust_item]]
+  * **Prison Level**: [[mr:prison_level|prison_level]]
+  * **Wands**: [[mr:wand_item|wand_item]] (base wand type)
 
-{{tag> mr rpd npcs prison services wands}}
+{{tag> rpd npcs prison mr}}
