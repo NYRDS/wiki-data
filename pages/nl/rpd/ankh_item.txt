@@ -1,0 +1,71 @@
+====== Ankh Item ======
+
+{{ rpd:images:ankh_item.png|Ankh }}
+
+==== Beschrijving ====
+Dit oude symbool van onsterfelijkheid geeft de mogelijkheid om na de dood tot leven terug te keren. Bij de opstanding gaan alle items in de rugzak van de held verloren, maar één willekeurig uitgerust item wordt bewaard als botten die opgehaald kunnen worden van de locatie van de dood.
+
+==== Speciale Eigenschappen ====
+  * Biedt eenmalige opstanding na de dood (geïmplementeerd in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Ankh.java#L26|Ankh.resurrect methode]])
+  * Bij opstanding gaan alle items in de rugzak (inventaris) verloren (afgehandeld in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndResurrect.java|WndResurrect]])
+  * Uitgeruste items worden NIET direct bewaard - in plaats daarvan wordt één willekeurig uitgerust item achtergelaten als botten op de doodslocatie (geïmplementeerd in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Bones.java#L22|Bones.leave methode]])
+  * Eenmalig gebruik item (verwijderd na gebruik in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Ankh.java#L26|resurrect methode]])
+  * Stapelbaar (hoewel maar één nuttig is tegelijk door verlies bij opstanding) (gedefinieerd in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Ankh.java#L17|constructor]])
+  * Geen upgrade potentieel (gedefinieerd in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Ankh.java#L47|isUpgradable methode]])
+  * Altijd geïdentificeerd (gedefinieerd in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Ankh.java#L51|isIdentified methode]])
+  * Kost 50 goud per stuk (gedefinieerd in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Ankh.java#L55|price methode]])
+  * Werkt niet als de held wordt gedood door een vervloekt item tijdens het uitrusten (de ankh wordt verbruikt maar voorkomt de dood niet)
+
+==== Opmerkingen ====
+De Ankh is een krachtig maar riskant item - het kan je van de dood redden, maar ten koste van het verliezen van al je inventaris. Alleen één willekeurig uitgerust item zal herstelbaar zijn als botten van de plek waar je stierf.
+
+==== Strategie ====
+  * Beste gebruik als laatste redmiddel bijzekere dood
+  * Probeer alleen essentiële items in je inventaris te houden bij het betreden van gevaarlijke gebieden
+  * Aangezien maar één uitgerust item bewaard wordt als botten (niet alle uitgeruste items), overweeg welk item het meest waardevol is om te bewaren
+  * Draag geen meerdere Ankhs aangezien je ze verliest bij opstanding
+  * Wees voorzichtig bij het uitrusten van vervloekte items - als een vervloekt item je doodt tijdens het uitrusten, wordt de Ankh verbruikt maar voorkomt de dood niet
+
+==== Technische Details ====
+Wanneer de held sterft en een Ankh gebruikt voor opstanding:
+  * ''Dungeon.gameOver()'' wordt aangeroepen, wat de huidige gamesave verwijdert via ''Dungeon.deleteGame(false)'' in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndResurrect.java#L56|WndResurrect.java#L56]]
+  * De gamestate wordt volledig verwijderd, inclusief de inventaris van de held
+  * ''Bones.leave(hero)'' bewaart één willekeurig uitgerust item (of goud als geen nuttig uitgerust item bestaat)
+  * De held wordt herboren met volle HP maar in een verse gamestate
+  * Alle inventaris items (behalve de één bewaard als botten) zijn permanent verloren
+  * Het ankh gebruik wordt bijgehouden in statistieken via ''Statistics.ankhsUsed++'' zoals te zien in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndResurrect.java#L59|WndResurrect.java#L59]]
+
+==== Gerelateerd ====
+  * [[nl:rpd:belongings|Belongings]] - Held uitrusting en inventaris systeem
+  * [[nl:rpd:raise_dead_spell|Raise Dead Spreuk]] - Andere opstandingsmechanieken
+  * [[nl:rpd:black_skull_item|Zwarte Schedel]] - Vergelijkbare botten/bewaring mechaniek
+
+==== Broncode Referenties ====
+  * Kern implementatie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Ankh.java|Ankh.java]]
+  * Opstandings dialoog: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndResurrect.java|WndResurrect.java]]
+  * Botten bewaring: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Bones.java|Bones.java]]
+  * Held dood afhandeling: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L610|Hero.java#L610]] (opstandings oproep)
+  * Item registratie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L233|ItemFactory.java#L233]]
+  * Statistieken tracking: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Statistics.java#L15|Statistics.java#L15]] (ankhsUsed teller)
+  * Game save verwijdering: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Dungeon.java#L228|Dungeon.deleteGame()]] - verwijdert save wanneer ankh gebruikt wordt
+  * Inventaris afhandeling tijdens opstanding: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndResurrect.java#L56|WndResurrect.java#L56]] - gamestate reset
+  * Ankh verzamel logica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L62|Item.collect()]] - hoe ankh aan inventaris wordt toegevoegd
+  * Belongings systeem: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Belongings.java|Belongings.java]] - inventaris beheer
+  * Uitrusting afhandeling: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/ItemSlot.java|ItemSlot.java]] - laat zien welk item bewaard wordt als botten
+  * Dood oorzaak tracking: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/NamedEntityKind.java|NamedEntityKind.java]] - trackt reden voor dood
+  * Vervloekt item afhandeling: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item cursed logic]] - waarom ankh niet redt van vervloekt uitrusten
+  * Game over state: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Dungeon.java#L207|Dungeon.gameOver()]] - aangeroepen tijdens opstanding
+  * JSON configuratie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/itemsDesc/Ankh.json|Ankh.json]] - item eigenschappen gedefinieerd in JSON
+
+==== String Resources ====
+  * Ankh naam: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1404|Ankh_Name]] (regel 1404 in Engelse strings)
+  * Opstandings dialoog berichten: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1405|WndResurrect_Message]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1406|WndResurrect_Yes]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1407|WndResurrect_No]] (regels 1405-1407 in Engelse strings)
+  * Nederlandse strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml#L1404|Ankh_Name in het Nederlands]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml#L1405-L1407|WndResurrect berichten in het Nederlands]]
+
+==== JSON Configuratie Bestanden ====
+  * Item drop rates: Niet geconfigureerd in JSON bestanden, afgehandeld in code via Treasure.getLevelTreasury() en Treasury.getLevelTreasury()
+
+==== Machine-Leesbare Data ====
+  * [[mr:ankh_item|mr:ankh_item]] - Machine-leesbare referentiepagina met technische details
+
+{{tag> rpd items resurrection }}

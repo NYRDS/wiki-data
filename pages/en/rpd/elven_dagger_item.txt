@@ -11,13 +11,19 @@ The **Elven Dagger** is a specialized weapon that can only be used effectively b
   * **Tier**: 1 (Light dagger)
   * **Damage**: 1-4 (100% of strength)
   * **Speed**: 1.0× (Normal speed)
-  * **Accuracy**: 1.0× (Normal accuracy)
+  * **Accuracy**: 1.5× (Improved accuracy)
   * **Durability**: Normal
 
 ==== Special Properties ====
   * **Class-specific**: Only the [[en:rpd:elf_class|Elf]] class can effectively use this weapon
   * **Enchantments**: Can receive enchantments like other weapons
   * **Upgradeable**: Can be upgraded with [[en:rpd:scroll_of_upgrade_item|Scrolls of Upgrade]]
+
+==== Implementation ====
+The Elven Dagger is implemented as a data-driven Lua script (formerly Java class ElvenDagger.java):
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ElvenDagger.lua|scripts/items/ElvenDagger.lua]]
+  * Uses weapon library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
+  * Registered kind: "ElvenDagger" (in ItemFactory.java)
 
 ==== Classes ====
   * [[en:rpd:elf_class|Elf]] - Designed specifically for this class
@@ -28,8 +34,12 @@ The **Elven Dagger** is a specialized weapon that can only be used effectively b
   * Switch to more powerful weapons as they become available
 
 ==== Code References ====
-  * Java Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/ElvenDagger.java|ElvenDagger.java]]
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ElvenDagger.lua|ElvenDagger.lua]]
+  * Weapon Library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
+  * Item Registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]
   * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|ElvenDagger_Name, ElvenDagger_Info]]
+  * Starting item for Elf: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]] (ElvenDagger +1)
+  * Loot table: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]]
 
 ==== See Also ====
   * [[en:rpd:elf_class|Elf Class]]
