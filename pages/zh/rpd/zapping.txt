@@ -1,0 +1,64 @@
+====== 施法機制 ======
+
+施法是指使用法杖和其他充能物品來產生魔法效果的動作。
+
+==== 描述 ====
+
+施法是指使用法杖或其他魔法工具將其力量導向特定目標或位置的行為。此動作消耗充能並產生法杖特有的魔法效果。
+
+==== 施法機制 ====
+
+  * **目標選擇：** 大多數施法需要通過 Zapper 類和 Ballistica.cast() 進行路徑計算，在地圖上選擇目標或位置
+  * **充能消耗：** 施法精確消耗法杖 1 點充能（wandUsed() 方法將 curCharges 減 1）
+  * **效果應用：** 通過 onZap() 抽象方法將法杖特定效果應用於目標
+  * **射程：** 由 Ballistica.cast() 以方向屬性決定（通常射程有限）
+  * **時間成本：** 消耗 1 回合時間 (TIME_TO_ZAP = 1f)
+  * **動畫：** 包含視覺效果 (MagicMissile.blueLight) 和音效 (Assets.SND_ZAP)
+
+==== 施法考量 ====
+
+  * **精度：** 使用 Ballistica.cast() 進行路徑計算，如果原目標移動可能擊中不同目標
+  * **附帶效果：** 某些法杖效果可能影響附近生物，取決於具體的 onZap 實現
+  * **敵人反應：** 使用魔法不會特別吸引敵人，但可能導致吸引敵人的效果
+  * **戰術定位：** 有效施法通常需要因視線要求而進行戰略定位
+
+==== 施法行為 ====
+
+  * **失敗：** 若法杖有 0 點充能，施法會「失敗」且無效果，但仍消耗 1 回合時間
+  * **隱身：** 使用法杖會解除使用者的隱身狀態 (Invisibility.dispel(selector))
+  * **鑑定：** 若法杖無充能，有 20% 機率鑑定法杖 (Random.Int(5) == 0)
+  * **快捷欄：** 使用後刷新快捷欄顯示 (QuickSlot.refresh(getOwner()))
+
+==== 施法技巧 ====
+
+  * **瞄準：** 瞄準靠近隊友時考慮濺射效果（特定法杖）
+  * **節省：** 高效使用施法，特別是充能較低時
+  * **時機：** 戰鬥中施法應考慮敵人反擊（消耗 1 回合）
+  * **安全：** 注意目標選擇的視線要求
+  * **充能：** 法杖隨時間恢復 1 點充能（時間因英雄職業和法杖等級而異）
+
+==== 內容驗證 ====
+
+  * 信息來源：Java 類 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]]（法杖家族實現）
+  * 施法機制根據 zapCell()、onZap() 和 act() 方法代碼驗證
+  * 充能消耗和時間直接從 EquipableItem 法杖家族實現提取
+  * 最後更新：基於 Remixed Dungeon 源代碼分析
+
+==== 代碼引用 ====
+
+  * 施法系統：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - 施法如何實現（法杖家族）
+  * 目標選擇：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L2604-L2612|getDestinationCell() 和 zapCell()]] - 如何使用 Ballistica.cast() 確定施法目標
+  * 效果應用：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L2608-L2670|onZap()]] - 如何應用施法效果
+  * 充能消耗：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L2668|curCharges(curCharges() - 1)]] - 如何消耗充能
+  * 角色系統：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - 施法如何影響角色
+  * 字符串資源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - 所有施法相關文本
+
+==== 參見 ====
+
+  * [[zh:rpd:wands|法杖]]
+  * [[zh:rpd:charges|充能]]
+  * [[zh:rpd:mechanics_mechanic|機制]]
+  * [[zh:rpd:combat_mechanic|戰鬥]]
+  * [[zh:rpd:ballistica_mechanic|彈道系統]]
+
+{{tag> rpd mechanics zapping wands magic }}

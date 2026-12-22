@@ -2,106 +2,39 @@
 
 Machine-readable reference page for Dried Rose item in Remixed Dungeon.
 
-==== Java Implementation ====
+==== Lua Implementation ====
 
-**Class File:**
-  * File: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/DriedRose.java|DriedRose.java]]
-  * Package: com.watabou.pixeldungeon.items.quest
-  * Extends: Artifact
+**Script File:**
+  * File: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/DriedRose.lua|DriedRose.lua]]
+  * Extends: item library (scripts/lib/item.lua)
   * Entity Kind: DriedRose
 
 **Item Properties:**
   * Type: Quest Artifact
-  * Image: ItemSpriteSheet.ROSE
-  * Identified: Always identified (isIdentified() returns true)
-  * Stackable: No (single item)
-  * Price: Not overridden (uses base Artifact price)
+  * Image: artifacts.png index 11 (ItemSpriteSheet.ROSE equivalent)
+  * Identified: Always identified (identified = true)
+  * Stackable: No (stackable = false)
+  * Price: 0
+  * Equipable: Artifact slot (RPD.Slots.artifact)
+  * Upgradable: No
 
-==== Code Implementation ====
-
-<code java>
-package com.watabou.pixeldungeon.items.quest;
-
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.items.rings.Artifact;
-import com.watabou.pixeldungeon.items.rings.ArtifactBuff;
-import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
-import com.watabou.pixeldungeon.ui.BuffIndicator;
-
-public class DriedRose extends Artifact {
-
-	public DriedRose() {
-		image = ItemSpriteSheet.ROSE;
-	}
-
-	@Override
-	public ArtifactBuff buff() {
-		if (!isCursed()) {
-			return new OneWayLoveBuff();
-		} else {
-			return new OneWayCursedLoveBuff();
-		}
-	}
-
-	@Override
-	public boolean isIdentified() {
-		return true;
-	}
-
-	@Override
-	public String info() {
-        return super.info() + "\n\n" + StringsManager.getVar(R.string.DriedRose_Info2);
-	}
-
-	public static class OneWayLoveBuff extends ArtifactBuff {
-		@Override
-		public int icon() {
-			return BuffIndicator.ROSE;
-		}
-
-		@Override
-		public String name() {
-            return StringsManager.getVar(R.string.DriedRoseBuff_Name);
-        }
-
-		@Override
-		public String desc() {
-            return StringsManager.getVar(R.string.DriedRoseBuff_Info);
-        }
-	}
-
-	public static class OneWayCursedLoveBuff extends ArtifactBuff {
-		@Override
-		public int icon() {
-			return BuffIndicator.CURSED_ROSE;
-		}
-
-		@Override
-		public String name() {
-            return StringsManager.getVar(R.string.DriedRoseCursedBuff_Name);
-        }
-
-		@Override
-		public String desc() {
-            return StringsManager.getVar(R.string.DriedRoseCursedBuff_Info);
-        }
-	}
-}
-</code>
+**Behavior:**
+  * On activate: Attaches OneWayLoveBuff (uncursed) or OneWayCursedLoveBuff (cursed)
+  * On deactivate: Detaches artifact buff
+  * Info display: Appends DriedRose_Info2 to base DriedRose_Info
 
 ==== Buffs ====
 
 **Uncursed State:**
-  * Buff Class: OneWayLoveBuff (inner class)
-  * Icon: BuffIndicator.ROSE
+  * Buff Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/OneWayLoveBuff.lua|OneWayLoveBuff.lua]]
+  * Icon: BuffIndicator.ROSE (index 30)
   * Name String: DriedRoseBuff_Name - "Charming"
   * Description String: DriedRoseBuff_Info - "The rose looks very charming."
   * Effect: Provides charm-related benefits
 
 **Cursed State:**
-  * Buff Class: OneWayCursedLoveBuff (inner class)
-  * Icon: BuffIndicator.CURSED_ROSE
+  * Buff Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/OneWayCursedLoveBuff.lua|OneWayCursedLoveBuff.lua]]
+  * Icon: BuffIndicator.CURSED_ROSE (index 31)
   * Name String: DriedRoseCursedBuff_Name - "Amorous"
   * Description String: DriedRoseCursedBuff_Info - "The rose looks beautiful but not very charming."
   * Effect: Reduced charm effectiveness
@@ -141,7 +74,7 @@ public class DriedRose extends Artifact {
 **Curse Mechanics:**
   * Can be cursed like other artifacts
   * Curse state determines which buff is applied (OneWayLoveBuff vs OneWayCursedLoveBuff)
-  * The buff() method checks isCursed() to return appropriate buff
+  * The activate() method checks isCursed() to attach appropriate buff
   * Curse removal restores normal buff
 
 **Info Display:**
@@ -176,7 +109,9 @@ public class DriedRose extends Artifact {
 
 ==== Code References ====
 
-  * Item implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/DriedRose.java|DriedRose.java]]
+  * Item implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/DriedRose.lua|DriedRose.lua]]
   * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+  * OneWayLoveBuff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/OneWayLoveBuff.lua|OneWayLoveBuff.lua]]
+  * OneWayCursedLoveBuff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/OneWayCursedLoveBuff.lua|OneWayCursedLoveBuff.lua]]
 
 {{tag> mr items quest artifact dried_rose reference machine-readable}}

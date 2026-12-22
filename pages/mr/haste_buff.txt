@@ -1,0 +1,40 @@
+====== Haste Buff - Code References ======
+
+===== Java Classes =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/KindRingBuff.java|KindRingBuff.java]] - Single buff class for all data-kind rings, handles haste via hasteLevel() hook
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - Ring family handler, manages KindRingBuff attachment
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Speed formula uses haste level
+
+===== JSON Configuration =====
+  * Not applicable - Haste from rings is implemented via KindRingBuff + Lua kind script
+
+===== String Resources =====
+<code xml>
+<string name="Haste_Name">Extreme Haste</string>
+<string name="Haste_Info">Haste will allow the performer to move with such extreme speed, that everything around him will appear static. Such haste will consume a lot of energy so using it is possible for only a short period of time.\n\nSkilled masters are able to stay hasted for a longer period of time.</string>
+<string name="RingOfHaste_Name">Ring of Haste</string>
+<string name="RingOfHaste_Info">This ring accelerates the wearer's flow of time, allowing one to perform all actions a little faster.</string>
+</code>
+
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfHaste.lua|RingOfHaste.lua]] - Provides hasteLevel() hook returning buff level
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Haste.lua|Haste.lua]] - Spell that directly reduces next action time (no persistent buff)
+
+===== Mechanics =====
+  * **Ring-based Haste:** KindRingBuff attached when ring equipped; hasteLevel() hook in ring's kind script returns ring level as haste level
+  * **Spell-based Haste:** Haste spell (Rogue affinity) calls caster:spend(-caster:skillLevel()/2) to reduce next action time - no persistent buff
+  * **Class-based Haste:** Elf class and Scout subclass have natural hasteLevel = 1
+  * **Speed Formula:** Util.clamp((float) Math.pow(1.1f, -hasteLevel), 0.25f, 4.f) - applied in Char.java time calculation
+  * **Stacking:** All haste sources add their hasteLevel values together
+
+===== Entity Kind =====
+  * artifactBuffHaste (KindRingBuff for RingOfHaste)
+
+===== Related mr Entities =====
+  * [[mr:ring_of_haste_item|Ring of Haste (Item)]]
+  * [[mr:haste_spell|Haste (Spell)]]
+  * [[mr:elf_class|Elf (Class)]]
+  * [[mr:scout_subclass|Scout (Subclass)]]
+  * [[mr:slow_buff|Slow (Buff)]]
+
+{{tag> mr buffs haste speed ring}}

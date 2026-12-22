@@ -1,0 +1,55 @@
+====== 虛弱狀態 ======
+
+{{ rpd:images:weakness_buff.png|虛弱狀態 }}
+
+**虛弱** 是 Remixed Dungeon 中的一種負面狀態效果，會降低受影響角色裝備的有效性。
+
+==== 描述 ====
+
+虛弱是一種減益效果，會暫時降低受影響角色裝備的有效性。當此增益激活時，角色的裝備會失去充能，通常影響需要充能的物品，如法杖和戒指。
+
+==== 機制 ====
+
+  * **持續時間：** 40 回合 (DURATION = 40f)
+  * **效果：** 裝備失去充能（特別影響有充能的物品）
+  * **特殊效果：** 使角色物品欄中所有裝備失去充能
+  * **持續時間因子：** 可通過 [[zh:rpd:ring_of_elements_item|元素之戒]] 的抗性降低
+
+==== 如何施加 ====
+
+虛弱減益可通過以下方式施加：
+
+  * [[zh:rpd:scroll_of_curse_item|詛咒卷軸]] - 其施加的隨機減益之一
+  * 術士閃電攻擊（命中時 50% 機率）
+  * 飢餓（餓肚子）
+  * 瘴氣雲
+  * [[zh:rpd:curse_item_spell|詛咒物品法術]]
+
+==== 如何移除 ====
+
+  * [[zh:rpd:potion_of_healing_item|治療藥水]] 可移除虛弱，連同中毒、殘廢和流血
+  * 食用凍肉薄片也可移除虛弱
+  * 等待持續時間自然結束
+
+==== 代碼引用 ====
+
+  * **Java 實現：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Weakness.java|Weakness.java]]
+  * **持續時間計算：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Weakness.java#L27-L31|duration factor method]]
+  * **基類：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/FlavourBuff.java|FlavourBuff.java]]
+  * **相關類：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfElements.java|RingOfElements.java]]
+  * **抗性類：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfElements.java#L84-L98|Resistance.java]]
+  * **圖示引用：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Weakness.java#L16-L18|icon() 方法]]
+  * **附加方法：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Weakness.java#L20-L26|attachTo() 方法]]
+
+==== 相關內容 ====
+
+  * [[zh:rpd:status_effects|狀態效果]]
+  * [[zh:rpd:debuffs_mechanic|減益]]
+  * [[zh:rpd:buffs|增益與減益]]
+  * [[zh:rpd:ring_of_elements_item|元素之戒]]
+  * [[zh:rpd:curse_item_spell|詛咒物品法術]]
+  * [[zh:rpd:scroll_of_curse_item|詛咒卷軸]]
+  * [[zh:rpd:potion_of_healing_item|治療藥水]]
+  * [[zh:rpd:equipment|裝備]]
+
+{{tag> rpd buffs debuffs status_effects equipment}}

@@ -1,0 +1,48 @@
+====== 彈道系統 ======
+
+**彈道系統** 是 Remixed Dungeon 中用於確定遠程攻擊能否擊中目標的視線和尋路系統。
+
+==== 描述 ====
+
+彈道系統用於計算地牢中兩點之間的視線，並確定遠程攻擊、投射物和施法能力的有效路徑。其名稱源自義大利語 "ballistica"，意為彈道學。
+
+==== 機制 ====
+
+  * **視線 (LoS)：** 確定攻擊者與目標之間是否存在無阻擋路徑
+  * **路徑計算：** 尋找直接遠程攻擊的潛在路徑
+  * **射程限制：** 設定遠程能力的最大有效射程
+  * **障礙物處理：** 考慮牆壁、門和其他環境障礙物
+
+==== 用途 ====
+
+  * **施法攻擊：** 用於確定施法生物（如術士）是否能擊中目標
+  * **法杖使用：** 確定法杖的有效目標
+  * **投射武器：** 用於遠程武器目標選擇
+  * **陷阱觸發：** 某些陷阱使用彈道系統進行激活檢測
+
+==== 技術細節 ====
+
+  * **路徑長度：** 返回計算出的路徑長度
+  * **障礙物檢測：** 遇到阻擋地形時停止尋路
+  * **直線路徑：** 計算考慮地牢幾何的直線路徑
+
+==== 代碼引用 ====
+
+  * **Java 實現：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]]
+  * **路徑計算：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java#L50-L80|Ballistica 尋路方法]]
+  * **術士中的用法：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Warlock.java#L70-L72|使用 Ballistica 的 canAttack 方法]]
+  * **天狗中的用法：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L58-L60|天狗使用 Ballistica 進行遠程攻擊]]
+  * **彈道構造函數：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java#L25-L45|彈道初始化]]
+  * **地形阻擋：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java#L85-L90|阻擋地形的處理方式]]
+  * **視野整合：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L200-L210|與視野系統整合]]
+  * **機器可讀數據：** [[mr:ballistica_mechanic|mr:ballistica_mechanic]]
+
+==== 參見 ====
+
+  * [[zh:rpd:zapping|施法機制]]
+  * [[zh:rpd:warlock_mob|術士]] - 使用彈道系統進行遠程攻擊
+  * [[zh:rpd:tengu_mob|天狗]] - 使用彈道系統進行遠程攻擊
+  * [[zh:rpd:wands|法杖]] - 使用彈道系統進行目標選擇
+  * [[zh:rpd:mechanics|遊戲機制]]
+
+{{tag> rpd mechanics ballistica line_of_sight ranging pathfinding}}

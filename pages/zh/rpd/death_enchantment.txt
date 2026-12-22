@@ -1,0 +1,58 @@
+====== 死亡附魔 ======
+
+{{ rpd:images:enchantment.png|死亡附魔 }}
+
+**死亡附魔** 是 Remixed Dungeon 中一種強大的武器附魔，可在特定條件下瞬間殺死敵人。
+
+==== 描述 ====
+
+**死亡附魔** 是 Remixed Dungeon 中一種強大的武器附魔，可在特定條件下瞬間殺死敵人。
+
+==== 機制 ====
+
+  * **瞬間擊殺機率：** 瞬間擊殺敵人的機率基於武器等級計算：0 級時約 8.9% 基礎機率，每級增加約 1%（公式：`(weapon_level + 9) / (weapon_level + 101)`，源自 `RPD.Random:Int(level + 100) >= 92`）
+  * **最大效果：** 固定機率，與敵人生命值無關
+  * **抗性：** 某些敵人（如術士）對死亡相關效果有抗性
+
+==== 影響物品 ====
+
+  * 可應用於任何支援附魔的武器
+
+==== 獲取方式 ====
+
+  * **升級卷軸：** 升級武器時可能出現
+  * **附魔卷軸：** 通過附魔卷軸可獲得此附魔
+  * **商店：** 可能在隨機生成的附魔武器中出現
+
+==== 策略 ====
+
+  * 對已受傷敵人最有效
+  * 結合其他持續傷害效果削弱敵人後給予終結一擊
+  * 遇到已受損敵人時考慮使用
+  * 注意某些敵人對死亡效果有抗性
+
+==== 實現 ====
+
+  * **Lua 腳本：** `scripts/enchants/Death.lua`（從 Java `com.watabou.pixeldungeon.items.weapon.enchantments.Death` 遷移而來）
+
+==== 代碼引用 ====
+
+  * **Lua 實現：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua|Death.lua]]
+  * **附魔類型常數：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - `KIND_DEATH = "Death"`
+  * **機率計算：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L16-L22|Lua proc() 函數（8% 基礎 + 每級 1%）]]
+  * **敵人抗性：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Warlock.java#L36|術士對死亡附魔的抗性]]
+  * **字符串資源：**
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Death_Name (Grim %s)]]
+  * **瞬間擊殺實現：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L19-L26|Lua proc 函數]]
+  * **目標抗性系統：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|Char.resist() 方法]] - 處理對死亡效果的抗性
+  * **機器可讀數據：** [[mr:death_enchantment|mr:death_enchantment]]
+  * **徽章追蹤：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Grim weapon badge validation]]
+
+==== 參見 ====
+
+  * [[zh:rpd:enchantments|武器附魔]]
+  * [[zh:rpd:weapon_enchantments|武器附魔概覽]]
+  * [[zh:rpd:warlock_mob|術士]] - 對死亡效果有抗性的敵人
+  * [[zh:rpd:enchantments_mechanic|附魔機制]]
+
+{{tag> rpd items weapons enchantments death instant_kill}}
