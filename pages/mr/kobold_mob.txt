@@ -1,45 +1,53 @@
 ====== Kobold Mob - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/icecaves/Kobold.java|Kobold.java]] - Main mob class in icecaves package
+This entity is implemented via JSON configuration and Lua scripts, no Java class exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/CustomMob.java|CustomMob.java]] - Base class for JSON-defined mobs
 
-**Class Details:**
-<code java>
-package com.nyrds.pixeldungeon.mobs.icecaves;
-
-import com.watabou.pixeldungeon.actors.buffs.Terror;
-import com.watabou.pixeldungeon.actors.mobs.Mob;
-import com.watabou.pixeldungeon.items.potions.PotionOfFrost;
-
-public class Kobold extends Mob {
-	public Kobold() {
-		hp(ht(60));           // Health: 60 HP
-		baseDefenseSkill = 18; // Defense skill: 18
-		baseAttackSkill  = 21; // Attack skill: 21
-		dmgMin = 10;          // Damage min: 10
-		dmgMax = 17;          // Damage max: 17
-		dr = 9;               // Damage reduction: 9
-		expForKill = 10;      // EXP for kill: 10
-		maxLvl = 20;          // Max level: 20
-		loot(new PotionOfFrost(), 0.1f); // 10% drop chance for Potion of Frost
-		addImmunity( Terror.class );     // Immune to Terror buff
-	}
+===== JSON Configuration =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Kobold.json|mobsDesc/Kobold.json]] - Mob configuration
+<code json>
+{
+  "name"          : "Kobold_Name",
+  "name_objective": "Kobold_Name_Objective",
+  "description"   : "Kobold_Desc",
+  "gender"        : "Kobold_Gender",
+  "attackSkill"   : 21,
+  "defenseSkill"  : 18,
+  "dmgMin"        : 10,
+  "dmgMax"        : 17,
+  "dr"            : 9,
+  "str"           : 11,
+  "ht"            : 60,
+  "exp"           : 10,
+  "maxLvl"        : 20,
+  "baseSpeed"     : 1,
+  "attackDelay"   : 1,
+  "viewDistance"  : 8,
+  "walkingType"   : "NORMAL",
+  "spriteDesc"    : "spritesDesc/Kobold.json",
+  "lootChance"    : 0.1,
+  "loot"          : { "kind": "PotionOfFrost" },
+  "immunities"    : ["Terror"],
+  "isHumanoid"    : true,
+  "canBePet"      : true,
+  "friendly"      : false,
+  "fraction"      : "DUNGEON"
 }
 </code>
 
-**Stats from code:**
+**Stats from JSON:**
   * Health (HP): 60
   * Attack Skill: 21
   * Defense Skill: 18
   * Damage: 10-17
   * Damage Reduction (DR): 9
+  * Strength: 11
   * EXP for Kill: 10
   * Max Level: 20
   * Immunities: Terror
   * Loot: PotionOfFrost (10% chance)
-
-===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Kobold.json|Kobold.json]] - Sprite configuration
+  * Can be tamed as pet: Yes
 
 ===== String Resources =====
 English (values/strings_all.xml):
@@ -59,9 +67,10 @@ Russian (values-ru/strings_all.xml):
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+This entity is implemented via CustomMob (Java), no dedicated Lua script exists
 
 ===== Related Entities =====
   * [[mr:kobold_icemancer_mob|Kobold Icemancer]] - Elite variant of Kobold
   * [[mr:caged_kobold_mob|Caged Kobold]] - NPC variant for quest
 
+{{tag> rpd mobs code-references json-config}}
