@@ -1,0 +1,83 @@
+====== Subclasse Xamã ======
+
+{{ rpd:images:elf_shaman_hero.png|Xamã }}
+
+O Xamã é a subclasse do Elfo em Remixed Dungeon.
+
+===== Descrição =====
+Elfos //Xamãs// podem usar varinhas como armas corpo a corpo. Acertos bem-sucedidos têm chance de ativar o poder da varinha no alvo sem usar uma carga.
+
+===== Desbloqueio =====
+A subclasse Xamã pode ser desbloqueada usando um [[pt:rpd:tome_of_mastery_item|Tomo de Maestria]] após derrotar o segundo chefe (Tengu).
+
+===== Mecânicas Especiais =====
+  * Elfos _Xamãs_ podem usar [[pt:rpd:wands|varinhas]] como [[pt:rpd:melee_weapons|armas corpo a corpo]]
+  * Ao atacar com uma varinha equipada como arma principal, há 25% de chance (implementado como Random.Int(4) == 0) de zappar o alvo com o poder da varinha sem consumir uma carga
+  * Esta habilidade é implementada no método ``attackProc`` de ``HeroSubClass.java`` (linhas 172-181)
+  * A varinha deve estar equipada como arma principal (arma ativa) para esta mecânica funcionar
+  * A varinha precisa ter cargas disponíveis e o método ``affectTarget()`` deve retornar verdadeiro
+  * +1 bônus de orvalho para [[pt:rpd:mana_mechanic|recuperação de mana]] aprimorada
+  * **namespace mr:** Verifique [[mr:shaman_subclass]] para dados legíveis por máquina
+
+===== Detalhes Técnicos =====
+  * **Implementação:** As mecânicas especiais do Xamã são implementadas no método ``attackProc`` de ``HeroSubClass.java`` (linhas 172-181)
+  * **Ativação de Varinha:** Quando um Xamã ataca com uma varinha equipada como arma ativa, há 25% de chance de zappar o inimigo com o efeito da varinha sem consumir uma carga
+  * **Referência de Código:** A implementação específica verifica se a arma principal é uma varinha, e se ``affectTarget()`` retorna verdadeiro e ``Random.Int(4) == 0``, então ``zapCell()`` é chamado para zappar o inimigo sem consumir carga
+
+===== Armadura Especial =====
+Usar um [[pt:rpd:armor_kit_item|Kit de Armadura]] em qualquer armadura a transformará na [[pt:rpd:shaman_armor_item|Armadura de Xamã]], que é especificamente projetada para esta subclasse.
+
+===== Vantagens =====
+  * Pode usar [[pt:rpd:wands|varinhas]] como [[pt:rpd:melee_weapons|armas corpo a corpo]]
+  * 25% de chance de ativar poderes da varinha sem consumir cargas
+  * Opções versáteis de arma combinando [[pt:rpd:ranged_weapons|alcance]] e [[pt:rpd:melee_combat|corpo a corpo]]
+  * Preserva cargas da varinha quando o poder ativa
+  * Sinergiza bem com todos os [[pt:rpd:wands|tipos de varinhas]]
+  * +1 bônus de orvalho para [[pt:rpd:mana_mechanic|recuperação de mana]] aprimorada
+
+===== Desvantagens =====
+  * Chance de ativação não é garantida (25% de chance)
+  * Dano da varinha como [[pt:rpd:melee_mechanic|arma corpo a corpo]] pode ser menor que armas dedicadas
+
+===== Validação de Dados =====
+  * Fonte da informação: Enum Java ``com.watabou.pixeldungeon.actors.hero.HeroSubClass.SHAMAN``
+  * Verificação de mecânicas: Bônus de ataque implementado no método ``attackProc`` de ``HeroSubClass.java``, com 25% de chance de zappar inimigo
+  * Descrições de efeitos: Baseadas em recursos de string de values/strings_all.xml ("HeroSubClass_DescShaman")
+  * Verificação de nome: Confirmada em recursos de string ("HeroSubClass_NameShaman")
+  * Mecânicas adicionais: Bônus de orvalho verificado no método ``dewBonus`` de ``HeroSubClass.java``
+
+===== Referências de Código =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Definição de subclasse e mecânicas
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L172-L181|HeroSubClass.java#L172-L181]] - Implementação exata da mecânica de zap de varinha (25% chance ao empunhar varinha)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L234-L242|HeroSubClass.java#L234-L242]] - Implementação do bônus de orvalho (+1 para Xamã)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L46|HeroSubClass.java#L46]] - Definição do enum com classe de armadura ("ShamanArmor")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - Implementação de varinha que habilita a mecânica
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L382-L384|Wand.java#L382-L384]] - Método AffectTarget() que verifica se varinha pode zappar
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L140-L143|Wand.java#L140-L143]] - Método zapCell() que realiza o zap sem consumir carga
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1013-L1027|Recursos de string do Xamã (Inglês)]] - Nome e descrição
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1012-L1026|Recursos de string do Xamã (Russo)]] - Localização em russo
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - Definições de relação classe/subclasse
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L376|ItemFactory.java#L376]] - Registro da armadura de Xamã
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1012-L1026|HeroSubClass_NameShaman, HeroSubClass_DescShaman]] - Recursos de string em russo (nome e descrição)
+  * **namespace mr:** Verifique [[mr:shaman_subclass]] para dados legíveis por máquina
+
+===== Arquivos de Configuração =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - Definições de relação classe/subclasse
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L376|ItemFactory.java#L376]] - Registro da armadura de Xamã
+
+===== Recursos de String =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1027|HeroSubClass_NameShaman]] - "shaman" (Inglês)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1013|HeroSubClass_DescShaman]] - "Elven _Shamans_ can use wands as melee weapons. Successful hits have a chance to activate the wand\\'s power on a target without using a charge." (Inglês)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1026|HeroSubClass_NameShaman]] - "шаман" (Russo)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1012|HeroSubClass_DescShaman]] - "_Шаманы_ эльфов могут использовать посохи как оружие ближнего боя. При попадании в цель волшебство палочки может использоваться без потери заряда." (Russo)
+
+===== Veja Também =====
+  * [[pt:rpd:elf_class|Classe Elfo]]
+  * [[pt:rpd:wands|Varinhas]]
+  * [[pt:rpd:playable_class_mechanic|Classes Jogáveis]]
+  * [[pt:rpd:subclasses|Subclasses]]
+  * [[pt:rpd:shaman_armor_item|Armadura de Xamã]]
+  * [[pt:rpd:hero|Herói]]
+  * [[pt:rpd:mechanics_mechanic|Mecânicas do Jogo]]
+
+{{tag> rpd subclasses shaman elf wand melee}}
