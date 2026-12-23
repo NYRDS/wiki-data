@@ -1,0 +1,49 @@
+====== Vile Essence ======
+
+{{ rpd:images:vile_essence_item.png|Vile Essence }}
+
+**Vile Essence** is a concentrated alchemical reagent in Remixed Dungeon, harvested from defeated enemies. This dark substance pulses with malevolent energy and is highly valued in alchemical processes.
+
+==== Description ====
+Vile Essence serves as the primary catalyst for most alchemy recipes. It is required for mob resurrection (5 carcasses + Vile Essence) and appears in nearly all authored recipes in `scripts/alchemy_recipes.json`.
+
+==== Obtaining ====
+  * **Alchemy Recipe**: Crafted from 1 Bone Shard + 1 Rotten Organ + 1 Toxic Gland (see `scripts/alchemy_recipes.json`)
+  * **Debug/Testing**: Available via debug endpoints (`/debug/alchemy/*`)
+
+==== Uses ====
+  * **Mob Resurrection**: 5 carcasses of any mob + Vile Essence (amount varies by mob tier, 3–50) resurrects the mob as a pet
+  * **Authored Recipes**: Key ingredient in most recipes in `alchemy_recipes.json`:
+    * Rat Armor (1 Vile Essence + 5 Rat Carcasses)
+    * Suspicious Rat (5 Rat Carcasses + 10 Vile Essence)
+    * Pseudo Rat (5 Rat Carcasses + 100 Vile Essence)
+    * Spider Armor (1 Vile Essence + 20 Spider Guard Carcasses)
+    * Potions of Toxic/Paralytic Gas (3 Rotten Meat + 1 Vile Essence)
+    * Sacrificial Sword (10 Bone Shards + 5 Vile Essence)
+    * Potion of Might (1 Rotberry Seed + 10 Vile Essence)
+    * Zombie summoning (1 Corpse Dust + 10 Vile Essence → 10 Zombies)
+    * Brute / Zombie Gnoll / Goo recipes
+
+==== Mechanics ====
+  * **Resurrection Cost Formula**: For mobs not in `alchemy_resurrection.json`, essence cost = max(3, floor((EXP + floor(HP/10)) / 3))
+  * **Non-Resurrectable**: Mimics, Statues, NPCs, Ghosts, Undead, Shopkeepers, Sheep, Summons (Wraith, Skeleton, MirrorImage, FetidRat, etc.)
+  * **Carcass Multiplier**: Upgraded carcasses count their `upgradeMultiplier` toward ingredient counts
+
+==== String Resources ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2454-L2455|English]]: Name="Vile Essence", Info="A concentrated essence of corruption harvested from a defeated enemy. This dark substance pulses with malevolent energy and is highly valued in alchemical processes."
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2466-L2467|Russian]]: Name="Презренная субстанция", Info="Концентрированная субстанция порчи, извлеченная из побежденного врага. Это темное вещество пульсирует злобной энергией и высоко ценится в алхимических процессах."
+
+==== Code References ====
+  * **Alchemy Model**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/alchemy.lua|scripts/lib/alchemy.lua]] - Recipe registry, execution, resurrection logic
+  * **Core Recipes**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.json|scripts/alchemy_recipes.json]] - Authored recipes using Vile Essence
+  * **Resurrection Data**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_resurrection.json|scripts/alchemy_resurrection.json]] - Committed resurrection recipes with essence costs
+  * **Debug Endpoint**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java#L3771|DebugEndpoints.java]] - Debug crafting endpoint
+
+==== See Also ====
+  * [[en:rpd:alchemy_mechanic|Alchemy]]
+  * [[en:rpd:carcass_item|Carcass]]
+  * [[en:rpd:bone_shard_item|Bone Shard]]
+  * [[en:rpd:rotten_organ_item|Rotten Organ]]
+  * [[en:rpd:toxic_gland_item|Toxic Gland]]
+
+{{tag> rpd items alchemy crafting reagents }}
