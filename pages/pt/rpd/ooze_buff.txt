@@ -1,0 +1,46 @@
+====== Lodo ======
+
+{{ rpd:images:ooze_buff.png|Lodo }}
+
+==== Descrição ====
+**Lodo** é um efeito de status prejudicial em Remixed Dungeon que causa dano contínuo por tempo até que a entidade afetada seja purificada ou o efeito expire.
+
+==== Mecânica ====
+  * **Efeito:** Causa dano igual ao nível do buff a cada tick (Actor.TICK)
+  * **Duração:** Persiste até ser removido; nível diminui em 1 por tick quando em pé na água
+  * **Interação com Água:** Ficar em pé na água reduz o nível do buff em 1 por tick; efeito removido quando nível chega a 0
+  * **Cura:** [[pt:rpd:potion_of_purity_item|Poção de Pureza]] remove o efeito
+  * **Mensagem de Morte:** "Morto por lodo cáustico no nível X" (ResultReason.OOZE)
+
+==== Como Aplicar ====
+O debuff Lodo pode ser aplicado através de:
+  * [[pt:rpd:goo_mob|Goo]] — tem chance de aplicar Lodo no acerto
+  * [[pt:rpd:rotting_fist_mob|Punho Apodrecendo]] — tem chance de aplicar Lodo no acerto
+  * [[pt:rpd:deep_snail_mob|Caracol Profundo]] — aplica Lodo no defence proc
+  * Vários outros inimigos e armadilhas na masmorra
+
+==== Remoção ====
+  * [[pt:rpd:potion_of_purity_item|Poção de Pureza]] remove o efeito
+  * [[pt:rpd:potion_of_healing_item|Poção de Cura]] pode remover o efeito (conforme mencionado em alguns contextos)
+  * Ficar em pé na água reduz e remove gradualmente o efeito
+  * Alguns outros itens ou habilidades de purificação
+
+==== Implementação ====
+  * **Script Lua**: `scripts/buffs/Ooze.lua` (migrado do Java `com.watabou.pixeldungeon.actors.buffs.Ooze`)
+
+==== Referências de Código ====
+  * **Implementação Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Ooze.lua|Ooze.lua]]
+  * **Registro Buff Factory:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] — Constante de tipo de buff `OOZE = "Ooze"`
+  * **Classes Comuns:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/commonClasses.lua|commonClasses.lua]] — Mapeamento de identificador de buff
+
+==== Recursos de String ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Char_StaOoze]]: "Oozed"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Ooze_Death]]: "Dissolvido pelo lodo..."
+
+==== Veja Também ====
+  * [[pt:rpd:buffs|Buffs e Debuffs]]
+  * [[pt:rpd:goo_mob|Goo]]
+  * [[pt:rpd:potion_of_purity_item|Poção de Pureza]]
+  * [[pt:rpd:debuffs_mechanic|Debuffs]]
+
+{{tag> rpd buffs debuffs dano status_effects }}
