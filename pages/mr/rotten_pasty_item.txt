@@ -1,25 +1,30 @@
 ====== Rotten Pasty Item - Code References ======
 {{ rpd:images:rotten_pasty_item.png|Rotten Pasty Item Sprite }}
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenPasty.java|RottenPasty.java]] - Main class implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]] - Parent class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]] - Base food class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Pasty.java|Pasty.java]] - Related item (purified form)
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RottenPasty.lua|RottenPasty.lua]] - Rotten Pasty item implementation (migrated from Java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/rotten_food.lua|rotten_food.lua]] - Rotten food library used by RottenPasty
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/Pasty.lua|Pasty.lua]] - Related item (purified form, returns "RottenPasty" on purify)
+
+===== Java Classes (Legacy) =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenPasty.java|RottenPasty.java]] - Legacy main class implementation (migrated to Lua)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]] - Legacy parent class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]] - Legacy base food class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Pasty.java|Pasty.java]] - Legacy related item (purified form)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java|ItemSpriteSheet.java]] - Sprite definition (ROTTEN_PASTY)
 
-===== Class Hierarchy =====
+===== Class Hierarchy (Legacy) =====
 <code java>
 RottenPasty extends RottenFood extends Food extends Item
 </code>
 
-===== Java Usage =====
+===== Java Usage (Legacy) =====
   * **ItemFactory.java** (line 261): Registered item class via `registerItemClass(RottenPasty.class)`
   * **Pasty.java** (line 22): Pasty purifies into RottenPasty via `return morphTo(RottenPasty.class)`
   * **MimicPie.java** (line 22): Dropped when Mimic Pie is defeated via `collect(new RottenPasty())`
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Java (legacy), no JSON configuration exists
 
 ===== String Resources =====
 <code xml>
