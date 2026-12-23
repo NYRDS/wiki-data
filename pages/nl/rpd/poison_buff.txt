@@ -1,0 +1,55 @@
+====== Vergiftiging ======
+
+{{ rpd:images:poison_buff.png|Vergiftiging }}
+
+De **Vergiftiging** buff is een schadelijke statuseffect in Remixed Dungeon die continue schade toebrengt aan het beïnvloede personage over tijd.
+
+==== Effect ====
+  * **Schade Over Tijd:** Veroorzaakt schade aan het einde van elke beurt
+  * **Duur:** Blijft actief totdat het genezen wordt of de duur verloopt
+  * **Intensiteit:** Schade schaalt niet met de maximale HP van het personage, maar met de cooldown (volgens code: (int)(timeLeft / 3) + 1)
+  * **Visueel:** Beïnvloede personage toont vergiftigingsvisueleffecten
+
+==== Verwerving ====
+De Vergiftiging buff kan worden toegekend door:
+  * [[nl:rpd:potion_of_toxic_gas_item|Fles Met Giftig Gas]] — Maakt giftige gaswolken
+  * [[nl:rpd:poison_trap|Gifval]] — Omgevingsgevaar
+  * Vergiftigde wapens en aanvallen
+  * Bepaalde vijanden met gifvaardigheden
+  * Andere giftige effecten en items
+
+==== Mechanica ====
+  * **Schadeformule:** floor(timeLeft / 3) + 1 (volgens code: target.damage(math.floor(timeLeft / 3) + 1, this))
+  * **Verval:** Vergiftigingsintensiteit neemt af over naarmate de duur aftelt
+  * **Duur:** Schaalt met Poison.durationFactor van het doel; bv. Giftpijl past durationFactor * (1 + boogniveau) toe
+  * **Weerstand:** Sommige personages en items bieden gifweerstand
+  * **Immuniteit:** Sommige personages en items bieden volledige immuniteit tegen gif
+  * **Stapeling:** Meerdere gifeffecten kunnen stapelen afhankelijk van de bron
+
+==== Strategie ====
+  * **Genezen:** Gebruik [[nl:rpd:potion_of_purity_item|Fles Met Zuiverheid]] of vergelijkbare items om vergiftiging te genezen
+  * **Vermijding:** Probeer gifbronnen waar mogelijk te vermijden
+  * **Weerstand:** Draag items die gifweerstand bieden
+  * **Timing:** Wees je bewust dat gifschade aan het einde van elke beurt optreedt
+  * **Tactisch:** Kan tegen vijanden worden gebruikt via vergiftigde wapens
+
+==== Tegenmiddelen ====
+  * [[nl:rpd:potion_of_purity_item|Fles Met Zuiverheid]] — Geneest vergiftiging en andere schadelijke effecten
+  * [[nl:rpd:ring_of_elements_item|Ring Van Elementen]] — Biedt elementaire weerstand inclusief gif
+  * Sommige pantserglyphs bieden gifweerstand
+  * Bepaalde klassen en subclasses hebben gifweerstand
+
+==== Databronnen ====
+  * **Lua Implementatie**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Poison.lua|Poison.lua]] — Vergiftiging buff implementatie (voorheen Poison.java)
+  * **Toxic Gas Implementatie**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java|ToxicGas.java]] — Bron van vergiftiging door gaswolken
+  * **Machine-leesbare data**: [[mr:poison_buff|mr:poison_buff]]
+
+==== Zie Ook ====
+  * [[nl:rpd:potion_of_toxic_gas_item|Fles Met Giftig Gas]] — Bron van vergiftiging door gaswolken
+  * [[nl:rpd:potion_of_purity_item|Fles Met Zuiverheid]] — Geneest vergiftigingseffecten
+  * [[nl:rpd:toxic_gas_buff|Giftig Gas]] — Het gas dat vergiftiging toepast
+  * [[nl:rpd:buffs|Buffs]] — Andere statuseffecten
+  * [[nl:rpd:buff_mechanics|Buff Mechanica]] — Algemene buff informatie
+  * [[nl:rpd:traps|Vallen]] — Omgevingsgevaren inclusief gifvallen
+
+{{tag> rpd buffs debuffs status_effects poison damage }}

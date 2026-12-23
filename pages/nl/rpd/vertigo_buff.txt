@@ -1,0 +1,55 @@
+====== Vertigo Buff ======
+
+{{ rpd:images:vertigo_buff.png|Vertigo Status Effect }}
+
+==== Beschrijving ====
+**Vertigo** (ook wel Verwarding of Duizeligheid genoemd) is een negatieve statuseffect in Remixed Dungeon die desoriëntatie veroorzaakt bij het beïnvloede personage.
+
+==== Effecten ====
+  * **Desoriëntatie:** Beïnvloede personages ervaren duizeligheid en verwarding
+  * **Beweging:** Personage beweging wordt erratisch en onvoorspelbaar
+  * **Basistijdsduur:** 10 beurten (DURATION constant in Vertigo.java)
+  * **Duurvermindering:** Duur wordt vermenigvuldigd met weerstandsfactor (van rings of elements, etc.)
+  * **Richting:** Personage kan in willekeurige richtingen bewegen in plaats van de beoogde route
+
+==== Bronnen ====
+Vertigo kan worden toegekend door:
+  * **Verwardingsgas** — Ontstaat wanneer [[nl:rpd:rotten_food_item|bedorven voedsel]] wordt gegeten of gegooid (25% kans). Het gas duurt 150 + 10 × dungeondiepte beurten en past Vertigo toe op alle wezens in het gebied, de duur wordt elke beurt vernieuwd.
+  * **Horror Betovering** — Wanneer gebruikt tegen de spelerheld
+  * **Speciale vaardigheden** van bepaalde vijanden
+  * **Magische effecten** of items die desoriëntatie veroorzaken
+  * **Omgevings effecten**
+
+==== Tegenmiddelen ====
+  * [[nl:rpd:resistances|Weerstand]] (van rings of elements) vermindert duur via durationFactor()
+  * Flessen en items die statuseffecten genezen kunnen vertigo verwijderen
+  * Sommige wezens kunnen immuniteit hebben tegen desoriëntatie-effecten
+  * Wachten tot het effect van nature verloopt
+
+==== Code Referenties ====
+  * **Vertigo Buff Implementatie**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java|Vertigo.java]]
+  * **Duur Constant**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L14|DURATION = 10f]]
+  * **Duur Berekening**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L21|duration() methode met weerstandsfactor]]
+  * **Visueel Effect**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L27|attachVisual() toont "Duizelig" status]]
+  * **Icoon Referentie**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#L19|BuffIndicator.VERTIGO]]
+  * **Verwardingsgas Blob**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ConfusionGas.java|ConfusionGas.java]] — Past Vertigo toe op wezens in gas
+  * **Bedorven Voedsel**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java#L30|RottenFood.java]] — Maakt ConfusionGas met levensduur 150 + 10 × diepte
+
+==== String Resources ====
+  * **Vertigo Buff**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L626-L627|Engels]]: Name="Vertigo", Info="The lightheaded feeling makes it harder to walk straight!"
+  * **Verwardingsgas**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L543|Engels]]: "A cloud of confusion gas is swirling here."
+  * **Statustekst**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L994|Char_StaVertigo]]: "Everything is spinning around you!"
+  * **Nederlands Vertigo**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml#L2430-L2431|NL]]: Name="Vertigo", Info="Het duizelig gevoel maakt het moeilijker om rechtdoor te lopen!"
+  * **Nederlands Verwardingsgas**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml|NL]]: (zie ConfusionGas strings)
+  * **Nederlands Status**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml#L1093|Char_StaVertigo]]: "Alles draait om je heen!"
+
+==== Zie Ook ====
+  * [[nl:rpd:status_effects|Status Effecten]]
+  * [[nl:rpd:buffs|Buffs en Debuffs]]
+  * [[nl:rpd:horror_enchantment|Horror Betovering]]
+  * [[nl:rpd:rotten_food_item|Bedorven Voedsel]]
+  * [[nl:rpd:confusion_gas|Verwardingsgas (Gas Blob)]]
+  * [[nl:rpd:toxic_gas_buff|Giftig Gas]]
+  * [[nl:rpd:paralytic_gas_buff|Verlammend Gas]]
+
+{{tag> rpd status_effects buffs vertigo confusion control dizzy }}
