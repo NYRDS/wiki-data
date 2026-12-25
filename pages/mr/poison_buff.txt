@@ -2,68 +2,41 @@
 
 {{ rpd:images:poison_buff.png|Poison Buff }}
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]] - Main buff class implementing Doom interface
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Poison.java|Poison enchantment]] - Weapon enchantment that applies poison
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/PoisonTrap.java|PoisonTrap.java]] - Trap that applies poison
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/particles/PoisonParticle.java|PoisonParticle.java]] - Visual particle effects for poison
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java|PoisonArrow.java]] - Missile weapon that applies poison
+===== Lua Implementation =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Poison.lua|Poison.lua]] - current implementation (replaced actors/buffs/Poison.java)
 
-===== Implementation Details =====
-  * **Class Hierarchy**: `Poison extends Buff implements Doom`
-  * **Icon**: `BuffIndicator.POISON` (icon ID 4)
-  * **Damage Formula**: `target.damage((int)(timeLeft / 3) + 1, this)` - deals damage based on remaining duration
-  * **Duration Factor**: Modified by `RingOfElements.Resistance` buff
-  * **Visual Effect**: `PoisonParticle.SPLASH` burst effect (5 particles)
-  * **Status Display**: Shows `Char_StaPoisoned` status text on affected character
-  * **Hero Death**: Triggers `Badges.validateDeathFromPoison()` and displays death message
+Key behavior (Lua):
+<code lua>
+-- icon: BuffIndicator.POISON (3)
+-- name/info: PoisonBuff_Name / PoisonBuff_Info
+-- charAct: target:damage(math.floor(timeLeft / 3) + 1, buff)
+-- act: detach() (duration handled by buff system)
+-- onHeroDeath: Badges.validateDeathFromPoison(), fail(POISON), GLogn(Poison_Death)
+-- attachVisual: PoisonParticle.SPLASH burst(5), showStatus NEGATIVE Char_StaPoisoned
+</code>
+
+===== Related Java / Engine Hooks =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Poison.java|Poison enchantment]] - weapon enchantment that applies poison
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/PoisonTrap.java|PoisonTrap.java]] - trap source
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/PoisonArrow.java|PoisonArrow.java]] - missile weapon source
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists.
 
 ===== String Resources =====
 <code xml>
-<!-- English strings (values/strings_all.xml) -->
-<string name="Poison_Name_0">Venomous %s</string>
-<string name="Poison_Name_1">Venomous %s</string>
-<string name="Poison_Name_2">Venomous %s</string>
 <string name="Poison_Death">You died from poison...</string>
-<string name="PoisonArrow_Name">poison arrow</string>
-<string name="PoisonArrow_Info">An arrowhead that contains a potent toxin. Damage dealt by this arrow is converted to poison damage.</string>
-<string name="PoisonArrow_Gender">0</string>
-<string name="PoisonBuff_Name">Poisoned</string>
-<string name="PoisonBuff_Info">The poison is slowly eating away at your health.\n\nDamage dealt: %d</string>
-<string name="Char_StaPoisoned">Poisoned</string>
-
-<!-- Russian strings (values-ru/strings_all.xml) -->
-<string name="Poison_Name_0">Отравленное %s</string>
-<string name="Poison_Name_1">Отравленный %s</string>
-<string name="Poison_Name_2">Отравленная %s</string>
-<string name="Poison_Death">Ты умер от яда...</string>
-<string name="PoisonArrow_Name">ядовитая стрела</string>
-<string name="PoisonArrow_Info">Наконечник стрелы содержит сильный токсин. Урон, нанесенный этой стрелой, преобразуется в отравляющий урон.</string>
-<string name="PoisonArrow_Gender">0</string>
-<string name="PoisonBuff_Name">Отравление</string>
-<string name="PoisonBuff_Info">Яд постепенно истощает ваше здоровье.\n\nНанесённый урон: %d</string>
-<string name="Char_StaPoisoned">Отравлен</string>
+<string name="Char_StaPoisoned">poisoned</string>
 </code>
+(Localized name/description come from PoisonBuff_* keys in strings_all.xml per locale.)
 
-===== Lua Scripts =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RottenFish.lua]] - Rotten fish that applies poison
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/ChaosShieldLeft.lua]] - Chaos shield left that can curse enemies with poison
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Stinger.lua]] - Stinger mob that can apply poison
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/CorpseExplosion.lua]] - Corpse explosion spell that applies poison
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/commonClasses.lua]] - Common classes library that binds the Poison class
+===== Lua Usage Examples =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RottenFish.lua|RottenFish.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Stinger.lua|Stinger.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/CorpseExplosion.lua|CorpseExplosion.lua]]
 
-===== Usage in Code =====
-  * Used in PoisonTrap.java to apply poison to characters
-  * Used in PotionOfHealing.java to remove poison buff
-  * Used in RingOfElements.java for elemental resistance
-  * Used in various mobs (Scorpio, SpiderServant, SpiderQueen, Zombie, Worm) to apply poison on hit
-  * Used in FrozenCarpaccio.java and MysteryMeat.java to remove poison
-  * Used in BuffFactory.java to register the buff
-  * Used in various enchantments and plant effects
-  * Damage calculation: deals `(timeLeft / 3) + 1` damage per tick
-  * Duration is affected by Ring of Elements resistance
+===== Wiki Pages =====
+  * [[en:rpd:poison_buff|Poison Buff]]
+  * [[zh:rpd:poison_buff|中毒]]
 
-{{tag> rpd buffs debuffs status_effects poison}}
+{{tag> mr buffs debuffs status_effects poison lua_defined}}

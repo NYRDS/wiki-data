@@ -7,7 +7,7 @@
 
 ==== 机制 ====
   * **伤害加成：** 攻击伤害翻倍（2倍正常伤害），通过 `attackProc` 方法实现
-  * **自伤：** 每回合有10%概率对玩家造成随机伤害（1-5点），当生命值高于最大值的1/5时，通过 `act()` 方法触发
+  * **自伤：** 每回合有10%概率对玩家造成随机伤害（0-4点），当生命值高于最大值的1/5时，通过 `act()` 方法触发
   * **视觉效果：** 嗜血图标指示器 (BuffIndicator.BLOODLUST)
   * **持续时间：** 在装备尸尘遗物期间持续有效
 
@@ -20,7 +20,7 @@
 ==== 属性 ====
   * **伤害倍数：** 正常攻击伤害的200%
   * **自伤概率：** 生命值 > 最大值20%时，每回合10%
-  * **自伤范围：** 每次1-5点伤害
+  * **自伤范围：** 每次0-4点伤害
   * **图标：** 嗜血符号 (BuffIndicator.BLOODLUST)
 
 ==== 获取 ====
@@ -28,9 +28,9 @@
   * 无法与尸尘物品分开移除
 
 ==== 代码参考 ====
-  * Java类：''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/RageBuff.java|RageBuff.java]]''
-  * 实现：''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/RageBuff.java#L27|attackProc方法将伤害翻倍]]''
-  * 实现：''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/RageBuff.java#L17|act方法处理周期性伤害]]''
+  * Lua 脚本：''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/RageBuff.lua|RageBuff.lua]]''
+  * 实现：''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/RageBuff.lua|attackProc 将伤害翻倍（damage * 2）]]''
+  * 实现：''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/RageBuff.lua|act 处理周期性自伤（HP > ht/5 时 10% 概率，0-4 点）]]''
 
 ==== 字符串资源 ====
   * 英语：''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L89|CorpseDustBuff_Name]]'' ("Bloodlust") 和 ''[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L90|CorpseDustBuff_Info]]'' ("Attacks are greatly increased for those filled with bloodlust, making them especially dangerous.")

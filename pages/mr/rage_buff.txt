@@ -2,71 +2,27 @@
 
 {{ rpd:images:rage_buff.png|Rage Buff }}
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/RageBuff.java|RageBuff.java]]
+===== Lua Implementation =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/RageBuff.lua|RageBuff.lua]] - current implementation
+  * Applied by: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/CorpseDust.lua|CorpseDust.lua]], AmokDart.lua, AmokArrow.lua
 
-===== Java Class Content =====
-<code java>
-package com.nyrds.pixeldungeon.mechanics.buffs;
-
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.audio.Sample;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.Assets;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.effects.particles.ShadowParticle;
-import com.watabou.pixeldungeon.items.rings.ArtifactBuff;
-import com.watabou.pixeldungeon.ui.BuffIndicator;
-
-import org.jetbrains.annotations.NotNull;
-
-// Created by mike on 25.03.2018.
-// This file is part of Remixed Pixel Dungeon.
-public class RageBuff extends ArtifactBuff {
-    @Override
-    public boolean act() {
-        if (target.isAlive()) {
-            if (target.hp() > target.ht() / 5 && Math.random() < 0.1f) {
-                target.damage((int) (Math.random() * 5), this);
-                target.getSprite().emitter().burst(ShadowParticle.CURSE, 6);
-                Sample.INSTANCE.play(Assets.SND_CURSED);
-            }
-        } else {
-            deactivateActor();
-        }
-        spend(1);
-        return true;
-    }
-
-    @Override
-    public int attackProc(Char attacker, Char defender, int damage) {
-        return damage * 2;
-    }
-
-    @Override
-    public int icon() {
-        return BuffIndicator.BLOODLUST;
-    }
-
-    @Override
-    public String name() {
-        return StringsManager.getVar(R.string.CorpseDustBuff_Name);
-    }
-
-    @Override
-    public String desc() {
-        return StringsManager.getVar(R.string.CorpseDustBuff_Info);
-    }
-
-    @Override
-    public boolean attachTo(@NotNull Char target ) {
-        return target.hasBuff(BuffFactory.RAGE) || super.attachTo(target);
-    }
-}
+===== Key Behavior (Lua) =====
+<code lua>
+-- icon: BuffIndicator.BLOODLUST (32)
+-- name/info: CorpseDustBuff_Name / CorpseDustBuff_Info
+-- attachTo: returns false if target already has RageBuff (prevents duplicates)
+-- act:
+--   if not alive: deactivateActor, spend(1)
+--   if sourceId == -1: detach (unsourced artifact buff does not stick)
+--   if hp() > ht()/5 and math.random() < 0.1:
+--     damage(math.floor(math.random() * 5), buff)  -- 0-4 damage
+--     ShadowParticle.CURSE burst(6), play snd_cursed
+--   spend(1)
+-- attackProc: return damage * 2
 </code>
 
 ===== JSON Configuration =====
-  * This buff is implemented in Java, no JSON configuration exists.
+  * This buff is implemented in Lua, no JSON configuration exists.
 
 ===== String Resources =====
 <code xml>
@@ -74,28 +30,12 @@ public class RageBuff extends ArtifactBuff {
 <string name="CorpseDustBuff_Info">Attacks are greatly increased for those filled with bloodlust, making them especially dangerous.</string>
 </code>
 
-===== Lua Scripts =====
-  * This buff is implemented in Java, no Lua script exists.
+===== Related mr Entities =====
+  * [[mr:corpse_dust_item|Corpse Dust Item]]
 
-===== Special Properties =====
-  * **Damage Doubling**: attackProc() method doubles all damage dealt by the affected character (damage * 2)
-  * **Self-Damage Risk**: Has 10% chance per turn to deal 1-5 damage to the affected character when HP > 1/5 of max HP
-  * **Curse Effect**: Self-damage triggers ShadowParticle.CURSE visual effect and plays Assets.SND_CURSED sound
-  * **Extends ArtifactBuff**: Inherits from ArtifactBuff class (ring-related buff)
-  * **Self-Removal**: Automatically deactivates when target dies (act method checks target.isAlive())
-  * **Buff Icon**: Uses BuffIndicator.BLOODLUST icon
-  * **Display Name**: Uses CorpseDustBuff_Name string resource for display (name() method returns "Bloodlust")
-  * **Prevents Duplicates**: attachTo() method prevents multiple Rage buffs on same target using BuffFactory.RAGE check
+===== Wiki Pages =====
+  * [[en:rpd:rage_buff|Rage Buff]]
+  * [[cn:rpd:rage_buff|狂怒增益]]
+  * [[pt:rpd:rage_buff|Buff de Raiva]]
 
-===== Usage in Other Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|Registered in BuffFactory.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/AmokDart.java|Applied by AmokDart]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/AmokArrow.java|Applied by AmokArrow]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/CorpseDust.java|Created by CorpseDust item]]
-
-===== Source Code Reference =====
-  * attackProc() method doubles all damage dealt by the affected character
-  * act() method implements periodic self-damage when HP > ht()/5 with 10% probability
-  * attachTo() method prevents duplicate buffs on same target
-  * icon() returns BuffIndicator.BLOODLUST
-  * name() and desc() methods retrieve strings from CorpseDustBundle
+{{tag> mr buffs artifact lua_defined}}
