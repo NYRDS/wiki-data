@@ -8,7 +8,7 @@ De **Dood Betovering** is een krachtige betovering voor wapens in Remixed Dungeo
 De **Dood Betovering** is een krachtige betovering voor wapens in Remixed Dungeon die vijanden onder specifieke omstandigheden direct kan doden.
 
 ==== Mechanieken ====
-  * **Directe Dood Kans:** De kans om een vijand direct te doden wordt berekend op basis van het wapenniveau: ongeveer 8,9% basiskans bij niveau 0, met ~1% toename per niveau (formule: `(wapenniveau + 9) / (wapenniveau + 101)` van `RPD.Random:Int(niveau + 100) >= 92`)
+  * **Directe Dood Kans:** De kans om een vijand direct te doden wordt berekend op basis van het wapenniveau: ongeveer 8% basiskans bij niveau +0, oplopend met ~1% per niveau (codecommentaar in Death.lua: niveau 0 = 8%, niveau 1 ~9%, niveau 2 ~10%; de toets is `RPD.Random:Int(niveau + 100) >= 92`, overeenkomend met `(wapenniveau + 8) / (wapenniveau + 100)`)
   * **Maximale Effectiviteit:** Heeft een vaste kans ongeacht de gezondheid van de vijand
   * **Weerstand:** Sommige vijanden (zoals de Warlock) hebben weerstand tegen dood-gerelateerde effecten
 
@@ -30,19 +30,18 @@ De **Dood Betovering** is een krachtige betovering voor wapens in Remixed Dungeo
   * **Lua Script:** `scripts/enchants/Death.lua` (gemigreerd van Java `com.watabou.pixeldungeon.items.weapon.enchantments.Death`)
 
 ==== Codeverwijzingen ====
-  * **Lua Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua|Death.lua]]
-  * **Betoveringsoort Constanten:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - `KIND_DEATH = "Death"`
-  * **Kansberekening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L16-L22|Lua proc() functie (8% basis + 1% per niveau)]]
-  * **Vijandelijke Weerstand:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Warlock.java#L36|Warlock weerstand tegen Dood betovering]]
+  * **Lua Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/enchants/Death.lua|Death.lua]]
+  * **Betoveringsbasis:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Enchantment.java|Enchantment.java]] - basis klasse voor wapenbetoveringen; Death is gemigreerd naar `scripts/enchants/Death.lua`
+  * **Kansberekening:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/enchants/Death.lua#L16-L22|Lua proc() functie (8% basis + 1% per niveau)]]
+  * **Vijandelijke Weerstand:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/Warlock.lua|Warlock.lua]] - de Warlock heeft `"resistances": ["Death"]` in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Warlock.json|mobsDesc/Warlock.json]] (weerstand tegen de Dood-betovering)
   * **String Bronnen:**
     * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Death_Name (Grim %s)]]
-  * **Directe Dood Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Death.lua#L19-L26|Lua proc functie]]
+  * **Directe Dood Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/enchants/Death.lua#L19-L26|Lua proc functie]]
   * **Doelwit Weerstand Systeem:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|Char.resist() methode]] - verwerkt weerstand tegen dood-effecten
   * **Machine-leesbare data:** [[mr:death_enchantment|mr:death_enchantment]]
   * **Badge Tracking:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Grim wapen badge validatie]]
 
 ==== Zie Ook ====
-  * [[nl:rpd:enchantments|Wapen Betoveringen]]
   * [[nl:rpd:weapon_enchantments|Wapen Betoveringen Overzicht]]
   * [[nl:rpd:warlock_mob|Warlock]] - Vijand met weerstand tegen dood-effecten
   * [[nl:rpd:enchantments_mechanic|Betoveringsmechanieken]]

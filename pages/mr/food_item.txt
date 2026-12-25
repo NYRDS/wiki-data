@@ -1,21 +1,15 @@
 ====== Food Item - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Food.java|Food.java]] - Base abstract class for all food items
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/ChargrilledMeat.java|ChargrilledMeat.java]] - Chargrilled meat food item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/MysteryMeat.java|MysteryMeat.java]] - Mystery meat food item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenMeat.java|RottenMeat.java]] - Rotten meat food item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Pasty.java|Pasty.java]] - Pasty food item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/PseudoPasty.java|PseudoPasty.java]] - Pseudo-pasty food item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Ration.java|Ration.java]] - Food ration item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/SmallRation.java|SmallRation.java]] - Small food ration item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Fruit.java|Fruit.java]] - Fruit food item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/Berry.java|Berry.java]] - Berry food item
+===== Lua Implementation =====
+Food items migrated from Java (`com.watabou.pixeldungeon.items.food`, now removed) to Lua. Shared framework and per-kind scripts:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/food.lua|scripts/lib/food.lua]] - Food framework (migrated from Food.java): per-kind `desc`, `eat`, `burn/freeze/poison`, `purify`, `molder` hooks; foods are stackable
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/rotten_food.lua|scripts/lib/rotten_food.lua]] - shared rotten-food behavior
+  * Per-kind scripts in `scripts/items/`: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/ChargrilledMeat.lua|ChargrilledMeat.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/MysteryMeat.lua|MysteryMeat.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RottenMeat.lua|RottenMeat.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/Pasty.lua|Pasty.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PseudoPasty.lua|PseudoPasty.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/Ration.lua|Ration.lua]]
 
 ===== JSON Configuration =====
-Food items are primarily implemented in Java. Some food-related configurations may exist in:
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Dungeon.json|Dungeon.json]] - Dungeon configuration with food spawn rates
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Bestiary.json|Bestiary.json]] - Mob drop tables that may include food items
+Food behavior is defined in the Lua scripts above; level/spawn configuration lives in:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Dungeon.json|levelsDesc/Dungeon.json]] - dungeon level configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|levelsDesc/Bestiary.json]] - monster spawn rates and level placement (food loot is defined in mob scripts/JSON)
 
 ===== String Resources =====
 <code xml>
@@ -42,24 +36,13 @@ Food items are primarily implemented in Java. Some food-related configurations m
 <string name="Ration_Name">food ration</string>
 <string name="Ration_Info">It's a large cube of dried meat.</string>
 
-<!-- Small Ration -->
-<string name="SmallRation_Name">small ration</string>
-<string name="SmallRation_Info">Tastes like dried meat.</string>
-
-<!-- Fruit -->
-<string name="Fruit_Name">fruit</string>
-<string name="Fruit_Info">It's a juicy fruit.</string>
-
-<!-- Berry -->
-<string name="Berry_Name">berry</string>
-<string name="Berry_Info">It's a small berry.</string>
 </code>
 
 ===== Lua Scripts =====
-Food items are primarily implemented in Java. No specific Lua scripts exist for basic food items.
+Food is implemented in Lua: see [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/food.lua|scripts/lib/food.lua]] and the per-kind scripts in `scripts/items/` listed above.
 
 ===== Implementation Details =====
-  * **Base Class**: `com.watabou.pixeldungeon.items.food.Food`
+  * **Base Class**: `scripts/lib/food.lua` (migrated from `com.watabou.pixeldungeon.items.food.Food`)
   * **Entity Kind**: Varies by subclass (e.g., "Food", "ChargrilledMeat", "MysteryMeat", "RottenMeat", "Pasty", "Ration")
   * **Sprite**: Defined in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java|ItemSpriteSheet]]
   * **Default Action**: `CommonActions.AC_EAT`

@@ -1,0 +1,42 @@
+====== Tê Liệt ======
+
+{{ rpd:images:paralysis_buff.png|Tê Liệt }}
+
+**Tê Liệt** (Paralysis) là một hiệu ứng trạng thái trong Remixed Pixel Dungeon, tạm thời ngăn nhân vật bị ảnh hưởng thực hiện mọi hành động.
+
+==== Hiệu Ứng ====
+  * **Ngăn Hành Động:** Nhân vật bị tê liệt không thể di chuyển, tấn công hay sử dụng vật phẩm/phép thuật.
+  * **Bỏ Qua Lượt:** Lượt của nhân vật bị ảnh hưởng bị bỏ qua cho đến khi hiệu ứng kết thúc.
+  * **Rung Lắc Thoát Ra:** Khi nhận sát thương, nhân vật có cơ hội thoát khỏi tê liệt; trong `Paralysis.lua`, nếu `RPD.Random:Int(sát_thương) >= RPD.Random:Int(máu_hiện_tại)` thì hiệu ứng bị hủy.
+
+==== Nguyên Nhân ====
+Tê liệt có thể được gây ra bởi:
+  * [[vi:rpd:paralytic_gas_level_object|Bẫy Khí Gây Tê Liệt]] và đám mây [[vi:rpd:paralytic_gas_buff|Khí Gây Tê Liệt]]
+  * [[vi:rpd:paralysis_enchantment|Phù Phép Tê Liệt]] trên vũ khí
+  * [[vi:rpd:curare_dart_item|Phi Tiêu Tẩm Độc Curare]]
+  * Một số đòn tấn công của quái vật và hiệu ứng đặc biệt
+
+==== Cơ Chế ====
+  * Đám mây khí (`ParalyticGas.lua`) kéo dài hiệu ứng Tê Liệt `Paralysis` trong `RPD.CharUtils:durationFactor(ch) * 10` lượt trên mỗi ô có khí bao phủ nhân vật.
+  * Bẫy khí tê liệt (`ParalyticTrap.lua`) tạo ra đám mây khí với độ mạnh `80 + 5 * RPD.Dungeon.depth` khi được kích hoạt.
+  * Một số sinh vật tự nhiên miễn nhiễm hoặc kháng lại tê liệt; hiệu ứng Kháng (Resistance) có thể giảm thời lượng.
+
+==== Phòng Tránh và Đối Phó ====
+  * Một số sinh vật tự nhiên miễn nhiễm với tê liệt.
+  * Hiệu ứng kháng có thể giảm thời lượng tê liệt.
+  * Vật phẩm và phép thuật chữa trạng thái có thể xóa bỏ tê liệt.
+
+==== Mã Nguồn ====
+  * Triển khai Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Paralysis.lua|Paralysis.lua]] - hiệu ứng tê liệt (di cư từ `actors/buffs/Paralysis.java`)
+  * Khí gây tê liệt: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/blobs/ParalyticGas.lua|ParalyticGas.lua]]
+  * Bẫy khí: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/traps/ParalyticTrap.lua|ParalyticTrap.lua]]
+  * Chuỗi văn bản: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|ParalysisBuff_Name, ParalysisBuff_Info, Char_StaParalysed]]
+  * Dữ liệu máy đọc được: [[mr:paralysis_buff|mr:paralysis_buff]]
+
+==== Xem Thêm ====
+  * [[vi:rpd:paralytic_gas_level_object|Bẫy Khí Gây Tê Liệt]]
+  * [[vi:rpd:status_effects|Hiệu Trạng Thái]]
+  * [[vi:rpd:paralysis_enchantment|Phù Phép Tê Liệt]]
+  * [[vi:rpd:potion_of_paralytic_gas_item|Thuốc Độc Khí Tê Liệt]]
+
+{{tag> rpd buffs debuffs paralysis}}
