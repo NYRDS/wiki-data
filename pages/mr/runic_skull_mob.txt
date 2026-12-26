@@ -1,11 +1,11 @@
 ====== Runic Skull Mob - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/RunicSkull.java|RunicSkull.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/Lich.java|Lich.java]] (controls skull mechanics)
+  * No Java class remains: RunicSkull is a JSON-defined mob and the Lich boss that drives it was ported to Lua (was necropolis/RunicSkull.java and necropolis/Lich.java).
 
 ===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/RunicSkull.json|RunicSkull.json]]
+  * Mob config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/RunicSkull.json|RunicSkull.json]]
+  * Sprite config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/RunicSkull.json|RunicSkull.json]]
 
 ===== String Resources =====
 <code xml>
@@ -16,7 +16,9 @@
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * RunicSkull itself has no dedicated Lua script; it is a JSON mob (mobsDesc/RunicSkull.json) with Passive AI, immobile and pacified.
+  * Its activation effects are driven by the Lich boss script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Lich.lua|Lich.lua]] (was necropolis/Lich.java).
+  * Lich.lua facts: cycle every 5 turns; 2 skulls easy, 3 normal, 4 hard+; RED heals floor(ht*0.07*alive) and removes Poison/Cripple/Weakness/Bleeding; BLUE spawns one Hunting-AI Skeleton per alive skull; GREEN seeds ToxicGas at the Lich position with amount 30*alive; PURPLE makes defenceProc return 0 (full immunity) while that skull is active.
 
 ===== Related mr Entities =====
   * [[mr:lich_mob|Lich (Mob)]]

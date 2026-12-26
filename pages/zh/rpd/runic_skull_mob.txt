@@ -8,10 +8,10 @@
 符文颅骨由巫妖在战斗中召唤，并静止地停留在基座上。巫妖每 5 回合激活一次这些颅骨，使其产生各种协助巫妖战斗的效果。
 
 ==== 符文颅骨类型 ====
-  * **红色颅骨**：每个召唤的颅骨为巫妖治疗 7% 最大生命值
-  * **蓝色颅骨**：召唤骷髅（每个颅骨召唤 1 个）
-  * **绿色颅骨**：制造毒气云（每个颅骨 30 格区域）
-  * **紫色颅骨**：为巫妖提供完全的伤害保护
+  * **红色颅骨**：激活时为巫妖治疗 7% 最大生命值 × 存活颅骨数量，并移除中毒、虚弱、流血、残废
+  * **蓝色颅骨**：召唤骷髅（每个存活颅骨召唤 1 个，设为狩猎 AI）
+  * **绿色颅骨**：在巫妖所在位置释放毒气云；每个存活颅骨贡献 30 点毒气生成量，毒气会向外扩散
+  * **紫色颅骨**：激活期间为巫妖提供完全的伤害免疫
 
 ==== 机制 ====
   * 巫妖一次只能激活一个颅骨
@@ -35,8 +35,8 @@
   * [[mr:runic_skull_mob|技术细节]] — 机器可读参考页面
 
 ==== 代码参考 ====
-  * **Java 实现：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/RunicSkull.java|RunicSkull.java]]
-  * **巫妖实现：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/necropolis/Lich.java|Lich.java]] — 包含颅骨召唤和激活逻辑
+  * **怪物配置（JSON）：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/RunicSkull.json|RunicSkull.json]] — 颅骨属性、免疫与被动 AI
+  * **巫妖 Boss 脚本（Lua）：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Lich.lua|Lich.lua]] — 颅骨召唤、每 5 回合激活循环及全部颅骨效果
   * **精灵配置：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/RunicSkull.json|RunicSkull.json]]
 
 {{tag> rpd 怪物 巫妖 颅骨 }}
