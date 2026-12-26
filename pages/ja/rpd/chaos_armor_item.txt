@@ -1,0 +1,53 @@
+====== 混沌の鎧 ======
+
+{{ rpd:images:chaos_armor_item.png|混沌の鎧 }}
+
+==== 説明 ====
+この鎧は血のように赤い板を暗赤色の鎖で縫い合わせたものである。触れると混沌の力を照射する。
+
+==== ステータス ====
+  * **タイプ**: 鎧
+  * **ティア**: 3
+  * **デフォルト画像**: chaosArmor.png
+  * **アップグレード制限**: アップグレード不可（isUpgradable() が false を返す）
+  * **特殊メカニクス**: ライフシステム — 着用者がダメージを与えるとチャージが増え、ダメージを受けると減る
+
+==== メカニクス ====
+  * **チャージシステム**:
+    * 着用者がダメージを与えるとチャージが増加（呪われていない場合）
+    * 着用者がダメージを受けるとチャージが減少
+    * チャージが閾値に達すると（鎧のレベルに基づく）、鎧がアップグレードされる
+    * レベル 4 以上でチャージが 0 になると、鎧が劣化し刻印を失う
+  * **視覚的変化**: 鎧のレベルに応じて画像が変化（0〜4 の画像が可能）
+  * **レベル要件**: チャージが ''(5 * level()^1.5)'' に達したときのみアップグレード
+
+==== 戦略 ====
+  * 敵にダメージを与えると鎧がチャージされるため、攻撃的な敵に対して効果的
+  * ダメージを受けるタフな戦闘では注意が必要（チャージが減る）
+  * レベル 4 以上では、チャージをすべて失うと劣化と刻印の喪失が起きる
+  * ヒーローが受けるダメージより与えるダメージが多いアグレッシブなプレイスタイルに最適
+
+==== コード参照 ====
+  * Lua 実装: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua|ChaosArmor.lua]]
+  * 鎧ベースライブラリ: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/armor.lua|armor.lua]]
+  * チャージメカニクス: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua|ChaosArmor.lua]]
+
+==== データソース ====
+  * **Lua ソース**: ''RemixedDungeon/src/main/assets/scripts/items/ChaosArmor.lua''
+  * **日本語文字列リソース**: ''RemixedDungeon/src/main/res/values-ja/strings_all.xml'' - ''ChaosArmor_Name'', ''ChaosArmor_Info''
+  * **英語文字列リソース**: ''RemixedDungeon/src/main/res/values/strings_all.xml'' - ''ChaosArmor_Name'', ''ChaosArmor_Info''
+  * **全ローカライズファイル**: ''RemixedDungeon/src/main/res/values-*/strings_all.xml''
+
+==== 関連ページ ====
+  * [[en:rpd:chaos_armor_item|Chaos Armor (English)]]
+  * [[en:rpd:armor_item|Armor]] - 他の鎧タイプ
+  * [[en:rpd:chaos_set_item|Chaos Set]] - 他のカオス系アイテム
+  * [[en:rpd:equipment|Equipment]] - 装備全般
+  * [[en:rpd:armor_glyphs|Armor Glyphs]] - 鎧の刻印
+
+==== 他言語 ====
+  * [[en:rpd:chaos_armor_item|English]]
+  * [[ru:rpd:chaos_armor_item|Русский]]
+  * [[zh:rpd:chaos_armor_item|中文]]
+
+{{tag> rpd items armor chaos}}

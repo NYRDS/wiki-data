@@ -1,17 +1,10 @@
 ====== Mail Armor Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/MailArmor.java|MailArmor.java]]
-    * Entity Kind: ''getEntityKind()'' returns "MailArmor"
-    * Tier: ''tier = 3'' (medium armor)
-    * Base Defense: ''AC = 6'' (calculated as ''tier * 2 = 3 * 2 = 6'')
-    * Strength Required: ''STR = 13'' (calculated as ''7 + tier * 2 = 7 + 3 * 2 = 13'')
-    * Speed Factor: ''speedFactor = 0.8f'' (moderate speed penalties)
-    * Weight: ''weight = 25''
-    * Durability: ''maxDurability()'' inherits from Armor base
+  * ''RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java'' - Base armor class (legacy, logic now in Lua)
 
 ===== JSON Configuration =====
-  * Not applicable - Item is implemented in Java code
+  * Not applicable - Item is implemented via Lua script (was Java)
 
 ===== String Resources =====
 <code xml>
@@ -20,11 +13,12 @@
 </code>
 
 ===== Lua Scripts =====
-  * Not applicable - Item is implemented in Java, no custom Lua script
+  * ''RemixedDungeon/src/main/assets/scripts/items/MailArmor.lua'' - Lua implementation
+  * ''RemixedDungeon/src/main/assets/scripts/lib/armor.lua'' - Base armor library
 
 ===== Additional References =====
-  * Armor Base Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]] - General armor mechanics
-  * Item Registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L355|ItemFactory.java]] - Registers MailArmor class
+  * Armor Base Library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/armor.lua|armor.lua]] - General armor mechanics
+  * Item Registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/MailArmor.lua|MailArmor.lua]] - Lua item definition
   * Treasury Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L69|Treasury.json]] - Drop rates
   * Spiders Treasury: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L69|SpidersTreasury.json]] - Spider-themed drops
   * Town Shop Treasury: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json#L20|TownShopTreasury.json]] - Shop availability
