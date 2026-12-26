@@ -1,0 +1,32 @@
+====== Mecánica de Humedecimiento ======
+
+El humedecimiento es un proceso por el cual se aplica una poción a una flecha o pergamino para mejorarlo, o a comida podrida para purificarla.
+
+==== Detalles ====
+  * **Coste de tiempo:** Toma 1 turno (`TIME_TO_MOISTEN`) realizarlo
+  * **Objetivos válidos:**
+    - Flechas (cualquier `EquipableItem` que sea un tipo de flecha) - usa hasta `10 × qualityFactor` flechas
+    - Pergaminos (cualquier objeto de la familia de pergaminos) - usa todos los pergaminos del montón
+    - Comida podrida (cualquier comida que esté podrida) - la purifica
+  * **Mecanismo:** El script Lua de la poción define las funciones `moistenArrow`, `moistenScroll` y/o `moistenRottenFood` que devuelven el nombre del objeto resultante
+  * **Fallo:** Si la poción no tiene ninguna función de humedecimiento aplicable al objetivo, la poción se desperdicia con el mensaje "Looks like you just wasted this potion."
+  * **Éxito:** Al humedecer con éxito, la poción se consume (y se identifica); para flechas se muestra el mensaje "You successfully moist arrows." o uno similar
+
+==== Ejemplos ====
+  * **Poción de Llama Líquida** + Flechas → Flechas de Fuego (prenden al impactar)
+  * **Poción de Invisibilidad** + Pergamino → Pergamino de Invisibilidad (crea una nube de invisibilidad al leerse)
+  * **Poción de Pureza** + Comida podrida → Comida purificada (elimina el estado podrido)
+
+==== Relacionado ====
+  * [[es:rpd:potion_of_liquid_flame_item|Poción de Llama Líquida]]
+  * Poción de Invisibilidad
+  * [[es:rpd:potion_of_purity_item|Poción de Pureza]]
+  * [[es:rpd:alchemy_mechanic|Alquimia]]
+  * [[es:rpd:rotten_food_item|Comida Podrida]]
+
+==== Referencias de Código ====
+  * **Gancho Lua (Poción de Llama Líquida):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfLiquidFlame.lua|PotionOfLiquidFlame.lua]] - `moistenArrow` devuelve `"FireArrow"`.
+  * **Lógica base en Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - `moisten(Char)`, `moistenArrow`, `moistenScroll` y `moistenRottenFood` despachan a los ganchos Lua del objeto.
+  * **Biblioteca de pociones:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/potion.lua|scripts/lib/potion.lua]] - los scripts de pociones definen los ganchos `moistenArrow`, `moistenScroll` y `moistenRottenFood`.
+
+{{tag> rpd mechanic alchemy potion arrow scroll}}

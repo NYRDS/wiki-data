@@ -7,9 +7,9 @@ When an enemy hits the wearer of armor with this glyph, there is a chance that t
 
 ==== Mechanics ====
 Grounded in [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/glyphs/Metabolism.lua|Metabolism.lua]]:
-  * **Activation:** Chance based on armor level, (floor(armor level / 2) + 5) >= 4
+  * **Activation:** When the wearer is hit, the glyph triggers on a roll of `Random:Int(floor(armor level / 2) + 5) >= 4`; the trigger chance increases with armor level
   * **Healing:** Heals up to 1/5 of max HP, but not exceeding missing HP
-  * **Cost:** Reduces hunger by 40 (equivalent to 10% of starving threshold)
+  * **Cost:** Reduces satiety by 40 (equivalent to STARVING / 10; STARVING = 400)
   * **Limitation:** Does not activate if the wearer is already starving
   * **Visual:** Shows green healing numbers on activation
 
@@ -32,13 +32,12 @@ Grounded in [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/glyph
   * [[en:rpd:artificer_npc|Artificer NPC]] services
 
 ==== Code Reference ====
-  * Lua Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/glyphs/Metabolism.lua|Metabolism.lua]] - The glyph implementation
-  * Java Reference (legacy): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Metabolism.java|Metabolism.java]] - Original Java implementation
+  * Lua Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/glyphs/Metabolism.lua|Metabolism.lua]] - The glyph implementation (migrated from the legacy `armor/glyphs/Metabolism.java`)
 
 ==== Related ====
   * [[en:rpd:armor_glyphs|Armor Glyphs]] - Other armor glyphs
   * [[en:rpd:armor_item|Armor]] - General armor information
-  * [[en:rpd:hunger_mechanic|Hunger]] - Hunger and satiety mechanics
+  * [[en:rpd:hunger|Hunger]] - Hunger and satiety mechanics
   * [[en:rpd:scroll_of_enchantment_item|Scroll of Enchantment]] - How to enchant armor
 
 {{tag> rpd items armor glyphs enchantment healing hunger}}

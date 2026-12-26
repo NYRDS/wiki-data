@@ -3,10 +3,11 @@
 {{ rpd:images:combo_buff.png|Combo Buff }}
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Combo.java|Combo.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - `comboHit(Char holder, int damage)` (lines 418-430): Gladiator combo counter; count rides the Combo buff level, bonus damage and postpone timing.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - `COMBO` buff id and buff factory.
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+No JSON configuration exists for this buff. The buff is defined by the Lua buff script below; the combo hit math stays Java-side in `CharUtils.comboHit`.
 
 ===== String Resources =====
 <code xml>
@@ -17,15 +18,15 @@ This entity is implemented in Java, no JSON configuration exists
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Combo.lua|Combo.lua]] - buff definition (`icon = 17` BuffIndicator.COMBO, name/info string ids); `act` detaches the buff when it expires.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/heroes/GLADIATOR.lua|GLADIATOR.lua]] - Gladiator subclass `attackProc`: for melee weapon hits (`ItemUtils:isMeleeWeapon`) it adds `CharUtils.comboHit(attacker, damage)` to the damage.
 
 ===== Behavior =====
-  * Applied to Gladiator subclass when using melee weapons
-  * Tracks consecutive hits (count variable)
-  * At 3+ hits, deals bonus damage: (damage * (count - 2) / 5f)
-  * Badge validation for 7-hit combo mastery
-  * Buff duration decreases with higher combo count (1.41f - count / 10f)
-  * Resets when attack misses or different action is taken
+  * Applied to the Gladiator subclass; GLADIATOR.lua calls `comboHit` only for melee weapon hits.
+  * The combo count rides the Combo buff level: `Buff.affect(holder, BuffFactory.COMBO)`, then `count = combo.level() + 1` and `combo.level(count)`.
+  * At 3+ hits, `comboHit` validates the mastery badge, reports `Combo_Combo`, postpones the buff and returns bonus damage `(int)(damage * (count - 2) / 5f)`, which GLADIATOR.lua adds to the attack; below 3 hits it returns 0.
+  * Badge validation is `Badges.validateMasteryCombo(count)`; the mastery badge is the 7-hit combo (`Badges_MasteryCombo`).
+  * Buff timing: `combo.postpone(1.41f - count / 10f)` at 3+ combo, and `combo.postpone(1.1f)` below 3; Combo.lua detaches the buff once it expires.
 
 ===== Related mr Entities =====
   * [[mr:gladiator_armor_item|Gladiator Armor]] - Armor related to Gladiator
