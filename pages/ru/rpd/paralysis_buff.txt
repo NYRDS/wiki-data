@@ -2,42 +2,39 @@
 
 {{ rpd:images:paralysis_buff.png|Паралич }}
 
-**Паралич** (оригинальное название в коде: Paralysis) - это негативный эффект в Remixed Dungeon, временно лишающий персонажа возможности двигаться и атаковать.
+**Паралич** (Paralysis) — негативный эффект состояния в Remixed Dungeon, временно лишающий персонажа возможности действовать.
 
-==== Описание ====
-Эффект паралича полностью останавливает персонажа на определённое количество ходов. Находясь под действием паралича, персонаж не может совершать никаких действий, включая передвижение, атаку, использование предметов или заклинаний.
+==== Эффекты ====
+  * **Блокировка действий:** Персонаж не может двигаться, атаковать или использовать предметы/заклинания.
+  * **Пропуск хода:** Ход персонажа пропускается, пока эффект не закончится.
+  * **Срыв уроном:** При получении урона есть шанс выйти из паралича (проверка по нанесённому урону и текущему HP).
 
-==== Продолжительность ====
-  * Обычно длится от 2 до 5 ходов в зависимости от источника эффекта
-  * Время действия уменьшается с увеличением уровня персонажа
-  * Может быть сокращено с помощью [[ru:rpd:scroll_of_terror_item|Свитка Ужаса]] или [[ru:rpd:potion_of_purity_item|Зелья Чистоты]]
+==== Источники ====
+Паралич может быть вызван:
+  * [[en:rpd:paralysis_enchantment|Зачарованием паралича]] на оружии
+  * [[ru:rpd:curare_dart_item|Дротиком кураре]] (на 3 хода)
+  * Атаками [[en:rpd:piranha_mob|Пираньи]]
+  * Атаками [[ru:rpd:king_mob|Короля Дварфов]]
+  * [[en:rpd:paralytic_gas_trap_level_object|Ловушкой паралитического газа]] / [[en:rpd:potion_of_paralytic_gas_item|Зельем паралитического газа]]
+  * Другими способностями и эффектами
 
-==== Источники эффекта ====
-  * [[ru:rpd:scorpio_mob|Скорпион]] - при атаке может вызвать паралич
-  * [[en:rpd:paralytic_gas_trap_level_object|Ловушка Парализующего Газа]] - при активации
-  * [[en:rpd:zap_effects|Парализующие жезлы]] - при использовании
-  * Некоторые [[ru:rpd:spells_overview|заклинания]] и [[ru:rpd:enchantments|зачарования]] могут вызывать паралич
+==== Противодействие ====
+  * Некоторые существа имеют иммунитет к параличу.
+  * Полученный урон может снять паралич раньше времени.
 
-==== Сопротивления ====
-  * Некоторые [[en:rpd:armor_glyphs|глифы брони]] могут уменьшить вероятность получения эффекта
-
-==== Содержимое проверки ====
-  * Источник информации: Java-класс в коде Remixed Dungeon
-  * Проверено: Да, извлечено напрямую из свойств класса баффа
-  * Описание эффектов: Сгенерировано из анализа кода
-  * Последнее обновление: 2025-12-31 на основе Paralysis.java
-
-==== Источники данных ====
-  * Java-класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/buffs/Paralysis.java|Paralysis.java]]
-  * Родительский класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/buffs/Buff.java|Buff.java]]
-  * Строковые ресурсы (рус.): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|Paralysis-related strings]]
-  * Строковые ресурсы (англ.): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Paralysis-related strings]]
-  * Машинно-читаемые данные: [[mr:paralysis_buff|mr:paralysis_buff]]
+==== Ссылки на код ====
+  * Lua-скрипт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Paralysis.lua|Paralysis.lua]] (парализует цель; урон может снять эффект по проверке `dmg` vs `hp`)
+  * BuffFactory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] (регистрирует "Paralysis")
+  * Паралитический газ: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ParalyticGas.lua|ParalyticGas.lua]] (накладывает Paralysis; длительность 10 * фактор сопротивления)
 
 ==== См. также ====
   * [[ru:rpd:buffs|Баффы и дебаффы]]
-  * [[en:rpd:debuffs_mechanic|Дебаффы]]
-  * [[ru:rpd:potion_of_purity_item|Зелье Чистоты]]
-  * [[ru:rpd:scroll_of_terror_item|Свиток Ужаса]]
+  * [[en:rpd:status_effects|Эффекты состояния]]
+  * [[en:rpd:potion_of_paralytic_gas_item|Зелье паралитического газа]]
 
-{{tag> ru:rpd ru:buffs }}
+==== Другие языки ====
+  * [[en:rpd:paralysis_buff|English]]
+  * [[es:rpd:paralysis_buff|Español]]
+  * [[nl:rpd:paralysis_buff|Nederlands]]
+
+{{tag> rpd buffs status_effects }}
