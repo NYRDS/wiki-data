@@ -3,69 +3,47 @@
 {{ rpd:images:roots_buff.png|Roots Buff }}
 
 ==== Description ====
-**Roots** is a negative status effect in Remixed Dungeon that immobilizes the affected character and prevents movement.
+**Roots** is a negative status effect (debuff) in Remixed Dungeon that pins the affected character in place and prevents movement.
 
 ==== Effect Description ====
   * **Type:** Negative Status Effect (Debuff)
   * **Effect:** Prevents movement while active
-  * **Duration:** Varies by source
-  * **Source:** Primarily from enemy attacks or special abilities
-  * **Flying Immunity:** Flying characters are immune to roots (attachTo returns false if target is flying)
+  * **Duration:** Varies by source (flavour buff duration set by the applying effect)
+  * **Flying Immunity:** Flying characters are immune to roots (the buff does not attach if the target is flying)
 
 ==== How to Obtain ====
-  * From certain enemy attacks that apply root effects
-  * From environmental effects in specific dungeon areas
-  * From some enemy abilities that restrict movement
+  * From enemy or scripted effects that apply the "Roots" buff
+  * Duration and application depend on the source that applies it
 
 ==== Mechanics ====
   * Prevents all movement while the effect is active
-  * Character can still perform other actions (attacking, using items, etc.)
-  * Can be detached by the [[en:rpd:levitation_buff|Levitation]] status effect (which is why Levitation mentions it)
-  * Flying characters are immune to roots (attachTo() fails if target is flying)
-  * Does not prevent other actions beyond movement
-  * Duration typically decreases with higher Magic Defense
+  * Character can still perform other actions (attacking, using items, etc.) unless the source also restricts them
+  * Flying characters are immune (attachTo() fails if target is flying)
+  * [[en:rpd:levitation_buff|Levitation]] removes Roots when it attaches and also prevents being rooted while active
+  * Being rooted does not by itself prevent other actions
 
 ==== Strategy ====
-  * Be cautious when entering areas with plant-based enemies that may apply roots
-  * If you're about to be rooted, try to position yourself advantageously before the effect ends
-  * Carry Levitation potions if regularly encountering enemies that use roots
-  * Can be dangerous if applied near other enemies or hazards
-  * Useful in limited situations where you want to stay in place for ranged attacks
+  * Be cautious around effects that can root you near hazards or stronger enemies
+  * If you expect roots, positioning before the effect lands matters
+  * [[en:rpd:levitation_buff|Levitation]] is a reliable counter
+  * Flying movement/state avoids roots
 
 ==== Counters ====
-  * [[en:rpd:levitation_buff|Levitation]] - Completely removes roots when applied
-  * High-level [[en:rpd:armor_item|armor]] with good magic defense may resist the effect
-  * Some equipment or class abilities may reduce duration
-  * Flying characters are naturally immune to roots
+  * [[en:rpd:levitation_buff|Levitation]] - Removes roots and allows movement over ground hazards
+  * Flying targets are naturally immune
 
 ==== Code References ====
-  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] (formerly actors/buffs/Roots.java)
-  * Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] - attachTo() checks for flying status
-  * Visual Effect: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] - attachVisual() shows "Rooted" status
-  * Icon Reference: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] - BuffIndicator.ROOTS
+  * Lua Script (current implementation): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]]
+  * Related (removes Roots): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Levitation.lua|Levitation.lua]]
+  * Base class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/FlavourBuff.java|FlavourBuff.java]]
 
 ==== String Resources ====
-  * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L55|Char_StaRooted]] ("Rooted")
-  * Russian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L55|Char_StaRooted]] ("Укоренился")
-  * French: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml#L55|Char_StaRooted]] ("Enraciné")
-  * German: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-de/strings_all.xml#L55|Char_StaRooted]] ("Verwurzelt")
-  * Spanish: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L55|Char_StaRooted]] ("Arraigado")
-  * Chinese: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L55|Char_StaRooted]] ("缠绕")
-  * Japanese: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ja/strings_all.xml#L57|Char_StaRooted]] ("根絶")
-  * Korean: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ko/strings_all.xml#L55|Char_StaRooted]] ("뿌리박힌")
-  * Portuguese: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L55|Char_StaRooted]] ("Enraizado")
-  * Italian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-it/strings_all.xml#L55|Char_StaRooted]] ("Radicato")
-  * Polish: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pl/strings_all.xml#L55|Char_StaRooted]] ("Zakorzeniony")
-  * Turkish: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-tr/strings_all.xml#L55|Char_StaRooted]] ("Köklenmiş")
-  * Hungarian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-hu/strings_all.xml#L58|Char_StaRooted]] ("Gyökerezve")
-  * Indonesian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-in/strings_all.xml#L55|Char_StaRooted]] ("Terakar")
-  * Malay: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ms/strings_all.xml#L55|Char_StaRooted]] ("Berakar")
-  * Greek: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-el/strings_all.xml#L55|Char_StaRooted]] ("Ριζωμένος")
-  * Ukrainian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-uk/strings_all.xml#L55|Char_StaRooted]] ("Укорінився")
+  * Buff name/info (EN): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (RootsBuff_Name, RootsBuff_Info)
+  * Status label key: Char_StaRooted (used by Roots.lua via RPD.statusLabel)
 
 ==== See Also ====
   * [[en:rpd:status_effects|Status Effects]] - Other status changes
   * [[en:rpd:levitation_buff|Levitation]] - Effect that counteracts roots
   * [[en:rpd:mechanics_mechanic|Game Mechanics]] - Other core systems
 
-{{tag> rpd mechanics status_effects debuffs roots}}
+{{tag> rpd mechanics status_effects debuffs roots }}

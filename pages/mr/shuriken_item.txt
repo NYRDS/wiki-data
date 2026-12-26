@@ -3,12 +3,13 @@
 {{ rpd:images:shuriken_item.png|Shuriken }}
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Shuriken.java|Shuriken.java]] - Main implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Item registration (line 346)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/HuntressArmor.java|HuntressArmor.java]] - Special ability creates Shuriken instances (lines 39-40)
+  * No dedicated Java class. This entity is a data-driven missile item implemented via the Lua weapon library (CustomItem/weapon kind).
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - References "Shuriken" by item name
 
 ===== JSON Configuration =====
-This entity does not appear to have dedicated JSON configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Spawn rates in standard treasury levels
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - Spawn rates in spider treasury levels
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Tengu.json|Tengu.json]] - Uses "Shuriken" as zapEffect
 
 ===== String Resources =====
 <code xml>
@@ -18,13 +19,18 @@ This entity does not appear to have dedicated JSON configuration
 </code>
 
 ===== Class Implementation Details =====
-  * **Image**: ItemSpriteSheet.SHURIKEN
-  * **Strength Required**: 13
-  * **Damage Range**: 2-6
-  * **Delay**: 0.5f (very fast throwing rate)
-  * **Price**: 15 * quantity
-  * **Random Quantity**: 5-15
-  * **Projectile Behavior**: Fast rotating but does not fly straight (isFliesStraight() = false, isFliesFastRotating() = true)
+  * **Source:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Shuriken.lua|Shuriken.lua]]
+  * **Family:** missile
+  * **Strength Required:** 13
+  * **Damage Range:** 2-6
+  * **Delay:** 0.5f (very fast throwing rate)
+  * **Price Per Unit:** 15
+  * **Random Quantity:** 5-15
+  * **Projectile Behavior:** Not straight flight, fast rotating (isFliesStraight = false, isFliesFastRotating = true)
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Shuriken.lua|Shuriken.lua]] - Main implementation
+
+===== Related mr Entities =====
+  * [[mr:dart_item|Dart (Item)]]
+  * [[mr:incendiary_dart_item|Incendiary Dart (Item)]]

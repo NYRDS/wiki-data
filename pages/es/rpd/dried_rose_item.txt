@@ -2,53 +2,48 @@
 
 {{ rpd:images:dried_rose_item.png|Rosa Seca }}
 
-La **Rosa Seca** es un [[en:rpd:artifacts|artefacto]] de misión en Remixed Pixel Dungeon que proporciona efectos relacionados con el encanto.
+La **Rosa Seca** es un artefacto de misión en Remixed Pixel Dungeon que proporciona efectos relacionados con el encanto.
 
 ==== Estadísticas ====
-  * **Tipo:** [[en:rpd:artifacts|Artefacto]]
-  * **Imagen:** ''items.png'' (índice para rosa)
-  * **Identificado:** Siempre identificado (isIdentified() devuelve verdadero)
+  * **Tipo:** Artefacto
+  * **Identificado:** Siempre identificado
+  * **Equipable:** Ranura de artefacto
 
 ==== Descripción ====
-Esta rosa se secó hace mucho tiempo, pero de alguna manera ha conservado todos sus pétalos. Y no ha perdido su encanto. Se ve tan bonita que quieres quedártela para siempre. La Rosa Seca es un objeto de misión que permite al NPC Fantasma proporcionar servicios especiales.
+Esta rosa se secó hace mucho tiempo, pero de alguna manera ha conservado todos sus pétalos. Y no ha perdido su encanto. Se ve tan bonita que quieres quedártela para siempre.
+
+La Rosa Seca es un objeto de misión que el Fantasma entrega como recompensa y que interactúa con las mecánicas de encanto.
 
 ==== Obtención ====
-  * Se obtiene del NPC [[en:rpd:ghost_npc|Fantasma]] durante la [[en:rpd:ghost_npc|línea de misión del Fantasma]] en las cloacas
-  * Alternativamente, se encuentra directamente en la mazmorra en circunstancias especiales
+  * Se obtiene del NPC Fantasma durante su misión en las cloacas
+  * El Fantasma puede darla como recompensa de misión (ver [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Ghost.lua|Ghost.lua]])
 
 ==== Mecánicas ====
-  * Cuando está equipado, proporciona el ''OneWayLoveBuff'' si no está maldito (o ''OneWayCursedLoveBuff'' si está maldito)
-  * **OneWayLoveBuff:** ''Encantador'' - La rosa se ve muy encantadora
-  * **OneWayCursedLoveBuff:** ''Amoroso'' - La rosa se ve hermosa pero no muy encantadora
-  * Se usa en la [[en:rpd:ghost_npc|línea de misión del Fantasma]] para proporcionar servicios especiales al jugador
-  * Interactúa con las mecánicas de [[en:rpd:charm_spell|Encanto]] y [[en:rpd:succubus_mob|Súcubo]]
+  * Cuando está equipada, aplica el beneficio ''OneWayLoveBuff'' si no está maldita
+  * Si está maldita, aplica ''OneWayCursedLoveBuff'' en su lugar
+  * **OneWayLoveBuff:** "Encantador" - La rosa se ve muy encantadora
+  * **OneWayCursedLoveBuff:** "Amoroso" - La rosa se ve hermosa pero no muy encantadora
+  * Estos estados son marcadores usados por las mecánicas de [[es:rpd:charm_spell|Encanto]] (ver scripts de Charm/CharUtils)
 
 ==== Propiedades ====
-  * **Tipo:** [[en:rpd:artifacts|Artefacto]]
-  * **Identificado:** Siempre identificado (isIdentified() devuelve verdadero)
-  * **Estado maldito:** Puede estar maldito como otros artefactos, cambiando el efecto del beneficio
+  * **Tipo:** Artefacto
+  * **Identificado:** Siempre identificado
+  * **Estado maldito:** Puede estar maldita como otros artefactos, cambiando el efecto del beneficio
 
 ==== Estrategia ====
-  * Objeto esencial para la línea de misión del Fantasma
-  * Proporciona beneficios relacionados con el encanto que potencian las interacciones con ciertas criaturas
-  * Considera mantenerla equipada si estás siguiendo una jugabilidad basada en encanto
-  * Ten cuidado con la maldición, ya que puede afectar el resultado de la misión del Fantasma
-
-==== Implementación en Clase ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/DriedRose.java|RosaMarchita.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L527-L529|Recursos de Cadenas]]
+  * Objeto esencial de la línea de misión del Fantasma
+  * Proporciona beneficios relacionados con el encanto que potencian interacciones con ciertas criaturas
+  * Considera mantenerla equipada si sigues una estrategia basada en encanto
+  * Ten cuidado con la maldición, ya que cambia el estado del beneficio
 
 ==== Verificación de Contenido ====
-  * **Fuente de Información**: ''com.watabou.pixeldungeon.items.quest.DriedRose.java''
-  * **Verificación de Estadísticas**: ''isIdentified()'' método confirma la propiedad de siempre identificado
-  * **Descripciones de Efectos**: Extraídas de recursos ''strings_all.xml'' (''DriedRose_Name'', ''DriedRose_Info'', ''DriedRose_Info2'', ''DriedRoseBuff_Name'', ''DriedRoseBuff_Info'', ''DriedRoseCursedBuff_Name'', ''DriedRoseCursedBuff_Info'')
-  * **Referencias de Código**: Clases de beneficio implementadas en el mismo archivo
+  * **Fuente de Información**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/DriedRose.lua|DriedRose.lua]] (implementación actual, migrada desde Java)
+  * **Beneficios asociados**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/OneWayLoveBuff.lua|OneWayLoveBuff.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/OneWayCursedLoveBuff.lua|OneWayCursedLoveBuff.lua]]
+  * **Misión relacionada**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Ghost.lua|Ghost.lua]]
+  * **Cadenas (ES)**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|strings_all.xml (es)]] (DriedRose_*, DriedRoseBuff_*, DriedRoseCursedBuff_*)
 
 ==== Relacionado ====
-  * [[en:rpd:artifacts|Artifacts (en inglés)]] - Otros objetos especiales
-  * [[en:rpd:ghost_npc|Ghost NPC (en inglés)]] - NPC que entrega este objeto
-  * [[en:rpd:quest_items|Quest Items (en inglés)]] - Otros objetos importantes para misiones
-  * [[en:rpd:charm_spell|Charm Spell (en inglés)]] - Efecto de estado relacionado con este objeto
-  * [[en:rpd:succubus_mob|Succubus Mob (en inglés)]] - Criatura afectada por este objeto
+  * [[es:rpd:charm_spell|Encanto]] - Efecto de estado relacionado
+  * [[es:rpd:succubus_mob|Súcubo]] - Criatura relacionada con encanto
 
 {{tag> rpd items quest_items artifacts }}
