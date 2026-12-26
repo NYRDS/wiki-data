@@ -3,14 +3,13 @@
 {{ rpd:images:wand_of_amok_item.png|Wand of Amok }}
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/WandOfAmok.java|WandOfAmok.java]] - Main wand implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/SimpleWand.java|SimpleWand.java]] - Base class for simple wands
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - Base wand class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Amok.java|Amok.java]] - Amok buff implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java|Vertigo.java]] - Vertigo buff (applied to hero)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfAmok.lua|WandOfAmok.lua]] - Main wand implementation (ported from WandOfAmok.java)
+  * Wand base: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/wand.lua|scripts/lib/wand.lua]] - Lua wand framework (replaces items/wands/Wand.java and SimpleWand.java)
+  * Amok buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Amok.lua|scripts/buffs/Amok.lua]] (was actors/buffs/Amok.java)
+  * Vertigo buff: the hero-side Vertigo debuff moved from actors/buffs/Vertigo.java under scripts/buffs/ (see Lua Scripts)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/MagicMissile.java|MagicMissile.java]] - Visual effect for wand zap
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers wand variant (line 314)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/WandMaker.java|WandMaker.java]] - NPC that can craft this wand (line 135)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers the wand variant
+  * WandMaker NPC: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/WandMaker.lua|scripts/npc/WandMaker.lua]] (was actors/mobs/npcs/WandMaker.java)
 
 ===== JSON Configuration =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Wand loot table (weight: 10)
@@ -25,10 +24,11 @@
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfAmok.lua|WandOfAmok.lua]] - wand.init zap (was wands/WandOfAmok.java). Non-hero victim: RPD.affectBuff(victim, "Amok", 3 + item:effectiveLevel()); hero victim: the Vertigo debuff for CharUtils:durationFactor(victim) * 10; no victim: GLog WandOfAmok_Info1.
+  * Amok buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Amok.lua|scripts/buffs/Amok.lua]] (was actors/buffs/Amok.java); the hero-side Vertigo debuff likewise moved from actors/buffs/Vertigo.java under scripts/buffs/.
 
 ===== Implementation Details =====
-  * **Zap Effect**: Applies Amok buff for 3f + effectiveLevel() turns on non-hero targets
+  * **Zap Effect**: Applies Amok buff for 3 + effectiveLevel() turns on non-hero targets
   * **Hero Target**: Applies Vertigo buff instead when targeting the hero
   * **Visual Effect**: Uses MagicMissile.purpleLight() for the zap animation
   * **Sound**: Plays Assets.SND_ZAP sound effect on use

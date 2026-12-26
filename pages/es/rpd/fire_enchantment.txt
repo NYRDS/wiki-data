@@ -11,22 +11,22 @@ El encantamiento de Fuego tiene una probabilidad de prender fuego a los enemigos
     * Nivel 1: 50% de probabilidad
     * Nivel 2: 60% de probabilidad
     * Niveles superiores: Probabilidad creciente
-  * Cuando se activa, aplica el efecto de estado **Quemadura** ([[en:rpd:burning_buff|Quemadura]]) durante varios turnos
+  * Al activarse, hay un 50% de probabilidad de incendiar al objetivo, aplicando **Quemadura** ([[en:rpd:burning_buff|Quemadura]]) durante varios turnos; el daño de fuego instantáneo y las partículas ocurren siempre
   * Causa daño de fuego adicional: Valor aleatorio entre 1 y (nivel del arma + 2)
   * Emite partículas de llama: Nivel + 1 partículas
   * El daño de fuego se acumula con el bono de daño de fuego existente del arma
   * Visualmente brilla en naranja (color: 0xFF4400)
 
 ==== Detalles Técnicos ====
-  * **Clase Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java|com.watabou.pixeldungeon.items.weapon.enchantments.Fire]]
+  * **Implementación:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Fire.lua|scripts/enchants/Fire.lua]] (portado desde weapon/enchantments/Fire.java)
   * **Color de brillo:** Naranja (0xFF4400)
   * **Partículas:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/particles/FlameParticle.java|FlameParticle.FACTORY]]
 
 ==== Referencias de Código ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java|Fire.java]] - Implementación principal
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] - Efecto de estado de quemadura
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Clase base para procesamiento de ataques
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - Clase base de armas con sistema de encantamientos
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Fire.lua|Fire.lua]] - Implementación principal (prob. de activación, puerta de ignición, daño de fuego, partículas)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Burning.lua|Burning.lua]] - Efecto de quemadura aplicado por ignite
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - CharUtils.ignite() aplica/refresca Quemadura (durationFactor * 8)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Enchantment.java|Enchantment.java]] - Clase base del sistema de encantamientos de armas
 
 ==== Véase También ====
   - **Quemadura** ([[en:rpd:burning_buff|Quemadura]]) - Efecto de estado causado por este encantamiento

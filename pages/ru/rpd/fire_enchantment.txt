@@ -11,22 +11,22 @@
     * Уровень 1: 50% шанс
     * Уровень 2: 60% шанс
     * Выше уровни: увеличивающийся шанс
-  * При срабатывании накладывает [[ru:rpd:burning_buff|Горение]] на несколько ходов
+  * При успешном срабатывании с шансом 50% поджигает цель ([[ru:rpd:burning_buff|Горение]] на несколько ходов); мгновенный огненный урон и частицы срабатывают в любом случае
   * Наносит дополнительный огненный урон: случайное значение от 1 до (уровень оружия + 2)
   * Испускает частицы пламени: уровень + 1 частица
   * Урон от огня суммируется с существующим бонусом огненного урона оружия
   * Визуально светится оранжевым (цвет: 0xFF4400)
 
 ==== Технические детали ====
-  * **Java-класс:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java|com.watabou.pixeldungeon.items.weapon.enchantments.Fire]]
+  * **Реализация:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Fire.lua|scripts/enchants/Fire.lua]] (порт с weapon/enchantments/Fire.java)
   * **Цвет свечения:** Оранжевый (0xFF4400)
   * **Частицы:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/particles/FlameParticle.java|FlameParticle.FACTORY]]
 
 ==== Код ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java|Fire.java]] — основная реализация
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] — эффект статуса Горение
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] — базовый класс для обработки атаки
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] — базовый класс оружия с системой зачарований
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Fire.lua|Fire.lua]] — основная реализация (шанс срабатывания, ворота поджога, огненный урон, частицы)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Burning.lua|Burning.lua]] — эффект Горение, накладываемый поджогом
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] — CharUtils.ignite() накладывает/обновляет Горение (durationFactor * 8)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Enchantment.java|Enchantment.java]] — базовый класс системы зачарований оружия
 
 ==== Стратегия ====
   * Эффективно против врагов, уязвимых к огню

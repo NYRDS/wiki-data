@@ -1,12 +1,14 @@
 ====== Wraith Mob - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Wraith.lua|Wraith.lua]] - Main mob behavior script (entity migrated from Java to Lua)
+Wraith.java was deleted in the mob-lua migration (batch 7); the mob is now JSON data plus a Lua behavior script (see JSON Configuration and Lua Scripts). Java still involved:
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] - Parent class for all mobs
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/IDepthAdjustable.java|IDepthAdjustable.java]] - Interface for depth-adjustable mobs
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - spawnWraithAt(level, pos) helper and WRAITH_SPAWN_DELAY = 2f; spawn moved here from the deleted Wraith class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - MobFactory.WRAITH kind lookup
 
 ===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Wraith.json|Wraith.json]] - Sprite animation configuration
+  * Mob data: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Wraith.json|mobsDesc/Wraith.json]] - ht=1, dmgMin=1, dmgMax=4, attackSkill=11, defenseSkill=55, str=13, dr=0, exp=0, baseSpeed=1, attackDelay=1, viewDistance=8, walkingType=NORMAL, aiState=Wandering, flying=true, carcassChance=0, immunities=["Death","Terror"], fraction=DUNGEON, scriptFile=scripts/mobs/Wraith, spriteDesc=spritesDesc/Wraith.json
+  * Sprite: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Wraith.json|spritesDesc/Wraith.json]] - Sprite animation configuration
 
 ===== String Resources =====
 <code xml>
@@ -34,47 +36,60 @@
   * **Malay:** hantu (values-ms/strings_all.xml)
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Wraith.lua|Wraith.lua]] - mob.init stats hook, ported from the deleted Wraith.java. It re-derives depth-scaled stats from the current level depth on ctor and restore:
+<code lua>
+local RPD = require "scripts/lib/commonClasses"
+local mob = require "scripts/lib/mob"
+
+return mob.init{
+    stats = function(mob)
+        local d = RPD.Dungeon.depth
+        mob:setDmgMax(3 + d)
+        mob:setBaseAttackSkill(10 + d)
+        mob:setBaseDefenseSkill((10 + d) * 5)
+        mob.enemySeen = true
+    end,
+}
+</code>
 
 ===== Entity Kind =====
-  * **Entity Kind:** Wraith (returns class simple name via getEntityKind())
+  * **Entity Kind:** Wraith (MobFactory.WRAITH / getEntityKind())
   * **Mob Type:** Undead mob
   * **Flying:** Yes (flying = true)
-  * **Experience:** 0 (expForKill = 0)
-  * **Carcass Chance:** 0 (no carcass drop)
+  * **Experience:** 0 (exp = 0)
+  * **Carcass Chance:** 0 (carcassChance = 0)
 
 ===== Stats and Abilities =====
-  * **HP:** 1 (base, scales with depth)
-  * **Damage:** 1–3+level (scales with dungeon depth)
-  * **Attack Skill:** 10+level (scales with dungeon depth)
-  * **Defense Skill:** attackSkill * 5 (very high defense)
+  * **HP:** 1 (ht=1 in mobsDesc/Wraith.json; the Lua stats hook scales damage/attack/defense, not HP)
+  * **Damage:** 1–(3 + depth) (dmgMin=1; dmgMax=3+d via Wraith.lua; base JSON dmgMax=4 matches depth 1)
+  * **Attack Skill:** 10 + depth (setBaseAttackSkill)
+  * **Defense Skill:** (10 + depth) * 5 (setBaseDefenseSkill; very high evasion)
   * **Immunities:**
     * [[mr:death_enchantment|Death enchantment]]
     * [[mr:terror_buff|Terror buff]]
 
 ===== Spawning Mechanics =====
-  * **Spawn Method:** static void spawnAround(int pos) - spawns 4 Wraiths in neighboring cells
-  * **Spawn Method:** static Wraith spawnAt(int pos) - spawns single Wraith at position
-  * **Spawn Delay:** 2 seconds (SPAWN_DELAY = 2f)
-  * **Visual Effect:** Alpha tweener (0.5s fade-in) + ShadowParticle.CURSE burst
-  * **Initial State:** Hunting AI state when spawned
-  * **Reset Behavior:** Returns to Wandering state on reset()
+Spawn logic moved to [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.spawnWraithAt(Level, int pos)]] (the deleted Wraith class held spawnAround/spawnAt):
+  * MobFactory.mobByName(MobFactory.WRAITH); returns null when !canSpawnAt(level, pos)
+  * setPos, setState(Hunting), then level.spawnMob(wraith, WRAITH_SPAWN_DELAY) with WRAITH_SPAWN_DELAY = 2f
+  * Visual: AlphaTweener alpha 0 to 1 over 0.5s plus emitter burst ShadowParticle.CURSE (5 particles)
+  * Callers: cursed heaps (tomb/skeleton) and the Shadow Lord summon wraiths (CharUtils migration comment, batch 7)
+  * Default aiState in mobsDesc/Wraith.json is Wandering; spawned wraiths are explicitly put in the Hunting state
 
 ===== Depth Adjustment =====
-  * Implements IDepthAdjustable interface
-  * Stats scale with Dungeon.depth
-  * Damage max: 3 + level (where level = Dungeon.depth)
-  * Attack skill: 10 + level
-  * Defense skill: (10 + level) * 5
+Depth scaling is done by the Wraith.lua stats hook (the old Java IDepthAdjustable path was removed along with Wraith.java); it reads RPD.Dungeon.depth on ctor and restore:
+  * Damage max: 3 + depth
+  * Base attack skill: 10 + depth
+  * Base defense skill: (10 + depth) * 5
 
 ===== Related Information =====
-  * Wraiths are undead flying mobs with very low HP but high defense
-  * They are immune to Death enchantment and Terror buff
-  * Spawn in groups of 4 around a position using spawnAround() method
+  * Wraiths are undead flying mobs with 1 HP but very high defense
+  * They are immune to the Death enchantment and Terror buff
+  * Summoned by cursed heaps (tomb/skeleton) and the Shadow Lord via CharUtils.spawnWraithAt
   * Have a distinctive fade-in visual effect with shadow particles
-  * Kill yields no experience (expForKill = 0)
+  * Kill yields no experience (exp = 0)
   * Do not leave carcasses (carcassChance = 0)
-  * Use Hunting AI state when enemies are seen
+  * Spawned wraiths start in the Hunting state (default aiState Wandering)
   * Defense scales significantly with dungeon depth
 
 {{tag> rpd mobs undead flying mr}}

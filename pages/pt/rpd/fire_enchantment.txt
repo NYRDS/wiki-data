@@ -9,22 +9,22 @@ O encantamento de Fogo tem chance de incendiar inimigos quando atingidos pela ar
     * Nível 1: 50% de chance
     * Nível 2: 60% de chance
     * Níveis superiores: Chance aumentando
-  * Quando ativado, aplica o efeito de status [[en:rpd:burning_buff|Burning]] por vários turnos
+  * Ao ativar, há 50% de chance de incendiar o alvo, aplicando [[en:rpd:burning_buff|Burning]] por vários turnos; o dano de fogo instantâneo e as partículas ocorrem sempre
   * Causa dano de fogo adicional: Valor aleatório entre 1 e (nível da arma + 2)
   * Emite partículas de chama: Nível + 1 partículas
   * Dano de fogo se acumula com o bônus de dano de fogo existente da arma
   * Visualmente brilha em laranja (cor: 0xFF4400)
 
 ==== Detalhes Técnicos ====
-  * **Classe Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java|com.watabou.pixeldungeon.items.weapon.enchantments.Fire]]
+  * **Implementação:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Fire.lua|scripts/enchants/Fire.lua]] (portado de weapon/enchantments/Fire.java)
   * **Cor do brilho:** Laranja (0xFF4400)
   * **Partículas:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/particles/FlameParticle.java|FlameParticle.FACTORY]]
 
 ==== Referências de Código ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java|Fire.java]] - Implementação principal
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] - Efeito de status de queima
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Classe base para processamento de ataque
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - Classe base de armas com sistema de encantamentos
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Fire.lua|Fire.lua]] - Implementação principal (chance de proc, portão de ignição, dano de fogo, partículas)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Burning.lua|Burning.lua]] - Efeito de queimadura aplicado por ignite
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - CharUtils.ignite() aplica/atualiza Queimadura (durationFactor * 8)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Enchantment.java|Enchantment.java]] - Classe base do sistema de encantamentos de armas
 
 ==== Veja Também ====
   - [[en:rpd:burning_buff|Queimando]] - Efeito de status causado por este encantamento
