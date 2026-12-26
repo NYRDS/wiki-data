@@ -1,0 +1,55 @@
+====== حالة التسمم ======
+
+{{ rpd:images:poison_buff.png|حالة التسمم }}
+
+السم هي حالة ضارة في Remixed Dungeon تسبب ضرراً مستمراً للشخصية المتأثرة بمرور الوقت.
+
+==== التأثير ====
+  * **ضرر مع مرور الوقت:** يسبب ضرراً في نهاية كل دور
+  * **المدة:** يستمر حتى يتم شفاؤه أو انتهاء مدته
+  * **الشدة:** لا يتناسب الضرر مع الحد الأقصى لصحة الشخصية، بل مع وقت التهدئة (وفقاً للكود: (int)(timeLeft / 3) + 1)
+  * **المظهر:** تظهر على الشخصية المتأثرة تأثيرات بصرية للسم
+
+==== كيف تُ inflicted ====
+يمكن إلحاق حالة التسمم بـ:
+  * [[ar:rpd:potion_of_toxic_gas_item|جرعة الغاز السام]] - تخلق سحب غاز سام
+  * [[ar:rpd:poison_trap|فخ السهام السامة]] - خطر بيئي
+  * الأسلحة والهجمات المسمومة
+  * بعض الأعداء الذين يمتلكون قدرات تسمم
+  * تأثيرات وعناصر سامة أخرى
+
+==== الميكانيكا ====
+  * **صيغة الضرر:** floor(timeLeft / 3) + 1 (وفقاً للكود: target.damage(math.floor(timeLeft / 3) + 1, this))
+  * **الاضمحلال:** تتناقص شدة السم بمرور الوقت مع عدّ المدة
+  * **المدة:** تتناسب مع Poison.durationFactor للهدف؛ مثلاً سهم التسمم يطبق durationFactor * (1 + bow level)
+  * **المقاومة:** بعض الشخصيات والعناصر توفر مقاومة للسم
+  * **المناعة:** بعض الشخصيات والعناصر توفر مناعة كاملة للسم
+  * **التراكم:** قد تتراكم تأثيرات السم المتعددة اعتماداً على المصدر
+
+==== الاستراتيجية ====
+  * **الشفاء:** استخدم [[ar:rpd:potion_of_purity_item|جرعة النقاء]] أو عناصر مماثلة لشفاء التسمم
+  * **التجنب:** حاول تجنب مصادر التسمم عندما يكون ذلك ممكناً
+  * **المقاومة:** جهّز عناصر توفر مقاومة للسم
+  * **التوقيت:** كن على علم بأن ضرر التسمم يحدث في نهاية كل دور
+  * **تكتيكي:** يمكن استخدامه ضد الأعداء من خلال الأسلحة المسمومة
+
+==== Counters ====
+  * [[ar:rpd:potion_of_purity_item|جرعة النقاء]] - يشفي التسمم والتأثيرات الضارة الأخرى
+  * [[ar:rpd:ring_of_elements_item|خاتم العناصر]] - يوفر مقاومة للعناصر بما في ذلك التسمم
+  * بعض حروف التدريع (glyphs) توفر مقاومة للسم
+  * بعض الفئات والفرعات تمتلك مقاومة للسم
+
+==== Data Sources ====
+  * **Lua Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Poison.lua|Poison.lua]] - Poison buff implementation (formerly Poison.java)
+  * **Toxic Gas Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java|ToxicGas.java]] - Source of poison through gas clouds
+  * **Machine-readable data**: [[mr:poison_buff|mr:poison_buff]]
+
+==== Related ====
+  * [[ar:rpd:potion_of_toxic_gas_item|جرعة الغاز السام]] - Source of poison through gas clouds
+  * [[ar:rpd:potion_of_purity_item|جرعة النقاء]] - Cures poison effects
+  * [[ar:rpd:toxic_gas_buff|الغاز السام]] - The gas that inflicts poison
+  * [[ar:rpd:buffs|التأثيرات]] - Other status effects
+  * [[ar:rpd:buff_mechanics|ميكانيكا التأثيرات]] - General buff information
+  * [[ar:rpd:traps|الفخاخ]] - Environmental hazards including poison traps
+
+{{tag> rpd buffs debuffs status_effects poison damage}}
