@@ -1,27 +1,26 @@
-====== Зелье мороза ======
+====== Зелье Мороза ======
 
-**Зелье мороза** - это зелье в Remixed Dungeon, которое замораживает врагов и может использоваться для создания [[ru:rpd:frost_arrow_item|морозных стрел]].
+{{ rpd:images:potion_of_frost_item.png|Зелье Мороза }}
+
+**Зелье Мороза** (англ. Potion of Frost) — зелье в Remixed Dungeon, которое при разбивании замораживает существ в области воздействия и может использоваться для создания [[ru:rpd:frost_arrow_item|морозных стрел]].
 
 ==== Использование ====
-  * **Замораживание:** При разбивании враг замораживается и не может действовать на некоторое время
-  * **Смазка стрел:** Может быть использовано для превращения обычных стрел в морозные стрелы
-  * **Обнаружение секретов:** При разбивании может обнаружить скрытые проходы и предметы
+  * **Замораживание:** при разбивании вызывает эффект заморозки в области (''item:frostShatter(cell)'').
+  * **Смазка стрел:** при смачивании стрел превращает их в [[ru:rpd:frost_arrow_item|Морозную стрелу]] (''moistenArrow'' возвращает ''FrostArrow'').
 
-==== Особенности ====
-  * При броске создает облако морозного газа
-  * Может заморозить врага, сделав его уязвимым
-  * Замороженные враги не могут двигаться и действовать на определенное время
+==== Механика (проверено по коду) ====
+  * **Тип:** зелье (Lua-скрипт ''scripts/items/PotionOfFrost.lua'').
+  * **Цена:** 50 (в ''desc()'').
+  * **При разбивании:** вызывается ''item:frostShatter(cell)''.
+  * **При смачивании стрел:** возвращает ''FrostArrow''.
 
-==== Код реализации ====
-  * **Java-класс:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfFrost.java|PotionOfFrost.java]]
-  * **Смазка стрел:** См. [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfFrost.java#L59-L65|PotionOfFrost.moistenArrow()]] - как используется для создания морозных стрел
-  * **Эффект заморозки:** См. [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfFrost.java|PotionOfFrost.java]] для реализации эффекта
-  * **Строковые ресурсы:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2187-L2189|PotionOfFrost_Name, PotionOfFrost_Info в strings_all.xml]]
+==== Исходный код ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfFrost.lua|scripts/items/PotionOfFrost.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrostArrow.lua|scripts/items/FrostArrow.lua]]
+  * Строковые ресурсы (RU): ''PotionOfFrost_Name'' ("Зелье Мороза"), ''PotionOfFrost_Info'' в ''RemixedDungeon/src/main/res/values-ru/strings_all.xml''.
 
 ==== См. также ====
-  * [[ru:rpd:potions|Зелья]] - Общая информация о зельях
-  * [[ru:rpd:frost_arrow_item|Морозная стрела]] - Создается с помощью этого зелья
-  * [[ru:rpd:moisten|Смазка]] - Механизм создания особых стрел
-  * [[ru:rpd:ice_elemental_mob|Ледяной элементаль]] - Связанный элементаль
+  * [[ru:rpd:potions|Зелья]]
+  * [[ru:rpd:frost_arrow_item|Морозная стрела]]
 
-{{tag> rpd items potions ice }}
+{{tag> rpd items potions }}

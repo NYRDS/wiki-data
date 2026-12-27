@@ -2,70 +2,30 @@
 
 {{ rpd:images:potion_of_frost_item.png|Potion of Frost }}
 
-A Potion of Frost is a type of potion in Remixed Dungeon that creates a freezing effect when exposed to air.
+**Potion of Frost** is a potion in Remixed Dungeon that freezes creatures in an area when shattered, and can be used to create [[en:rpd:frost_arrow_item|Frost Arrows]].
 
 ==== Effect ====
-When shattered, the potion creates a freezing cloud that affects all creatures within 2 tiles of the impact point:
-  * **Freeze:** Creatures are frozen in place, unable to move or act
-  * **Area of Effect:** The freezing cloud affects all creatures within 2 tiles of the impact point
-  * **Duration:** Creatures remain frozen until the effect wears off or is cleared
-  * **Mechanism:** Uses [[en:rpd:freezing_buff|Freezing]] blob to apply the freeze effect
+When shattered, the potion triggers a frost shatter effect around the impact point:
+  * **Freeze:** Affected creatures are frozen in place, unable to move or act (via the frost/freezing effect).
+  * **Area of Effect:** The effect is applied around the impact cell (implemented by ''item:frostShatter(cell)'' in the potion script / engine helper).
 
-==== Properties ====
-  * **Rarity:** Common
-  * **Weight:** 1
-  * **Price:** 50 gold coins (base price)
-  * **Identification:** One use to identify (shatter to learn effect)
-  * **Type:** Throwable Potion
-  * **Upgrade Class:** UpgradablePotion
-  * **Effect Radius:** (int)(DISTANCE * qualityFactor()) where DISTANCE is 2
+==== Properties (verified from code) ====
+  * **Type:** Potion (Lua-scripted item)
+  * **Price:** 50 gold (from ''desc()'')
+  * **On shatter:** calls ''item:frostShatter(cell)''
+  * **Arrow moistening:** returns ''FrostArrow'' (turns moistened arrows into [[en:rpd:frost_arrow_item|Frost Arrows]])
 
-==== Mechanics ====
-  * When shattered at any location, creates an area of effect based on distance map
-  * Uses PathFinder.buildDistanceMap to calculate affected area
-  * Affects all cells within the calculated distance map
-  * Freezing effect is applied to each affected tile using Freezing.affect()
-  * According to string resources: "Upon exposure to open air, this chemical will evaporate into a freezing cloud, causing any creature that contacts it to be frozen in place, unable to act and move."
+==== Usage ====
+  * Throw to freeze nearby enemies and create breathing room.
+  * Moisten arrows to craft [[en:rpd:frost_arrow_item|Frost Arrows]].
 
-==== Function ====
-  * **Shatter:** When thrown at a target or ground, creates the freezing effect cloud
-  * **Arrow Moistening:** Can be used to moisten arrows, turning them into [[en:rpd:frost_arrow_item|Frost Arrows]]
-  * **Utility:** Effective for stopping dangerous enemies or creating temporary barriers
-  * **Environmental interaction:** Can extinguish fires on impact
-
-==== Strategy ====
-  * Use to temporarily disable dangerous enemies during combat
-  * Particularly effective on single powerful enemies that are difficult to fight
-  * Can be used to create temporary breathing room during difficult encounters
-  * Be careful not to freeze yourself or important allies
-  * Useful for crowd control when facing multiple enemies
-  * Excellent for crowd control in corridors and enclosed spaces
-  * Effective against fire-based enemies for extra damage
-  * Can be used to interrupt enemy casting or special abilities
-  * Combine with other crowd control items for maximum effect
-  * Invaluable for creating Frost Arrows through the moistening process
-  * Particularly effective against fire-based creatures
-
-==== Obtaining ====
-  * Found as random drops in dungeon levels
-  * Available in shops
-  * Sometimes found in chests
-  * Dropped by certain enemies
-
-==== Content Verification ====
-  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfFrost.lua|PotionOfFrost.lua]] (migrated from Java)
-  * Source Code Location: RemixedDungeon/src/main/assets/scripts/items/PotionOfFrost.lua
-  * String Resource: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2186|PotionOfFrost_Name]] and [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2187|PotionOfFrost_Info]]
-  * Effects: Uses [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Freezing.java|Freezing.java]] blob to apply freeze effect
-  * Implementation: Registered via ItemFactory kind factories as data potion
-  * Entity Kind: potion_of_frost (via getEntityKind())
-  * Machine-readable data: [[mr:potion_of_frost_item|mr:potion_of_frost_item]]
+==== Source Code ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfFrost.lua|scripts/items/PotionOfFrost.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrostArrow.lua|scripts/items/FrostArrow.lua]]
+  * String resources: ''PotionOfFrost_Name'', ''PotionOfFrost_Info'' in ''RemixedDungeon/src/main/res/values/strings_all.xml''.
 
 ==== Related Items ====
-  * [[en:rpd:potion_item|Potions]] - Other potions in the game
-  * [[en:rpd:frost_arrow_item|Frost Arrows]] - Arrows moistened with this potion
-  * [[en:rpd:frost_buff|Frost Status Effect]] - The freezing effect applied to creatures
-  * [[en:rpd:potion_of_liquid_flame_item|Potion of Liquid Flame]] - Opposite fire-based effect
-  * [[en:rpd:freezing_buff|Freezing]] - Status effect applied by the potion
+  * [[en:rpd:frost_arrow_item|Frost Arrows]]
+  * [[en:rpd:freezing_buff|Freezing]]
 
-{{tag> rpd items potions frost utility}}
+{{tag> rpd items potions frost }}

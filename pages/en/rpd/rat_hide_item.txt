@@ -2,56 +2,37 @@
 
 {{ rpd:images:rat_hide_item.png|Rat Hide }}
 
-The **Rat Hide** is a common item in Remixed Dungeon that serves as a basic crafting material.
+The **Rat Hide** is a common crafting/material item in Remixed Dungeon.
 
 ==== Item Overview ====
-  * **Type:** Crafting Material
+  * **Type:** Material
   * **Rarity:** Common
-  * **Special Effect:** Used in various crafting recipes and alchemy
-  * **Usage:** Crafting, quest item, alchemy ingredient
+  * **Stackable:** Yes
+  * **Identified:** Always identified
+  * **Upgradable:** No
 
 ==== Description ====
-A small, filthy piece of flesh and fur from a rat. While seemingly useless at first glance, it can actually be of use to someone with the right knowledge. The item is stackable and always identified from the start.
+A small, filthy piece of flesh and fur from a rat. While seemingly useless at first glance, it can be of use in some situations.
 
-==== Mechanics ====
-  * **Stackable:** Yes (max stack size: 20)
-  * **Identified:** Always identified (isIdentified() returns true)
-  * **Upgradable:** No (isUpgradable() returns false)
-  * **Image:** ItemSpriteSheet.RAT_HIDE (items/artifacts.png, index 23)
+==== Mechanics (verified from code) ====
+  * **Stackable:** yes (stackable = true)
+  * **Identified:** always (identified = true)
+  * **Upgradable:** no (upgradable = false)
+  * **Image:** image = 23 in ''items/artifacts.png''
+  * **Price:** 0
 
-==== Usage ====
-  * **Alchemy Recipes:**
-    * 1 Dreamweed Seed + 1 Rat Hide = Potion of Invisibility
-    * 1 Sorrowmoss + 1 Rat Hide = Potion of Toxic Gas (via alchemy_recipes.lua)
-  * **Crafting/Transmutation:**
-    * Used in DemoTransmute trap (Rat Hide + Cloth Armor = Rat Armor)
-    * Used by Plague Doctor NPC in various interactions
-  * **Trap/Spawner Loot:** Can appear in Spawner traps as loot
-
-==== Obtaining ====
-  * **Primary Source:** Dropped by rat-type enemies (Rat, Black Rat, Fetid Rat, etc.)
-  * **Secondary Sources:** Containers, special rooms, Spawner traps
-  * **Shops:** Available for purchase (always identified)
+==== Obtaining and Usage ====
+  * **Drop:** dropped by [[en:rpd:black_rat_mob|Black Rat]] (loot in ''mobsDesc/BlackRat.json'').
+  * **Spawner trap:** can appear in the Spawner trap (''scripts/traps/Spawner.lua'').
+  * **Transmutation:** used in the ''DemoTransmute'' trap (''RatHide'' + ''ClothArmor'' = ''RatArmor'', see ''scripts/traps/DemoTransmute.lua'').
 
 ==== Technical Details ====
-  * **Java Class:** com.nyrds.pixeldungeon.items.common.RatHide
-  * **Entity Kind:** RatHide
-  * **String Resources:** RatHide_Name ("rat hide"), RatHide_Info ("A small, filthy piece of flesh and fur. Can these actually be of use to someone?")
-  * **Lua Scripts:** alchemy_recipes.lua (Potion of Invisibility, Potion of Toxic Gas), traps/DemoTransmute.lua, traps/Spawner.lua
+  * **Item script (Lua):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RatHide.lua|scripts/items/RatHide.lua]]
+  * **String resources:** ''RatHide_Name'' ("rat hide"), ''RatHide_Info'' in ''RemixedDungeon/src/main/res/values/strings_all.xml''.
+  * **Data usages:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/BlackRat.json|mobsDesc/BlackRat.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/Spawner.lua|scripts/traps/Spawner.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/DemoTransmute.lua|scripts/traps/DemoTransmute.lua]]
 
 ==== Related Items ====
-  * [[en:rpd:rat_mob|Rats]] - The enemies that drop rat hides
-  * [[en:rpd:black_rat_mob|Black Rat]] - A rat variant that drops rat hides
-  * [[en:rpd:plague_doctor_npc|Plague Doctor]] - NPC that uses rat hides in interactions
-  * [[en:rpd:potion_of_invisibility_item|Potion of Invisibility]] - Crafted using Rat Hide
-  * [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]] - Crafted using Rat Hide
-  * [[en:rpd:rat_armor_item|Rat Armor]] - Crafted using Rat Hide (via DemoTransmute)
+  * [[en:rpd:black_rat_mob|Black Rat]]
+  * [[en:rpd:rat_armor_item|Rat Armor]]
 
-==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/RatHide.java|RatHide.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/npc/PlagueDoctorNPC.java|PlagueDoctorNPC.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.lua|alchemy_recipes.lua]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/DemoTransmute.lua|DemoTransmute.lua]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/Spawner.lua|Spawner.lua]]
-
-{{tag> rpd items crafting materials alchemy }}
+{{tag> rpd items materials }}
