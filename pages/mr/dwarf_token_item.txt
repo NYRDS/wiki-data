@@ -3,13 +3,10 @@
 {{ rpd:images:dwarf_token_item.png|Dwarf Token }}
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/DwarfToken.java|DwarfToken.java]] - Main item class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndImp.java|WndImp.java]] - Quest window for trading tokens
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java|Imp.java]] - NPC that accepts tokens
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Item registration
+The former Java classes `com.watabou.pixeldungeon.items.quest.DwarfToken`, `com.watabou.pixeldungeon.actors.mobs.npcs.Imp` and `com.watabou.pixeldungeon.windows.WndImp` were removed in the Java->Lua data migration; `com.nyrds.pixeldungeon.items.common.ItemFactory` no longer registers DwarfToken because it is now a Lua custom item. No Java class remains for this entity.
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+No JSON configuration exists; this item is defined in Lua (see Lua Scripts).
 
 ===== String Resources =====
 <code xml>
@@ -27,17 +24,18 @@ This entity is implemented in Java, no JSON configuration exists
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/DwarfToken.lua|scripts/items/DwarfToken.lua]] - DwarfToken item definition (image=TOKEN 122, stackable, price 100)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua|scripts/npc/Imp.lua]] - Imp NPC interaction and token quest; replaces Imp.java + WndImp.java. Monk/Golem deaths drop tokens during the quest; 6 tokens (8 for the alternative reward) are traded for a random upgraded, re-cursed ring.
 
 ===== Related Files =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/DwarfToken.java|DwarfToken.java]] - Item class with image=TOKEN, stackable=true
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java|Imp.java]] - Quest NPC that exchanges tokens for rewards
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L533-L534|DwarfToken strings in strings_all.xml]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/DwarfToken.lua|DwarfToken.lua]] - item definition with image=TOKEN (122), stackable=true, price=100
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua|Imp.lua]] - Imp quest NPC; exchanges tokens for a reward ring
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|DwarfToken strings in strings_all.xml]]
 
 ===== Entity Usage =====
   * Item type: Quest item
   * Stackable: Yes
   * Price: 100 gold per token
   * Used in: Imp quest (exchange tokens for rewards)
-  * Drop source: Dwarves and their creations in City/Halls levels
+  * Drop source: Dwarf Monks and Dwarf Golems during the active Imp quest (City/dwarven levels); see the onDie callback in scripts/npc/Imp.lua
   * Sprite: ItemSpriteSheet.TOKEN

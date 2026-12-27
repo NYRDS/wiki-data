@@ -102,9 +102,8 @@ Russian (values-ru/strings_all.xml):
 </code>
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Scorpio.java|Scorpio.java]] - Base parent class (Acidic inherits from Scorpio via JSON configuration)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/CustomMob.java|CustomMob.java]] - Handles JSON-defined mob properties
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Registers "Acidic" entity kind (line 76)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Registers the "Acidic" entity kind (ACIDIC constant, line 76); JSON+Lua mobs are data-driven and no longer resolve to a Java class
+  * Acidic has no Java superclass: the former `com.watabou.pixeldungeon.actors.mobs.Scorpio` parent and the `com.nyrds.pixeldungeon.mobs.common.CustomMob` JSON loader were removed in the Java->JSON+Lua migration. Scorpio is now also data (`mobsDesc/Scorpio.json`, `scripts/mobs/Scorpio.lua`); both mobs use the shared ranged kiting AI in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/Kite.lua|scripts/ai/Kite.lua]], while Acidic-specific behavior (acid reflect, crippling spikes) lives in `scripts/mobs/Acidic.lua`.
 
 ===== Sprite Configuration =====
 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Acidic.json|spritesDesc/Acidic.json]] - Sprite animation configuration
