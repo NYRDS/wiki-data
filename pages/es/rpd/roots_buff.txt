@@ -20,10 +20,9 @@
 ==== Mecánicas ====
   * Impide todo movimiento mientras el efecto está activo
   * El personaje aún puede realizar otras acciones (atacar, usar objetos, etc.)
-  * Puede ser eliminado por el efecto de estado [[es:rpd:levitation_buff|Levitación]] (por eso Levitación lo menciona)
+  * Puede ser eliminado por el efecto de estado [[es:rpd:levitation_buff|Levitación]] (Levitación elimina Roots al aplicarse)
   * Los personajes voladores son inmunes a enraizado (attachTo() falla si el objetivo vuela)
   * No impide otras acciones más allá del movimiento
-  * La duración típicamente disminuye con mayor Defensa Mágica
 
 ==== Estrategia ====
   * Ten cuidado al entrar en áreas con enemigos basados en plantas que puedan aplicar enraizado
@@ -34,15 +33,15 @@
 
 ==== Contramedidas ====
   * [[es:rpd:levitation_buff|Levitación]] - Elimina completamente enraizado cuando se aplica
-  * [[es:rpd:armor_item|Armadura]] de alto nivel con buena defensa mágica puede resistir el efecto
-  * Algunos equipos o habilidades de clase pueden reducir la duración
   * Los personajes voladores son naturalmente inmunes a enraizado
+  * Evitar quedar inmovilizado cerca de varios enemigos o peligros
 
 ==== Referencias de Código ====
-  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Roots.lua|Roots.lua]] (formerly actors/buffs/Roots.java)
-  * Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Roots.lua|Roots.lua]] - attachTo() checks for flying status
-  * Visual Effect: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Roots.lua|Roots.lua]] - attachVisual() shows "Enraizado" status
-  * Icon Reference: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Roots.lua|Roots.lua]] - BuffIndicator.ROOTS
+  * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] (implementación actual; antes existía como buff de Java)
+  * Implementación: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] - `attachTo()` impide aplicarlo a objetivos que vuelan
+  * Efecto visual: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] - `attachVisual()` muestra el estado "Enraizado"
+  * Icono: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|Roots.lua]] - `BuffIndicator.ROOTS` (icono 11)
+  * Interacción: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Levitation.lua|Levitation.lua]] - elimina Roots al aplicarse
 
 ==== Recursos de String ====
   * Español: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L542|Char_StaRooted]] ("enraizado")
