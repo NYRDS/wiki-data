@@ -1,48 +1,58 @@
 ====== Scout Armor Item - Code References ======
 
 **Entity Kind**: `ScoutArmor`
-**Entity Type**: Item (Armor)
+**Entity Type**: Item (ClassArmor data kind)
 
-**Description**: Scout Armor is a subclass-specific armor item for the Scout subclass (Elf class mastery path). It is a ClassArmor data kind defined in Lua, not a separate Java class. It can only be equipped by heroes with the Scout subclass.
+**Description**: Scout Armor is the class armor for the Scout subclass (Elf class mastery path). It is implemented as a Lua ClassArmor data kind (not a separate Java class). It can only be equipped by heroes with the Scout subclass.
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]] - Base class for class-specific armors
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers ScoutArmor as a ClassArmor kind (Line 293)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Subclass definition (SCOUT enum, Line 45)
+===== Java/Runtime Registration =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - item creation resolves known kinds; ClassArmor data kinds are created as ''EquipableItem''/ClassArmor data items by kind/family probing (no per-kind Java class required).
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - defines ''SCOUT'' subclass and its class armor kind (''ScoutArmor'').
 
-**Key Implementation Details**:
-<code java>
-// From ItemFactory.java
-registerItemKind("ScoutArmor", ClassArmor::new);
+===== Lua Script (source of truth) =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScoutArmor.lua|scripts/items/ScoutArmor.lua]]
 
-// From HeroSubClass.java
-SCOUT(R.string.HeroSubClass_NameScout, R.string.HeroSubClass_DescScout, "ScoutArmor"),
+<code lua>
+return armor.classInit{
+    desc = function()
+        return {
+            tier      = 6,
+            image     = 18,
+            upgradable = false,
+            identified = true,
+            price     = 0,
+            specialAction = "ElfArmor_ACSpecial",
+            gateClass = "SCOUT",
+        }
+    end,
+    doSpecial = function(self, item, user)
+        classArmorSpecials.regrowth(item, user)
+    end,
+}
 </code>
 
-===== JSON Configuration =====
-This armor is not defined in JSON configuration. It is a ClassArmor data kind registered in ItemFactory.
-
 ===== String Resources =====
-ScoutArmor uses the ElfArmor string resources (parent visual type):
+ScoutArmor uses the ElfArmor string resources (same special action/name family):
 
 **English** (`values/strings_all.xml`):
 <code xml>
+<string name="ElfArmor_ACSpecial">NATURE CALL</string>
+<string name="ElfArmor_Desc">With the help of this mantle, the elf can summon the forces of nature itself. High grass will grow in the blink of an eye even through solid stone, immobilizing all enemies in sight.</string>
 <string name="ElfArmor_Name">Elven mantle</string>
 <string name="ElfArmor_NotElf">Only elves can use this armor!</string>
 </code>
 
 **Russian** (`values-ru/strings_all.xml`):
 <code xml>
+<string name="ElfArmor_ACSpecial">Зов Природы </string>
+<string name="ElfArmor_Desc">С помощью этой мантии эльф может вызвать силы природы. Высокая трава вырастет в мгновение ока, даже через твёрдый камень, удерживая всех врагов в поле зрения.</string>
 <string name="ElfArmor_Name">эльфийская мантия</string>
 <string name="ElfArmor_NotElf">Только эльфы могут использовать эту броню!</string>
 </code>
 
-**Note**: The ScoutArmor item shares string resources with ElfArmor. The in-game name is "Elven mantle" in English and "эльфийская мантия" in Russian, not "Scout Armor" as the entity kind might suggest.
-
-===== Lua Scripts =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/ScoutArmor.lua|ScoutArmor.lua]] - ClassArmor data kind definition (tier=6, image=18, special=ElfArmor_ACSpecial, gateClass=SCOUT, elfSpecial=true)
-
 ===== Related mr Entities =====
-  * [[mr:elf_armor_item|Elf Armor Item]] - Visual parent armor type
-  * [[mr:scout_subclass|Scout Subclass]] - Required subclass to equip
-  * [[mr:gladiator_armor_item|Gladiator Armor]] - Another ClassArmor example
+  * [[mr:elf_armor_item|Elf Armor Item]]
+  * [[mr:scout_subclass|Scout Subclass]]
+  * [[mr:gladiator_armor_item|Gladiator Armor]]
+
+{{tag> mr items armor reference code}}

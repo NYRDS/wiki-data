@@ -1,42 +1,29 @@
 ====== Armor Item - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]] - Base armor class
-    * Location: ``com.watabou.pixeldungeon.items.armor.Armor``
-    * Extends: Item
-    * Abstract class defining common armor properties
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]] - Class-restricted armor base
-    * Location: ``com.watabou.pixeldungeon.items.armor.ClassArmor``
-    * Extends: Armor
-    * Restricts equipping to specific HeroClass
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/WarriorArmor.java|WarriorArmor.java]] - Warrior class armor
-    * Location: ``com.watabou.pixeldungeon.items.armor.WarriorArmor``
-    * Extends: ClassArmor
-    * Restricts to: HeroClass.WARRIOR
-    * Special ability: Leap attack
+===== Overview =====
+Armor in current Remixed Dungeon is implemented primarily as Lua data kinds (see ''scripts/lib/armor.lua'' and ''scripts/items/*Armor.lua''). There is no single ''Armor.java''/''ClassArmor.java''/''WarriorArmor.java'' base implementation in the current Java source tree for this entity kind.
 
-===== Armor Properties (from Armor.java) =====
-  * **HP/HT**: Base health/health total
-  * **Defense Rating (DR)**: Damage reduction value
-  * **STR Requirement**: Minimum strength to equip without penalty
-  * **Degradation**: Armor degrades on hit, can be repaired
-  * **Upgradeable**: Can be upgraded with Scrolls of Upgrade
+===== Lua Base / Framework =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/armor.lua|scripts/lib/armor.lua]] - shared wrapper for armor/class-armor data kinds (''armor.init'' / ''armor.classInit'', family key ''armor'' or ''classArmor'').
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorTemplate.lua|scripts/items/ArmorTemplate.lua]] - armor template/example.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ArmorKit.lua|scripts/items/ArmorKit.lua]] - armor kit used to transform armor into class armor.
+
+===== Example Armor Data Kinds (Lua) =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ClothArmor.lua|scripts/items/ClothArmor.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ElfArmor.lua|scripts/items/ElfArmor.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScoutArmor.lua|scripts/items/ScoutArmor.lua]]
 
 ===== String Resources =====
-  * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
-    * ``Armor_Name`` - "armor"
-    * ``Armor_Desc`` - "This piece of armor will protect you from physical damage."
-    * ``Armor_Cursed`` - "This armor is cursed!"
-    * ``Armor_Broken`` - "Your armor has fallen apart!"
+  * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (e.g. ''Armor_Info*'', ''ClothArmor_Name/Desc'', ''ElfArmor_Name/Desc'')
   * Russian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|strings_all.xml]]
-    * ``Armor_Name`` - "броня"
-    * ``Armor_Desc`` - "Этот кусок брони защитит вас от физического урона."
 
 ===== Related mr Entities =====
-  * [[mr:warrior_armor_item|Warrior Armor (Item)]]
   * [[mr:class_armor_item|Class Armor (Item)]]
+  * [[mr:warrior_armor_item|Warrior Armor (Item)]]
   * [[mr:gladiator_armor_item|Gladiator Armor (Item)]]
   * [[mr:berserk_armor_item|Berserker Armor (Item)]]
   * [[mr:mage_armor_item|Mage Armor (Item)]]
+  * [[mr:elf_armor_item|Elf Armor (Item)]]
+  * [[mr:scout_armor_item|Scout Armor (Item)]]
 
 {{tag> mr items armor reference code}}

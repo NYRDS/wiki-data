@@ -2,44 +2,33 @@
 
 {{ rpd:images:rat_hide_item.png|鼠皮 }}
 
-**鼠皮** 是 Remixed Dungeon 中的一种常见物品，用作基础制作材料。
+**鼠皮** 是 Remixed Dungeon 中的一种常见材料物品，可堆叠且始终已鉴定。
 
 ==== 物品概述 ====
-  * **类型**：制作材料
+  * **类型**：制作/材料
   * **稀有度**：常见
-  * **特殊效果**：用于各种制作配方和炼金术
-  * **用途**：制作、任务物品、炼金原料
+  * **可堆叠**：是
+  * **已鉴定**：始终已鉴定
+  * **可升级**：否
 
 ==== 描述 ====
-一小块肮脏的老鼠皮毛和肉。乍一看似乎毫无用处，但实际上对有知识的人来说可以派上用场。该物品可堆叠且从一开始就被鉴定。
+一小块肮脏的带毛肉皮。这东西真的有用吗？（以游戏内字符串为准）
 
-==== 机制 ====
-  * **可堆叠**：是（最大堆叠数：20）
-  * **已鉴定**：始终被鉴定（isIdentified() 返回 true）
-  * **可升级**：否（isUpgradable() 返回 false）
-  * **图像**：ItemSpriteSheet.RAT_HIDE（items/artifacts.png，索引 23）
+==== 机制（已按当前代码核对） ====
+  * **物品脚本（Lua）**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RatHide.lua|scripts/items/RatHide.lua]]（''stackable = true''、''identified = true''、''upgradable = false''、''image = 23''、''items/artifacts.png''、''price = 0''）
+  * **字符串资源**：''RatHide_Name''（"鼠皮"）、''RatHide_Info''（见 ''RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml''）
 
-==== 用途 ====
-  * **炼金配方**：
-    * 1 梦草种子 + 1 鼠皮 = 隐身药水
-    * 1 悲伤苔 + 1 鼠皮 = 毒气药水（通过 alchemy_recipes.lua）
-  * **制作/转化**：
-    * 用于 DemoTransmute 陷阱（鼠皮 + 布甲 = 鼠甲）
-    * 被瘟疫医生 NPC 在各种互动中使用
-  * **陷阱/生成器战利品**：可作为生成器陷阱的战利品出现
+==== 获取与用途（已按当前代码核对） ====
+  * **掉落**：由 [[cn:rpd:black_rat_mob|黑鼠]] 掉落（见 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/BlackRat.json|mobsDesc/BlackRat.json]] 的 ''loot.kind = "RatHide"''）。
+  * **陷阱/生成**：可在 Spawner 陷阱中生成（见 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/Spawner.lua|scripts/traps/Spawner.lua]]）。
+  * **转化**：用于 DemoTransmute 陷阱：''RatHide'' + ''ClothArmor'' = ''RatArmor''（见 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/DemoTransmute.lua|scripts/traps/DemoTransmute.lua]]）。
 
-==== 获取 ====
-  * **主要来源**：由鼠类敌人掉落（老鼠、黑鼠、腐鼠等）
-  * **次要来源**：容器、特殊房间、生成器陷阱
-  * **商店**：可购买（始终被鉴定）
-
-==== 技术细节（已按当前代码核对） ====
-  * **物品脚本（Lua）:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RatHide.lua|scripts/items/RatHide.lua]]（可堆叠、始终已鉴定、不可升级，image=23，items/artifacts.png）
-  * **字符串资源:** ''RatHide_Name'' ("鼠皮"), ''RatHide_Info''
-  * **数据/脚本用法:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/BlackRat.json|mobsDesc/BlackRat.json]]（黑鼠掉落），[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/Spawner.lua|scripts/traps/Spawner.lua]]，[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/DemoTransmute.lua|scripts/traps/DemoTransmute.lua]]（RatHide + ClothArmor = RatArmor）
+==== 技术细节 ====
+  * **物品脚本（Lua）:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RatHide.lua|scripts/items/RatHide.lua]]
+  * **数据/脚本用法:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/BlackRat.json|mobsDesc/BlackRat.json]]，[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/Spawner.lua|scripts/traps/Spawner.lua]]，[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/DemoTransmute.lua|scripts/traps/DemoTransmute.lua]]
 
 ==== 相关物品 ====
   * [[cn:rpd:black_rat_mob|黑鼠]]
   * [[cn:rpd:rat_armor_item|鼠甲]]
 
-{{tag> rpd items crafting materials }}
+{{tag> rpd items materials }}
