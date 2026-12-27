@@ -15,8 +15,8 @@
   * **重量**：1
 
 ==== 特殊能力 ====
-  * **燃烧效果**：箭矢击中目标时，从远程武器发射时有 25% 几率施加 [[zh:rpd:burning_buff|燃烧]] 状态效果
-  * **机制**：激活时使用 Buff.affect(defender, [[zh:rpd:burning_buff|Burning.class]]).reignite(defender) - 从弓/武器发射时每次成功命中有 25% 概率发生；敌人使用时总是激活
+  * **燃烧效果**：箭矢击中目标时施加 [[zh:rpd:burning_buff|燃烧]] 状态效果；从弓发射时总是激活，徒手投掷（非弓发射）时仅有 25% 几率激活
+  * **机制**：Lua 端 FireArrow.lua 的 attackProc 调用 item:activateSpecial(...)，激活后由 RPD.CharUtils:ignite(defender) 施加并刷新 [[zh:rpd:burning_buff|燃烧]]；activateSpecial 在从弓发射（firedFrom != null）时返回 true（总是激活），否则按 Random.Float() < 0.25 判定（徒手投掷约 25%）
   * **弓强化**：从弓发射时，伤害值会被装备弓的伤害因子 (dmgFactor()) 修改
   * **额外伤害**：如果有效力量超过所需力量 2 点以上，增加额外伤害：MAX += (MIN + (effectiveSTR - requiredSTR - 2))
   * **精灵职业加成**：精灵使用时，命中率增加 10%，延迟减少 10%
@@ -47,7 +47,7 @@
   * 对火属性脆弱的敌人有效
   * 对群体特别有用，因为燃烧可蔓延到相邻格子
   * 适合造成持续额外伤害
-  * 从远程武器发射时，燃烧效果仅在成功命中时有 25% 几率触发
+  * 从弓发射时燃烧效果总是激活；徒手投掷（非弓发射）时仅有 25% 几率触发
   * 对群体敌人造成持续伤害效果极佳
   * 可通过引燃地形创造环境优势
   * 小心在易燃地形区域使用，火势可能蔓延到自己
@@ -55,9 +55,10 @@
   * 对不死和寒冷系敌人效果好，通常受额外火焰伤害
 
 ==== 代码参考 ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FireArrow.java|FireArrow.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (基类)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]] (施加的效果)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FireArrow.lua|FireArrow.lua]] (Lua 数据类型；旧 FireArrow.java 已删除)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] (activateSpecial / arrowOnThrow：弓发射缩放与激活判定，原 Arrow.java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] (ignite：施加并刷新燃烧，原 Burning.java 已迁移为脚本 buff)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Burning.lua|Burning.lua]] (燃烧 buff 脚本)
   * [[mr:fire_arrow_item|火焰箭 - 代码参考]]
 
 ==== 字符串资源 ====

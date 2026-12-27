@@ -2,84 +2,84 @@
 
 {{ rpd:images:corpse_dust_item.png|Corpse Dust }}
 
-==== Java Classes ====
-  * **Main Class**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/quest/CorpseDust.java|CorpseDust.java]]
-  * **Package**: com.watabou.pixeldungeon.items.quest
-  * **Parent Class**: Artifact
-  * **Registration**: Registered in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]
+==== Current Implementation (Lua; Java class deleted) =====
+  * **Item script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/CorpseDust.lua|CorpseDust.lua]] (was items/quest/CorpseDust.java; Java class deleted)
+  * **Buff script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/RageBuff.lua|RageBuff.lua]] (rage aura; was mechanics/buffs/RageBuff.java)
+  * **NPC quest**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/WandMaker.lua|WandMaker.lua]] (CorpseDust alternative quest item, dropped from skeleton heaps)
+  * **Save alias**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] maps kind "RageBuff" to the old `com.watabou.pixeldungeon.items.quest.CorpseDust$UndeadRageAuraBuff` FQN so old saves restore.
 
-==== Java Class Content ====
-<code java>
-package com.watabou.pixeldungeon.items.quest;
+==== Item Script (CorpseDust.lua) =====
+<code lua>
+---
+--- CorpseDust: cursed quest artifact; wearing it aggroes everything nearby
+--- via the registered RageBuff (was quest/CorpseDust.java).
+---
+local RPD  = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
 
-import com.nyrds.pixeldungeon.mechanics.buffs.RageBuff;
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.items.rings.Artifact;
-import com.watabou.pixeldungeon.items.rings.ArtifactBuff;
-import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
+return item.init{
+    desc = function()
+        return {
+            image      = 15,
+            imageFile  = "items/artifacts.png",
+            name       = "CorpseDust_Name",
+            info       = "CorpseDust_Info",
+            stackable  = false,
+            upgradable = false,
+            identified = true,
+            cursed     = true,
+            price      = 0,
+            equipable  = RPD.Slots.artifact,
+        }
+    end,
 
-public class CorpseDust extends Artifact {
+    activate = function(self, item, hero)
+        RPD.ItemUtils:attachArtifactBuff(hero, item, "RageBuff")
+    end,
 
-	public CorpseDust() {
-		image = ItemSpriteSheet.DUST;
+    deactivate = function(self, item, hero)
+        RPD.ItemUtils:detachArtifactBuff(hero, item)
+    end,
 
-		setCursed(true);
-		setCursedKnown(true);
-	}
-
-	@Override
-	public boolean isIdentified() {
-		return true;
-	}
-
-	@Override
-	public ArtifactBuff buff() {
-		return new RageBuff();
-	}
-
-	@Override
-	public String info() {
-        return super.info() + "\n\n" + StringsManager.getVar(R.string.CorpseDust_Info2);
-	}
-
+    info = function(self, item)
+        return RPD.textById("CorpseDust_Info") .. "\n\n" .. RPD.textById("CorpseDust_Info2")
+    end,
 }
 </code>
 
-==== Key Properties from Code ====
-  * **Type**: Artifact (Quest Item)
-  * **Image**: ItemSpriteSheet.DUST
-  * **Cursed**: Yes (setCursed(true))
-  * **Cursed Known**: Yes (setCursedKnown(true))
-  * **Identified**: Always (isIdentified() returns true)
-  * **Buff**: RageBuff (applied when equipped)
-  * **Weight**: 1 (default Artifact weight)
+==== Key Properties (from Lua desc / RageBuff.lua) =====
+  * **Type**: artifact-slot quest item (`equipable = RPD.Slots.artifact`)
+  * **Image**: `items/artifacts.png` index 15
+  * **Cursed**: Yes (`cursed = true`); cannot be removed normally once equipped
+  * **Identified**: Always (`identified = true`)
+  * **Stackable / Upgradable**: false / false; price 0
+  * **Buff**: `RageBuff` attached on activate, detached on deactivate
+  * **RageBuff effect**: `attackProc` returns `damage * 2` (doubled attacks); while `hp > ht/5`, a 10% per-turn roll deals `floor(math.random()*5)` self damage with a cursed burst/sound; the buff only sticks while artifact-sourced.
 
-==== JSON Configuration ====
-This entity does not use JSON configuration.
+==== JSON Configuration =====
+This entity is a Lua item; it has no separate mobsDesc JSON configuration. Its desc table is shown in the Lua excerpt above.
 
-==== String Resources ====
+==== String Resources =====
 <code xml>
 <string name="CorpseDust_Name">corpse dust</string>
-<string name="CorpseDust_Info">The ball of corpse dust doesn\'t differ outwardly from a regular dust ball. However, you know somehow that it\'s better to get rid of it as soon as possible.</string>
+<string name="CorpseDust_Info">The ball of corpse dust doesn't differ outwardly from a regular dust ball. However, you know somehow that it's better to get rid of it as soon as possible.</string>
 <string name="CorpseDust_Info2"> Maybe because just holding it makes you feel anxious and angry.</string>
 <string name="CorpseDustBuff_Name">Bloodlust</string>
 <string name="CorpseDustBuff_Info">Attacks are greatly increased for those filled with bloodlust, making them especially dangerous.</string>
 </code>
 
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L522-L524|strings_all.xml]] - English strings
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L522-L524|strings_all.xml]] - Russian strings
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - English strings
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|values-ru/strings_all.xml]] - Russian strings
 
-==== Lua Scripts ====
-This entity is implemented in Java, no Lua script exists.
+==== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/CorpseDust.lua|scripts/items/CorpseDust.lua]] - item definition
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/RageBuff.lua|scripts/buffs/RageBuff.lua]] - Bloodlust/RageBuff aura
 
-==== Related Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registration
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/WandMaker.java|WandMaker.java]] - Used in quest (drops from skeletons)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/RageBuff.java|RageBuff.java]] - Related buff implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.lua|alchemy_recipes.lua]] - Used in alchemy recipes
+==== Related Code References =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - kind alias / save migration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/WandMaker.lua|WandMaker.lua]] - Wandmaker alternative quest (CorpseDust vs Rotberry.Seed) and skeleton-heap drop
 
-==== Related Entities ====
+==== Related Entities =====
   * **Rage Buff**: [[mr:rage_buff|rage_buff]] - Buff applied by this item
   * **English Page**: [[en:rpd:corpse_dust_item|corpse_dust_item]]
   * **Russian Page**: [[ru:rpd:corpse_dust_item|corpse_dust_item]]

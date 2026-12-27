@@ -1,0 +1,37 @@
+====== 燃燒 ======
+
+{{ rpd:images:burning_buff.png|燃燒 }}
+
+燃燒是 Remixed Dungeon 中一種有害的持續傷害狀態，會每回合對受影響的角色造成火焰傷害，並可能點燃易燃地形與攜帶的物品。
+
+==== 機制 ====
+  * **每回合傷害**：傷害為 Random.Int(1 + 加成, 5 + 加成)，其中加成 = floor(地城深度 / 2)（Burning.lua）。
+  * **持續時間**：由 CharUtils.ignite 施加並刷新，基礎約 8 回合，再乘以元素戒指的抗性係數（durationFactor）。
+  * **光源**：英雄燃燒時會獲得 1.01 回合的 Light 狀態，如同火炬一般提供照明。
+  * **地形與物品**：站在易燃格子上會種下強度 4 的火焰 blob，並持續灼傷攜帶的物品（burnCarriedItems）。
+  * **滅火**：進入水中且非飛行狀態時會立即熄滅；持續時間歸零或每回合以 (2 + hp/ht) / 3 的機率掙脫、燒盡。
+  * **死亡**：因燃燒死亡時會觸發「死於火焰」徽章驗證與 Burning_Death 死亡訊息。
+
+==== 造成燃燒的來源 ====
+  * [[zh:rpd:fire_arrow_item|火焰箭]]命中時由 CharUtils.ignite 點燃目標（從弓發射時總是觸發，徒手投擲時僅 25%）。
+  * [[zh:rpd:fire_elemental_mob|火焰元素]]等火焰敵人的攻擊。
+  * [[zh:rpd:wand_of_firebolt_item|火焰法杖]]等火焰手段。
+  * 火焰地形、火焰陷阱，以及武器火焰附魔等。
+
+==== 應對方式 ====
+  * 進入水中（若未飛行）可立即熄滅。
+  * 純淨藥水等淨化效果可移除燃燒。
+  * 元素戒指可縮短燃燒的持續時間。
+  * 遠離易燃地形，避免火勢蔓延到自己。
+
+==== 相關 ====
+  * [[zh:rpd:status_effects|狀態效果]]
+  * [[zh:rpd:debuffs|減益狀態]]
+  * [[zh:rpd:fire_arrow_item|火焰箭]]
+  * [[mr:burning_buff|燃燒 - 機器可讀參考]]
+
+==== 程式碼參考 ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Burning.lua|Burning.lua]]（燃燒 buff 腳本；舊 actors/buffs/Burning.java 已遷移為腳本）
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]]（ignite：施加並刷新燃燒持續時間）
+
+{{tag> rpd 狀態效果 火焰 減益 燃燒}}

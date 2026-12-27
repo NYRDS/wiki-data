@@ -1,60 +1,12 @@
 ====== Lich Mob - Code References ======
 
-===== Java Classes =====
-  * **JSON Config**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Lich.json|Lich.json]]
-  * **Lua Script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Lich.lua|Lich.lua]] (migrated from old Java Lich class)
+===== Current Implementation (JSON + Lua; Java class deleted) =====
+  * **JSON Config**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Lich.json|mobsDesc/Lich.json]]
+  * **Lua Script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Lich.lua|scripts/mobs/Lich.lua]]
+  * The old Java class `com.nyrds.pixeldungeon.mobs.necropolis.Lich` was deleted in the JSON+Lua data migration (batch 17d-3); `MobFactory.java` keeps the kind alias and the "kinds must never resolve to java" migration comment.
 
 ===== Java Class Content =====
-<code java>
-package com.nyrds.pixeldungeon.mobs.necropolis;
-
-import com.nyrds.pixeldungeon.items.necropolis.BlackSkull;
-import com.nyrds.pixeldungeon.items.necropolis.BlackSkullOfMastery;
-import com.watabou.pixeldungeon.Badges;
-import com.watabou.pixeldungeon.Dungeon;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.blobs.ToxicGas;
-import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Paralysis;
-import com.watabou.pixeldungeon.actors.buffs.Terror;
-import com.watabou.pixeldungeon.actors.buffs.Amok;
-import com.watabou.pixeldungeon.actors.buffs.Blindness;
-import com.watabou.pixeldungeon.actors.buffs.Sleep;
-import com.watabou.pixeldungeon.actors.hero.Hero;
-import com.watabou.pixeldungeon.actors.hero.HeroClass;
-import com.watabou.pixeldungeon.actors.mobs.Mob;
-import com.watabou.pixeldungeon.effects.Speck;
-import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.keys.SkeletonKey;
-import com.watabou.pixeldungeon.levels.Level;
-import com.watabou.pixeldungeon.scenes.GameScene;
-import com.watabou.pixeldungeon.utils.GLog;
-import com.watabou.utils.Ballistica;
-import com.watabou.utils.Random;
-
-import org.jetbrains.annotations.NotNull;
-
-public class Lich extends Mob {
-    {
-        hp(ht(200));
-        baseDefenseSkill = 23;
-        baseAttackSkill  = 35;
-        dmgMin = 12;
-        dmgMax = 20;
-        dr = 15;
-
-        expForKill = 25;
-        maxLvl = 35;
-
-        addImmunity(Paralysis.class);
-        addImmunity(ToxicGas.class);
-        addImmunity(Terror.class);
-        addImmunity(Amok.class);
-        addImmunity(Blindness.class);
-        addImmunity(Sleep.class);
-    }
-    // ... (truncated for brevity - see full class at GitHub link)
-</code>
+The old Java class `com.nyrds.pixeldungeon.mobs.necropolis.Lich` no longer exists — it was deleted in the JSON+Lua data migration (batch 17d-3). Stats now come from `mobsDesc/Lich.json` and behavior from `scripts/mobs/Lich.lua`; the deleted Java source is intentionally not reproduced here.
 
 ===== JSON Configuration =====
 <code json>
@@ -155,7 +107,8 @@ public class Lich extends Mob {
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Lich.lua|scripts/mobs/Lich.lua]] - boss AI, jump movement and runic-skull mechanics (migrated from the deleted necropolis/Lich.java; batch 17d-3)
+  * The Lich drives the `RunicSkull` kind (`mobsDesc/RunicSkull.json`); each skull's variant is keyed by its pedestal cell in the Lich script, and skulls never move.
 
 ===== Related mr: Entities =====
   * [[mr:runic_skull_mob|Runic Skull Mob]]
@@ -170,15 +123,15 @@ This entity is implemented in Java, no Lua script exists
   * [[mr:blindness_buff|Blindness Buff]]
   * [[mr:sleep_buff|Sleep Buff]]
 
-===== Key Methods =====
-  * `act()` - Main AI loop, handles skull activation every 5 turns via `activateRandomSkull()`
-  * `jump()` - Teleportation mechanic with up to 15 attempts to find valid position
-  * `activateRandomSkull()` - Activates a random runic skull (heal, summon, gas, protection)
-  * `useSkull(int skullType)` - Applies the effect of a specific skull type
-  * `spawnSkulls()` - Finds pedestals and spawns 2-4 runic skulls based on difficulty
-  * `defenseProc(Char enemy, int damage)` - 50% chance to teleport when damaged
-  * `die(Char cause)` - Clears all runic skulls and removes all other mobs on level
-  * `canAttack(Char enemy)` - Checks if target is within 4 tiles using Ballistica
+===== Key Hooks (scripts/mobs/Lich.lua) =====
+  * `act()` - Main AI loop; every 5 turns it spawns skulls if needed and activates a random alive skull
+  * `spawnSkulls(self, data)` - Finds pedestals and spawns 2 (easy) / 3 (normal) / 4 (hard) runic skulls, keying each variant by its cell
+  * `useSkull(self, data)` - Applies the activated skull: RED heals 7% max HP per alive skull and cleanses Poison/Cripple/Weakness/Bleeding, BLUE summons hunting skeletons, GREEN vents toxic gas; PURPLE nullifies damage in `defenceProc`
+  * `jump(self, data)` - Teleportation; up to 15 random attempts for a visible, passable, unoccupied cell away from the enemy
+  * `getCloser` / `doAttack` - While the enemy is visible the Lich jumps instead of walking, and may jump right before an attack after taking a hit
+  * `defenceProc(self, enemy, damage)` - PURPLE skull active => damage becomes 0; otherwise a 50% roll sets `timeToJump`
+  * `die(self, cause)` - Validates the `LICH_SLAIN` badge and removes every other non-pet mob on the level (including runic skulls)
+  * `spawn` - Gives a SkeletonKey plus BlackSkull, or BlackSkullOfMastery when the hero is a Necromancer
 
 ===== Game Constants =====
   * HP: `ht(200)` - Base HP 200 (scales with depth)
