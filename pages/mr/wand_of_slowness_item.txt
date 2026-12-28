@@ -2,56 +2,43 @@
 
 {{ rpd:images:wand_of_slowness_item.png|Wand of Slowness }}
 
-===== Java Class Implementation =====
-[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java|WandOfSlowness.java]]
+===== Lua Implementation =====
+[[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/WandOfSlowness.lua|WandOfSlowness.lua]] (migrated from Java wands/WandOfSlowness.java)
 
-<code java>
-package com.watabou.pixeldungeon.items.wands;
+<code lua>
+---
+--- WandOfSlowness: slows the victim (was wands/WandOfSlowness.java).
+---
+local RPD  = require "scripts/lib/commonClasses"
+local wand = require "scripts/lib/wand"
 
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.audio.Sample;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.Assets;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Slow;
-import com.watabou.pixeldungeon.effects.MagicMissile;
-import com.watabou.pixeldungeon.utils.GLog;
-import com.watabou.utils.Callback;
-
-public class WandOfSlowness extends SimpleWand  {
-
-	@Override
-	protected void onZap( int cell, Char ch ) {
-		if (ch != null) {
-			Buff.affect( ch, Slow.class, Slow.duration( ch ) / 3 + effectiveLevel() );
-		} else {
-            GLog.i(StringsManager.getVar(R.string.WandOfSlowness_Info1));
-		}
-	}
-
-	protected void fx( int cell, Callback callback ) {
-		MagicMissile.slowness( getOwner().getSprite().getParent(), getOwner().getPos(), cell, callback );
-		Sample.INSTANCE.play( Assets.SND_ZAP );
-	}
-
-	@Override
-	public String desc() {
-        return StringsManager.getVar(R.string.WandOfSlowness_Info);
-    }
+return wand.init{
+    desc = function()
+        return {
+            fx = "slowness",
+        }
+    end,
+    zap = function(self, item, cell, victim)
+        if victim ~= nil then
+            RPD.affectBuff(victim, "Slow", RPD.CharUtils:durationFactor(victim) * 10 / 3 + item:effectiveLevel())
+        else
+            RPD.GLog:i(RPD.textById("WandOfSlowness_Info1"), {})
+        end
+    end,
 }
 </code>
 
-===== Java References =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - Registered in wand list
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/SimpleWand.java|SimpleWand.java]] - Base class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - Base item class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow.java]] - Applied buff effect
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/WandMaker.java|WandMaker.java]] - Used in wand maker quest
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registered in item factory
+===== References =====
+  * Lua entity script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/WandOfSlowness.lua|WandOfSlowness.lua]]
+  * Lua wand framework: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/wand.lua|wand.lua]]
+  * Slow buff (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Slow.lua|Slow.lua]]
+  * Wand maker NPC (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/WandMaker.lua|WandMaker.lua]]
+  * Item base class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]]
+  * EquipableItem wand family framework: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]]
+  * Item factory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua (scripts/items/WandOfSlowness.lua); no JSON mob/item descriptor exists.
 
 ===== String Resources =====
 ===== English Strings =====
@@ -181,7 +168,8 @@ This entity is implemented in Java, no JSON configuration exists
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/WandOfSlowness.lua|scripts/items/WandOfSlowness.lua]] - WandOfSlowness kind script (zap/slowness effect)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/wand.lua|scripts/lib/wand.lua]] - Shared wand framework wrapper
 
 ===== Related mr Entities =====
   * [[mr:wand_item|Wand (Item)]]
