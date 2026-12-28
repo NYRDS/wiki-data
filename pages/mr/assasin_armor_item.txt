@@ -3,42 +3,15 @@
 {{ rpd:images:assasin_armor_item.png|Assasin Armor }}
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/AssasinArmor.java|AssasinArmor.java]] - Main implementation class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/RogueArmor.java|RogueArmor.java]] - Parent class (AssasinArmor extends RogueArmor)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/RogueArmor.java|RogueArmor.java]] - Parent class (provides SMOKE BOMB ability)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]] - Grandparent (RogueArmor extends ClassArmor)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - ASSASSIN subclass bound to "AssasinArmor" (line 47)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Item registration
+  * This entity is now implemented in Lua; no Java class AssasinArmor exists.
 
-===== Class Implementation Details =====
-<code java>
-package com.watabou.pixeldungeon.items.armor;
-
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.hero.HeroSubClass;
-import com.watabou.pixeldungeon.utils.GLog;
-
-import org.jetbrains.annotations.NotNull;
-
-public class AssasinArmor extends RogueArmor {
-
-	{
-        name = StringsManager.getVar(R.string.RogueArmor_Name);
-		image = 10;
-	}
-
-	@Override
-	public boolean doEquip(@NotNull Char hero ) {
-		if (hero.getSubClass() == HeroSubClass.ASSASSIN) {
-			return super.doEquip( hero );
-		} else {
-            GLog.w(StringsManager.getVar(R.string.RogueArmor_NotRogue));
-			return false;
-		}
-	}
-}
-</code>
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/AssasinArmor.lua|AssasinArmor.lua]] - Main implementation (migrated from Java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/armor.lua|armor.lua]] - Armor library (classInit)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]] - Special action (blink)
 
 ===== Key Properties =====
   * **Image ID**: 10 (sprite index in armor atlas)
@@ -50,7 +23,7 @@ public class AssasinArmor extends RogueArmor {
   * **Special Ability Source**: Inherited "RogueArmor_ACSpecial" (SMOKE BOMB) action from RogueArmor
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists.
+This entity is implemented in Lua, no JSON configuration exists.
 
 ===== String Resources =====
 <code xml>
@@ -63,9 +36,6 @@ This entity is implemented in Java, no JSON configuration exists.
 <string name="HeroSubClass_NameAssa">assassin</string>
 <string name="HeroSubClass_DescAssa">When performing a surprise attack, the _Assassin_ inflicts additional damage to his target.</string>
 </code>
-
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists.
 
 ===== Related Entities =====
   * [[mr:assassin_subclass|Assassin Subclass]] - Mastery path this armor belongs to

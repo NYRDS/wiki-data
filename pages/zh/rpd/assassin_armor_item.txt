@@ -1,0 +1,55 @@
+====== 刺客外套 (刺客护甲) ======
+
+{{ rpd:images:rogue_assassin_hero.png|刺客护甲 }}
+
+**盗贼外套**（通常称为**刺客护甲**）是通过在任意普通护甲上使用 [[zh:rpd:armor_kit_item|护甲改造包]] 获得的职业专属护甲，专属于 Remixed Dungeon 中的 [[zh:rpd:assassin_subclass|刺客]] 专精。
+
+==== 获取方式 ====
+  * 当 [[zh:rpd:rogue_class|盗贼]] 选择 [[zh:rpd:assassin_subclass|刺客]] 专精后，使用 [[zh:rpd:armor_kit_item|护甲改造包]] 升级任意普通护甲
+  * 基础护甲将转化为具有特殊属性的盗贼外套
+
+==== 特殊属性 ====
+  * 继承 [[zh:rpd:rogue_armor_item|盗贼外套]] 的所有属性（烟雾爆弹能力）
+  * **烟雾爆弹能力：** 允许穿戴者使用“烟雾爆弹”动作传送到视野范围内的目标位置
+  * 需要技能点来使用特殊能力
+  * 专属于 [[zh:rpd:assassin_subclass|刺客]] 专精——若未选择该专精则无法装备
+  * 与专精的背刺机制配合使用
+
+==== 使用 ====
+  * 对于最大化 [[zh:rpd:assassin_subclass|刺客]] 专精效能而言是必不可少的护甲
+  * 选择 [[zh:rpd:assassin_subclass|刺客]] 专精后应尽快制作
+  * 允许充分运用专精的能力
+
+==== 特殊能力：烟雾爆弹 ====
+  * 允许传送到视野范围内（视野内空的、可通行的格子）的目标位置
+  * 需要技能点激活（消耗 1 回合）
+  * 可用于逃离危险情况或重新定位以进行攻击
+  * “烟雾爆弹”动作使能看到穿戴者的敌人致盲 2 回合并使其徘徊
+  * 只能跳到视野内的空位置
+
+==== 代码参考 ====
+  * **Lua 实现：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/AssasinArmor.lua|AssasinArmor.lua]]（类名仅一个 's'）
+  * **父类：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/RogueArmor.java|RogueArmor.java]]（提供烟雾爆弹能力）
+  * **传送逻辑：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/TeleportCellListener.java|TeleportCellListener.java]]
+  * **专精定义：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L47|HeroSubClass.ASSASSIN]]（引用 "AssasinArmor"）
+  * **职业护甲基类：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]]
+  * **英语字符串资源：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2019-L2024|RogueArmor_Name, RogueArmor_Desc, RogueArmor_ACSpecial, RogueArmor_NotRogue, RogueArmor_Fov, RogueArmor_Prompt]]
+  * **俄语字符串资源：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1802-L1807|RogueArmor_Name, RogueArmor_Desc, RogueArmor_ACSpecial, RogueArmor_NotRogue, RogueArmor_Fov, RogueArmor_Prompt]]
+  * **刺客专精字符串：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1011|HeroSubClass_NameAssa]]
+
+==== 注释 ====
+  * 游戏内名称为 "rogue garb"（英语）/ "разбойничий комбинезон"（俄语）——wiki 页面名称使用 "Assassin Armor" 以示清晰
+  * 代码中的类名为 `AssasinArmor`（一个 's'）——这是代码库中的实际类名
+  * Remixed Dungeon 专精身份系统的一部分
+  * 职业护甲代表每个专精的独特性质
+  * 无法被未解锁相应专精的角色穿戴
+  * 继承基础 [[zh:rpd:rogue_armor_item|盗贼外套]] 的特殊能力（烟雾爆弹传送并致盲效果）
+
+==== 参见 ====
+  * [[zh:rpd:assassin_subclass|刺客专精]]
+  * [[zh:rpd:rogue_class|盗贼职业]]
+  * [[zh:rpd:rogue_armor_item|盗贼外套]]
+  * [[zh:rpd:armor_item|护甲]]
+  * [[zh:rpd:armor_kit_item|护甲改造包]]
+
+{{tag> rpd subclasses assassin rogue armor teleport }}
