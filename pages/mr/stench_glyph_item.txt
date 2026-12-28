@@ -30,21 +30,22 @@ return {
 </code>
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java|Glyph.java]] - Base glyph framework (kind-parameterized via Lua scripts)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java#L76-L89|Glyph.loadKinds()]] - Loads glyph kinds from scripts/glyphs/*.lua
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java|Glyph.java]] - data-driven glyph framework; kind scripts load from scripts/glyphs/ (SCRIPT_DIR, Glyph.java:30), shared machinery in KindEnchantment. Name assembly in name()/name(armorName) formats the kind-specific _Txt string (Stench_Txt) with the armor/glyph noun (Glyph.java:60-67).
 
 ===== String Resources =====
 English (values/strings_all.xml):
 <code xml>
-<string name="Armor_Glyph">glyph of %s</string>
-<string name="Stench_Txt">stench</string>
+<string name="Armor_Glyph">glyph</string>
+<string name="Stench_Txt">{0} of stench</string>
 </code>
+(Armor_Glyph line 74; Stench_Txt line 2071. The glyph name is assembled as Utils.format(Stench_Txt, Armor_Glyph), yielding "glyph of stench"; the first positional slot is the armor/glyph noun.)
 
 Russian (values-ru/strings_all.xml):
 <code xml>
-<string name="Armor_Glyph">глиф %s</string>
-<string name="Stench_Txt">запах</string>
+<string name="Armor_Glyph">глиф</string>
+<string name="Stench_Txt">{0} зловония</string>
 </code>
+(Armor_Glyph line 87; Stench_Txt line 2489.)
 
 ===== Related mr Entities =====
   * [[mr:armor_item|Armor (Item)]]

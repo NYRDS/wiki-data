@@ -1,9 +1,9 @@
 ====== Blank Scroll Item - Code References ======
 
 ===== Java Classes =====
-  * **Main Class**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/BlankScroll.java|BlankScroll.java]]
-  * **Package**: com.watabou.pixeldungeon.items.scrolls
-  * **Extends**: Scroll
+  * **Lua Script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BlankScroll.lua|BlankScroll.lua]]
+  * **Kind**: BlankScroll (loaded by the generic Lua scroll framework, scripts/lib/scroll.lua)
+  * **Extends**: scroll.init (Lua scroll base; the Java Scroll/BlankScroll subclasses were removed)
   * **Key Properties**:
     * image = ItemSpriteSheet.SCROLL_BLANK
     * stackable = true
@@ -11,7 +11,7 @@
     * price() = 10 * quantity
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua (scripts/items/BlankScroll.lua); no JSON item configuration exists
 
 ===== String Resources =====
 <code xml>
@@ -19,14 +19,16 @@ This entity is implemented in Java, no JSON configuration exists
 <string name="BlankScroll_Info">Just a blank scroll. Maybe something can write on it?</string>
 <string name="BlankScroll_ReallyBlank">This scroll is blank</string>
 </code>
+(Current values/strings_all.xml lines 296-298.)
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BlankScroll.lua|BlankScroll.lua]] - scroll.init; doRead prints BlankScroll_ReallyBlank and collects the scroll back; image 125 (SCROLL_BLANK), price 10.
+  * Loaded by the generic Lua scroll framework [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/scroll.lua|scripts/lib/scroll.lua]] and Item.java (SCROLL_BLANK = "BlankScroll", always identified).
 
 ===== Related Files =====
-  * **Item Factory Registration**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L266|ItemFactory.java#L266]]
-  * **Parent Class**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]]
-  * **Drop Source**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/LibraryPainter.java|LibraryPainter.java]] - dropped as loot in library rooms
+  * **Stylus interaction**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Stylus.lua|Stylus.lua]] - using a Stylus on a BlankScroll detaches both and creates a random scroll (RPD.Scroll.createRandomScroll()).
+  * **Invisibility potion moisten**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfInvisibility.lua|PotionOfInvisibility.lua]] - moistenScroll erases up to 3 scrolls into BlankScroll (returns "BlankScroll").
+  * **Loot sources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/bookshelf.lua|bookshelf.lua]] (library bookshelves), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Librarian.lua|Librarian.lua]] (quest reward: 2 BlankScroll + Stylus), and Treasury.json loot tables ("BlankScroll": weight 10).
 
 ===== Related mr Entities =====
   * [[mr:scroll_item|Scroll (Item)]] - Parent item type

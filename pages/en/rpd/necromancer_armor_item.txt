@@ -28,13 +28,13 @@
   * Preserves all [[en:rpd:enchantments|enchantments]] and upgrades from the original armor
   * Allows the [[en:rpd:necromancer_class|Necromancer]] to benefit from class-specific abilities while maintaining armor stats
   * The [[en:rpd:necrotism_buff|Necrotism]] ability can be used offensively, to debilitate enemies
-  * The armor allows summoning up to two [[en:rpd:deathling_mob|Deathlings]] at a cost of 5 souls each, which follow the master and attack enemies
+  * The armor's active special is Necrotism (see above); the legacy item description (NecromancerArmor_Info) references summoning up to two [[en:rpd:deathling_mob|Deathlings]] at 5 souls each, but in the current implementation Deathlings are summoned through the Necromancer's Summon Deathling spell (summon limit scales with magic level), not via the armor special
 
 ==== Content Verification ====
-  * Java Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/armor/NecromancerArmor.java|NecromancerArmor.java]] - Core implementation
-  * Class armor system: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/ClassArmor.java|ClassArmor.java]] - Base class for class-specific armor
-  * Necrotism buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/Necrotism.java|Necrotism.java]] - Magic plague ability implementation
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L747-L749|English strings]] - Name, Info, NotNecromancer, and Info2 messages
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/NecromancerArmor.lua|NecromancerArmor.lua]] - Class armor data kind with the Necrotism doSpecial (was common/armor/NecromancerArmor.java)
+  * Class armor framework: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/armor.lua|armor.lua]] (classInit; shared specials in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]]) - base for class-specific armor (was items/armor/ClassArmor.java)
+  * Necrotism buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Necrotism.lua|Necrotism.lua]] - spreading plague buff (was mechanics/buffs/Necrotism.java)
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1404-L1407|English strings]] - Info, Info2, Name, and NotNecromancer messages
 
 ==== String Resources ====
 <code xml>
