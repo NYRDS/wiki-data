@@ -13,14 +13,14 @@ The Shaman subclass can be unlocked by using a [[en:rpd:tome_of_mastery_item|Tom
 ===== Special Mechanics =====
   * Elven _Shamans_ can use [[en:rpd:wands|wands]] as [[en:rpd:melee_weapons|melee weapons]]
   * When attacking with a wand equipped as the primary weapon, there's a 25% chance (implemented as Random.Int(4) == 0) to zap the target with the wand's power without consuming a charge
-  * This ability is implemented in the ''attackProc'' method of ''HeroSubClass.java'' (lines 172-181)
+  * This ability is implemented in the Shaman hero script ''scripts/heroes/SHAMAN.lua'' (''attackProc''; migrated from ''HeroSubClass.java'')
   * The wand must be equipped as the primary weapon (active weapon) for this mechanic to work
   * The wand needs to have charges available and the ''affectTarget()'' method must return true
   * +1 dew bonus for enhanced [[en:rpd:mana_mechanic|mana recovery]]
   * **mr: namespace:** Check [[mr:shaman_subclass]] for machine-readable data
 
 ===== Technical Details =====
-  * **Implementation:** The Shaman's special mechanics are implemented in the ''attackProc'' method of ''HeroSubClass.java'' (lines 172-181)
+  * **Implementation:** The Shaman's special mechanics are implemented in [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/heroes/SHAMAN.lua|scripts/heroes/SHAMAN.lua]] (''attackProc'' / ''dewBonus''; migrated from ''HeroSubClass.java'')
   * **Wand Activation:** When a Shaman attacks with a wand equipped as the active weapon, there's a 25% chance to zap the enemy with the wand's effect without consuming a charge
   * **Code Reference:** The specific implementation checks if the primary weapon is a wand, and if ''affectTarget()'' returns true and ''Random.Int(4) == 0'', then ''zapCell()'' is called to zap the enemy without consuming charges
 
@@ -48,12 +48,7 @@ Using an [[en:rpd:armor_kit_item|Armor Kit]] on any armor will transform it into
 
 ===== Code References =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - Subclass definition and mechanics
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L172-L181|HeroSubClass.java#L172-L181]] - Exact implementation of wand-zap mechanic (25% chance when wielding wand)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L234-L242|HeroSubClass.java#L234-L242]] - Dew bonus implementation (+1 for Shaman)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#L46|HeroSubClass.java#L46]] - Enum definition with armor class ("ShamanArmor")
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java|Wand.java]] - Wand implementation that enables the mechanic
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L382-L384|Wand.java#L382-L384]] - AffectTarget() method that checks if wand can zap
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/Wand.java#L140-L143|Wand.java#L140-L143]] - zapCell() method that performs the zap without consuming charge
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/heroes/SHAMAN.lua|SHAMAN.lua]] - current Shaman mechanics: 25% wand zap via ''affectTarget()'' / ''zapCell()'' and +1 dew bonus (''attackProc'' / ''dewBonus'', migrated from HeroSubClass/Wand Java)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1013-L1027|Shaman string resources (English)]] - Name and description
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1012-L1026|Shaman string resources (Russian)]] - Russian localization
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - Class/subclass relationship definitions

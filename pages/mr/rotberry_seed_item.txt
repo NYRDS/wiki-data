@@ -1,10 +1,23 @@
 ====== Rotberry Seed Item - Code References ======
 
-===== Java Implementation =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/RotberrySeed.java|RotberrySeed.java]]
+===== Java Classes =====
+This entity is implemented in Lua/JSON; no Java class exists. The former `plants/RotberrySeed.java` and the `WandMaker.Rotberry` / `Rotberry.Seed` inner classes were migrated to the scripts and plant descriptor below.
+
+===== JSON Configuration =====
+  * Plant descriptor: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/plantsDesc/Rotberry.json|plantsDesc/Rotberry.json]] (`{ "imageIndex": 7 }`)
+
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/Rotberry.Seed.lua|Rotberry.Seed.lua]] - the seed item (was `plants/RotberrySeed.java`); plants into the Rotberry bush via `plantKind = "Rotberry"`
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/plants/Rotberry.lua|Rotberry.lua]] - the planted Rotberry bush: toxic gas burst, re-drops a seed, Roots the presser
 
 ===== String Resources =====
-  * Rotberry name/description from values/strings_all.xml
+<code xml>
+<string name="WandMaker_RotberryName">Rotberry</string>
+<string name="WandMaker_RotberryDesc">Berries of this shrub taste like sweet, sweet death.</string>
+<string name="WandMaker_RotberryInfo">The seed emits a roar that echoes throughout the dungeon!</string>
+</code>
+
+The seed uses `WandMaker_RotberryName` as `plantName` and `WandMaker_RotberryDesc` as its description; collecting it challenges all mobs and logs `WandMaker_RotberryInfo`.
 
 ===== Related mr Entities =====
-  * [[mr:rotberry_plant|Rotberry (Plant)]]
+  * [[mr:rotberry_level_object|Rotberry (Plant)]]
