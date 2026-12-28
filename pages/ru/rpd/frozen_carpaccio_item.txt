@@ -8,22 +8,23 @@
 Это кусок замороженного сырого мяса. Единственный способ съесть его — отрезать тонкие ломтики. И удивительно, но так это вполне съедобно. При поедании даёт один из четырёх случайных полезных эффектов.
 
 ==== Эффекты ====
-При поедании Замороженное Карпаччо даёт один из четырёх случайных эффектов (по 20% каждый, Random.Int(5)):
-  * **Невидимость (case 0):** Делает героя невидимым на длительность, равную `Invisibility.DURATION`
-  * **Кожа Коры (case 1):** Даёт эффект Кожи Коры с уровнем, равным макс. HP героя деленному на 4 (`chr.ht() / 4`)
-  * **Очищение (case 2):** Удаляет дебаффы Яд, Калечность, Слабость и Кровотечение
-  * **Исцеление (case 3):** Лечит героя на HP, равное текущему HP плюс 25% от макс. HP (`chr.hp() + chr.ht() / 4`)
+При поедании Замороженное Карпаччо делает бросок `Random.Int(5)` и даёт один из четырёх эффектов (cases 0-3; один исход без эффекта):
+  * **Невидимость (case 0):** Даёт бафф Невидимость на 15 ходов
+  * **Кожа-коры (case 1):** Даёт бафф Кожа-коры и поднимает его уровень до `chr:ht() / 4`, если он ниже
+  * **Очищение (case 2):** Снимает дебаффы Яд, Хромота, Слабость и Кровотечение
+  * **Исцеление (case 3):** Лечит героя на `chr:hp() + chr:ht() / 4`
 
 ==== Получение ====
-  * Выпадает у [[ru:rpd:ice_elemental_mob|Ледяных Элементалей]] с шансом 10%
-  * Выпадает у [[ru:rpd:ice_guardian_mob|Ледяных Стражей]] с шансом 20%
-  * Можно получить, поджарив [[ru:rpd:mystery_meat_item|Таинственное Мясо]] (через метод `burn()`)
+  * Выпадает у [[ru:rpd:ice_elemental_mob|Ледяных Элементалей]] с шансом 10% (`lootChance 0.1`)
+  * Выпадает у [[ru:rpd:ice_guardian_mob|Ледяных Стражей]] с шансом 20% (`lootChance 0.2`)
+  * Можно получить, заморозив [[ru:rpd:mystery_meat_item|Таинственное Мясо]] (хук `freeze()` у MysteryMeat возвращает FrozenCarpaccio)
+  * Продаётся у трактирщика (Innkeeper), 10 штук
 
 ==== Свойства ====
-  * **Энергия:** Восстанавливает от Голодного до Измождённого уровень голода (`Hunger.STARVING - Hunger.HUNGRY`)
+  * **Энергия:** 120 (`Hunger.STARVING - Hunger.HUNGRY`)
   * **Цена:** 10 золота за штуку
   * **Горение:** Превращается в [[ru:rpd:mystery_meat_item|Таинственное Мясо]] при воздействии огня
-  * **Спрайт:** `ItemSpriteSheet.CARPACCIO`
+  * **Изображение:** 116 (ItemSpriteSheet.CARPACCIO)
 
 ==== Стратегия ====
   * Очень ценный предмет из-за случайных, но всегда полезных эффектов
@@ -33,17 +34,17 @@
   * Эффект Кожи Коры даёт временное снижение урона
 
 ==== Технические детали ====
-  * **Java Класс:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java|com.watabou.pixeldungeon.items.food.FrozenCarpaccio]]
-  * **Реализация:** Расширяет базовый класс Food
-  * **ID Спрайта:** `ItemSpriteSheet.CARPACCIO`
-  * **Выбор эффекта:** Использует `Random.Int(5)` для выбора из 4 возможных эффектов (cases 0-3)
-  * **Трансформация при горении:** Вызывает `morphTo(MysteryMeat.class)` при горении
+  * **Lua-скрипт:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrozenCarpaccio.lua|scripts/items/FrozenCarpaccio.lua]]
+  * **Реализация:** Lua food-вид через `scripts/lib/food.lua`
+  * **Изображение:** 116 (ItemSpriteSheet.CARPACCIO)
+  * **Выбор эффекта:** `Random.Int(5)` (cases 0-3)
+  * **Трансформация при горении:** `burn()` возвращает `MysteryMeat`
 
 ==== Проверка контента ====
-  * Источник информации: Java Класс `com.watabou.pixeldungeon.items.food.FrozenCarpaccio`
-  * Статы проверены: Извлечены прямо из реализации класса
-  * Описание эффектов: Основано на игровых механиках и строковых ресурсах
-  * Исходный код: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java|FrozenCarpaccio.java]]
+  * Источник информации: Lua-скрипт `scripts/items/FrozenCarpaccio.lua` и loot JSON мобов
+  * Статы проверены: извлечены из скрипта и `IceGuardian.json` / `IceElemental.json`
+  * Описание эффектов: основано на логике скрипта и строковых ресурсах
+  * Исходный код: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrozenCarpaccio.lua|FrozenCarpaccio.lua]]
 
 ==== См. также ====
   * [[ru:rpd:food_item|Еда]] — Другие естовые предметы в игре

@@ -3,20 +3,12 @@
 {{ rpd:images:frozen_carpaccio_item.png|Frozen Carpaccio }}
 
 ===== Java Classes =====
-  * **Main Class**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java|FrozenCarpaccio.java]]
-  * **Package**: com.watabou.pixeldungeon.items.food
-  * **Parent Class**: Food (extends Food)
-  * **Registration**: ItemFactory.java registers FrozenCarpaccio.class
-  * **Loot Tables**:
-    - IceGuardian.java (20% drop rate)
-    - IceElemental.java (10% drop rate)
-  * **Mystery Meat Transformation**: MysteryMeat.java freeze() method morphs to FrozenCarpaccio.class
-  * **Burn Transformation**: FrozenCarpaccio burn() method morphs to MysteryMeat.class
-  * **NPC Usage**: Innkeeper.lua sells FrozenCarpaccio (quantity 10)
+This entity is implemented as a Lua food script (migrated from Java). No dedicated Java class exists.
 
 ===== JSON Configuration =====
   * **Treasury.json**: FrozenCarpaccio spawn weight = 0 (not in random treasure)
   * **SpidersTreasury.json**: FrozenCarpaccio spawn weight = 0 (not in spider treasury)
+  * **Mob loot**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/IceGuardian.json|IceGuardian.json]] (lootChance 0.2), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/IceElemental.json|IceElemental.json]] (lootChance 0.1)
 
 ===== String Resources =====
 <code xml>
@@ -38,15 +30,18 @@
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * **Main Script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrozenCarpaccio.lua|FrozenCarpaccio.lua]]
+  * **Base libs**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/food.lua|scripts/lib/food.lua]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/item.lua|scripts/lib/item.lua]]
+  * **Related**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/MysteryMeat.lua|MysteryMeat.lua]] (freeze -> FrozenCarpaccio, burn -> MysteryMeat)
+  * **NPC usage**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Innkeeper.lua|Innkeeper.lua]] sells FrozenCarpaccio (quantity 10)
 
 ===== Code Implementation Details =====
-  * **Image**: ItemSpriteSheet.CARPACCIO
-  * **Energy**: Hunger.STARVING - Hunger.HUNGRY (restores hunger)
+  * **Image**: 116 (ItemSpriteSheet.CARPACCIO)
+  * **Energy**: 120 (Hunger.STARVING - Hunger.HUNGRY)
   * **Price**: 10 gold per piece
-  * **Random Effects (20% each)**:
-    - Invisibility buff (Invisibility.DURATION)
-    - Barkskin buff (level = chr.ht() / 4)
-    - Cure: Poison, Cripple, Weakness, Bleeding removed
-    - Healing (chr.hp() + chr.ht() / 4)
-  * **Burn Transformation**: Burns into MysteryMeat via burn() method
+  * **Random Effects (Random.Int(5), cases 0-3)**:
+    - case 0: Invisibility buff (duration 15)
+    - case 1: Barkskin buff (level raised to chr:ht()/4 if lower)
+    - case 2: Cure: Poison, Cripple, Weakness, Bleeding removed
+    - case 3: Healing (chr:hp() + chr:ht()/4)
+  * **Burn Transformation**: Burns into MysteryMeat via burn() hook

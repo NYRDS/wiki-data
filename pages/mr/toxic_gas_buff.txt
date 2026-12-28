@@ -1,24 +1,22 @@
 ====== Toxic Gas - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java|ToxicGas.java]] - Blob implementation for toxic gas cloud, applies poison damage to characters standing in it
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/MiasmaGas.java|MiasmaGas.java]] - Related gas that applies both Poison and Weakness buffs
+This entity is implemented as a Lua blob script (migrated from Java). No dedicated Java class exists.
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ===== String Resources =====
-  * **ToxicGas_Info** - Description shown when standing in toxic gas
-  * **ToxicGas_Info1** - Additional info string
-
 <code xml>
-<string name="ToxicGas_Info">You are breathing toxic gas. It damages you over time.</string>
-<string name="ToxicGas_Info1">Toxic gas clouds deal damage based on your max HP and dungeon depth.</string>
+<string name="ToxicGas_Info">A greenish cloud of toxic gas is swirling here.</string>
+<string name="ToxicGas_Info1">You died from breathing toxic gas..</string>
 </code>
 
 ===== Lua Scripts =====
-  * **RPD.Blobs.ToxicGas** - Lua binding for the ToxicGas blob class, accessible via `RPD.placeBlob(RPD.Blobs.ToxicGas, cell, volume)`
-  * Used in: `scripts/traps/ToxicTrap.lua`, `scripts/spells/CorpseExplosion.lua`, `scripts/mobs/RemixedFetidRat.lua`, `scripts/mobs/Lich.lua`, `scripts/mobs/DM300.lua`, `scripts/plants/Rotberry.lua`, `scripts/items/test/TestItem.lua`
+  * **Main Script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ToxicGas.lua|ToxicGas.lua]]
+  * **Base lib**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/blobbase.lua|scripts/lib/blobbase.lua]]
+  * **RPD binding**: `RPD.placeBlob(RPD.Blobs.ToxicGas, cell, volume)`
+  * **Used in**: `scripts/items/PotionOfToxicGas.lua`, `scripts/items/Rotberry.Seed.lua`, `scripts/lib/rotten_food.lua`, `scripts/mobs/RemixedFetidRat.lua`, `scripts/mobs/Lich.lua`, `scripts/mobs/DM300.lua`, `scripts/items/test/TestItem.lua`
 
 ===== Sources & Effects =====
 **Sources that create Toxic Gas:**

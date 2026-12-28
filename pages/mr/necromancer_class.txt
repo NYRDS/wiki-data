@@ -3,85 +3,64 @@
 This page contains raw code fragments, configuration excerpts, and string resource references for the Necromancer class.
 
 ==== Java Implementation ====
-```
-// HeroClass enum definition
-public enum HeroClass implements CharModifier {
-    // ...
-    NECROMANCER(R.string.HeroClass_Necromancer, NecromancerArmor.class),
-    // ...
-}
+Hero class is registry-backed (no enum). Necromancer is defined by initHeroes.json + HeroClass registry.
 
-// Class initialization in HeroClass.java
-NECROMANCER: {
-    return Badges.Badge.MASTERY_NECROMANCER;
-}
-
-NECROMANCER: {
-    return StringsManager.getVars(R.array.HeroClass_NecromancerPerks);
-}
-```
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] - hero class registry and shared logic
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]] - subclass registry (LICH subClassOf NECROMANCER)
 
 ==== JSON Configuration (initHeroes.json) ====
-```
+<code json>
 "NECROMANCER": {
-    "armor": {
-      "kind": "NecromancerRobe",
-      "identified": true
-    },
-    "items": [
-      {
-        "kind": "SkeletonKey",
-        "levelId": "7"
-      }
-    ],
-    "quickslot": [
-      {
-        "spell": "SummonDeathling"
-      }
-    ],
-    "hp": 15,
-    "knownItems": [
-      {
-        "kind": "PotionOfHealing"
-      }
-    ],
-    "magicAffinity": "Necromancy"
-  }
-```
+  "armor": {
+    "kind": "NecromancerRobe",
+    "identified": true
+  },
+  "items": [
+    {
+      "kind": "SkeletonKey",
+      "levelId": "7"
+    }
+  ],
+  "quickslot": [
+    {
+      "spell": "SummonDeathling"
+    }
+  ],
+  "hp": 15,
+  "knownItems": [
+    {
+      "kind": "PotionOfHealing"
+    }
+  ],
+  "magicAffinity": "Necromancy"
+}
+</code>
 
 ==== String Resources (English) ====
-```
-<string name="HeroClass_Necromancer">Necromancer</string>
-
-<string-array name="HeroClass_NecromancerPerks">
-    <item>Necromancers start with 15 points of Health</item>
-    <item>Necromancers use mana to cast Death spells</item>
-    <item>Necromancer\'s robe grants 1 mana point for each slain creature</item>
-    <item>Starts with a level 7 skeleton key</item>
-    <item>Potion of Healing are identified from the beginning</item>
-    <item>Has a magic affinity for Necromancy</item>
-</string-array>
-```
+<code xml>
+<string name="HeroClass_Necromancer">necromancer</string>
+<string name="HeroClass_NecromancerPerks_0">Necromancers start with 15 points of Health.</string>
+<string name="HeroClass_NecromancerPerks_1">Necromancers use mana to cast Death spells.</string>
+<string name="HeroClass_NecromancerPerks_2">Necromancers start with a unique Necromancer\'s robe, which grants 1 mana point for each slain creature.</string>
+<string name="HeroClass_NecromancerPerks_3">Necromancers start with a level 7 skeleton key.</string>
+<string name="HeroClass_NecromancerPerks_4">Potion of Healing are identified from the beginning.</string>
+</code>
 
 ==== String Resources (Russian) ====
-```
-<string name="HeroClass_Necromancer">Некромант</string>
-
-<string-array name="HeroClass_NecromancerPerks">
-    <item>Некромант начинает с 15 очками здоровья</item>
-    <item>Некромант использует ману для колдовства смерти</item>
-    <item>Роба некроманта дает 1 очко маны за каждого убитого существо</item>
-    <item>Начинает с ключом от 7 уровня</item>
-    <item>Зелья исцеления опознаны с самого начала</item>
-    <item>Магическое родство с некромантией</item>
-</string-array>
-```
+<code xml>
+<string name="HeroClass_Necromancer">некромант</string>
+<string name="HeroClass_NecromancerPerks_0">Некроманты начинают с 15 очками Здоровья.</string>
+<string name="HeroClass_NecromancerPerks_1">Некроманты используют ману для заклятий Смерти.</string>
+<string name="HeroClass_NecromancerPerks_2">Некроманты начинают с уникальной робой некроманта, которая восстанавливает одно очко маны за каждое убитое существо.</string>
+<string name="HeroClass_NecromancerPerks_3">Некроманты начинают с ключом-скелетом от 7 уровня.</string>
+<string name="HeroClass_NecromancerPerks_4">Зелья Исцеления распознаны с самого начала.</string>
+</code>
 
 ==== Related Code Files ====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/armor/NecromancerArmor.java|NecromancerArmor.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/armor/NecromancerRobe.java|NecromancerRobe.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/SummonDeathling.lua|SummonDeathling.lua]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/heroesDesc/LICH.json|heroesDesc/LICH.json]] (subclass)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/SummonDeathling.lua|SummonDeathling.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/NecromancerRobe.lua|NecromancerRobe.lua]]
 
 {{tag> mr necromancer class code }}
