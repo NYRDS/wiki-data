@@ -1,36 +1,55 @@
 ====== Burning - Code References ======
 
+{{ rpd:images:burning_buff.png|Burning }}
+
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Registers "Burning" buff kind
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - ignite()/burnCarriedItems() entry points
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]] - Fire blob that applies burning
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/ui/BuffIndicator.java|BuffIndicator.java]] - FIRE icon (2)
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+No dedicated JSON configuration file found. Buff kind registered in BuffFactory.
 
 ===== String Resources =====
-<code xml>
-<string name="BurningBuff_Name">Burning</string>
-<string name="BurningBuff_Info">The body is engulfed in raging flames!</string>
-<string name="Burning_Burns">%s burns up!</string>
-<string name="Burning_Death">You burned to death...</string>
-<string name="Hero_StaBurning">You catch fire!</string>
-<string name="ResultDescriptions_Burning">Burned to death on level %d</string>
-</code>
+String resources available in multiple languages:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L340-L341|English strings]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L340-L341|Russian strings]]
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Burning.lua|Burning.lua]] - Main burning buff implementation (migrated from Java)
+
+===== Implementation Details =====
+  * **Buff Kind:** "Burning" (registered in BuffFactory)
+  * **Base Class:** CustomBuff (Lua implementation)
+  * **Duration:** 8 turns scaled by durationFactor (CharUtils.ignite)
+  * **Effect:** Fire damage over time; scorches carried items; seeds Fire blob on flammable cells; doused by water unless flying; shakes off randomly
+  * **Icon:** BuffIndicator.FIRE (2)
+  * **Implementation:** Lua script (scripts/buffs/Burning.lua), migrated from Java Burning.java
+
+===== Mechanics =====
+  * **Damage Over Time:** Deals 1 + floor(depth/2) to 5 + floor(depth/2) damage per tick
+  * **Item Scorching:** burnCarriedItems applies Item.burn to carried items
+  * **Fire Seeding:** Places Fire blob on flammable cells
+  * **Water Dousing:** Detached when standing in water (unless flying)
+  * **Shake-off:** Random chance to detach based on target HP
+  * **Light:** Prolongs Light buff on hero targets
+  * **Death:** Triggers "burned to death" result description and badge
 
 ===== Related mr Entities =====
   * [[mr:fire_trap|Fire Trap (Level Object)]]
   * [[mr:wand_of_firebolt_item|Wand of Firebolt (Item)]]
+  * [[mr:chill_buff|Chill (Buff)]]
+  * [[mr:frost_buff|Frost (Buff)]]
 
 ===== Related Code =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java - Core Implementation]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Burning.lua|Burning.lua - Core Implementation]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java - ignite()/burnCarriedItems() entry points]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java - Fire blob that applies burning]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java|Fire Enchantment]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FireArrow.java|Fire Arrow]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java|Wand of Firebolt]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Firebloom.java|Firebloom Plant]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/FireElemental.java|Fire Elemental Mob]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L561-L564|String Resources for Burning]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java - BURNING kind constant]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/FireElemental.lua|FireElemental.lua - applies Burning in attackProc]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/WaterElemental.lua|WaterElemental.lua - Burning interaction]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/BurningFist.lua|BurningFist.lua - fire-themed boss fist]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml - Burning strings]]
 
 {{tag> mr buffs burning fire code-reference}}

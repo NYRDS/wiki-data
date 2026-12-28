@@ -1,0 +1,76 @@
+====== 食人魚 ======
+
+{{ rpd:images:piranha_mob.png|食人魚精靈 }}
+
+**食人魚** 是 Remixed Dungeon 中棲息於淹水區域與水下房間的魚類怪物。這些肉食性魚類被特別培育來守護淹水的寶藏庫。
+
+==== 描述 ====
+這些肉食性魚類並非地下水池的自然居民。它們被特別培育來守護淹水的寶藏庫。它們常見於地牢各處的水池中，特別是下水道及其他淹水區域。
+
+==== 數值 ====
+  * **HP：** 10 + (5 × 地牢深度)
+  * **攻擊技能：** 20 + (2 × 地牢深度)
+  * **防禦技能：** 10 + (2 × 地牢深度)
+  * **傷害：** 地牢深度 至 (4 + 2 × 地牢深度)
+  * **護甲：** 地牢深度
+  * **速度：** 2.0x（水中快速移動）
+  * **EXP：** 0（擊殺不獲得經驗）
+
+==== 行為 ====
+  * **依賴水：** 食人魚只能在水格中生存；被移至非水區域會死亡
+  * **快速移動：** 食人魚在水中以 2 倍速移動
+  * **水生：** 使用水上行走移動類型
+  * **不重置：** 與許多其他怪物不同，食人魚不會重置回生成位置
+
+==== 免疫 ====
+食人魚對多種狀態效果免疫：
+  * [[zh:rpd:burning_buff|火焰]]（燃燒）
+  * [[zh:rpd:paralysis_buff|麻痹]]
+  * [[en:rpd:toxic_gas_buff|毒氣]]
+  * [[zh:rpd:roots_buff|根纏]]
+  * [[zh:rpd:frost_buff|冰霜]]
+
+==== 掉落 ====
+  * [[en:rpd:raw_fish_item|生魚]]（屍體）
+
+==== 特殊功能 ====
+  * **徽章資格：** 擊殺 6 隻食人魚可解鎖「食人魚」徽章
+  * **無經驗：** 擊殺食人魚不授予經驗值
+  * **屍體機率：** 0% 掉落用於製作的屍體
+
+==== 位置 ====
+  * 常見於地牢各處的水下區域
+  * 常被放置在淹水的寶藏室中
+  * 在關卡生成過程中，由 PoolPainter 定期出現在水池中
+
+==== 程式碼參考 ====
+  * Java 類別：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Piranha.java|Piranha.java]] - 核心實作
+  * 實體類型：Java 程式碼中 getEntityKind() 回傳 "Piranha"
+  * 關卡生成：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/PoolPainter.java|PoolPainter.java]] - 在水池中放置食人魚
+  * 統計：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Statistics.java|Statistics.java]] - 追蹤擊殺的食人魚數量
+  * 徽章系統：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Badges.java]] - 食人魚徽章驗證
+  * 字串資源：
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1291-L1294|英文字串]] - 名稱與描述
+    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1277-L1280|俄文本地化]]
+  * 精靈設定：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Piranha.json|Piranha.json]]
+  * 戰利品生成：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]（RawFish）
+
+==== 字串資源 ====
+<code xml>
+<string name="Piranha_Name">piranha</string>
+<string name="Piranha_Info">These carnivorous fish are not natural inhabitants of underground pools. They were bred specifically to protect flooded treasure vaults.</string>
+<string name="Piranha_Aliases">fish</string>
+<string name="Piranha_Desc">These carnivorous fish are not natural inhabitants of the underground pools. They were bred specifically to protect flooded treasure vaults.</string>
+<string name="Piranha_Boss">Piranha</string>
+<string name="Piranha_Defeated">Piranha was defeated</string>
+<string name="Piranha_Defeat2">Piranha was defeated, but you sense that something else has awakened.</string>
+<string name="Piranha_Gender">feminine</string>
+</code>
+
+==== 參見 ====
+  * [[zh:rpd:mobs|怪物]]
+  * [[zh:rpd:sewers_level|下水道層級]]
+  * [[en:rpd:badges_mechanic|徽章]]
+  * [[zh:rpd:water_elemental_mob|水元素]]
+
+{{tag> rpd mobs fish underwater water treasure}}

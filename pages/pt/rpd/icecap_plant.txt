@@ -1,0 +1,52 @@
+====== Planta Calota de Gelo ======
+
+{{ rpd:images:icecap_plant.png|Planta Calota de Gelo }}
+
+==== Descrição ====
+**Calota de Gelo** é uma das [[en:rpd:plants|plantas]] mágicas em Remixed Dungeon que pode ser cultivada a partir de sua semente ([[en:rpd:icecap_seed_item|Semente de Calota de Gelo]]). Quando ativada, libera uma nuvem de pólen que congela criaturas próximas.
+
+Descrição no jogo: "Ao tocar uma Calota de Gelo, ela excreta um pólen que congela tudo em sua vizinhança." (''Icecap_Desc'', strings_all.xml#L1103)
+
+==== Estatísticas ====
+  * **Semente:** [[en:rpd:icecap_seed_item|Semente de Calota de Gelo]] (tipo de item `Icecap.Seed`)
+  * **Aparência:** Pequena flor azul (índice de frame de sprite 1, conforme `plantsDesc/Icecap.json`)
+  * **Alcance do Efeito:** A célula da planta mais todas as 8 células adjacentes
+  * **Efeito Principal:** [[pt:rpd:frost_buff|Congelamento]] em cada célula não bloqueadora de linha de visão no alcance
+  * **Classe de Alquimia:** Poção de Gelo (`IcecapSeed.java` define `alchemyClass = PotionOfFrost.class`)
+
+==== Efeitos ====
+  * Libera o efeito de congelamento quando qualquer personagem pisa nela
+  * Afeta a célula de origem e todos os oito vizinhos; células bloqueadas por linha de visão são ignoradas
+  * O efeito é idêntico ao da [[en:rpd:potion_of_frost_item|Poção de Gelo]]
+  * Quando comida: cura e aplica um buff de [[pt:rpd:frost_buff|Gelo]] dobrado (duração `5 x durationFactor x 2`)
+
+==== Mecânicas ====
+  * Encontrada crescendo naturalmente na masmorra, incluindo nos níveis de Tesouro e Tesouro das Aranhas
+  * Cultivada plantando [[en:rpd:icecap_seed_item|Sementes de Calota de Gelo]]
+  * Ativa quando qualquer personagem (herói ou inimigo) pisa nela
+  * Área do efeito: raio de 1 bloco (blocos imediatamente adjacentes, excluindo células bloqueadas por linha de visão)
+  * Quando comida: cura `Random.Int(0, max((maxHP - currentHP) / 4, 10))` e aplica um buff de Gelo com duração 2x
+
+==== Estratégia ====
+  * Excelente para congelar grupos de inimigos em espaços apertados
+  * Útil contra inimigos rápidos que são difíceis de acertar
+  * Pode ser comida para cura de emergência e um buff de Gelo longo
+  * Considere plantar em corredores para congelar inimigos antes do combate
+  * Terreno bloqueador de linha de visão (paredes, pedras) protege células adjacentes do congelamento
+
+==== Referências de Código ====
+  * Comportamento (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Icecap.lua|Icecap.lua]] - substituiu o antigo `plants/Icecap.java` durante a migração para Lua
+  * Configuração de Sprite/Frame: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/plantsDesc/Icecap.json|Icecap.json]]
+  * Implementação da Semente: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/IcecapSeed.java|IcecapSeed.java]]
+  * Registro: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/LevelObjectsFactory.java#L84|LevelObjectsFactory.java#L84]] - `registerObjectClassByName("Icecap", Plant.class)`
+  * Recursos de String: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1103-L1104|Icecap_Name, Icecap_Desc]]
+
+==== Relacionados ====
+  * [[en:rpd:icecap_seed_item|Semente de Calota de Gelo]] - A semente que cresce nesta planta
+  * [[en:rpd:plants|Plantas]] - Outras plantas no jogo
+  * [[pt:rpd:seeds_mechanic|Sementes]] - Sementes que podem ser plantadas para cultivar plantas úteis
+  * [[pt:rpd:frost_buff|Gelo]] - Efeito de status aplicado pela Calota de Gelo
+  * [[en:rpd:freezing_buff|Congelamento]] - Mecânicas e efeitos de congelamento
+  * [[mr:icecap_plant|Planta Calota de Gelo - Referências de Código]]
+
+{{tag> rpd plants items icecap frost }}

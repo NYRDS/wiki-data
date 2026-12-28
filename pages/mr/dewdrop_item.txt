@@ -1,43 +1,44 @@
 ====== Dewdrop Item - Code References ======
 
-{{ mr:images:dewdrop_item.png|Dewdrop }}
+{{ rpd:images:dewdrop_item.png|Dewdrop }}
 
 ===== Overview =====
-The **Dewdrop** is a consumable item in Remixed Dungeon that restores HP or can be collected by Dew Vial.
+The **Dewdrop** is a consumable item in Remixed Dungeon. On pickup it fills a Dew Vial first (if present and not full); otherwise it heals the hero. It is not placed into inventory.
 
-===== Java Implementation =====
-  * **Class**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Dewdrop.java|Dewdrop.java]]
-  * **Package**: com.watabou.pixeldungeon.items
-  * **Extends**: Item
-  * **Sprite**: ItemSpriteSheet.DEWDROP
+===== Lua Implementation =====
+  * **Script**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Dewdrop.lua|Dewdrop.lua]]
+  * **Library**: ''scripts/lib/item''
+  * **Kind**: ''Dewdrop'' (handled as a data-kind item script)
 
-===== Key Methods =====
-  * **doPickUp(Char hero)**: Handles dewdrop collection
-    - If hero has DewVial and it's not full: collects dew into vial
-    - If hero HP < max HP: heals hero for (1 + (depth - 1) / 5) HP per dewdrop
-    - Plays sound: Assets.SND_DEWDROP
-  * **burn(int cell)**: Returns null (dewdrop cannot burn)
-  * **announcePickUp()**: Returns false (no announcement)
+===== Key Hooks / Behavior =====
+  * **desc()**: image=81 (''ItemSpriteSheet.DEWDROP''), imageFile=''items.png'', stackable=true, price=0.
+  * **doPickUp(self, item, hero)**:
+    - If hero has ''DewVial'' and ''isFull'' is false: calls ''vial:itemHook("collectDew", item)'' and marks collected.
+    - Else if hero HP < max HP: heals by ''min(missingHP, value * quantity)'' where ''value = 1 + trunc((depth-1)/5)'' (truncation toward zero, depth < 1 guarded) + ''CharUtils:dewBonusSum(hero)''.
+    - On collected: plays ''snd_dewdrop'', spends 1 turn (''TIME_TO_PICK_UP'') and returns true.
+  * **announcePickUp()**: returns false (silent pickup, e.g. grass dew).
+  * **burn()**: returns nil (dewdrop does not burn into another item).
 
 ===== Properties =====
-  * **stackable**: true (can stack multiple dewdrops)
-  * **image**: ItemSpriteSheet.DEWDROP
-  * **Healing Formula**: min(hero.maxHP - hero.currentHP, (1 + (depth - 1) / 5 + buff bonuses) * quantity)
+  * **stackable**: true
+  * **price**: 0
+  * **Healing formula (from script)**: ''min(hero:ht() - hero:hp(), (1 + trunc((depth-1)/5) + dewBonusSum) * quantity)'' (truncation toward zero; depth < 1 guarded)
 
 ===== String Resources =====
-  * **English**:
-    - Name: ''dewdrop'' (Dewdrop_Name)
-    - Description: ''A crystal clear dewdrop.'' (Dewdrop_Info)
-  * **Russian**:
-    - Name: ''капля росы'' (Dewdrop_Name)
-    - Description: ''Кристально чистая капля росы.'' (Dewdrop_Info)
+  * **English** (''RemixedDungeon/src/main/res/values/strings_all.xml''):
+    - ''Dewdrop_Name'': "dewdrop"
+    - ''Dewdrop_Info'': "A crystal clear dewdrop."
+  * **Russian** (''RemixedDungeon/src/main/res/values-ru/strings_all.xml''):
+    - ''Dewdrop_Name'': "капля росы"
+    - ''Dewdrop_Info'': "Кристально чистая капля росы."
 
-===== Related Items =====
-  * [[mr:dew_vial_item|Dew Vial]] - Collects and stores dewdrops
-  * [[mr:healing_spell|Healing]] - Dewdrops provide healing effect
+===== Related mr Entities =====
+  * [[mr:dew_vial_item|Dew Vial]]
+  * [[mr:ring_of_herbalism_item|Ring of Herbalism]]
+  * [[en:rpd:high_grass|High Grass (Level Object)]]
 
 ===== Code References =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Dewdrop.java|Dewdrop.java]] - Main implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/DewVial.java|DewVial.java]] - Related item that collects dewdrops
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java|ItemSpriteSheet.java]] - Sprite definition
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Dewdrop.lua|Dewdrop.lua]] - Main implementation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/DewVial.lua|DewVial.lua]] - Collects dewdrops
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Heap.java|Heap.java]] - special handling for Dewdrop kind
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - String resources

@@ -1,0 +1,37 @@
+====== 麻痹附魔 ======
+
+{{ rpd:images:paralysis_buff.png|麻痹附魔 }}
+
+==== 描述 ====
+麻痹附魔在武器命中敵人時有機率使其暈眩。被暈眩的敵人暫時無法行動。
+
+==== 機制 ====
+  * **觸發機率：** +0 等級約 12.5%（1/8），+1 等級約 22.2%（2/9），+2 等級 30%（3/10）
+  * **效果：** 觸發時，對目標施加 [[zh:rpd:stun_buff|暈眩]] 狀態，持續 Random.Float(1, 1.5 + level) 秒
+    * 等級 0：1.0-1.5 秒
+    * 等級 1：1.0-2.5 秒
+    * 等級 2：1.0-3.5 秒
+  * **效果性：** 對危險敵人特別有效，可暫時使其失效
+  * **視覺：** 附魔武器帶有黃色光暈
+
+==== 數值 ====
+  * **基礎觸發機率：** 約 12.5%（+0 武器等級，Random.Int(8) >= 7）
+  * **機率縮放：** 公式：Random.Int(level + 8) >= 7
+  * **暈眩持續時間：** Random.Float(1, 1.5 + level) 秒
+  * **視覺光暈：** 黃色（RGB：0xCCAA44）
+
+==== 原始碼 ====
+  * Lua：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Paralysis.lua|Paralysis.lua]]（從 weapon/enchantments/Paralysis.java 遷移）
+  * 效果在 proc() 方法中以機率與持續時間隨武器等級提升的方式套用
+  * 注意：儘管名稱為麻痹，它實際施加的是暈眩效果，而非麻痹
+
+==== 字串資源 ====
+此附魔沒有專屬字串資源，遊戲中以名稱識別
+
+==== 參見 ====
+  * [[zh:rpd:stun_buff|暈眩增益]] - 此附魔造成的状态效果
+  * [[en:rpd:enchantments|附魔]] - 所有武器附魔列表
+  * [[zh:rpd:weapons|武器]] - 可附魔的裝備
+  * [[zh:rpd:paralysis_buff|麻痹增益]] - 另一種同樣阻止行動的增益
+
+{{tag> rpd items enchantments stun}}
