@@ -1,0 +1,62 @@
+====== Town Shopkeeper NPC - Machine Reference ======
+
+This page contains machine-readable reference information about the Town Shopkeeper NPC for automated tools and AI assistants.
+
+==== Entity Information ====
+  * **Entity Type:** NPC (Shopkeeper variant)
+  * **Implementation:** Lua (Shopkeeper.lua script) + JSON configuration
+  * **Entity Kind:** TownShopkeeper
+  * **Script File:** scripts/npc/Shopkeeper.lua
+  * **Sprite:** spritesDesc/Shopkeeper.json
+
+==== JSON Configuration ====
+  * **File:** mobsDesc/TownShopkeeper.json
+  * **Key Properties:**
+    <code json>
+{
+  "baseSpeed": 1,
+  "spriteDesc": "spritesDesc/Shopkeeper.json",
+  "scriptFile": "scripts/npc/Shopkeeper",
+  "friendly": true,
+  "movable": false,
+  "aiState": "Passive",
+  "fraction": "NEUTRAL",
+  "npc": true,
+  "isHumanoid": true,
+  "immunities": ["Regeneration"],
+  "ht": 1,
+  "exp": 0,
+  "carcassChance": 0,
+  "persistOnReset": true
+}
+    </code>
+
+==== Lua Implementation ====
+  * **Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Shopkeeper.lua|Shopkeeper.lua]]
+  * **Key Behaviors:**
+    - Uses shared Shopkeeper.lua script with ImpShopkeeper
+    - Standard shopkeeper trading functionality
+    - Inventory stocked by TownShopLevel.fillInventory (weapons, overpriced rations, darts, arrows, torches, bags)
+
+==== Spawn Configuration ====
+  * **Level:** Town shop level (TownShopLevel)
+  * **Spawner:** TownShopLevel.createMobs()
+  * **Mob factory kind:** MobFactory.TOWN_SHOPKEEPER
+
+==== String Resources ====
+  * **Name:** TownShopkeeper_Name
+  * **Description:** TownShopkeeper_Desc
+  * **English:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+  * **Russian:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|strings_all.xml (ru)]]
+
+==== Related mr Entities ====
+  * [[mr:shopkeeper_npc|Shopkeeper NPC]] - Base shopkeeper implementation
+  * [[mr:imp_shopkeeper_npc|Imp Shopkeeper NPC]] - Imp shopkeeper variant
+  * [[mr:overpriced_ration_item|Overpriced Ration Item]] - Stocked item
+
+==== Code References ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Shopkeeper.lua|Shopkeeper.lua]] - Shared shopkeeper Lua script
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/TownShopkeeper.json|TownShopkeeper.json]] - NPC configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] - Spawn and inventory logic
+
+{{tag> mr npc shopkeeper reference}}
