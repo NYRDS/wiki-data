@@ -1,27 +1,25 @@
 ====== mr:weapon_item - Weapon (Item) Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - Base weapon class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]] - Melee weapon base class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Polearm.java|Polearm.java]] - Polearm weapon base class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/ranged/RangedWeapon.java|RangedWeapon.java]] - Ranged weapon base class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/weapon/WeaponGuts.java|WeaponGuts.java]] - Enhanced weapon mechanics
+===== Java / Lua Implementation =====
+  * Legacy Java weapon classes (weapon system has been partially migrated to Lua/data in current codebase): `Weapon.java`, `MeleeWeapon.java`, `Polearm.java`, ranged weapon base classes under `items/weapon/*`.
+  * **Lua weapon framework:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]] (shared wrapper for data weapons: melee/bow/missile/arrow/dart families).
+  * **Item factory / item system:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] and related item registration code.
 
-===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists for the base weapon class.
-Individual weapons may have JSON configuration in Treasury.json and SpidersTreasury.json for loot tables.
+===== JSON / Data Configuration =====
+  * Base weapon is a code/framework concept; individual weapons may be defined by Lua scripts and JSON item descriptors.
+  * Loot/treasury configuration references weapon categories in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] and [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]].
 
 ===== String Resources =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - Contains weapon-related strings (names, descriptions, gender)
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists for the base weapon class.
-Custom weapons may use Lua scripts in scripts/items/.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]] - weapon family wrapper/helpers.
+  * Custom/data weapons may use Lua scripts in `scripts/items/`.
 
 ===== Related mr Entities =====
   * [[mr:item|Item]]
   * [[mr:melee_weapon_item|Melee Weapon]]
-  * [[mr:ranged_weapon_item|Ranged Weapon]]
+  * [[mr:ranged_combat|Ranged Combat / Weapons]]
   * [[mr:polearm_item|Polearm]]
   * [[mr:halberd_item|Halberd]]
   * [[mr:glaive_item|Glaive]]
@@ -67,6 +65,6 @@ Custom weapons may use Lua scripts in scripts/items/.
 **Russian:**
   * [[ru:rpd:weapon_item|Оружие]] - Russian wiki page
   * [[ru:rpd:melee_weapon_item|Ближнее оружие]]
-  * [[ru:rpd:ranged_weapons|Дальнее оружие]]
+  * [[ru:rpd:ranged_weapon|Дальнее оружие]]
 
 {{tag> mr items weapons melee ranged polearm reference machine-readable}}

@@ -1,13 +1,22 @@
 ====== Scroll Of Terror Item - Code References ======
 
-===== Java Classes =====
-  * **Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/ScrollOfTerror.java|ScrollOfTerror.java]]
-  * **Inheritance:** Inherits from [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]]
-  * **Item Registration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L264|ItemFactory.java]] - registers ScrollOfTerror class
-  * **Scroll Registration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java#L39|Scroll.java]] - registers ScrollOfTerror in the scroll type list
+===== Java / Lua Implementation =====
+  * **Lua Script (current):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScrollOfTerror.lua|scripts/items/ScrollOfTerror.lua]] (data/scripted scroll, uses `scripts/lib/scroll.lua` wrapper)
+  * **Legacy Java reference:** `com/watabou/pixeldungeon/items/scrolls/ScrollOfTerror.java` (migrated to Lua; no standalone Java class in current codebase)
+  * **Item id constant:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] defines `SCROLL_TERROR = "ScrollOfTerror"`
+  * **Mob AI usage:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ai/MobItemAi.java|MobItemAi.java]] recognizes `"ScrollOfTerror"`
 
-===== JSON Configuration =====
-This item is implemented purely in Java, no JSON configuration found.
+===== JSON / Data Configuration =====
+  * No standalone item JSON desc; scroll behavior is defined by the Lua script above.
+  * **Treasury drop tables:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] (SCROLL: ScrollOfTerror weight 8), [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] (weight 8)
+  * **Bookshelf loot list:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/bookshelf.lua|scripts/lib/bookshelf.lua]] includes `ScrollOfTerror`
+
+===== Behavior (from Lua) =====
+  * **Read effect:** shows red flare (`showFlare(reader, 5, 32, 0xFF0000, 2)`), plays `snd_read`, dispels reader invisibility.
+  * **Targets:** all mobs visible in hero FOV except mobs owned by the reader (`mob:getOwnerId() ~= reader:getId()`).
+  * **Debuff:** applies `Terror` buff for 10 turns and sets source to reader.
+  * **Messages:** `ScrollOfTerror_Info1` (no targets), `ScrollOfTerror_Info2` (one target), `ScrollOfTerror_Info3` (multiple targets).
+  * **After read:** identifies scroll and spends 1 turn (`scroll.identifyTail`).
 
 ===== String Resources =====
 <code xml>
@@ -19,9 +28,10 @@ This item is implemented purely in Java, no JSON configuration found.
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScrollOfTerror.lua|ScrollOfTerror.lua]] - current implementation
 
-===== Additional References =====
-  * **Treasury Configs:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L115|Treasury.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L112|SpidersTreasury.json]]
-  * **Terror Buff:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Terror.java|Terror.java]] - applies terror effect
-  * **Effects:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/Flare.java|Flare.java]] - creates the red light effect
+===== Related mr Entities =====
+  * [[mr:scroll_item|Scroll]]
+  * [[mr:terror_buff|Terror]]
+
+{{tag> mr items scrolls terror reference machine-readable}}
