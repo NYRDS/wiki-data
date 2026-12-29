@@ -2,32 +2,32 @@
 
 {{ rpd:images:mimic_amulet_mob.png|Mimic Amulet }}
 
-==== Description ====
-The Mimic Amulet is a dangerous enemy that appears in the Guts level (depth 26-30) of the dungeon. It's a floating mimic that masquerades as a valuable amulet but attacks adventurers who approach it.
+**Mimic Amulet** is a dangerous enemy that appears in the Guts level (depth 26-30) of the dungeon. It's a floating mimic that masquerades as a valuable amulet but attacks adventurers who approach it.
 
 ==== Stats ====
-  * **Level:** Dependent on current dungeon depth (same as dungeon level)
-  * **HP:** (3 + dungeon level) * 5
-  * **Attack Skill:** 9 + dungeon level
-  * **Defense Skill:** 2 * attack skill + 1
-  * **Damage:** HP/10 to HP/4 (based on current HP)
-  * **EXP for Kill:** 2 + 2 * (level - 1) / 5
+  * **HP:** 65
+  * **Attack Skill:** 19
+  * **Defense Skill:** 1
+  * **Damage:** 6-16
+  * **EXP for Kill:** 5
   * **Speed:** 1.25 (faster than normal)
+  * **Strength:** 15
   * **Defense Rating (DR):** 0
+  * **Flying:** Yes
 
 ==== Special Properties ====
-  * **Floating:** Always flies, cannot be grounded
+  * **Floating:** Always flies, cannot be grounded (permanent Levitation)
   * **Immunities:** Immune to Toxic Gas, Paralysis, and Stun
-  * **Loot:** Always drops a Skeleton Key for the next level
+  * **Loot:** Always drops a Skeleton Key (lootChance = 1)
   * **No Corpse:** Does not leave behind a corpse when defeated (carcassChance = 0)
-  * **Always Visible:** Cannot become invisible or hide (enemySeen = true)
-  * **Not Pet**: Cannot be turned into a pet (canBePet() returns false)
+  * **Not Pet:** Cannot be turned into a pet (canBePet = false)
+  * **No Body Parts:** hasBodyParts = false
 
 ==== Behavior ====
-  * Automatically applies Levitation buff to itself if not already buffed
-  * Always actively hunts the player once detected
+  * Automatically applies permanent Levitation buff to itself
+  * Actively hunts the player once detected (AI state: Hunting)
   * Appears as a floating amulet to trick players
-  * Will attack when approached
+  * Attacks when approached
 
 ==== Location ====
   * Found in the Guts level (floors 26-30) of the dungeon
@@ -38,18 +38,17 @@ The Mimic Amulet is a dangerous enemy that appears in the Guts level (depth 26-3
   * Its high speed means it can quickly close distance
   * Its immunity to several status effects limits some tactical options
   * The guaranteed Skeleton Key makes defeating it worthwhile for accessing deeper levels
-  * Be prepared for combat instead of expecting to find an item
 
-==== Content Verification ====
-  * Information source: Java Class com.nyrds.pixeldungeon.mobs.guts.MimicAmulet
-  * Stats verification: Extracted directly from MimicAmulet.java constructor and adjustStats() method
-  * Effect descriptions source: Code analysis and string resources
-  * Last updated: Based on Remixed Dungeon source code
-  * Source code: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/guts/MimicAmulet.java|MimicAmulet.java]]
+==== Source Code ====
+  * Configuration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/MimicAmulet.json|MimicAmulet.json]]
+  * Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/MimicAmulet.lua|MimicAmulet.lua]]
+  * Sprite: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/MimicAmulet.json|MimicAmulet.json (sprite)]]
+  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml:MimicAmulet_Name, MimicAmulet_Desc]]
 
 ==== See Also ====
   * [[en:rpd:mimic_mob|Mimic]]
   * [[en:rpd:guts_level|Guts Level]]
   * [[en:rpd:skeleton_key_item|Skeleton Key]]
+  * [[mr:mimic_amulet_mob|Machine-readable reference]]
 
 {{tag> rpd mobs mimic enemy floating guts}}
