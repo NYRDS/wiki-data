@@ -2,49 +2,48 @@
 
 {{ rpd:images:glyph_of_anti_entropy_item.png|Glifo de Anti-Entropía }}
 
-El **Glifo de Anti-Entropía** es un glifo de armadura en Remixed Dungeon que proporciona protección contra efectos de daño con el tiempo y ciertas condiciones de estado.
+El **Glifo de Anti-Entropía** es un glifo de armadura que, en un golpe cuerpo a cuerpo adyacente, puede congelar al atacante con Escarcha (Frost) y prender fuego al portador de la armadura.
 
 ==== Descripción ====
-El Glifo de Anti-Entropía es un glifo de armadura defensivo que proporciona protección contra efectos que perturban la energía. Ofrece específicamente resistencia a mecanismos de daño con el tiempo y algunos debuffs relacionados con la entropía y el drenaje de energía.
+Es un glifo defensivo con un intercambio arriesgado. Cuando el portador es golpeado por un atacante cuerpo a cuerpo cercano, puede activarse una ráfaga que escalfría al atacante mientras prende al portador. Congelar al enemigo puede interrumpir ataques peligrosos, pero la ignición propia hace que el glifo sea más útil con protección contra el fuego.
 
 ==== Efectos ====
-  * **Reducción de Daño con el Tiempo**: Reduce el daño de efectos DoT como veneno, quemadura y sangrado
-  * **Resistencia a la Entropía**: Proporciona resistencia a efectos que drenan energía o vitalidad
-  * **Duración de Efectos de Estado**: Puede reducir la duración de ciertos efectos de estado negativos
+  * **Congela al atacante:** solo en un ataque adyacente; la comprobación es Random:Int(nivelArmadura + 6) >= 5, es decir, una probabilidad de (nivelArmadura + 1)/(nivelArmadura + 6). El atacante recibe Escarcha durante 5 × factor de duración × Random(1.0–1.5), con partículas de nieve
+  * **Prende al portador:** CharUtils.ignite() prende al defensor (el dueño de la armadura), con partículas de llama
+  * **Solo cuerpo a cuerpo:** el efecto requiere attacker:adjacent(defender)
 
 ==== Estadísticas ====
-  * **Tipo**: Glifo Defensivo
-  * **Requisito de Armadura**: Disponible para armaduras de alto nivel
-  * **Ranura de Encantamiento**: Ranura única de glifo de armadura
-  * **Activación**: Efecto pasivo cuando está equipado
+  * **Tipo:** Glifo de armadura defensivo (encantamiento)
+  * **Escalado:** la probabilidad de activación sube con el nivel de la armadura (Random:Int(level + 6) >= 5)
+  * **Ranura de Encantamiento:** Ranura única de glifo de armadura
+  * **Activación:** defenceProc pasivo al recibir un golpe cuerpo a cuerpo
 
 ==== Uso ====
-El Glifo de Anti-Entropía es particularmente efectivo cuando:
-  * Enfrentando enemigos que aplican efectos DoT como veneno o quemadura
-  * Explorando áreas con efectos ambientales peligrosos
-  * Luchando contra enemigos que drenan energía o vitalidad
+El Glifo de Anti-Entropía es especialmente eficaz cuando:
+  * Te enfrentas a atacantes físicos que atacan desde casillas adyacentes
+  * Quieres congelar o ralentizar enemigos peligrosos
+  * Puedes mitigar la ignición del portador con resistencia al fuego
 
 ==== Estrategia ====
-  * Combina con armadura que tenga alta calificación de defensa para máxima protección
-  * Particularmente útil en niveles posteriores de la mazmorra donde los efectos DoT se vuelven más comunes
-  * Considerar al enfrentar jefes que usan mecánicas de DoT
+  * Combínalo con una armadura de alta defensa base para máxima protección
+  * Útil contra jefes y enemigos cuerpo a cuerpo fuertes, donde congelar al atacante compensa la quemadura propia
+  * Se recomienda resistencia al fuego, ya que el defensor (tú) también recibe llamas
 
 ==== Clases ====
-Todas las clases pueden beneficiarse de este glifo al usar armadura compatible.
+Todas las clases pueden beneficiarse de este glifo al usar una armadura compatible.
 
 ==== Fuentes ====
-  * Encontrado en cofres de tesoro de alto nivel
-  * Dropeado por ciertos enemigos de fin de juego
-  * Creado mediante alquimia si las recetas están disponibles
+  * Es un glifo de armadura (encantamiento), no un objeto independiente; el código no define una fuente propia de cofres, enemigos finales ni alquimia: el efecto está en la armadura encantada
+  * Definido en scripts/glyphs/AntiEntropy.lua (defenceProc)
 
 ==== Relacionado ====
-  * [[es:rpd:armor_glyphs|Glifos de Armadura]]
-  * [[es:rpd:glyph_of_affection_item|Glifo de Afecto]]
+  * [[es:rpd:glifo|Glifos de Armadura]]
+  * Glifo de Afecto
   * [[es:rpd:armor_item|Armadura]]
-  * [[es:rpd:potions_overview|Pociones]]
+  * [[es:rpd:potion_item|Pociones]]
 
 ==== Referencias de Código ====
-  * **AntiEntropy.lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/AntiEntropy.lua|AntiEntropy.lua]] — Implementación principal del Glifo de Anti-Entropía
+  * **AntiEntropy.lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/AntiEntropy.lua|AntiEntropy.lua]] — Implementación principal del Glifo de Anti-Entropía (antes armor/glyphs/AntiEntropy.java)
   * **Glyph.java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java|Glyph.java]] — Clase base de glifo
   * **Recursos de Cadena:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] — Formato de nombre de glifo
   * **Recursos de Cadena en Español:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|strings_all.xml (es)]] — Localización en español

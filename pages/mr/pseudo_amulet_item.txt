@@ -1,20 +1,22 @@
 ====== Pseudo Amulet Item - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/PseudoAmulet.java|PseudoAmulet.java]]
-  * Used in: FakeLastLevel.java
-  * Package: com.nyrds.pixeldungeon.items.guts
-  * Extends: Item
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PseudoAmulet.lua|PseudoAmulet.lua]] - fake Amulet of Yendor; desc reuses Amulet_Name / Amulet_Info, image 87 (ItemSpriteSheet.AMULET); pick() calls CharUtils.tryToSpawnMimic(item, ch, pos, "MimicAmulet")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/levels/FakeLastLevel.lua|FakeLastLevel.lua]] - fake amulet room (was FakeLastLevel.java); onCreateItems drops PseudoAmulet on the pedestal
 
-===== Behavior =====
-  * **Type**: Quest/Fake item
-  * **Purpose**: Mimics the Amulet of Yendor to spawn a mimic ambush
-  * **Pick Action**: When picked up, spawns a "MimicAmulet" mimic at the player's position
-  * **Implementation**: Uses CharUtils.tryToSpawnMimic() to create the ambush
-  * **Sprite**: Uses ItemSpriteSheet.AMULET (same as real Amulet)
+===== Java Classes =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - tryToSpawnMimic(Item item, Char ch, int pos, String mimicKind) and spawnMimicAt(int pos, List<Item> items); spawns the MimicAmulet ambush
+  * PseudoAmulet itself was com.nyrds.pixeldungeon.items.guts.PseudoAmulet.java and has migrated to Lua (scripts/items/PseudoAmulet.lua); no PseudoAmulet.java remains
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+  * PseudoAmulet is defined in Lua (scripts/items/PseudoAmulet.lua); it has no own JSON descriptor
+  * The mimic it spawns, MimicAmulet, is JSON-defined: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/MimicAmulet.json|mobsDesc/MimicAmulet.json]] and [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/MimicAmulet.json|spritesDesc/MimicAmulet.json]]
+
+===== Behavior (from code) =====
+  * **Type**: Quest/Fake item; mimics the Amulet of Yendor
+  * **Pick Action**: On pickup, PseudoAmulet.lua pick() calls CharUtils.tryToSpawnMimic(item, ch, pos, "MimicAmulet"), spawning the amulet mimic at the pickup position
+  * **Implementation**: CharUtils.spawnMimicAt / tryToSpawnMimic create the MimicAmulet ambush
+  * **Sprite/Strings**: image 87 = ItemSpriteSheet.AMULET (identical sprite on purpose); name/info reuse Amulet_Name / Amulet_Info
 
 ===== String Resources =====
 <code xml>
@@ -22,10 +24,7 @@ This entity is implemented in Java, no JSON configuration exists
 <string name="Amulet_Info">The Amulet of Yendor is the most famous and powerful artifact of unknown origin. It is said that the amulet can fulfill any wish if the owner's willpower is strong enough to "persuade" it to do so.</string>
 </code>
 
-Note: PseudoAmulet reuses the standard Amulet string resources (Amulet_Name, Amulet_Info) from the game's string files.
-
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+PseudoAmulet reuses the standard Amulet string resources (desc name = "Amulet_Name", info = "Amulet_Info" in PseudoAmulet.lua).
 
 ===== Related mr Entities =====
   * [[mr:guts_level|Guts Level]]

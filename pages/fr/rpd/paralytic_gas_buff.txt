@@ -1,0 +1,31 @@
+====== Gaz paralysant ======
+
+{{ rpd:images:paralysis_buff.png|Gaz paralysant }}
+
+Le **gaz paralysant** est un nuage de gaz qui applique l'effet Paralysie aux créatures se trouvant dans la zone. Il peut être produit par de la [[fr:rpd:rotten_food_item|nourriture avariée]] mangée ou lancée.
+
+==== Effets ====
+  * Applique l'effet Paralysie à toutes les créatures dans le nuage de gaz
+  * Tant qu'une créature se trouve dans le gaz, la Paralysie est prolongée de 10 × facteur de durée par application (scripts/blobs/ParalyticGas.lua)
+  * Le nuage issu de la nourriture avariée est créé avec une force de 500 ; cette valeur est fixe et ne dépend pas de la profondeur
+
+==== Obtention ====
+  * La [[fr:rpd:rotten_food_item|nourriture avariée]] déclenche, en mangeant ou en lançant, un jet de gaz : un tirage Random:Int(4) choisit le gaz de confusion, le gaz paralysant ou le gaz toxique (chacun ~1/4), ou aucun gaz (~1/4)
+  * Le gaz paralysant apparaît donc avec environ 25 % de chances par déclenchement (~3/4 de jets de gaz au total)
+  * Il provient aussi de pièges à gaz paralysant, de potions de gaz paralysant et de certains ennemis
+
+==== Mécanique ====
+  * scripts/lib/rotten_food.lua : le tirage choisit 0 — gaz de confusion (150 + 10 × profondeur), 1 — gaz paralysant (500), 2 — gaz toxique (500), sinon aucun gaz
+  * Le gaz applique Paralysie aux créatures dans ses cellules via scripts/blobs/ParalyticGas.lua
+
+==== Stratégie ====
+  * Évitez de manger de la nourriture avariée pour ne pas déclencher de nuage de gaz
+  * En lançant de la nourriture avariée, attention au jet de gaz, y compris paralysant
+  * Le gaz paralysant peut être utilisé contre les ennemis, mais il est aussi dangereux pour le héros
+
+==== Pages liées ====
+  * [[fr:rpd:rotten_food_item|Nourriture avariée]] — source de gaz en mangeant ou en lançant
+  * Paralysie — effet appliqué par le gaz
+  * Gaz toxique — autre gaz produit par la nourriture avariée
+
+{{tag> rpd gas effects}}
