@@ -1,34 +1,35 @@
-====== Тлеющие Угли ======
-{{ rpd:images:fire_trap_level_object.png|Тлеющие Угли (заглушка) }}
+====== Тлеющие угли ======
+{{ rpd:images:fire_trap_level_object.png|Тлеющие угли (иллюстрация-заглушка) }}
 
-**Тлеющие Угли** — это тип рельефа, который временно появляется, когда огонь истекает на естественном рельефе в Remixed Dungeon.
+**Тлеющие угли** — это тип тайла рельефа (`Terrain.EMBERS`, id 9), который временно появляется, когда огонь сгорает на естественном/горючем тайле в Remixed Dungeon.
 
 ==== Описание ====
-Когда огонь естественным образом истекает на горючем рельефе в подземелье, он оставляет после себя тлеющие угли, которые остаются видимыми на короткий промежуток времени. Угли — это переходной тип рельефа между горящим огнём и обычными тайлами пола.
+Когда огонь естественным образом истекает на горючем рельефе подземелья, код заменяет этот тайл на тлеющие угли. Это переходное состояние между активным огнём и обычным полом.
 
 ==== Свойства ====
-  * **Тип**: Рельеф (Terrain.EMBERS)
-  * **Длительность**: Временный рельеф, который со временем превращается в обычный пол
-  * **Эффект**: Действует как обычный тайл пола для перемещения и взаимодействий
-  * **Происхождение**: Создаются, когда [[ru:rpd:fire_mechanic|огонь]] истекает на горючем рельефе
+  * **Тип**: Тайлы рельефа (Terrain.EMBERS)
+  * **Проходимость**: Проходимы (PASSABLE)
+  * **Эффект**: Ведут себя как обычный тайл пола для перемещения и взаимодействий
+  * **Происхождение**: Создаются, когда [[ru:rpd:fire_mechanic|огонь]] выгорает на горючем рельефе
+  * **Урон**: Не наносят урон, в отличие от активного огня
 
 ==== Механики ====
-  * Угли появляются автоматически, когда огонь естественным образом истекает на горючем рельефе
-  * Они постепенно исчезают, возвращаясь к обычным тайлам пола со временем
+  * Угли появляются автоматически в `ScriptBlob.burn()`, если тайл горючий (`level.flammable[pos]`) и это не вход/выход уровня
+  * После замены тайла вызываются обновления карты/наблюдения (`GameScene.updateMapPair`, `Dungeon.observe()`)
   * Игроки и существа могут перемещаться по углям нормально
-  * Не наносят урон, в отличие от активного огня
 
 ==== Внешний вид ====
   * Тёмнее и холоднее по виду, чем активный огонь
   * Визуально представляют обугленные остатки горючего рельефа
-  * Менее интенсивное свечение по сравнению с активным огнём
+  * Отдельного спрайта level object для углей в игре нет; на странице используется заглушка
 
 ==== Проверка контента ====
-  * Источник информации: Java класс [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java#L34-L42|Fire.java]] — Реализация преобразования в угли
-  * Исходный код: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]] — Основная реализация огня
-  * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L541|Строки огня]]
+  * Источник информации: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ScriptBlob.java|ScriptBlob.java]] — `burn()` заменяет горючий тайл на `Terrain.EMBERS`
+  * Источник информации: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Terrain.java|Terrain.java]] — `EMBERS = 9`
+  * Источник информации: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/TerrainFlags.java|TerrainFlags.java]] — угли помечены как `PASSABLE`
+  * Источник информации: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java|Level.java]] — описание тайла `Level_TileEmbers`
 
 ==== См. также ====
-  * [[ru:rpd:fire_mechanic|Механика Огня]] — Источник углей
+  * [[ru:rpd:fire_mechanic|Механика огня]]
 
 {{tag> rpd terrain environment fire}}
