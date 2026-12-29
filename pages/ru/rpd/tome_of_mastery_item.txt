@@ -1,20 +1,19 @@
 ====== Том Мастерства ======
 {{ rpd:images:tome_of_mastery_item.png|Том Мастерства }}
 
-**Том Мастерства** - это уникальный предмет, который позволяет герою выбрать подкласс для своего класса, открывая дополнительные способности и варианты специализации.
+**Том Мастерства** — это уникальный предмет, который позволяет герою выбрать подкласс для своего класса, открывая дополнительные способности и варианты специализации.
 
 ==== Функция ====
-  * **Выбор подкласса:** Позволяет выбирать между разными вариантами подкласса при нахождении
-  * **Одноразовое использование:** Каждый класс может выбрать подкласс только один раз
-  * **Особая награда:** Часто находится как трофей с босса или особая награда
+  * **Выбор подкласса:** Позволяет выбрать один из двух подклассов текущего класса (если класс поддерживает выбор через Том).
+  * **Одноразовое использование:** После выбора подкласса путь нельзя изменить.
+  * **Требования:** Нельзя читать в состоянии слепоты; если подкласс уже выбран, использовать Том нельзя.
 
 ==== Доступность ====
-  * **[[ru:rpd:tengu_mob|Тенгу]]:** Выбрасывает Том Мастерства, если игрок еще не получил один и не является Некромантом или Гноллом
-  * **Специальные задания:** Может быть найден в качестве награды за выполнение особых испытаний
-  * **Скрытые локации:** Иногда встречается в секретных местах подземелья
+  * **[[ru:rpd:tengu_mob|Тенгу]]:** Выдаёт Том Мастерства при появлении, если у героя ещё нет этого предмета в сумке и класс героя не Некромант, не Гнолл и не Доктор (логика в `scripts/mobs/Tengu.lua`).
+  * **Ограничения по классам:** Для классов, у которых свой путь мастерства (например, Некромант использует другой предмет мастерства; у Гнолла свой предмет), Том Мастерства не предназначен для обычного выбора подкласса.
 
 ==== Варианты подклассов ====
-У каждого класса есть определенные варианты подклассов:
+У каждого класса есть определённые варианты подклассов:
   * **[[ru:rpd:warrior_class|Воин]]:** [[ru:rpd:gladiator_subclass|Гладиатор]] или [[ru:rpd:berserker_subclass|Берсеркер]]
   * **[[ru:rpd:mage_class|Маг]]:** [[ru:rpd:battlemage_subclass|Боевой маг]] или [[ru:rpd:warlock_subclass|Чернокнижник]]
   * **[[ru:rpd:rogue_class|Разбойник]]:** [[ru:rpd:freerunner_subclass|Спринтер]] или [[ru:rpd:assassin_subclass|Убийца]]
@@ -24,24 +23,25 @@
   * **[[ru:rpd:gnoll_class|Гнолл]]:** [[ru:rpd:guardian_subclass|Страж]] или [[ru:rpd:witch_doctor_subclass|Знахарь]]
 
 ==== Стратегия ====
-  * **Время:** Рассмотрите возможность подождать до более поздней стадии игры, чтобы использовать его, когда бонусы подкласса будут более значимы
-  * **Синергия класса:** Выбирайте подклассы, которые дополняют ваше текущее оборудование и стратегию
-  * **Гибкость:** В некоторых версиях игры вы можете захотеть сохранить его для другого персонажа
+  * **Время:** Используйте Том, когда понимаете, какой подкласс лучше подходит вашему снаряжению и стилю игры.
+  * **Синергия класса:** Выбирайте подкласс, который усиливает вашу текущую стратегию.
+  * **Необратимость:** Перед чтением убедитесь, что выбор окончательный.
 
 ==== Технические детали ====
-  * Реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/TomeOfMastery.java|TomeOfMastery.java]]
-  * Система классов: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]]
-  * Логика выпадения: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L40|Логика выпадения Тенгу]]
+  * **Lua-реализация предмета:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/TomeOfMastery.lua|TomeOfMastery.lua]]
+  * **Логика выдачи Тенгу:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Tengu.lua|Tengu.lua]]
+  * **Система подклассов:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]]
+  * **Строковые ресурсы (RU):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|strings_all.xml]] (`TomeOfMastery_Name`, `TomeOfMastery_Info`, `TomeOfMastery_ACRead`, `TomeOfMastery_Blinded`, `TomeOfMastery_WayAlreadyChosen`)
 
 ==== Проверка содержимого ====
-  * Java-класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/TomeOfMastery.java|TomeOfMastery.java]]
-  * Система подклассов: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java|HeroSubClass.java]]
-  * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2563-L2568|Строки Тома Мастерства]]
+  * **Актуальная реализация:** JSON/Lua + код системы подклассов (Java-класса `TomeOfMastery.java` в текущей кодовой базе нет).
+  * **Сверено с:** `scripts/items/TomeOfMastery.lua`, `scripts/mobs/Tengu.lua`, строками `TomeOfMastery_*`.
+  * **Проверка сущности:** `python3 tools/find_entity_usage.py TomeOfMastery` (использование найдено в Lua; Java-класс отсутствует).
 
 ==== См. также ====
   * [[ru:rpd:subclasses|Подклассы]]
   * [[ru:rpd:hero_class|Классы героев]]
-  * [[ru:rpd:tengu_mob|Тенгу]] (выбрасывает том)
+  * [[ru:rpd:tengu_mob|Тенгу]]
   * [[ru:rpd:items|Предметы]]
 
 {{tag> rpd items books subclass}}

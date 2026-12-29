@@ -4,48 +4,44 @@
 king_mob
 
 ===== Java Classes =====
-Note: This entity is implemented in JSON (`mobsDesc/King.json`) and Lua (`scripts/mobs/King`); no dedicated Java class exists.
-
-===== Class Implementation =====
-<code java>
-package com.watabou.pixeldungeon.actors.mobs;
-
-import com.nyrds.Packable;
-import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Wandering;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.blobs.ToxicGas;
-import com.watabou.pixeldungeon.actors.buffs.Paralysis;
-import com.watabou.pixeldungeon.actors.buffs.Stun;
-import com.watabou.pixeldungeon.items.ArmorKit;
-import com.watabou.pixeldungeon.items.keys.SkeletonKey;
-
-public class King extends Boss {
-    // HP: 300, EXP: 40
-    // Defense: 25, Attack: 32
-    // Damage: 20-38, DR: 14
-
-    // Immunities: Stun, Paralysis, ToxicGas
-    // Drops: SkeletonKey, ArmorKit
-
-    // Special ability: Summons Undead servants from pedestals
-}
-</code>
+Note: This entity is implemented in JSON (`mobsDesc/King.json`) and Lua (`scripts/mobs/King.lua`); no dedicated Java class exists.
 
 ===== JSON Configuration =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/King.json|King.json]] - Mob configuration
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/King.json|King.json]] - Sprite configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]] - Mob behavior script
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]] - Summoning/pedestal AI state
 
-===== Special Abilities =====
-  * **Undead Summoning**: Summons Undead servants from pedestals in the boss arena
-  * **Army Size**: Can summon up to 5 undead servants based on difficulty and HP
-  * **Pedestal Teleportation**: Teleports to pedestals to summon minions
-  * **Toxic Gas Resistance**: Immune to toxic gas damage
-  * **Stun/Paralysis Immunity**: Cannot be stunned or paralyzed
+===== Core Stats (from King.json) =====
+  * **Name key:** `King_Name`
+  * **Description key:** `King_Desc`
+  * **HP:** 300
+  * **EXP:** 40
+  * **Attack Skill:** 32
+  * **Defense Skill:** 25
+  * **Damage:** 20-38
+  * **DR:** 14
+  * **Strength:** 40
+  * **Base Speed / Attack Delay:** 1 / 1
+  * **Walking Type:** NORMAL
+  * **Fraction:** DUNGEON
+  * **Boss:** Yes
+  * **Friendly:** No
+
+===== Special Abilities (from King.lua / KingPedestal AI) =====
+  * **Undead summoning:** Summons undead servants from pedestals while the army cap allows it.
+  * **Pedestal movement:** Uses the `KingPedestal` AI state to move to pedestals and raise servants.
+  * **Boss drops in belongings:** Ensures it carries [[en:rpd:skeleton_key_item|Skeleton Key]] and [[en:rpd:armor_kit_item|Armor Kit]] on spawn.
+  * **Quest 4 interaction:** Can be spared in Librarian Quest 4 (fetch stage) when reduced below 20% HP; spared King becomes neutral NPC and opens a King Archive object nearby.
+  * **Death behavior:** On death, validates boss slain (`BOSS_SLAIN_4`) and may fail Librarian Quest 4 if killed during the spare-eligible fetch stage.
+
+===== Resistances / Immunities =====
+  * **Resistances:** ToxicGas, WandOfDisintegration
+  * **Immunities:** Stun, Paralysis
 
 ===== Drops =====
-  * [[en:rpd:skeleton_key_item|Skeleton Key]] - Opens the door to the next level
-  * [[en:rpd:armor_kit_item|Armor Kit]] - Used to upgrade class armor
+  * [[en:rpd:skeleton_key_item|Skeleton Key]]
+  * [[en:rpd:armor_kit_item|Armor Kit]]
 
 ===== String Resources =====
 English (values/strings_all.xml):
@@ -68,19 +64,13 @@ Russian (values-ru/strings_all.xml):
 <string name="King_Info3">"Никто не сможет победить меня! Я вечен!"</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
-
 ===== Related mr Entities =====
   * [[mr:undead_mob|Undead_Mob]] - Summoned servant mobs
-  * [[mr:boss_mob|Boss_Mob]] - Parent boss class
+  * [[mr:boss_mob|Boss_Mob]] - Boss category reference
 
 ===== Content Verification =====
-  * Information source: Java code (King.java) and string resources
-  * Last updated: 2026-03-06 based on current codebase analysis
-  * Verified against: RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java
-  * Boss stats: HP 300, EXP 40, Defense 25, Attack 32, Damage 20-38, DR 14
-  * Immunities: Stun, Paralysis, ToxicGas
-  * Max army size: 5 Undead servants
+  * **Information source:** current JSON/Lua implementation and string resources.
+  * **Grounded with:** `python3 tools/find_entity_usage.py King` (no Java class found); verified against `mobsDesc/King.json` and `scripts/mobs/King.lua`.
+  * **Last verified:** 2026-12-29.
 
 {{tag>mr mobs boss code_reference}}
