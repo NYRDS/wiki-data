@@ -1,28 +1,33 @@
 ====== Icecap Plant - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Icecap.java|Icecap.java]]
+===== Implementation =====
+Icecap is a Lua-defined plant (''was plants/Icecap.java''; the Java plant class was removed in the plants migration). It is driven by ''scripts/plants/Icecap.lua'' with a minimal JSON descriptor.
+
+===== Lua Script =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Icecap.lua|scripts/plants/Icecap.lua]] - Plant ''effect'': freezing pollen on the plant cell and adjacent non-LOS-blocking cells.
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/plantsDesc/Icecap.json|plantsDesc/Icecap.json]] - Plant descriptor (sprite image index).
+
+<code json>
+{
+  "imageIndex": 1
+}
+</code>
 
 ===== String Resources =====
+Verified entries in ''RemixedDungeon/src/main/res/values/strings_all.xml'':
 <code xml>
 <string name="Icecap_Name">Icecap</string>
 <string name="Icecap_Desc">Upon touching an Icecap excretes a pollen, which freezes everything in its vicinity.</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
-
 ===== Mechanics =====
-  * When stepped on or pressed, the Icecap excretes freezing pollen that affects all cells within distance 1 (Freezing blob applied via PathFinder distance map)
-  * Eating an Icecap seed applies the [[mr:frost_buff|Frost]] buff for twice its normal duration and heals a random amount between 0 and max((HT - HP) / 4, 10)
-  * The seed's alchemy class is PotionOfFrost (brews into a Potion of Frost)
-  * Seeds spawn in Treasury-level loot tables (Treasury.json, SpidersTreasury.json)
+  * When stepped on or pressed, the plant releases freezing pollen: the Lua ''effect'' applies the ''Freezing'' pseudo-blob (''RPD.PseudoBlobs.Freezing:affect(cell)'') to the plant cell and its 8 neighbours, skipping neighbours that block line of sight (''level.losBlocking''). The explicit cell offsets replicate the old Java ''PathFinder'' distance-1 map (source cell plus its 8 neighbours), including the level-edge row-wrap quirk.
+  * The Icecap seed is a separate item: eating it applies [[mr:frost_buff|Frost]] for double duration and restores HP, and planting it grows this plant. See [[mr:icecap_seed_item|Icecap Seed (Item)]] for seed facts (alchemy class, loot tables, heal amount).
 
 ===== Related mr Entities =====
-  * [[mr:seed_item|Icecap Seed (Item)]]
+  * [[mr:icecap_seed_item|Icecap Seed (Item)]]
   * [[mr:frost_buff|Frost (Buff)]]
 
 {{tag> rpd mr plants icecap}}

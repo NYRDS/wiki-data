@@ -1,0 +1,38 @@
+====== استدعاء سمرتة ======
+
+{{ rpd:images:summon_deathling_spell.png|استدعاء سمرتة }}
+
+**استدعاء سمرتة** هي تعويذة من تعويذات تقارب استحضار الأرواح (السحر الأسود / Necromancy) في Remixed Dungeon، تستدعي مخلوق سمرتة (Deathling) ليقاتل إلى جانب اللاعب. التطبيق الحالي في لوا: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/SummonDeathling.lua|SummonDeathling.lua]] (هاجرت من Java).
+
+==== الوصف ====
+يستدعي التعويذ تابعاً مؤقتاً من الأموات يقاتل مع مستدعيه حتى يُهزم أو يُبلغ حد الاستدعاء. النص داخل اللعبة (من [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ar/strings_all.xml|values-ar/strings_all.xml]]) هو: «يستدعي تابعاً من الأموات. تزداد قوة سمرتة وصلابته مع مستوى البطل.» ويذكر النص أن حد الاستدعاء يزداد +1 لكل مستوى سحر، والقيمة الفعلية هي ''1 + معدّل مستوى السحر'' (انظر الميكانيكا).
+
+==== الإحصائيات (من SummonDeathling.lua) ====
+  * **التقارب السحري:** Necromancy (السحر الأسود) - ''magicAffinity = "Necromancy"''
+  * **الاستهداف:** بلا / ذاتي - ''targetingType = "none"''
+  * **المستوى:** 1 - ''level = 1''
+  * **وقت الصب:** 3 ثوانٍ - ''castTime = 3''
+  * **التكلفة:** 5 - ''spellCost = 5''
+  * **فترة التبريد:** 1 - ''cooldown = 1''
+  * **الأيقونة:** ''spellsIcons/necromancy.png'' (فهرس الصورة 0)
+  * **التأثير:** يستدعي سمرتة (Deathling) حليفاً يقاتل حتى الموت أو بلوغ الحد
+
+==== الميكانيكا ====
+  * **حد الاستدعاء:** في ''canCast'' يُحسب الحد ''1 + spell:getLevelModifier(chr)''، وتُعدّ التابعات الحية من نوع Deathling؛ إذا بلغ العدد الحد يُرفض الصب، وعند التأكيد يُسجَّل ''Spells_SummonLimitReached''.
+  * **الصب:** في ''cast'' تُفصل ''Health'' عن المستدعي (تكلفة الصحة)، ثم يُبحث عن خلية فارغة مجاورة لموقع المستدعي، ويُصنع المخلوق عبر ''RPD.MobFactory:mobByName("Deathling"):makePet(caster)'' ثم يُنشر في المستوى.
+  * **النمو:** صحة وضرر سمرتة ينموان مع مستوى البطل؛ انظر [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Deathling.lua|Deathling.lua]].
+  * **التسجيل والفئة الأساسية:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/CustomSpellsList.lua|CustomSpellsList.lua]]، و[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Spell.java|Spell.java]] لمعدّل المستوى وآليات الصب المشتركة.
+
+==== الفئات ====
+الفئات ذات تقارب Necromancy يصلها هذا التعويذة أساساً:
+  * [[en:rpd:necromancer_class|مستحضر الأرواح (Necromancer)]] - يملك التقارب ويبدأ بالتعويذة (انظر [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]]).
+  * [[en:rpd:lich_subclass|تخصص الليتش (Lich)]] - تخصص متقدم لمستحضر الأرواح.
+
+==== انظر أيضاً ====
+  * [[ar:rpd:summoning_spells_mechanic|تعويذات الاستدعاء]] - الفئة التي تنتمي إليها هذه التعويذة
+  * [[ar:rpd:necromancy_affinity_mechanic|تقارب السحر الأسود]] - التقارب المرتبط بالاستدعاء
+  * [[en:rpd:spells_overview|التعويذات]] - نظرة عامة على التعويذات
+  * [[en:rpd:deathling_mob|سمرتة (Deathling)]] - المخلوق المستدعى
+  * [[en:rpd:mobs|الأعداء والمخلوقات]]
+
+{{tag> rpd spells necromancy }}

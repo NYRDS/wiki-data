@@ -1,101 +1,93 @@
 ====== Shadow Lord Mob - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/ShadowLord.java|ShadowLord.java]] - Main mob implementation
-    * Package: ''com.nyrds.pixeldungeon.mobs.common''
-    * Extends: ''Boss''
-    * Implements: ''IZapper''
-    * Author: DeadDie (created 13.02.2016)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Boss.java|Boss.java]] - Base class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/ShadowLordLevel.java|ShadowLordLevel.java]] - Dedicated arena level
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/Crystal.java|Crystal.java]] - Spawns crystals via ''Crystal.makeShadowLordCrystal()''
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Mob registration: ''registerMobClass(ShadowLord.class)''
+===== Implementation =====
+Shadow Lord is a JSON-defined boss mob with a Lua behavior script (''was mobs/common/ShadowLord.java''; the Java mob class and its Java ''Boss'' superclass were removed in the mobs/data migration). It is registered as the ''ShadowLord'' entity kind through ''mobsDesc/ShadowLord.json'' plus ''scripts/mobs/ShadowLord.lua''; ''isBoss'' is true and its fraction is ''DUNGEON''.
+
+===== Lua Script =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/ShadowLord.lua|scripts/mobs/ShadowLord.lua]] - Boss hooks: ''spawn'', ''damage'', ''act'', ''die''; arena twist and minion summons.
 
 ===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/ShadowLord.json|spritesDesc/ShadowLord.json]] - Sprite animation configuration (idle, run, attack, zap, die)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/ShadowLord.json|mobsDesc/ShadowLord.json]] - Battle music configuration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/ShadowLord.json|mobsDesc/ShadowLord.json]] - Main mob definition (stats, scriptFile, boss flags, battle music).
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/ShadowLord.json|spritesDesc/ShadowLord.json]] - Sprite animation configuration (idle, run, attack, zap, die).
 
+''mobsDesc/ShadowLord.json'':
 <code json>
 {
-  "battleMusic": "ost_boss_5_fight",
+  "name"          : "ShadowLord_Name",
+  "name_objective": "ShadowLord_Name_Objective",
+  "description"   : "ShadowLord_Desc",
+  "gender"        : "ShadowLord_Gender",
+  "attackSkill"   : 30,
+  "defenseSkill"  : 40,
+  "dmgMin"        : 30,
+  "dmgMax"        : 40,
+  "dr"            : 40,
+  "str"           : 15,
+  "ht"            : 260,
+  "exp"           : 60,
+  "baseSpeed"     : 1,
+  "attackDelay"   : 1,
+  "attackRange"   : 3,
+  "walkingType"   : "ABSOLUTE",
+  "spriteDesc"    : "spritesDesc/ShadowLord.json",
+  "scriptFile"    : "scripts/mobs/ShadowLord",
+  "isBoss"        : true,
+  "isHumanoid"    : true,
+  "hasBodyParts"  : false,
+  "carcassChance" : 0,
+  "canBePet"      : false,
+  "friendly"      : false,
+  "fraction"      : "DUNGEON",
+  "battleMusic"        : "ost_boss_5_fight",
   "battleMusicFallback": "ost_boss_fight"
 }
 </code>
 
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|levelsDesc/Bestiary.json]] - Spawn configuration: ''"ShadowLordLevel":{"any":{"ShadowLord":1}}''
+===== Java Classes (still present) =====
+The old ''com.nyrds.pixeldungeon.mobs.common.ShadowLord'' and ''com.watabou.pixeldungeon.actors.mobs.Boss'' classes no longer exist; the boss now runs as a JSON ''CustomMob'' plus the Lua script above. Related Java that still exists:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/ShadowLordLevel.java|ShadowLordLevel.java]] - Dedicated arena level
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - Resolves mob kinds (JSON ''CustomMob'' + Lua) and builds minions via ''MobFactory:mobByName''
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/LevelTools.java|LevelTools.java]] - Level manipulation (''makeEmptyLevel'', ''buildShadowLordMaze'')
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - ''blinkAwayFrom'', ''spawnWraithAt'', ''appear'', ''validateBossSlain''
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Badges.java]] - ''SHADOW_LORD_SLAIN'' badge validation
 
 ===== String Resources =====
+The JSON references the ''ShadowLord_*'' keys; verified entries in ''RemixedDungeon/src/main/res/values/strings_all.xml'':
 <code xml>
 <string name="ShadowLord_Name">shadow lord</string>
-<string name="ShadowLord_Name_Objective">Shadow Lord</string>
-<string name="ShadowLord_Gender">masculine</string>
 <string name="ShadowLord_Intro">Prepare yourself!</string>
 <string name="ShadowLord_Death">Nooooo...</string>
 <string name="ShadowLord_Desc">This creature is made of pure evil and impenetrable darkness. Many believe that he is the Old God himself, considering how powerful he is. While others assumes that he is but a guardian of the Old God\'s chambers.</string>
 </code>
-
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+The JSON also carries the ''ShadowLord_Name_Objective'' and ''ShadowLord_Gender'' reference keys.
 
 ===== Implementation Details =====
-  * **HP/HT**: 260 (set in constructor: ''hp(ht(260))'')
-  * **Base Defense Skill**: 40
-  * **Base Attack Skill**: 30
-  * **Damage Range**: 30-40 (''dmgMin = 30'', ''dmgMax = 40'')
-  * **Damage Reduction (DR)**: 40 (''dr = 40'')
-  * **STR**: 15 (''STR(15)'')
-  * **EXP for Kill**: 60 (''expForKill = 60'')
-  * **Drops**: ''ScrollOfWeaponUpgrade'' (guaranteed, ''collect(new ScrollOfWeaponUpgrade())'')
-  * **Walking Type**: ''WalkingType.ABSOLUTE''
-  * **isHumanoid**: ''true''
+  * **HT**: 260 (''ht'' in ''mobsDesc/ShadowLord.json''; formerly the Java constructor ''hp(ht(260))'')
+  * **Base Defense Skill**: 40 (''defenseSkill'')
+  * **Base Attack Skill**: 30 (''attackSkill'')
+  * **Damage Range**: 30-40 (''dmgMin''/''dmgMax'')
+  * **Damage Reduction (DR)**: 40 (''dr'')
+  * **STR**: 15 (''str'')
+  * **EXP for Kill**: 60 (''exp'')
+  * **Attack Range / Speed**: range 3, ''baseSpeed'' 1, ''attackDelay'' 1; ranged zap requires line of sight and rides the sprite ''zapEffect''
+  * **Walking Type**: ''ABSOLUTE''
+  * **Flags**: ''isHumanoid'' true, ''isBoss'' true, ''fraction'' ''DUNGEON'', ''carcassChance'' 0, ''canBePet'' false, ''friendly'' false
+  * **Drop**: guaranteed ''ScrollOfWeaponUpgrade'' - the Lua ''spawn'' hook collects one via ''ItemFactory:itemByName'' if the mob is not already carrying it
 
-===== Special Abilities =====
-  * **spawnShadow()**: Spawns a ''Shadow'' mob next to the Shadow Lord via ''WandOfBlink.appear()''
-  * **spawnWraith()**: Spawns 4 ''Wraith'' mobs at empty cells next to the Shadow Lord (''Wraith.spawnAt(cell)'')
-  * **twistLevel()**: Transforms the level:
-    * Calls ''LevelTools.makeEmptyLevel(level, false)'' once per encounter
-    * Builds a maze with ''LevelTools.buildShadowLordMaze(level, 6)''
-    * Carves a 3x3 area around hero and boss to avoid soft-lock
-    * Spawns a ''Crystal'' at a random pedestal (''Crystal.makeShadowLordCrystal()'')
-    * Fills 5x5 area around the crystal with ''Darkness'' blob via ''level.fillAreaWith(Darkness.class, x - 2, y - 2, 5, 5, 1)''
-  * **canAttack()**: Can attack when ''level().distance(getPos(), enemy.getPos()) < 4'' and ''Ballistica.cast(...)'' reaches target
-  * **fx()**: Uses ''MagicMissile.purpleLight(...)'' with ''Assets.SND_ZAP'' and hides sprite
-  * **damage()**: When damaged by an external source and ''cooldown < 0'':
-    * Switches state to ''Fleeing''
-    * Blinks away via ''CharUtils.blinkAway(...)'' to a cell at distance > 3 from attacker
-    * Calls ''twistLevel()''
-    * Sets ''cooldown = 10''
-  * **act()**: Per-turn behavior:
-    * Decrements ''cooldown''
-    * When Fleeing and ''cooldown < 0'': returns to ''Wandering'', then with 70% chance spawns a Wraith, otherwise a Shadow; yells ''ShadowLord_Intro'' string
-    * Heals ''((ht() - hp()) / 4)'' HP when standing on ''Darkness'' blob (only when ''hp() < ht()'')
-    * Takes 1 damage when standing on ''Foliage'' blob (with ''Speck.BONE'' particle burst)
-  * **die()**: On death:
-    * Yells ''ShadowLord_Death'' string
-    * Calls ''LevelTools.makeEmptyLevel(level(), false)'' to reset the arena
-    * Unseals the level (''level().unseal()'')
-    * Validates ''Badges.Badge.SHADOW_LORD_SLAIN'' via ''Badges.validateBossSlain(...)''
+===== Special Abilities (scripts/mobs/ShadowLord.lua) =====
+  * **damage()**: on external damage that the boss survives (''dmg < hp'') with no active cooldown, sets ''cooldownUntil = time + 10'', blinks away from the source via ''CharUtils.blinkAwayFrom(self, source, 3)'', and calls ''twist()''. The ''act'' loop drives the ''Fleeing''/''Wandering'' AI states.
+  * **twist()** (formerly ''twistLevel()''): once per encounter (''data.levelCreated''), calls ''LevelTools.makeEmptyLevel(level, false)'' and ''buildShadowLordMaze(level, 6)'', then carves a 3x3 area around both hero and boss to prevent soft-locks. It picks a random pedestal: if the cell is empty it spawns a kind-2 ''Crystal'' (''RPD.spawnMob("Crystal", cell, {var=2})''), fades it in, and fills a 5x5 area around it with the ''Darkness'' blob; if the pedestal is occupied the boss damages itself by ''floor(ht / 9)''.
+  * **act()**: while the flee window is open it holds the ''Fleeing'' AI; when the cooldown expires it returns to ''Wandering'', then with 70% chance spawns 4 Wraiths (''CharUtils.spawnWraithAt'') and otherwise spawns a ''Shadow'' (''MobFactory:mobByName("Shadow")'' plus ''CharUtils.appear''), and yells ''ShadowLord_Intro''. Standing on the ''Darkness'' blob heals ''floor((ht - hp) / 4)'' when wounded; standing on ''Foliage'' deals 1 damage with a ''Speck.BONE'' particle burst.
+  * **die()**: yells ''ShadowLord_Death'', resets the arena via ''LevelTools.makeEmptyLevel(level, false)'', and validates the ''SHADOW_LORD_SLAIN'' badge through ''CharUtils.validateBossSlain''.
 
 ===== Immunities and Resistances =====
-  * Inherits from ''Boss'' class
-  * Special interaction with ''Darkness'' blob (healing source) and ''Foliage'' blob (damage source)
-  * No additional immunities declared beyond the ''Boss'' base class
-
-===== Code References =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ai/Fleeing.java|Fleeing.java]] - AI state entered on damage
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/ai/Wandering.java|Wandering.java]] - Default AI state after cooldown expires
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/LevelTools.java|LevelTools.java]] - Level manipulation (''makeEmptyLevel'', ''buildShadowLordMaze'')
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] - ''blinkAway()'' mechanics
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Darkness.java|Darkness.java]] - Healing source blob
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Foliage.java|Foliage.java]] - Damage source blob
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Badges.java]] - ''SHADOW_LORD_SLAIN'' badge validation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/ScrollOfWeaponUpgrade.java|ScrollOfWeaponUpgrade.java]] - Guaranteed drop item
+  * Boss defined by JSON (''isBoss'', ''fraction DUNGEON'') rather than a Java ''Boss'' superclass; no extra immunities are declared in the JSON or Lua.
+  * Special blob interactions: ''Darkness'' heals, ''Foliage'' damages (see ''act()'').
 
 ===== Related mr Entities =====
-  * [[mr:boss_mob|Boss]] - Parent mob class
-  * [[mr:crystal_mob|Crystal]] - Spawned via ''Crystal.makeShadowLordCrystal()''
-  * [[mr:shadow_mob|Shadow]] - Summoned minion (''new Shadow()'')
-  * [[mr:wraith_mob|Wraith]] - Summoned minion (''Wraith.spawnAt(cell)'')
-  * [[mr:scroll_of_weapon_upgrade_item|Scroll of Weapon Upgrade]] - Guaranteed drop
+  * [[mr:crystal_mob|Crystal]] - Spawned on pedestals via ''RPD.spawnMob("Crystal", cell, {var=2})''
+  * [[mr:shadow_mob|Shadow]] - Summoned minion (''MobFactory:mobByName("Shadow")'')
+  * [[mr:wraith_mob|Wraith]] - Summoned minion (''CharUtils.spawnWraithAt'')
+  * [[mr:scroll_of_weapon_upgrade_item|Scroll of Weapon Upgrade]] - Guaranteed carried drop
 
 {{tag> mr mob shadow_lord boss reference}}
