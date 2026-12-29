@@ -1,0 +1,55 @@
+====== 中毒状态 ======
+
+{{ rpd:images:poison_buff.png|中毒 }}
+
+中毒是 Remixed Dungeon 中的一种有害状态效果，会随时间对受影响的角色造成持续伤害。
+
+==== 效果 ====
+  * **持续伤害：** 在每回合结束时造成伤害
+  * **持续时间：** 一直持续到被治愈或持续时间耗尽
+  * **强度：** 伤害并不随角色的最大生命值缩放，而是随剩余冷却时间变化（根据代码：(int)(timeLeft / 3) + 1）
+  * **视觉表现：** 受影响的角色会显示中毒视觉特效
+
+==== 施加来源 ====
+中毒状态可由以下方式施加：
+  * 剧毒气体药水 - 生成剧毒气体云
+  * 剧毒陷阱 - 环境危害
+  * 淬毒武器与攻击
+  * 某些拥有中毒能力的敌人
+  * 其他有毒效果与物品
+
+==== 机制 ====
+  * **伤害公式：** floor(timeLeft / 3) + 1（根据代码：target.damage(math.floor(timeLeft / 3) + 1, this)）
+  * **衰减：** 随着持续时间倒数，中毒强度会随时间降低
+  * **持续时间：** 随目标的 Poison.durationFactor（持续时间系数）缩放；例如剧毒箭矢会施加 durationFactor * (1 + 弓等级) 的持续时间
+  * **抗性：** 某些角色与物品提供中毒抗性
+  * **免疫：** 某些角色与物品提供对中毒的完全免疫
+  * **叠加：** 多个中毒效果可能会根据来源叠加
+
+==== 策略 ====
+  * **治愈：** 使用[[cn:rpd:potion_of_purity_item|纯净药水]]或类似物品来治愈中毒
+  * **规避：** 尽可能避免中毒来源
+  * **抗性：** 装备提供中毒抗性的物品
+  * **时机：** 注意中毒伤害在每回合结束时结算
+  * **战术：** 可通过淬毒武器将其用于对付敌人
+
+==== 应对手段 ====
+  * [[cn:rpd:potion_of_purity_item|纯净药水]] - 治愈中毒及其他有害效果
+  * 元素之戒 - 提供包括中毒在内的元素抗性
+  * 某些护甲刻纹提供中毒抗性
+  * 某些职业与子职业拥有中毒抗性
+
+==== 数据来源 ====
+  * **Lua 实现**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Poison.lua|Poison.lua]] - 中毒状态实现（前身为 Poison.java）
+  * **毒气实现**：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ToxicGas.lua|ToxicGas.lua]] - 通过气体云造成中毒的来源（由 Java blob 迁移而来）
+  * **机器可读数据**：[[mr:poison_buff|mr:poison_buff]]
+
+==== 相关内容 ====
+  * 剧毒气体药水 - 通过气体云造成中毒的来源
+  * [[cn:rpd:potion_of_purity_item|纯净药水]] - 治愈中毒效果
+  * [[cn:rpd:toxic_gas_buff|剧毒瓦斯]] - 施加中毒的气体
+  * [[cn:rpd:buffs|增益状态]] - 其他状态效果
+  * 状态机制 - 状态效果的通用信息
+  * 陷阱 - 包括剧毒陷阱在内的环境危害
+
+{{tag> rpd 增益 减益 状态效果 中毒 伤害}}
