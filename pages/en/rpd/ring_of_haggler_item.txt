@@ -7,16 +7,17 @@ The **Ring of Haggler** is a rare ring in Remixed Dungeon that reduces the price
 ==== Item Overview ====
   * **Type:** Accessory (Ring)
   * **Rarity:** Rare
-  * **Special Effect:** Reduces shop prices by 50% (buying) and increases selling prices by 50% (not based on ring level)
+  * **Special Effect:** Buying prices are halved and selling prices are increased by 50% (via the Haggling buff; not based on ring level)
+  * **Level:** Always spawns at level +1; the ring cannot be upgraded (''upgradable = false'')
   * **Usage:** Passive effect when equipped
 
 ==== Special Mechanics ====
-  * **Price Reduction:** When buying items from shops, the price is exactly halved when the Haggling buff is active (not percentage-based on ring level)
-  * **Selling Adjustment:** When selling items to shops, the price is increased by 50% when the Haggling buff is active
-  * **Mechanism:** The ring provides the Haggling buff which is detected by the Shopkeeper's pricing logic
-  * **No Level Dependency:** The haggling effect is not enhanced by ring level, so upgrading provides no additional benefit
-  * **Identification:** Becomes identified after being worn for a period of time (200 turns by default)
-  * **Curse Effect:** When cursed, the ring still provides the haggling effect but with negative consequences as with other cursed rings
+  * **Price Reduction:** When buying from shops, the price is halved while the Haggling buff is active (integer division, only when the price is at least 2) — ''TradeHelper.buyPrice''
+  * **Selling Adjustment:** When selling to shops, the price is multiplied by 1.5 (+50%) while the Haggling buff is active — ''TradeHelper.sellPrice''
+  * **Mechanism:** The ring script supplies the ''"Haggling"'' buff (''BuffFactory.RING_OF_HAGGLING''), which the shop pricing logic checks
+  * **No Level Dependency:** The haggling effect is not enhanced by ring level, and the ring cannot be upgraded, so a high-level one gives no trading advantage over +0
+  * **Identification:** The ring identifies itself immediately on pickup (''doPickUp'' calls ''item:identify()'') and grants the ''RING_OF_HAGGLER'' badge
+  * **Curse Effect:** As with other rings it can be cursed; the curse does not remove the haggling effect but carries the usual drawbacks of cursed rings
 
 ==== Strategy ====
   * Essential for getting better value for your gold when purchasing from shops
@@ -28,29 +29,28 @@ The **Ring of Haggler** is a rare ring in Remixed Dungeon that reduces the price
   * Useful for selling items at higher prices to shops
 
 ==== Obtaining ====
-  * Found rarely throughout dungeon levels
-  * Available in shops (when not identified)
-  * Dropped by various enemies
-  * Found in containers and special rooms
-  * Part of rare treasure drops
+  * **Rare Thief/Bandit loot:** ''mobsDesc/Thief.json'' and ''mobsDesc/Bandit.json'' list ''loot = { "kind": "RingOfHaggler" }'' with ''lootChance = 0.01''
+  * As part of the standard ring pool it can also appear in shops and chests
 
 ==== Effect ====
-When worn, the Ring of Haggler halves all shop prices when buying items and increases selling prices by 50%, allowing for better value when purchasing and selling equipment and items.
+When worn, the Ring of Haggler halves all shop buying prices and increases selling prices by 50%, allowing better value when purchasing and selling equipment and items.
 
-According to the game's string resources: "This ring will cause shopkeepers to offer slightly better deals. The effect is equal to 5% per ring level for or against you." (Note: This description is misleading as the actual effect is not based on ring level)
+The current game string reads: "In fact this ring doesn't provide any magic effect, but it demonstrates to shopkeepers and vendors, that the owner of the ring is a member of The Thieves' Guild. Usually they are glad to give a discount in exchange for temporary immunity guarantee. Upgrading this ring won't give any additional bonuses." This matches the code: upgrading is disabled and the trading effect does not scale with ring level.
 
 ==== Code References ====
-  * **Java Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfHaggler.java|RingOfHaggler.java]]
-  * **Ring Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]]
-  * **Shop Pricing System:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndTradeItem.java#L211-L222|WndTradeItem.java#L211-L222]] (how the haggling effect is implemented)
-  * **Haggling Mechanics:** The ring provides a Haggling buff that cuts buying prices in half and increases selling prices by 50%
-  * **String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L53-L54|RingOfHaggler_Name, RingOfHaggler_Info]] - English strings
-  * **Russian String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L53-L54|RingOfHaggler_Name, RingOfHaggler_Info]] - Russian strings
-  * **Configuration:** The ring is part of the general ring configuration in Ring.java
+  * **Lua Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfHaggler.lua|RingOfHaggler.lua]] — ''desc'', ''random()'' (level +1) and ''doPickUp()'' (identify + badge)
+  * **Ring Library:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|ring.lua]]
+  * **Shop Pricing:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/TradeHelper.java#L32-L47|TradeHelper.java:32-47]] — ''buyPrice'' / ''sellPrice''
+  * **Ring Registry:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L224-L237|EquipableItem.java:224-237]]
+  * **English Strings:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1734-L1735|strings_all.xml:1734-1735]]
+  * **Russian Strings:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2064-L2065|strings_all.xml (ru):2064-2065]]
+  * **Loot Tables:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Thief.json|Thief.json]] and [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Bandit.json|Bandit.json]]
+
+The old Java classes ''items/rings/RingOfHaggler.java'' and ''windows/WndTradeItem.java'' were removed: ring behavior moved to Lua and price calculation moved to ''TradeHelper''.
 
 ==== Related Items ====
   * [[en:rpd:rings|Rings]] - General information about rings
-  * [[en:rpd:ring_of_might_item|Ring of Might]] - Another ring with special properties
+  * [[en:rpd:ring_of_might_item|Ring of Might]] - A removed strength ring (historical)
   * [[en:rpd:ring_of_thorns_item|Ring of Thorns]] - A defensive ring
   * [[en:rpd:ring_of_elements_item|Ring of Elements]] - A ring affecting resistances
   * [[en:rpd:gold_item|Gold]] - Information about in-game currency

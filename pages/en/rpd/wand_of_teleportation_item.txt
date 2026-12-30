@@ -5,14 +5,14 @@
 The **Wand of Teleportation** is a utility wand that teleports creatures against their will. When used on the hero, it teleports them to a random location on the current level. When used on enemies (non-boss, movable), it banishes them to a random cell on the level.
 
 ==== Description ====
-A unpredictable utility wand that displaces creatures through teleportation. Its effects vary depending on the target: the hero is randomly repositioned, while enemies are banished to distant locations.
+An unpredictable utility wand that displaces creatures through teleportation. Its effects vary depending on the target: the hero is randomly repositioned, while enemies are banished to distant locations.
 
 ==== Mechanics ====
-  * **Hero Target**: Teleports the hero to a random passable cell on the current level
-  * **Enemy Target**: Banishes non-boss, movable enemies to a random cell on the level
-  * **Invalid Targets**: Bosses, immobile objects, and empty cells produce "nothing happened"
-  * **Visual Effect**: Cold light effect (coldLight)
-  * **Self-Identification**: Using the wand on yourself marks it as identified
+  * **Hero Target**: Teleports the hero to a random passable cell on the current level (''CharUtils.teleportRandom'')
+  * **Enemy Target**: Banishes non-boss, movable enemies to a random respawn cell on the level (''CharUtils.teleportAway'')
+  * **Invalid Targets**: Bosses, immobile targets, and empty cells produce the "nothing happened" message (''WandOfTeleportation_Info2'')
+  * **Visual Effect**: Cold light effect (''fx = "coldLight"'')
+  * **Self-Identification**: Zapping yourself marks the wand as identified (''item:setKnown()'')
 
 ==== Strategy ====
   * **Escape Tool**: Zap yourself to escape dangerous situations
@@ -21,16 +21,15 @@ A unpredictable utility wand that displaces creatures through teleportation. Its
   * **Unpredictable**: Random teleportation can place you in worse positions
 
 ==== Acquisition ====
-  * **Wandmaker Reward**: Available as a **Utility Wand** choice from the [[en:rpd:wandmaker_npc|Wandmaker]]
-  * **Random Loot**: Can be found in chests, dropped by enemies, or purchased from shops
-  * **Treasury Weight**: Standard utility wand rarity
+  * **Random Loot**: As a member of the standard wand family, it can appear in chests and other random loot and in shops
+  * **Not a Wandmaker Reward**: The [[en:rpd:wandmaker_npc|Wandmaker]]'s non-battle choices are Amok, Blink, Regrowth, Slowness and Telekinesis (and its battle choices are Avalanche, Disintegration, Firebolt, Lightning and Poison); Wand of Teleportation is not among them
 
 ==== Code References ====
-  * **Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfTeleportation.lua|WandOfTeleportation.lua]]
-  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2532-L2535|WandOfTeleportation strings]]
+  * **Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfTeleportation.lua|WandOfTeleportation.lua]] (migrated from ''wands/WandOfTeleportation.java'')
+  * **Teleport Helpers**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] — ''teleportRandom'' / ''teleportAway''
+  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2287-L2290|WandOfTeleportation strings]]
 
 ==== Related ====
-  * [[en:rpd:wandmaker_npc|Wandmaker]] — Source of upgraded wands
   * [[en:rpd:wands|Wands]] — All wand types
   * [[en:rpd:wand_of_blink_item|Wand of Blink]] — Controlled hero teleportation
 

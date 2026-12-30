@@ -7,16 +7,17 @@ O **Anel da Barganha** é um anel raro em Remixed Dungeon que reduz os preços d
 ==== Visão Geral do Item ====
   * **Tipo:** Acessório (Anel)
   * **Raridade:** Raro
-  * **Efeito Especial:** Reduz preços de compra em 50% e aumenta preços de venda em 50% (não baseado no nível do anel)
+  * **Efeito Especial:** Reduz preços de compra pela metade e aumenta preços de venda em 50% (via buff de Barganha; não depende do nível do anel)
+  * **Nível:** Sempre surge no nível +1; o anel não pode ser melhorado (''upgradable = false'')
   * **Uso:** Efeito passivo quando equipado
 
 ==== Mecânicas Especiais ====
-  * **Redução de Preço:** Ao comprar itens nas lojas, o preço é exatamente reduzido pela metade quando o buff de Barganha está ativo (não baseado em porcentagem do nível do anel)
-  * **Ajuste de Venda:** Ao vender itens para lojas, o preço é aumentado em 50% quando o buff de Barganha está ativo
-  * **Mecanismo:** O anel fornece o buff de Barganha que é detectado pela lógica de precificação do Comerciante
-  * **Sem Dependência de Nível:** O efeito de barganha não é aprimorado pelo nível do anel, então melhorar não fornece benefício adicional
-  * **Identificação:** Identifica-se automaticamente ao ser pego (on pickup)
-  * **Efeito de Maldição:** Quando amaldiçoado, o anel ainda fornece o efeito de barganha mas com consequências negativas como outros anéis amaldiçoados
+  * **Redução de Preço:** Ao comprar itens nas lojas, o preço é dividido pela metade enquanto o buff de Barganha está ativo (divisão inteira, apenas quando o preço é pelo menos 2) — ''TradeHelper.buyPrice''
+  * **Ajuste de Venda:** Ao vender itens para lojas, o preço é multiplicado por 1.5 (+50%) quando o buff de Barganha está ativo — ''TradeHelper.sellPrice''
+  * **Mecanismo:** O script do anel fornece o buff ''"Haggling"'' (''BuffFactory.RING_OF_HAGGLING''), que a lógica de preços verifica
+  * **Sem Dependência de Nível:** O efeito de barganha não é aprimorado pelo nível do anel, e o anel não pode ser melhorado, então um anel de nível alto não oferece vantagem comercial sobre o +0
+  * **Identificação:** Identifica-se automaticamente ao ser coletado (''doPickUp'' chama ''item:identify()'') e concede a conquista ''RING_OF_HAGGLER''
+  * **Efeito de Maldição:** Como outros anéis, pode ser amaldiçoado; a maldição não remove o efeito de barganha, mas mantém as desvantagens usuais
 
 ==== Estratégia ====
   * Essencial para obter melhor valor pelo seu ouro ao comprar nas lojas
@@ -28,25 +29,24 @@ O **Anel da Barganha** é um anel raro em Remixed Dungeon que reduz os preços d
   * Útil para vender itens por preços maiores nas lojas
 
 ==== Obtenção ====
-  * Encontrado raramente pelos níveis da masmorra
-  * Disponível nas lojas (quando não identificado)
-  * Dropped por vários inimigos
-  * Encontrado em contêineres e salas especiais
-  * Parte de drops de tesouros raros
+  * **Drop raro de Ladrões e Bandidos:** ''mobsDesc/Thief.json'' e ''mobsDesc/Bandit.json'' definem ''loot = { "kind": "RingOfHaggler" }'' com ''lootChance = 0.01''
+  * Como parte do conjunto padrão de anéis, também pode aparecer em lojas e baús
 
 ==== Efeito ====
-Quando equipado, o Anel da Barganha reduz todos os preços das lojas pela metade ao comprar itens e aumenta preços de venda em 50%, permitindo melhor valor ao comprar e vender equipamentos e itens.
+Quando equipado, o Anel da Barganha reduz os preços de compra pela metade e aumenta os preços de venda em 50%, permitindo melhor valor ao comprar e vender equipamentos e itens.
 
-Segundo os recursos de strings do jogo: "Na verdade, este anel não fornece qualquer efeito mágico, mas demonstra a comerciantes e vendedores que o dono do anel é um membro da Guild dos Ladrões. Normalmente, eles tem o prazer de dar um desconto em troca de garantia de imunidade temporária. Atualizar este anel não vai dar nenhum bônus adicional." (Nota: Esta descrição é enganosa pois o efeito real não é baseado no nível do anel)
+A string atual do jogo diz: "Na verdade, este anel não fornece qualquer efeito mágico, mas demonstra a comerciantes e vendedores que o dono do anel é um membro da Guilda dos Ladrões. Normalmente, eles têm prazer em dar um desconto em troca de garantia de imunidade temporária. Melhorar este anel não dará nenhum bônus adicional." Isso corresponde ao código: a melhoria está desativada e o efeito comercial não escala com o nível do anel.
 
 ==== Referências de Código ====
-  * **Implementação Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RingOfHaggler.lua|RingOfHaggler.lua]]
-  * **Biblioteca de Anéis:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/ring.lua|ring.lua]]
-  * **Sistema de Precificação de Loja:** O efeito de barganha é consumido pelo lado Java através do buff `BuffFactory.RING_OF_HAGGLING` (veja [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RingOfHaggler.lua|RingOfHaggler.lua]]); enquanto o buff de Barganha está ativo, o preço de compra é reduzido à metade e o de venda aumentado em 50%
-  * **Mecânicas de Barganha:** O anel fornece um buff de Barganha que corta preços de compra pela metade e aumenta preços de venda em 50%
-  * **Recursos de Strings em Inglês:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1930-L1931|RingOfHaggler_Name, RingOfHaggler_Info]] - Strings em inglês
-  * **Recursos de Strings em Português:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L1982-L1983|RingOfHaggler_Name, RingOfHaggler_Info]] - Strings em português
-  * **Configuração:** O anel é definido em [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/RingOfHaggler.lua|RingOfHaggler.lua]] (`desc`: buff Haggling, preço 80, `upgradable = false`; identificado automaticamente ao ser coletado)
+  * **Implementação Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfHaggler.lua|RingOfHaggler.lua]] — ''desc'', ''random()'' (nível +1) e ''doPickUp()'' (identificação + conquista)
+  * **Biblioteca de Anéis:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|ring.lua]]
+  * **Precificação de Loja:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/TradeHelper.java#L32-L47|TradeHelper.java:32-47]] — ''buyPrice'' / ''sellPrice''
+  * **Registro de Anéis:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java#L224-L237|EquipableItem.java:224-237]]
+  * **Strings em Inglês:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1734-L1735|strings_all.xml:1734-1735]]
+  * **Strings em Português:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L1874-L1875|strings_all.xml (pt-rBR):1874-1875]]
+  * **Tabelas de Drop:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Thief.json|Thief.json]] e [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Bandit.json|Bandit.json]]
+
+Os antigos arquivos Java ''items/rings/RingOfHaggler.java'' e ''windows/WndTradeItem.java'' foram removidos: o comportamento do anel foi para Lua e o cálculo de preços, para o ''TradeHelper''.
 
 ==== Itens Relacionados ====
   * [[pt:rpd:rings|Anéis]] - Informações gerais sobre anéis

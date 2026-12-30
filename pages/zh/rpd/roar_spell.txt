@@ -1,67 +1,59 @@
-====== 怒吼 ======
+====== 咆哮 ======
 
-{{ rpd:images:roar_spell.png|怒吼法术图标 }}
+{{ rpd:images:roar_spell.png|咆哮法術圖示 }}
 
-**怒吼** 是混合像素地牢中的一种巫术亲和法术，可以恐吓敌人。基于源代码: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|怒吼.lua]]
+**咆哮**是《Remixed Dungeon》中一種巫術（Witchcraft）亲和的法術，能恐嚇敵人。程式碼來源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]]
 
 ==== 描述 ====
-强大的怒吼肯定会恐吓你的敌人并激励你的盟友。施放时，怒吼对随机敌人造成等同于施法者等级的恐惧效果。
+強大的咆哮勢必會嚇到敵人並鼓舞盟友。施放時，咆哮會對隨機敵人施加恐懼（Terror），持續時間等於施法者的等級。
 
-==== 属性 ====
-  * **魔法亲和:** 巫术 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L14|怒吼.lua:14]])
-  * **目标:** 自身 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L15|怒吼.lua:15]])
-  * **等级:** 1 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L17|怒吼.lua:17]])
-  * **法力消耗:** 1 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L19|怒吼.lua:19]])
-  * **施法时间:** 0秒 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L18|怒吼.lua:18]])
-  * **效果:** 对随机敌人施加恐惧
-  * **图像文件:** spellsIcons/witchcraft.png (图像索引 0) (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L12-L13|怒吼.lua:12-13]])
+==== 屬性 ====
+  * **魔法亲和：** 巫術（Witchcraft）
+  * **目標：** 自身
+  * **等級：** 1
+  * **法力消耗：** 1
+  * **施法時間：** 0 秒
+  * **效果：** 對隨機敵人施加恐懼
+  * **圖像檔：** spellsIcons/witchcraft.png（圖像索引 0）
 
-==== 机制 ====
-  * 在施法者身上创建视觉闪光效果 (6条射线, 32像素, 红色 #FF0000) 持续2秒 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L25|怒吼.lua:25]])
-  * 播放挑战音效 ('snd_challenge') (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L26|怒吼.lua:26]])
-  * 恐惧效果的持续时间等于施法者的等级 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L28|怒吼.lua:28]])
-  * 影响最多等于施法者技能等级数量的随机敌人 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L29|怒吼.lua:29]])
-  * 对每个受影响的敌人，创建视觉闪光效果 (4条射线, 16像素, 红色 #FF0000) 持续2秒 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L32|怒吼.lua:32]])
-  * 使用带有施法者作为来源的恐惧效果类 (来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L33|怒吼.lua:33]])
+以上屬性皆來自 Roar.lua 的 desc()。
+
+==== 機制 ====
+  * 在施法者身上播放視覺閃光（6 道射線、32 像素、紅色 #FF0000），持續 2 秒
+  * 播放挑戰音效（'snd_challenge'）
+  * 恐懼持續時間等於施法者等級（caster:lvl()）
+  * 重複 caster:skillLevel() 次，每次選取一名隨機敵人；僅在目標有效時作用
+  * 對每名受影響的敵人播放閃光（4 道射線、16 像素、紅色 #FF0000），持續 2 秒
+  * 以施法者作為來源，對目標施加恐懼增益（Terror）
 
 ==== 用法 ====
-怒吼法术主要用于:
-  * 用恐惧状态效果恐吓敌人
-  * 在危险情况下创造逃脱机会
-  * 由于恐惧阻止敌人采取进攻行动，因此会干扰敌人的行动
-  * 在战斗中支持战术定位
+咆哮主要用於：
+  * 以恐懼狀態嚇阻敵人
+  * 在危險情況下製造脫逃機會
+  * 恐懼會使敵人無法攻擊，從而打斷其行動
+  * 支援戰鬥中的戰術站位
 
-==== 职业 ====
-拥有巫术亲和的职业可主要获得此法术:
-  * [[gnoll_class|豺狼人]] - 拥有巫术亲和
-  * [[doctor_class|瘟疫医生]] - 拥有巫术亲和
+==== 職業 ====
+擁有巫術亲和的職業可取得此法術。目前巫術亲和僅有**豺狼人（Gnoll）**，其初始快捷欄即內建咆哮（見 initHeroes.json 的 GNOLL 區塊：magicAffinity = "Witchcraft"，快捷欄含 "Roar"）。醫生（DOCTOR）的亲和是瘟疫醫生（PlagueDoctor），並不會以咆哮作為初始法術。
 
 ==== 策略 ====
-怒吼在面对一群敌人时最有效，可以同时恐吓多个目标。恐惧效果的持续时间随施法者等级而缩放，在更高等级时更加有效。由于恐惧阻止敌人攻击，因此在被包围或面对危险敌人时特别有用。
+咆哮在面對成群敵人時最有效，可同時恐嚇多個目標。恐懼持續時間隨施法者等級成長，在高階時更為強大。由於恐懼能阻止敵人攻擊，在被包圍或遭遇強敵時特別有用。
 
-==== 内容验证 ====
-  * 信息来源: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|怒吼.lua]]
-  * 属性验证: 直接从 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L9-L19|怒吼.lua:9-19]] 的desc()函数中提取
-  * 机制验证: 基于 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L23-L35|怒吼.lua:23-35]] 的cast()函数
-  * 最后更新: 2025年12月
+==== 內容驗證 ====
+  * 資訊來源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]]
+  * 屬性與機制已對照目前 Roar.lua 的 desc() 與 cast()
+  * 職業亲和已對照 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]]（GNOLL = Witchcraft；DOCTOR = PlagueDoctor，且 DOCTOR 區塊沒有 Roar）
+  * 最後更新：2026-12
 
-==== 代码引用 ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|怒吼.lua]] - 主要实现
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L2675-L2676|strings_all.xml (zh-rCN):2675-2676]] - 中文名称和描述
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2675-L2676|strings_all.xml:2675-2676]] - 英文名称和描述
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2676-L2677|strings_all.xml (ru):2676-2677]] - 俄语名称和描述
-  * [[mr:roar_spell|机器可读参考页面]]
+==== 程式碼參考 ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]] — 主要實作
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rTW/strings_all.xml|strings_all.xml (zh-rTW)]] — 繁體中文名稱與描述（Roar_Name = 咆哮）
+  * [[mr:roar_spell|機器可讀參考頁面]]
 
-==== 源字符串 ====
-名称: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L2675|怒吼_名称]] = "怒吼"
-
-描述: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L2676|怒吼_信息]] = "强大的怒吼肯定会恐吓你的敌人并激励你的盟友。"
-
-==== 另请参阅 ====
-  * [[healing_spell|法术示例]]
-  * [[electricity_buff|减益效果示例]]
-  * [[gnoll_class|豺狼人职业]]
-  * [[doctor_class|瘟疫医生职业]]
-  * [[mana_regeneration_buff|增益效果示例]]
+==== 另請參閱 ====
+  * [[gnoll_class|豺狼人職業]]
+  * [[healing_spell|治療法術]]
+  * [[electricity_buff|電擊狀態]]
+  * [[mana_regeneration_buff|魔力回復增益]]
 
 {{tag> rpd spells witchcraft }}

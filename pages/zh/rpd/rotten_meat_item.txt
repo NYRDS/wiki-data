@@ -1,20 +1,27 @@
-====== 腐肉 ======
-{{ rpd:images:rotten_meat_item.png|腐肉 }}
+====== 腐爛肉 ======
+{{ rpd:images:rotten_meat_item.png|腐爛肉 }}
 
-**腐肉**（官方譯名：腐爛肉）是 [[zh:rpd:mystery_meat_item|神秘肉]] 變質後的食物。與神秘肉不同，食用腐肉會造成有害效果；它也可以丟向敵人，在落地處產生氣體。
+**腐爛肉**（亦稱腐肉）是 [[zh:rpd:mystery_meat_item|神秘肉]] 變質後的食物。與神秘肉不同，食用腐爛肉會造成有害效果；它也可以丟向敵人，在落地處產生氣體。
 
 ==== 屬性 ====
   * **類型**：食物物品
   * **可堆疊**：是
   * **來源**：神秘肉變質（或受毒）後的形態
-  * **特殊**：食用會造成有害效果；可使用淨化藥水將其還原為神秘肉
+  * **特殊**：食用會造成有害效果；可使用淨化藥水（Potion of Purity）將其還原為神秘肉
+  * **飽食度**：60（''Hunger.STARVING - Hunger.HUNGRY'' 的一半）；價格 1 金
+
+==== 氣體效果 ====
+腐爛肉的行為由 ''scripts/lib/rotten_food.lua'' 統一處理：
+  * 食用時會先顯示「噁心！」（RottenFood_Message），然後在食用者所在格觸發一次氣體擲骰
+  * 投擲落地時同樣會觸發氣體（''molder'' 鉤子）
+  * 每次擲骰（1/4 機率各一種）：混亂氣體（強度 150 + 10×樓層深度）、麻痺氣體（強度 500）、劇毒氣體（強度 500），或 1/4 機率完全沒有氣體；整體約 3/4 機率產生氣體
 
 ==== 淨化 ====
-使用淨化藥水可將腐肉還原為 [[zh:rpd:mystery_meat_item|神秘肉]]。
+使用淨化藥水可將腐爛肉還原為 [[zh:rpd:mystery_meat_item|神秘肉]]（''RottenMeat.lua'' 的 ''purify'' 回傳 ''"MysteryMeat"''；Java 端由 ''Item.purify()'' 經淨化藥水調用）。
 
 ==== 實現 ====
-  * Lua 腳本：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RottenMeat.lua|RottenMeat.lua]]（自 items/food/RottenMeat.java 遷移）
-  * 基於 scripts/lib/rotten_food.lua；image = 118（ROTTEN_MEAT）；purify 後返回 MysteryMeat
+  * Lua 腳本：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RottenMeat.lua|RottenMeat.lua]]（自 ''items/food/RottenMeat.java'' 遷移）
+  * 基於 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/rotten_food.lua|scripts/lib/rotten_food.lua]]；''image = 118''（ItemSpriteSheet.ROTTEN_MEAT）；''purify'' 後返回 MysteryMeat
 
 ==== 相關物品 ====
   * [[zh:rpd:mystery_meat_item|神秘肉]] - 變質前的形態

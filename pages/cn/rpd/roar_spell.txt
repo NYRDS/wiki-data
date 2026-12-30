@@ -1,0 +1,60 @@
+====== 咆哮 ======
+
+{{ rpd:images:roar_spell.png|咆哮法术图标 }}
+
+**咆哮**是《Remixed Dungeon》中一种巫术（Witchcraft）亲和的法术，能够恐吓敌人。源代码：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]]
+
+==== 描述 ====
+强有力的咆哮肯定会吓坏你的敌人，激励你的盟友。施放时，咆哮会对随机敌人施加恐惧（Terror），持续时间等于施法者的等级。
+
+==== 属性 ====
+  * **魔法亲和：** 巫术（Witchcraft）
+  * **目标：** 自身
+  * **等级：** 1
+  * **法力消耗：** 1
+  * **施法时间：** 0 秒
+  * **效果：** 对随机敌人施加恐惧
+  * **图像文件：** spellsIcons/witchcraft.png（图像索引 0）
+
+以上属性均来自 Roar.lua 的 desc()。
+
+==== 机制 ====
+  * 在施法者身上播放视觉闪光（6 条射线、32 像素、红色 #FF0000），持续 2 秒
+  * 播放挑战音效（'snd_challenge'）
+  * 恐惧持续时间等于施法者等级（caster:lvl()）
+  * 重复 caster:skillLevel() 次，每次选取一名随机敌人；仅在目标有效时生效
+  * 对每名受影响的敌人播放闪光（4 条射线、16 像素、红色 #FF0000），持续 2 秒
+  * 以施法者作为来源，对目标施加恐惧增益（Terror）
+
+==== 用法 ====
+咆哮主要用于：
+  * 用恐惧状态恐吓敌人
+  * 在危险情况下创造逃脱机会
+  * 恐惧会使敌人无法攻击，从而打断其行动
+  * 支持战斗中的战术站位
+
+==== 职业 ====
+拥有巫术亲和的职业可以获得此法术。目前巫术亲和仅有**豺狼人（Gnoll）**，其初始快捷栏即自带咆哮（见 initHeroes.json 的 GNOLL 区块：magicAffinity = "Witchcraft"，快捷栏包含 "Roar"）。医生（DOCTOR）的亲和是瘟疫医生（PlagueDoctor），并不以咆哮作为初始法术。
+
+==== 策略 ====
+咆哮在面对成群敌人时最有效，可同时恐吓多个目标。恐惧持续时间随施法者等级成长，在更高等级时更强。由于恐惧能阻止敌人攻击，在被包围或面对危险敌人时特别有用。
+
+==== 内容验证 ====
+  * 信息来源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]]
+  * 属性与机制已对照当前 Roar.lua 的 desc() 与 cast()
+  * 职业亲和已对照 [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]]（GNOLL = Witchcraft；DOCTOR = PlagueDoctor，且 DOCTOR 区块没有 Roar）
+  * 最后更新：2026-12
+
+==== 代码参考 ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]] — 主要实现
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml|strings_all.xml (zh-rCN)]] — 简体中文名称与描述（Roar_Name = 咆哮）
+  * [[mr:roar_spell|机器可读参考页面]]
+
+==== 另请参阅 ====
+  * [[witchcraft_affinity|巫术亲和]]
+  * [[spells_overview|法术总览]]
+  * [[healing_spell|治疗法术]]
+  * [[electricity_buff|电击状态]]
+  * [[buffs|增益与减益]]
+
+{{tag> rpd spells witchcraft }}
