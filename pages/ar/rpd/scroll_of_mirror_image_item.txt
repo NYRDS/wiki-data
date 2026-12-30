@@ -6,10 +6,10 @@
 **لفافة الصورة المرآتية** هي لفافة سحرية تخلق نسخًا وهمية للقارئ. هذه الصور المرآتية يمكن أن تربك الأعداء، مما يساعد البطل على الهروب من المواقف الخطيرة.
 
 ==== التأثيرات ====
-  * تخلق 2-3 صور مرآتية للبطل
-  * الصور المرآتية تمتلك صحة قليلة لكنها تبدو مطابقة للبطل
-  * تستمر لمدة محدودة أو حتى يتم تدميرها
-  * تتبدد الصور المرآتية عند ضربها من قبل الأعداء
+  * تخلق 3 صور مرآتية بالضبط (الثابت NIMAGES = 3) في خلايا فارغة مجاورة للقارئ؛ وإن قلّت الخلايا الصالحة قلّ عدد الصور
+  * كل صورة هي كائن MirrorImage بصحة 1 (ht = 1)، وتُنسخ إليها مهارات الهجوم والدفاع ولفة ضرر البطل، ثم تصبح حيوانًا أليفًا له
+  * تتحطم الصورة بعد أول هجوم تشنّه على عدو (وتُدمَّر أيضًا بأي ضربة بسبب صحتها البالغة 1)
+  * لا يوجد مؤقت زمني للصور: تبقى حتى تُدمَّر، وهي محصنة ضد الغاز السام والشلل والاحتراق
 
 ==== الميكانيكا ====
   * تستهلك اللفافة عند الاستخدام
@@ -24,9 +24,9 @@
   * تساعد في الحفاظ على الصحة خلال المواجهات الخطيرة
 
 ==== التفاصيل التقنية ====
-  * **فئة Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java|ScrollOfMirrorImage.java]]
-  * **الفئة الأساسية:** تمتد من فئة Scroll
-  * **التنفيذ:** تخلق حلفاء وهميين مؤقتين يحاكون اللاعب
+  * **سكربت Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/ScrollOfMirrorImage.lua|ScrollOfMirrorImage.lua]] (هاجر من فئة Java)
+  * **كائن الصورة:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/MirrorImage.lua|MirrorImage.lua]] و [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/MirrorImage.json|MirrorImage.json]]
+  * **التنفيذ:** ينشئ حتى 3 نسخ في الخلايا المجاورة، ويزيل الاختفاء ويستهلك دورًا واحدًا
 
 ==== راجع أيضًا ====
   * [[ar:rpd:scroll_item|اللفافات]] - معلومات عامة عن اللفافات

@@ -29,10 +29,10 @@ Flechas de Veneno podem ser criadas usando uma Poção de Gás Tóxico em [[pt:r
 
 ==== Mecânicas ====
   * Ao acertar um inimigo, aplica o efeito de status [[pt:rpd:poison_buff|Veneno]]
-  * Duração base do veneno é 5f (definida como ''PoisonArrow.DURATION = 5f''), aumentada em 1 turno por nível do arco do qual foi disparada (se disparada de um arco)
-  * O veneno causa 1 dano por turno até passar ou o inimigo morrer
-  * O efeito de veneno acumula com veneno existente, atualizando a duração
-  * Não acumula com outros efeitos de status como Paralisia ou Queimadura
+  * A duração real do veneno é ''CharUtils.durationFactor(defender) * poisonFactor''; ao disparar de um arco, ''poisonFactor = 1 + firedFrom.level()'' (nível do arco), senão 1; resistência a veneno encurta a duração via durationFactor
+  * A antiga constante Java ''PoisonArrow.DURATION = 5f'' não era usada na fórmula e foi removida na migração para Lua; não existe duração base fixa de 5 turnos
+  * O dano do veneno por turno é ''floor(duraçãoRestante / 3) + 1'' (escala com a duração restante), não 1 fixo
+  * Reaplicar reutiliza o mesmo buff de Veneno e prolonga a duração restante; veneno é um buff independente e pode coexistir com Paralisia ou Queimadura
 
 ==== Detalhes de Implementação ====
   * **Script**: ''scripts/items/PoisonArrow.lua'' (migrado da classe Java)
@@ -53,8 +53,8 @@ Flechas de Veneno podem ser criadas usando uma Poção de Gás Tóxico em [[pt:r
 
 ==== Código Fonte ====
   * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]]
-  * Flecha Base (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfToxicGas.java|PotionOfToxicGas.java]] - Mecanismo de criação
+  * Escala flecha/arco (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - escalonamento de dano/precisão/atraso via firedFrom, STR 9 da flecha
+  * Poção de Gás Tóxico (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfToxicGas.lua|PotionOfToxicGas.lua]] - moistenArrow retorna PoisonArrow
   * Recursos de String: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1713-L1715|PoisonArrow_Name, PoisonArrow_Info, PoisonArrow_Gender]]
 
 ==== Outros Idiomas ====

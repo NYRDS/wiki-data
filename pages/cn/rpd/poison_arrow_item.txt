@@ -25,10 +25,10 @@
 
 ==== 机制 ====
   * 命中敌人时施加 [[cn:rpd:poison_buff|中毒]] 状态效果
-  * 基础中毒持续时间为 5f（定义为 ''PoisonArrow.DURATION = 5f''），若从弓发射则每级弓等级增加 1 回合
-  * 中毒每回合造成 1 点伤害，直至效果结束或敌人死亡
-  * 中毒效果可与现有中毒叠加，刷新持续时间
-  * 不与其他状态效果叠加，如 [[cn:rpd:paralysis_buff|麻痹]] 或 [[cn:rpd:burning_buff|燃烧]]
+  * 实际中毒持续时间为 ''CharUtils.durationFactor(defender) * poisonFactor''；从弓发射时 ''poisonFactor = 1 + firedFrom.level()''（弓等级），否则为 1；中毒抗性会经 durationFactor 缩短
+  * 旧 Java 常量 ''PoisonArrow.DURATION = 5f'' 并未用于实际施加公式，迁移到 Lua 后已删除，不存在固定 5 回合基础持续
+  * 中毒每回合伤害为 ''floor(剩余持续时间 / 3) + 1''（随剩余时间缩放），并非固定 1 点
+  * 再次施加会复用同一个中毒 buff 并延长剩余时间；中毒是独立 buff，可与 [[cn:rpd:paralysis_buff|麻痹]]、[[cn:rpd:burning_buff|燃烧]] 共存
 
 ==== 实现细节 ====
   * **脚本**: ''scripts/items/PoisonArrow.lua'' (从 Java 类迁移)
@@ -42,7 +42,7 @@
   * **特殊激活**: 在施加中毒前调用 ''activateSpecial(attacker, defender, damage)''
 
 ==== 获取方式 ====
-  * **仅限创建**: 无法作为随机战利品找到；必须通过浸润创建
+  * **获取方式**: 可通过浸润制作，也会在宝库房间的 BULLETS 战利品表中出现（Treasury.json / SpidersTreasury.json，权重 2）
   * **所需材料**: [[cn:rpd:common_arrow_item|普通箭矢]] + [[cn:rpd:potion_of_toxic_gas_item|剧毒气体药水]]
   * **炼金**: 游戏炼金系统的一部分，用于创建特殊弹药
 
@@ -64,18 +64,18 @@
 
 ==== 源代码 ====
   * Lua 脚本：[[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]] (主要实现)
-  * 基础 Arrow (Java)：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfToxicGas.java|PotionOfToxicGas.java]] - 创建机制
+  * 箭矢/弓缩放 (Java)：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - firedFrom 伤害/命中/延迟缩放，箭矢 STR 9
+  * 剧毒气体药水 (Lua)：[[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfToxicGas.lua|PotionOfToxicGas.lua]] - moistenArrow 返回 PoisonArrow
   * 字符串资源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1713-L1715|PoisonArrow_Name 和 PoisonArrow_Info 字符串]]
   * 俄语字符串资源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1666-L1668|俄语 PoisonArrow 字符串]]
   * JSON 配置：Treasury.json 和 SpidersTreasury.json (战利品表)
-  * 中毒机制：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]]
-  * 创建配方：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Moistening.java#L64-L66|Moistening.java 中的浸润配方]]
+  * 中毒机制：[[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Poison.lua|Poison.lua]] - 每回合伤害公式
+  * 浸润逻辑：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - moistenArrow / reallyMoistArrows（箭头转换在 PotionOfToxicGas.lua）
   * 基础属性：[[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L13-L20|PoisonArrow.lua desc() 函数]]
   * 攻击机制：[[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L22-L30|PoisonArrow.lua attackProc 方法]]
   * 价格计算：[[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L17|PoisonArrow.lua pricePerUnit]]
 
 ==== 备注 ====
-毒箭是炼金系统的关键部分，允许玩家从常见资源创建强力弹药。在对抗多个敌人或需要保持距离的情况下特别有效。中毒效果基础持续 5 回合，使用的弓等级越高持续时间越长。
+毒箭是炼金系统的关键部分，允许玩家从常见资源创建强力弹药。在对抗多个敌人或需要保持距离的情况下特别有效。中毒持续时间由 durationFactor 与弓等级共同决定（见上文公式），并不存在固定的 5 回合基础值。
 
 {{tag> rpd 物品 弹药 远程 剧毒气体 中毒 }}

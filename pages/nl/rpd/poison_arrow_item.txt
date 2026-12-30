@@ -29,10 +29,10 @@ Gifpijlen kunnen worden gecreëerd door een [[nl:rpd:potion_of_toxic_gas_item|Dr
 
 ==== Mechanica ====
   * Bij raak van een vijand, past de [[nl:rpd:poison_buff|Gif]] statuseffect toe
-  * Basisfgifduur is 5f (gedefinieerd als ''PoisonArrow.DURATION = 5f''), verhoogd met 1 beurt per niveau van de boog waaruit afgevuurd (indien vanaf een boog)
-  * Gif veroorzaakt 1 schade per beurt tot het afneemt of de vijand sterft
-  * Giftige effect stackt met bestaand gif, vernieuwt duur
-  * Stackt niet met andere statuseffecten zoals [[nl:rpd:paralysis_buff|Verlamming]] of [[nl:rpd:burning_buff|Branding]]
+  * De werkelijke gifduur is ''CharUtils.durationFactor(defender) * poisonFactor''; bij afvuren vanaf een boog is ''poisonFactor = 1 + firedFrom.level()'' (boogniveau), anders 1; gifresistentie verkort de duur via durationFactor
+  * De oude Java-constante ''PoisonArrow.DURATION = 5f'' werd niet in de formule gebruikt en is bij de Lua-migratie verwijderd; er is geen vaste basisduur van 5 beurten
+  * Gifschade per beurt is ''floor(resterendeDuur / 3) + 1'' (schaalt met resterende duur), geen vaste 1 schade
+  * Opnieuw toepassen hergebruikt dezelfde Gif-buff en verlengt de resterende duur; gif is een onafhankelijke buff en kan samengaan met [[nl:rpd:paralysis_buff|Verlamming]] of [[nl:rpd:burning_buff|Branding]]
 
 ==== Implementatie Details ====
   * **Script**: ''scripts/items/PoisonArrow.lua'' (gemigreerd van Java klasse)
@@ -46,7 +46,7 @@ Gifpijlen kunnen worden gecreëerd door een [[nl:rpd:potion_of_toxic_gas_item|Dr
   * **Speciale Activering**: ''activateSpecial(attacker, defender, damage)'' wordt geroepen voordat gif wordt toegepast
 
 ==== Beschikbaarheid ====
-  * **Alleen Creatie:** Kan niet als willekeurige loot worden gevonden; moet worden gecreëerd door bevochtiging
+  * **Ook als buit:** Verschijnt in de BULLETS-buitentabel van schatkamers (Treasury.json / SpidersTreasury.json, gewicht 2), naast creatie via bevochtiging
   * **Vereiste Materialen:** [[nl:rpd:common_arrow_item|Gewone Pijl]] + [[nl:rpd:potion_of_toxic_gas_item|Drank van Giftig Gas]]
   * **Alchemie:** Deel van het alchemiesysteem van het spel voor het creëren van speciale munitie
 
@@ -68,17 +68,17 @@ Gifpijlen kunnen worden gecreëerd door een [[nl:rpd:potion_of_toxic_gas_item|Dr
 
 ==== Broncode ====
   * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]] (hoofd implementatie)
-  * Basispijl (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfToxicGas.java|PotionOfToxicGas.java]] - Creatiemechanisme
+  * Pijl/boog-schaling (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - firedFrom schade/nauwkeurigheid/vertraging, pijl STR 9
+  * Giftgasdrank (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfToxicGas.lua|PotionOfToxicGas.lua]] - moistenArrow geeft PoisonArrow
   * Tekstbronnen: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L859-L860|PoisonArrow_Name en PoisonArrow_Info strings]]
   * Russische Tekstbronnen: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L846-L847|Russische PoisonArrow strings]]
-  * Giftmechanica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]]
-  * Creatierecept: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Moistening.java#L64-L66|Moistening recept]]
+  * Giftmechanica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Poison.lua|Poison.lua]] - schadeformule per beurt
+  * Bevochtiging: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - moistenArrow / reallyMoistArrows (pijlconversie in PotionOfToxicGas.lua)
   * Basistatistieken: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L13-L20|PoisonArrow.lua desc() functie]]
   * Aanvalsmechanica: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L22-L30|PoisonArrow.lua attackProc]]
   * Prijsberekening: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L17|PoisonArrow.lua pricePerUnit]]
 
 ==== Opmerkingen ====
-Gifpijlen zijn een sleuteldeel van het alchemiesysteem, waardoor spelers krachtige munitie kunnen creëren uit algemene bronnen. Ze zijn bijzonder effectief bij het vechten tegen meerdere vijanden of in situaties waar je afstand kunt bewaren. Het giftige effect heeft een basisduratie van 5 beurten, met additionele duur gebaseerd op het niveau van de gebruikte boog.
+Gifpijlen zijn een sleuteldeel van het alchemiesysteem, waardoor spelers krachtige munitie kunnen creëren uit algemene bronnen. Ze zijn bijzonder effectief bij het vechten tegen meerdere vijanden of in situaties waar je afstand kunt bewaren. De gifduur wordt bepaald door durationFactor en het boogniveau (zie de formule hierboven); er is geen vaste basisduur van 5 beurten.
 
 {{tag> rpd items ammunition ranged toxic_gas poison }}

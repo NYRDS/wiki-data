@@ -6,10 +6,10 @@
 De **Spiegelbeeldrol** is een magische rol die illusoire duplicaten van de lezer creëert. Deze spiegelbeelden kunnen vijanden verwarren, waardoor de held gevaarlijke situaties kan ontsnappen.
 
 ==== Effecten ====
-  * Creëert 2-3 spiegelbeelden van de held
-  * Spiegelbeelden hebben minimaal gezondheid maar lijken identiek aan de held
-  * Duurt voor een beperkte tijd of totdat ze vernietigd worden
-  * Spiegelbeelden verdwijnen bij aanraking door vijanden
+  * Creëert precies 3 spiegelbeelden (constante NIMAGES = 3) in lege cellen naast de lezer; bij minder geldige cellen worden er minder gemaakt
+  * Elk beeld is een MirrorImage met 1 HP (ht = 1); aanval/verdediging/schade worden van de held gekopieerd en het beeld wordt een huisdier (pet) van de held
+  * Een beeld verbrijzelt na zijn eerste aanval op een vijand (en gaat door elke klap dood vanwege 1 HP)
+  * Er is geen tijdslimiet: beelden blijven tot ze vernietigd worden; ze zijn immuun voor ToxicGas, Paralysis en Burning
 
 ==== Mechanica ====
   * Verbruikt de rol bij gebruik
@@ -24,13 +24,13 @@ De **Spiegelbeeldrol** is een magische rol die illusoire duplicaten van de lezer
   * Helpt gezondheid te behouden tijdens gevaarlijke ontmoetingen
 
 ==== Technische Details ====
-  * **Java Klasse:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java|ScrollOfMirrorImage.java]]
-  * **Basisklasse:** Breidt Scroll-klasse uit
-  * **Implementatie:** Creëert tijdelijke bondgenoot-mobs die de speler nabootsen
+  * **Lua-script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/ScrollOfMirrorImage.lua|ScrollOfMirrorImage.lua]] (gemigreerd van Java)
+  * **Beeld-entiteit:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/MirrorImage.lua|MirrorImage.lua]] en [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/MirrorImage.json|MirrorImage.json]]
+  * **Implementatie:** Maakt tot 3 klonen in aangrenzende cellen, verbreekt onzichtbaarheid en kost 1 beurt
 
 ==== Zie Ook ====
   * [[nl:rpd:scroll_item|Rollen]] - Algemene informatie over rollen
   * [[nl:rpd:scroll_of_teleportation_item|Teleportatierol]] - Alternatief ontsnappingsmechanisme
-  * [[en:rpd:items|Items]] - Algemene informatie over voorwerpen
+  * [[nl:rpd:items|Items]] - Algemene informatie over voorwerpen
 
 {{tag> rpd items scrolls }}
