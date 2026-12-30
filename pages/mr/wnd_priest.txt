@@ -1,49 +1,149 @@
-====== Wnd Priest Window - Code References ======
+====== WndPriest / Healer Services Dialog - Code References ======
 
-{{ rpd:images:healer_npc_mob.png|Priest Window }}
+{{ rpd:images:healer_npc_mob.png|Healer NPC }}
 
 ==== Entity Information ====
-  * **Entity Kind:** WndPriest
-  * **Type:** window
-  * **Namespace:** rpd
-  * **Related NPC:** HealerNPC
+  * **Legacy window/string namespace:** `WndPriest`
+  * **Current type:** Lua-driven choice dialog (`RPD.chooseOption`) opened by the Healer NPC interaction
+  * **Related NPC kind:** `HealerNPC` (JSON + Lua; the old `HealerNPC.java` and `WndPriest.java` were deleted in the mob/item migration)
+  * **Lua entry:** `scripts/npc/Healer.lua`
+  * **Shared Java helpers:** `com.watabou.pixeldungeon.actors.CharUtils` (`goldPrice`, `healPatient`) and `com.watabou.pixeldungeon.items.Item#heal`
 
-==== Java Classes ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/windows/WndPriest.java|WndPriest.java]] - Main window implementation
-  * **Related NPC:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/npc/HealerNPC.java|HealerNPC.java]]
+==== Current Services (from scripts/npc/Healer.lua) ====
+  * Heal the interacting hero for `CharUtils.goldPrice(chr, 75)` gold
+  * If the hero has pets (`chr:getPets_l()`), heal every pet for `CharUtils.goldPrice(chr, 50) * #pets` gold total
+  * A cancel option reuses the `WndMovieTheatre_No` string
+  * There is **no identify service** in the current Healer dialog; identification lives in `CharUtils.identifyItem` and is used by the Fortune Teller, not the Healer
 
-==== Code Implementation ====
+==== Lua Scripts ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/Healer.lua|scripts/npc/Healer.lua]] - replaces the Java `HealerNPC` + `WndPriest`
+
+Verbatim cost and dialog logic:
+<code lua>
+local healCost   = RPD.CharUtils:goldPrice(chr, 75)
+
+local pets       = chr:getPets_l()
+local minionCost = RPD.CharUtils:goldPrice(chr, 50) * #pets
+
+local function dialog(index)
+    if index == 0 then
+        if chr:gold() < healCost then
+            return
+        end
+        chr:spendGold(healCost)
+        RPD.CharUtils:healPatient(chr)
+        self:say("HealerNPC_Message2")
+        return
+    end
+
+    if index == 1 then
+        if chr:gold() < minionCost then
+            return
+        end
+        chr:spendGold(minionCost)
+        for _, patient in pairs(pets) do
+            RPD.CharUtils:healPatient(patient)
+        end
+        self:say("HealerNPC_Message2")
+    end
+end
+</code>
+
+Verbatim option construction:
+<code lua>
+local text = RPD.format("{0}\n{1}", RPD.textById(instruction),
+        RPD.format("WndPriest_Instruction2", healCost))
+
+if #pets > 0 then
+    RPD.chooseOption(dialog,
+            self:getName(),
+            text,
+            RPD.format("WndPriest_Heal", healCost),
+            RPD.format("WndPriest_Heal_Minions", minionCost),
+            "WndMovieTheatre_No"
+    )
+else
+    RPD.chooseOption(dialog,
+            self:getName(),
+            text,
+            RPD.format("WndPriest_Heal", healCost),
+            "WndMovieTheatre_No"
+    )
+end
+</code>
+
+==== Java Helper Excerpts ====
+`CharUtils.goldPrice` (price math of the deleted `WndPriest`/`WndFortuneTeller`):
 <code java>
-// File: RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/windows/WndPriest.java
-public class WndPriest extends WndBag {
-    
-    public WndPriest(HealerNPC priest, Hero hero) {
-        super(priest);
-        // Setup healing services interface
+@LuaInterface
+public static int goldPrice(@NotNull Char buyer, int base) {
+    int price = (int) (base * GameLoop.getDifficultyFactor());
+    if (buyer.hasBuff(BuffFactory.RING_OF_HAGGLING)) {
+        price *= 0.9;
     }
-    
-    // Provides healing services:
-    // - Heal HP
-    // - Cure debuffs (poison, burning, etc.)
-    // - Remove hunger
-    // - Identify items
+    return price;
 }
+</code>
 
-==== Services Provided ====
-  * **HP Healing:** Restores hero's health
-  * **Debuff Removal:** Cures poison, burning, bleeding, and other negative effects
-  * **Hunger Relief:** Satisfies hunger
-  * **Item Identification:** Identifies unknown items (for a fee)
+`CharUtils.healPatient` (the deleted `WndPriest.doHeal` for a single patient):
+<code java>
+@LuaInterface
+public static void healPatient(@NotNull Char patient) {
+    Item.heal(patient, 1.0f);
+    patient.hunger().satisfy(BuffFactory.HUNGER_STARVING);
 
-==== Usage in Code ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/npc/HealerNPC.java|HealerNPC.java]] - Opens WndPriest when interacted with
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java#L239|MobFactory.java]] - Registers HealerNPC class
+    if (patient instanceof Mob && patient.getEntityKind().equals("Brute")) {
+        Badges.validateGnollUnlocked();
+    }
+}
+</code>
+
+`Item.heal` shows exactly which debuffs the heal clears:
+<code java>
+public static void heal(Char ch, float portion) {
+    if (healShim == null) {
+        healShim = new Item(POTION_HEALING);
+    }
+    ch.heal((int) (ch.ht() * portion), healShim);
+    Buff.detach(ch, BuffFactory.POISON);
+    Buff.detach(ch, BuffFactory.CRIPPLE);
+    Buff.detach(ch, BuffFactory.WEAKNESS);
+    Buff.detach(ch, BuffFactory.BLEEDING);
+}
+</code>
+
+==== JSON Configuration ====
+[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/HealerNPC.json|mobsDesc/HealerNPC.json]]:
+<code json>
+{
+   "baseSpeed"     :0,
+   "spriteDesc"    :"spritesDesc/HealerNPC.json",
+   "scriptFile"    :"scripts/npc/Healer",
+   "friendly"      :true,
+   "movable"       :false,
+   "aiState"       :"Passive",
+   "fraction"      :"NEUTRAL",
+   "immortal"      :true,
+   "npc"           :true,
+   "isHumanoid"    :true,
+   "ht"            :1,
+   "exp"           :0
+}
+</code>
 
 ==== String Resources ====
-  * **Window Title**: R.string.WndPriest_Title
-  * **Service Options**: Various strings for healing, curing, identifying
-  * **English**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
-  * **Russian**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|strings_all.xml]] (source of truth)
+From `RemixedDungeon/src/main/res/values/strings_all.xml` (the `WndPriest_*` keys are still used by the Lua dialog):
+<code xml>
+<string name="WndPriest_Heal">heal - {0} gold</string>
+<string name="WndPriest_Heal_Minions">Heal all your minions - {0} gold only!</string>
+<string name="WndPriest_Instruction2">If you seek help, I can provide healing service only for {0} gold coins!\nIf you are in search for holy Blessing, or, Lord forbid, was cursed, please meet with the Bishop in our humble church.</string>
+<string name="WndPriest_Instruction2_m">Welcome my son, welcome to the holy church of great Santa the Depth Lord! </string>
+<string name="WndPriest_Instruction2_f">Welcome my daughter, welcome to the holy church of great Santa the Depth Lord!</string>
+<string name="HealerNPC_Message2">Come back anytime you feel sick or hungry!</string>
+</code>
+
+  * English strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|values/strings_all.xml]]
+  * Russian strings (source of truth for ru pages): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|values-ru/strings_all.xml]]
 
 ==== Related mr Entities ====
   * [[mr:healer_npc|Healer NPC (Code Reference)]]

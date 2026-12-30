@@ -1,0 +1,58 @@
+====== Zatruta Strzała ======
+
+{{ rpd:images:poison_arrow_item.png|Zatruta strzała }}
+
+**Zatruta strzała** (wewnętrzna nazwa **PoisonArrow**, ang. *poison arrow*) to specjalna amunicja dystansowa w Remixed Dungeon, która zatruwa trafionego wroga. Według polskiego opisu w grze: „Błyszcząca kropla trucizny połyskuje na grocie tej strzały.”
+
+==== Opis ====
+Drewniana strzała z grotem nasączonym trucizną. Po trafieniu nakłada status **Zatrucie** (Poison), który zadaje obrażenia w czasie. Powstaje przez „namoczenie” stosu strzał Eliksirem Toksycznego Gazu.
+
+==== Właściwości ====
+  * **Typ:** amunicja strzał (rodzina `arrow`)
+  * **Podstawowe obrażenia:** 3–4 (`baseMin = 3`, `baseMax = 4`); po wystrzale z łuku mnożone przez współczynnik obrażeń łuku (`dmgFactor`) oraz bonus z przewagi siły
+  * **Opóźnienie:** 0.75 (`baseDly = 0.75`), następnie skalowane przez `dlyFactor` łuku
+  * **Celność:** mnożnik 1.0 (`baseAcu = 1`), następnie skalowany przez `acuFactor` łuku
+  * **Wymagana siła:** 9 (domyślna wartość dla rodziny strzał w `EquipableItem`)
+  * **Cena:** 5 złota za sztukę (`pricePerUnit = 5`)
+  * **Indeks grafiki:** 9 w atlasie przedmiotów
+  * **Zużycie:** strzała jest zużywana po wystrzale; strzały można składać w stosy
+
+==== Wytwarzanie (namaczanie) ====
+Zatrutą strzałę tworzy się akcją **Namocz** (`Potion_ACMoisten`) na Eliksirze Toksycznego Gazu: wybiera się stos strzał (filtr `MOISTABLE` akceptuje każdy rodzaj strzał), a eliksir zamienia odłączone strzały w Zatrute Strzały — do 10 sztuk na eliksir. Najczęściej używa się zwykłych strzał (**Common Arrow**, polska nazwa `strzała`).
+
+==== Mechanika zatrucia ====
+  * Przy trafieniu `attackProc` wywołuje `activateSpecial(...)`, a jeśli się powiedzie, nakłada buff **Zatrucie** przez `RPD.affectBuff`
+  * Czas trwania zatrucia: `CharUtils.durationFactor(defender) * poisonFactor`, gdzie `poisonFactor = 1 + poziomŁuku` dla strzału z łuku (w przeciwnym razie 1); odporność na truciznę skraca czas przez `durationFactor`
+  * Stała `PoisonArrow.DURATION = 5f` ze starej klasy Java nie była używana we wzorze i została usunięta podczas migracji do Lua — nie ma stałego czasu bazowego 5 tur
+  * Obrażenia z zatrucia w każdej turze wynoszą `floor(pozostałyCzas / 3) + 1` (rosną wraz z pozostałym czasem), zgodnie z `scripts/buffs/Poison.lua`
+  * Ponowne nałożenie odnawia ten sam buff i wydłuża jego pozostały czas; zatrucie może współistnieć z innymi statusami, np. paraliżem czy podpaleniem
+
+==== Zdobywanie ====
+  * **Namaczanie:** z dowolnych strzał i Eliksiru Toksycznego Gazu
+  * **Skarbiec:** Zatrute strzały występują też w tabeli łupów `BULLETS` w skarbcach (`levelsDesc/Treasury.json` i `SpidersTreasury.json`, waga 2)
+
+==== Strategia ====
+  * Dobre do zadawania ciągłych obrażeń przy niewielkim zużyciu zasobów
+  * Skuteczne przeciwko wrogom o umiarkowanej liczbie HP, których można wytruć na śmierć
+  * Przydatne w starciach z grupami — zatrucie osłabia wrogów przez pewien czas
+  * Nie warto marnować ich na wrogów, którzy szybko usuwają truciznę lub są na nią odporni
+  * Czas zatrucia rośnie wraz z poziomem ulepszenia łuku, a obrażenia strzały skalują się z łukiem
+
+==== Implementacja ====
+  * **Skrypt Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|scripts/items/PoisonArrow.lua]] — statystyki i proc zatrucia (migracja z `weapon/missiles/PoisonArrow.java`)
+  * **Buff zatrucia:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Poison.lua|scripts/buffs/Poison.lua]] — wzór obrażeń
+  * **Eliksir:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfToxicGas.lua|PotionOfToxicGas.lua]] — `moistenArrow` zwraca `"PoisonArrow"`
+  * **Skalowanie z łukiem:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] — `firedFrom`, współczynniki obrażeń/celności/opóźnienia, siła 9
+  * **Namaczanie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] — `moistenArrow` / `reallyMoistArrows`
+  * **Łupy:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] — tabela `BULLETS`
+  * **Polskie teksty:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pl/strings_all.xml|values-pl/strings_all.xml]] — `PoisonArrow_Name` / `PoisonArrow_Info`
+
+==== Weryfikacja treści ====
+  * Źródło: skrypt Lua `PoisonArrow.lua`, `Poison.lua`, `PotionOfToxicGas.lua` oraz wzory w `EquipableItem.java` i `Item.java`
+  * Dane zweryfikowane narzędziem `tools/find_entity_usage.py PoisonArrow` (brak klasy Java; implementacja Lua + wpis w `Treasury.json`)
+  * Nazwa i opis zgodne z polskimi zasobami gry (`values-pl/strings_all.xml`)
+
+==== Zobacz także ====
+  * [[en:rpd:poison_arrow_item|English]] — angielska wersja tej strony
+
+{{tag> rpd items ammunition ranged poison toxic_gas }}

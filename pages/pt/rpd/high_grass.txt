@@ -3,30 +3,37 @@
 **Grama Alta** é um tipo de terreno encontrado em Remixed Dungeon que obscurece o campo de visão do herói.
 
 ==== Descrição ====
-Grama Alta é um terreno que bloqueia a visão, impedindo que o herói veja além dele até que seja explorado. Ela oculta itens preciosos como [[pt:rpd:dewdrop_item|Orvalho]], mas também pode esconder mobs perigosos.
+A Grama Alta é um terreno que bloqueia a linha de visão além do próprio tile — a descrição do jogo diz que “a vegetação densa bloqueia a visão”. Ela pode esconder itens preciosos como o [[pt:rpd:dewdrop_item|Orvalho]], mas também pode ocultar mobs perigosos.
 
 ==== Mecânicas ====
-  * **ID do Terreno:** 15 (constante Terrain.HIGH_GRASS)
-  * **Flags:** PASSABLE | LOS_BLOCKING | FLAMMABLE
-  * **Efeito de Pisoteamento:** Transforma-se em grama normal (Terrain.GRASS)
-  * **Visibilidade:** Normalmente não bloqueia linha de visão para o jogador
-  * **Exploração:** Requer movimento físico para revelar o conteúdo
-  * **Conteúdo:** Pode conter [[pt:rpd:dewdrop_item|Orvalho]], sementes ou mobs
-  * **Movimentação:** Permite movimento normal sem penalidades
-  * **Itens Drops:** Pisotear pode produzir orvalho e sementes (chance aumenta com nível do Anel de Herbalismo)
-  * **Interações de Subclasse:**
-    - **Escoteiro:** Ganha 5 turnos de invisibilidade ao pisotear grama alta
-    - **Guardião:** Ganha pele de árvore (1/3 do HP) por um curto período ao pisotear grama alta
+  * **ID do Terreno:** 15 (constante `Terrain.HIGH_GRASS`)
+  * **Flags:** `PASSABLE | LOS_BLOCKING | FLAMMABLE`
+  * **Visibilidade:** O tile de grama alta em si é visível, mas bloqueia a linha de visão para os tiles além dele (diferente de não bloquear visão)
+  * **Efeito de Pisoteamento:** Quando o herói entra no tile, `HighGrass.trample` transforma o terreno em grama normal (`Terrain.GRASS`)
+  * **Partículas:** O pisoteio gera 4 partículas de folhas por padrão; 2 para o [[pt:rpd:scout_subclass|Escoteiro]] e 8 para o [[pt:rpd:warden_subclass|Guardião]]
+  * **Conteúdo:** Pisotear pode revelar [[pt:rpd:dewdrop_item|Orvalho]], sementes ou mobs escondidos
+  * **Movimentação:** Terreno passável, sem penalidade de movimento
+  * **Drops:** Pisotear pode produzir orvalho e sementes; a chance aumenta com o nível do Anel de Herbalismo (veja [[pt:rpd:ring_of_herbalism_item|Anel de Herbalismo]])
+  * **Interações de Subclasse (verificadas em `HighGrass.java`):**
+    * **[[pt:rpd:scout_subclass|Escoteiro]] (Scout, elfo):** Ganha 5 turnos de invisibilidade (`Buff.prolong(INVISIBILITY, 5)`) ao pisotear grama alta, e recebe apenas 2 partículas
+    * **[[pt:rpd:warden_subclass|Guardião]] (Warden, da Caçadora):** Recebe o buff Casca de Árvore (`BARKSKIN`) com nível mínimo de 1/3 do HP máximo (`ht/3`), e recebe 8 partículas. Não confundir com a subclasse **Guardião (Guardian)** do Gnoll, que não tem essa interação com grama
+
+==== Sobre as chances de drop ====
+  * **Orvalho:** teste `Random.Int(6) <= Random.Int(nivelHerbalismo + 1)`; sem o anel, a chance base é 1/6
+  * **Semente:** teste `Random.Int(18) <= Random.Int(nivelHerbalismo + 1)`; sem o anel, a chance base é 1/18
+  * O nível de Herbalismo usado é o nível do buff do [[pt:rpd:ring_of_herbalism_item|Anel de Herbalismo]]
 
 ==== Estratégia ====
-  * Revele gramas altas com cuidado, especialmente em áreas desconhecidas
-  * Pode conter [[pt:rpd:dewdrop_item|Orvalho]] valioso que ajuda na cura
-  * Esteja preparado para encontrar inimigos potenciais
-  * Útil para táticas de emboscada ou esconderijo temporário
-  * Use as habilidades de subclasse ao pisotear para benefícios adicionais
-  * Considere usar o [[pt:rpd:ring_of_herbalism_item|Anel de Herbalismo]] para aumentar drops de sementes e orvalho
+  * Revele a grama alta com cuidado, especialmente em áreas desconhecidas
+  * Ela pode esconder um [[pt:rpd:dewdrop_item|Orvalho]] valioso que ajuda na cura
+  * Esteja preparado para encontrar inimigos ocultos
+  * Útil para táticas de emboscada ou como esconderijo temporário
+  * Use os efeitos de subclasse ao pisotear: o Escoteiro ganha invisibilidade e o Guardião (Warden) ganha Casca de Árvore
+  * Considere usar o [[pt:rpd:ring_of_herbalism_item|Anel de Herbalismo]] para aumentar os drops de sementes e orvalho
 
 ==== Referências de Código ====
-  * Implementação: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Terrain.java|Terrain.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Terrain.java|Terrain.java]] — constante `HIGH_GRASS = 15` e flags
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/TerrainFlags.java|TerrainFlags.java]] — flags de terreno
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/features/HighGrass.java|HighGrass.java]] — lógica de pisoteio, drops e bônus de subclasse
 
 {{tag> rpd terrain environment exploration }}

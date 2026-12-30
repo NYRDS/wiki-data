@@ -2,83 +2,77 @@
 
 {{ rpd:images:poison_arrow_item.png|Poison Arrow }}
 
-**Poison Arrow** is a special ranged ammunition item in Remixed Pixel Dungeon that poisons enemies on hit.
+**Poison Arrow** is a special ranged ammunition item in Remixed Dungeon that poisons enemies on hit.
 
 ==== Description ====
-A wooden arrow with a head soaked in poison. When this arrow hits an enemy, it applies a poison status effect, causing continuous damage over time. This is created by "moistening" a Common Arrow with a [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]].
+A wooden arrow with a head soaked in poison. When this arrow hits an enemy, it applies a poison status effect, causing damage over time. It is created by "moistening" an arrow stack with a [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]].
 
 ==== Stats ====
-  * **Damage:** 3-4 points (base, increases when fired from a bow)
-  * **Delay:** 0.75x (relative to weapon firing speed)
-  * **Accuracy:** 1x (relative to weapon accuracy)
-  * **Required Strength:** 9
-  * **Durability:** Single use (consumed on impact)
-  * **Price:** 5 gold per arrow
-  * **Weight:** 1
+  * **Damage:** 3-4 base (''baseMin=3'', ''baseMax=4''); when fired from a bow these are multiplied by the bow's damage factor, plus a strength bonus
+  * **Delay:** 0.75 base multiplier (''baseDly=0.75''), then scaled by the bow's delay factor
+  * **Accuracy:** 1.0 base multiplier (''baseAcu=1''), then scaled by the bow's accuracy factor
+  * **Required Strength:** 9 (arrow-family default in ''EquipableItem'')
+  * **Consumable:** The arrow is spent when fired
+  * **Price:** 5 gold per arrow (''pricePerUnit=5'')
+  * **Sprite index:** 9 in the items atlas
 
 ==== Properties ====
-  * **Type:** Throwing/Ammunition (Special)
-  * **Usage:** For use with ranged weapons like bows
-  * **Consumable:** Each arrow is consumed after being shot
-  * **Stackable:** Can stack up to very high quantities
+  * **Type:** Arrow ammunition (''family = "arrow"'')
+  * **Usage:** Fired from bows; the bow supplies the firing scaling and enchantment relay
+  * **Consumable:** Each arrow is consumed when shot
+  * **Stackable:** Arrows stack in quantity
   * **Special Effect:** Poisons the target on hit, causing damage over time
-  * **Upgradable when fired:** Damage increases with the bow's level
+  * **Scaling:** Poison duration grows with the firing bow's upgrade level; damage scales with the bow's damage factor
 
 ==== Creation ====
-Poison Arrows can be created by using a [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]] on regular [[en:rpd:common_arrow_item|Common Arrows]]. This process is called "moistening" and transforms the basic arrow into one with special properties.
+Poison Arrows are created with the **Moisten** action of a [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]]: select an arrow stack (the ''MOISTABLE'' filter accepts any arrow kind) and the potion converts the detached arrows into Poison Arrows — up to 10 arrows per potion. The usual base ammunition is the [[en:rpd:common_arrow_item|Common Arrow]].
 
 ==== Mechanics ====
-  * When hitting an enemy, applies the [[en:rpd:poison_buff|Poison]] status effect
-  * Base poison duration is 5f (defined as ''PoisonArrow.DURATION = 5f''), increased by 1 turn per level of the bow it was fired from (if fired from a bow)
-  * Poison causes 1 damage per turn until it wears off or enemy dies
-  * Poison effect stacks with existing poison, refreshing duration
-  * Does not stack with other status effects like [[en:rpd:paralysis_buff|Paralysis]] or [[en:rpd:burning_buff|Burning]]
+  * On a successful hit, ''attackProc'' calls ''activateSpecial(attacker, defender, damage)'' and, if it succeeds, applies the [[en:rpd:poison_buff|Poison]] buff through ''RPD.affectBuff''
+  * Applied poison duration is ''CharUtils.durationFactor(defender) * poisonFactor'', where ''poisonFactor = 1 + firedFrom.level()'' when fired from a bow (otherwise 1); a poison-resistant defender shortens it through ''durationFactor''
+  * The old Java constant ''PoisonArrow.DURATION = 5f'' was never used in the application formula and was removed in the Lua migration — there is no fixed 5-turn base duration
+  * Poison damage each turn is ''floor(remainingDuration / 3) + 1'' (it scales with remaining duration rather than dealing a flat 1), per ''scripts/buffs/Poison.lua''
+  * Reapplying poison reuses the same Poison buff and extends its remaining duration
+  * Poison is an independent buff and can coexist with [[en:rpd:paralysis_buff|Paralysis]] or [[en:rpd:burning_buff|Burning]]
 
 ==== Implementation Details ====
-  * **Script**: ''scripts/items/PoisonArrow.lua'' (migrated from Java class)
-  * **Family**: Arrow (uses weapon library)
-  * **Sprite**: item_PoisonArrow.png (image index 9)
-  * **Damage**: Min 3, Max 4 (base, increases with bow level when fired)
-  * **Delay**: Base delay 0.75
-  * **Price**: 5 gold per arrow (quantity-based)
-  * **Poison Application**: Handled in ''attackProc'' - applies Poison buff with duration factor
-  * **Poison Duration**: ''RPD.CharUtils:durationFactor(defender) * poisonFactor'' where poisonFactor = 1 + firedFrom:level() if fired from a bow
-  * **Special Activation': ''activateSpecial(attacker, defender, damage)'' is called before applying poison
+  * **Script:** ''scripts/items/PoisonArrow.lua'' (migrated from the Java class ''weapon/missiles/PoisonArrow.java'')
+  * **Family:** Arrow (uses the ''scripts/lib/weapon.lua'' data framework)
+  * **Sprite:** item atlas index 9 (''image = 9'')
+  * **Base stats:** Min 3, Max 4, Delay 0.75, price 5 per unit
+  * **Bow coupling:** Stays Java-side in ''EquipableItem'': on fire, MIN/MAX are multiplied by ''firedFrom.dmgFactor()'', ACU by ''acuFactor()'', DLY by ''dlyFactor()'', and excess strength (''effectiveSTR - requiredSTR > 2'') adds to max damage
+  * **Poison Application:** Handled in ''attackProc'' with the duration formula above
 
 ==== Availability ====
-  * **Creation Only:** Cannot be found as random loot; must be created by moistening
-  * **Required Materials:** [[en:rpd:common_arrow_item|Common Arrow]] + [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]]
-  * **Alchemy:** Part of the game's alchemy system for creating special ammunition
+  * **Moistening:** Created from arrows with a [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]]
+  * **Treasure:** Poison Arrows also appear in the ''BULLETS'' loot table of treasury rooms (''levelsDesc/Treasury.json'' and ''SpidersTreasury.json'', weight 2)
+  * **Required Materials:** Arrow stack (commonly [[en:rpd:common_arrow_item|Common Arrow]]) + [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]]
+  * **Alchemy:** Part of the game's item-moistening system for creating special ammunition
 
 ==== Strategy ====
   * Excellent for dealing sustained damage without expending many resources
   * Good against enemies with moderate health that can be poisoned to death
-  * Consider when facing groups, as poison will continue to weaken them over time
-  * Be careful not to waste on enemies that can clear poison quickly or are immune
-  * Effective against enemies that don't kill you immediately, allowing the poison to work
-  * Damage increases when fired from a bow, and poison duration increases with the bow's level
+  * Consider when facing groups, as poison continues to weaken them over time
+  * Be careful not to waste them on enemies that can clear poison quickly or are immune
+  * Poison duration increases with the firing bow's upgrade level, and the arrow's damage scales with the bow
 
 ==== Related ====
-  * [[en:rpd:common_arrow_item|Common Arrow]] - Base arrow for moistening
-  * [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]] - Required for creation
+  * [[en:rpd:common_arrow_item|Common Arrow]] - Base arrow commonly used for moistening
+  * [[en:rpd:potion_of_toxic_gas_item|Potion of Toxic Gas]] - Used to moisten arrows
   * [[en:rpd:arrows_item|All Arrow Types]] - Complete list of arrow variants
   * [[en:rpd:bows_and_arrows_item|Bows and Arrows]] - Weapons compatible with arrows
   * [[en:rpd:alchemy|Alchemy]] - Creating special items
   * [[en:rpd:poison_buff|Poison Status Effect]] - Detailed information about poison mechanics
 
 ==== Source Code ====
-  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]] (main implementation)
-  * Base Arrow (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfToxicGas.java|PotionOfToxicGas.java]] - Creation mechanism
-  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L859-L860|PoisonArrow_Name and PoisonArrow_Info strings]]
-  * Russian String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L846-L847|Russian PoisonArrow strings]]
-  * Poison mechanics: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Poison.java|Poison.java]]
-  * Creation recipe: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Moistening.java#L64-L66|Moistening recipe]]
-  * Base stats: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L13-L20|PoisonArrow.lua desc() function]]
-  * Attack mechanics: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L22-L30|PoisonArrow.lua attackProc]]
-  * Price calculation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua#L17|PoisonArrow.lua pricePerUnit]]
-
-==== Notes ====
-Poison Arrows are a key part of the alchemy system, allowing players to create powerful ammunition from common resources. They're particularly effective when fighting multiple enemies or in situations where you can maintain distance. The poison effect has a base duration of 5 turns, with additional duration based on the level of the bow used to fire them.
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PoisonArrow.lua|PoisonArrow.lua]] - arrow stats and poison proc
+  * Poison buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/buffs/Poison.lua|Poison.lua]] - per-turn damage formula
+  * Toxic Gas potion: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/PotionOfToxicGas.lua|PotionOfToxicGas.lua]] - ''moistenArrow'' returns ''PoisonArrow''
+  * Arrow firing scaling: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - ''firedFrom'' damage/accuracy/delay scaling, arrow STR 9
+  * Moisten logic: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - ''moistenArrow'' / ''reallyMoistArrows''
+  * Arrow family framework: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/lib/weapon.lua|weapon.lua]]
+  * Treasury loot: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - BULLETS table
+  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - ''PoisonArrow_Name'' / ''PoisonArrow_Info''
+  * Russian String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|values-ru/strings_all.xml]]
 
 {{tag> rpd items ammunition ranged toxic_gas poison }}

@@ -14,8 +14,8 @@
   * **Parent (ImmortalNPC)**: JSON + Lua based
 
 ===== Usage in Code =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java#L239|MobFactory.java]] - registers HealerNPC class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/windows/WndPriest.java|WndPriest.java]] - interacts with HealerNPC
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] - registers HealerNPC kind
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/Healer.lua|Healer.lua]] - interaction dialog (replaces the deleted `WndPriest.java`; still uses `WndPriest_*` string keys)
 
 ===== JSON Configuration =====
 Implemented in JSON (mobsDesc/HealerNPC.json) with Lua script (scripts/npc/Healer.lua)
@@ -52,12 +52,12 @@ Implemented in JSON (mobsDesc/HealerNPC.json) with Lua script (scripts/npc/Heale
 
 ===== Entity Behavior =====
   * **Immobile**: The HealerNPC cannot move (movable = false)
-  * **Interaction**: Opens WndPriest window when interacted with
+  * **Interaction**: Opens the Lua healing choice dialog (`RPD.chooseOption` in `Healer.lua`, using the legacy `WndPriest_*` strings) when interacted with
   * **Automatic Messages**: Says random phrases when hero is nearby
   * **Special Ability**: Provides healing services through WndPriest interface
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/npc/Healer.lua|scripts/npc/Healer.lua]] - interaction, healing and minion-healing options (the old `HealerNPC.java`/`WndPriest.java` were deleted)
 
 ===== Related mr Entities =====
   * [[mr:wnd_priest|Wnd Priest (Code Reference)]]
