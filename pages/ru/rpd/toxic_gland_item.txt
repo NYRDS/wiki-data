@@ -1,0 +1,60 @@
+====== Токсичная железа ======
+
+{{ rpd:images:toxic_gland_item.png|Токсичная железа }}
+
+**Токсичная железа** — это алхимический материал в Remixed Dungeon, добываемый из побеждённых врагов. Используется как ингредиент алхимии и в основном добывается классом Чумной врач с помощью критических ударов Пилой для костей.
+
+==== Описание ====
+Токсичная железа, добытая из побеждённого врага. Эти железы наполнены сильными токсинами и могут использоваться в алхимических процессах.
+
+==== Свойства ====
+  * **Тип:** Материал / Компонент крафта
+  * **Складывается:** Да
+  * **Цена:** 0 золота (не продаётся, добыча Врача)
+  * **Изображение:** materials.png (индекс 3)
+
+==== Добыча ====
+  * **Класс Чумной врач:** Критические удары [[ru:rpd:bone_saw_item|Пилой для костей]] с шансом добывают Токсичные железы из трупов (вместе с [[ru:rpd:rotten_organ_item|Гнилым органом]] и [[ru:rpd:bone_shard_item|Осколком кости]])
+  * **Взаимодействие с трупом:** Использование Пилы для костей на трупах даёт добываемые материалы
+
+==== Использование ====
+  * **Алхимия:** Используется как ингредиент в алхимических рецептах (см. `scripts/alchemy_recipes.json`)
+  * **Крафт:** Материал для различных процессов изготовления
+
+==== Реализация ====
+Токсичная железа реализована как предмет на Lua-скрипте:
+  * **Lua-скрипт:** `scripts/items/ToxicGland.lua`
+  * **Логика добычи:** `scripts/items/BoneSaw.lua` (критические удары дают ToxicGland, RottenOrgan или BoneShard)
+  * **Рецепты алхимии:** `scripts/alchemy_recipes.json`
+  * Использует библиотеку предметов через `require "scripts/lib/item"`
+  * Не является Java-классом — полностью управляется данными через Lua
+
+==== Проверка контента ====
+  * Источник информации: Lua-скрипт [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ToxicGland.lua|ToxicGland.lua]]
+  * Логика добычи: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BoneSaw.lua|BoneSaw.lua]]
+  * Строковые ресурсы: `ToxicGland_Name` и `ToxicGland_Info` из strings_all.xml
+  * Последнее обновление: текущая версия, источник: код Remixed Dungeon
+
+==== Кодовые ссылки ====
+  * Lua-скрипт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ToxicGland.lua|ToxicGland.lua]]
+  * Логика добычи: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BoneSaw.lua|BoneSaw.lua]]
+  * Рецепты алхимии: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.json|alchemy_recipes.json]]
+  * Строковые ресурсы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
+
+==== Строковые ресурсы ====
+<code xml>
+<string name="ToxicGland_Name">Токсичная железа</string>
+<string name="ToxicGland_Info">Токсичная железа, добытая из поверженного врага. Эти железы наполнены сильными токсинами и могут использоваться в алхимических процессах.</string>
+</code>
+
+==== См. также ====
+  * [[ru:rpd:bone_saw_item|Пила для костей]] - Инструмент для добычи Токсичных желёз
+  * [[ru:rpd:rotten_organ_item|Гнилой орган]] - Другой добываемый материал
+  * [[ru:rpd:bone_shard_item|Осколок кости]] - Другой добываемый материал
+  * [[ru:rpd:doctor_class|Класс Чумного врача]]
+  * [[ru:rpd:alchemy_mechanic|Алхимия]]
+
+==== Другие языки ====
+  * [[en:rpd:toxic_gland_item|English]]
+
+{{tag> rpd items materials crafting doctor harvest}}
