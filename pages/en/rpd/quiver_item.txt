@@ -7,34 +7,33 @@ The **Quiver** is a special bag in Remixed Dungeon designed to store arrows. It 
 ==== Item Properties ====
   * **Type**: Bag (arrow container)
   * **Price**: 50 gold
-  * **Image**: ItemSpriteSheet.QUIVER_COMMON
+  * **Image**: ItemSpriteSheet.QUIVER (137)
   * **Capacity**: Unlimited arrows
   * **Material**: Leather
 
 ==== Description ====
-A leather quiver suitable to hold any amount of arrows. Because the Quiver extends `Bag` and the Burning buff's `applyToCarriedItems()` only iterates the backpack (skipping `Bag` instances), arrows stored in the Quiver are protected from the Burning effect; arrows left loose in the backpack can still be burned.
+A leather quiver suitable to hold any amount of arrows. As a Bag item, arrows stored in the Quiver are protected from carried-item effects that skip bags (for example Burning's carried-item scorch logic checks for Bag instances).
 
 ==== Acquisition ====
   * Sold by the shopkeeper in the Town level for 50 gold
-  * Can be found in shops
 
 ==== Strategy ====
-  * Essential for archer builds and Elf class characters who rely on bows
+  * Essential for archer builds and [[en:rpd:elf_class|Elf]] characters who rely on bows
   * Eliminates inventory management concerns for arrows
-  * Cost-effective at 50 gold considering unlimited capacity
-  * Protects stored arrows from the Burning buff (backpack arrows are not protected)
+  * Protects stored arrows from bag-skipping carried-item effects
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Quiver.java|Quiver.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java#L88|TownShopLevel.java#L88]] - Sold for 50 gold
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Quiver.lua|Quiver.lua]] (item script)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (registers Quiver bag kind)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] (sold in Town shop)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]] (bag behavior)
 
 ==== String Resources ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L860|Quiver_Name]]: quiver
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L861|Quiver_Info]]: Leather quiver suitable to hold any amount of arrows
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Quiver_Name, Quiver_Info]]
 
 ==== See Also ====
-  * [[en:rpd:bows_and_arrows_item|Bows and Arrows]] - Ranged weapon system
-  * [[en:rpd:common_arrow_item|Common Arrow]] - Basic arrow type
-  * [[en:rpd:wooden_bow_item|Wooden Bow]] - Basic bow
+  * [[en:rpd:bows_and_arrows_item|Bows and Arrows]]
+  * [[en:rpd:common_arrow_item|Common Arrow]]
+  * [[en:rpd:wooden_bow_item|Wooden Bow]]
 
 {{tag> rpd items bags arrows ranged }}

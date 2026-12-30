@@ -7,35 +7,33 @@
 ==== Свойства предмета ====
   * **Тип**: Сумка (контейнер для стрел)
   * **Цена**: 50 золота
-  * **Изображение**: ItemSpriteSheet.QUIVER_COMMON
+  * **Изображение**: ItemSpriteSheet.QUIVER (137)
   * **Вместимость**: Неограниченное количество стрел
   * **Материал**: Кожа
 
 ==== Описание ====
-Кожаный колчан, отлично подходящий для любых стрел. Поскольку Колчан наследуется от `Bag`, а бафф «Горение» в методе `applyToCarriedItems()` перебирает только рюкзак (пропуская экземпляры `Bag`), стрелки, хранящиеся в Колчане, защищены от эффекта Горения; стрелки, лежащие свободно в рюкзаке, всё ещё могут сгореть.
+Кожаный колчан, отлично подходящий для любых стрел. Поскольку колчан является сумкой (Bag), стрелы внутри него защищены от эффектов, которые пропускают предметы в сумках (например, логика обжига переносимых предметов у Burning пропускает экземпляры Bag).
 
 ==== Получение ====
   * Продаётся торговцем в Городе за 50 золота
-  * Можно найти в магазинах
 
 ==== Стратегия ====
-  * Необходим для билдов лучников и персонажей класса Эльф, полагающихся на луки
+  * Необходим для билдов лучников и персонажей класса [[ru:rpd:elf_class|Эльф]], полагающихся на луки
   * Устраняет проблемы с управлением инвентарём для стрел
-  * Выгоден за 50 золота, учитывая неограниченную вместимость
-  * Защищает хранящиеся стрелки от баффа «Горение» (стрелки в рюкзаке не защищены)
+  * Защищает хранящиеся стрелы от эффектов, пропускающих сумки
 
 ==== Ссылки на код ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Quiver.java|Quiver.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java#L88|TownShopLevel.java#L88]] — продаётся за 50 золота
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Quiver.lua|Quiver.lua]] (скрипт предмета)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] (регистрация типа Quiver)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] (продажа в магазине города)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]] (поведение сумок)
 
 ==== Строковые ресурсы ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1815|Quiver_Gender]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1816|Quiver_Info]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1817|Quiver_Name]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml|Quiver_Name, Quiver_Info, Quiver_Name_Gen, Quiver_Gender]]
 
 ==== См. также ====
-  * [[ru:rpd:bows_and_arrows_item|Луки и Стрелы]] — система дальнобойного оружия
-  * [[ru:rpd:common_arrow_item|Обычная стрела]] — базовый тип стрелы
-  * [[ru:rpd:wooden_bow_item|Деревянный лук]] — базовый лук
+  * [[ru:rpd:bows_and_arrows_item|Луки и Стрелы]]
+  * [[ru:rpd:common_arrow_item|Обычная стрела]]
+  * [[ru:rpd:wooden_bow_item|Деревянный лук]]
 
 {{tag> rpd items bags arrows ranged }}

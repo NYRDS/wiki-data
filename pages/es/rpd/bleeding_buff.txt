@@ -2,34 +2,38 @@
 
 {{ rpd:images:bleeding_buff.png|Efecto de Estado de Sangrado }}
 
-**Sangrado** es un efecto de estado en Remixed Pixel Dungeon que causa daño continuo al personaje afectado con el tiempo.
+**Sangrado** es un efecto de estado en Remixed Dungeon que causa daño continuo al personaje afectado con el tiempo.
 
 ==== Efectos ====
-  * **Daño con el Tiempo**: Los personajes afectados reciben daño cada turno
-  * **Acumulación**: Múltiples acumulaciones de sangrado pueden aumentar el daño
-  * **Duración**: El efecto dura hasta que se cure o hasta que expire el temporizador
-  * **Reducción de Salud**: Reduce continuamente la salud con el tiempo
+  * **Daño con el tiempo**: El objetivo recibe daño en cada turno
+  * **Daño decreciente**: El nivel de sangrado disminuye con el tiempo y el efecto termina al llegar a 0
+  * **Retroalimentación visual**: El objetivo muestra un mensaje de estado y un efecto de salpicadura de sangre
 
 ==== Causas ====
-Sangrado puede ser infligido por:
-  * Ataques de [[es:rpd:yogs_teeth_mob|Dientes de Yog]]
-  * Ataques de [[es:rpd:albino_mob|Albino]]
-  * [[es:rpd:bone_saw_item|Sierra de Hueso]] (arma)
-  * [[es:rpd:tamahawk_item|Tomahawk]] (arma)
-  * [[es:rpd:hooked_dagger_item|Daga Gancho]] (arma)
-  * Encantamientos de sangrado en armas
+El sangrado puede ser infligido por:
+  * ataques de [[es:rpd:albino_rat_mob|Rata Albina]]
+  * ataques de [[es:rpd:yogs_teeth_mob|Dientes de Yog]]
+  * [[es:rpd:bone_saw_item|Sierra de Hueso]] (script de arma)
+  * [[es:rpd:hooked_dagger_item|Daga con Gancho]] (script de arma)
+  * [[es:rpd:tamahawk_item|Tomahawk]] (script de arma)
+  * trampa Gripping Trap (script de trampa)
 
 ==== Contraefectos ====
-  * [[es:rpd:potion_of_healing_item|Poción de Curación]] y objetos de curación similares
-  * Algunas criaturas pueden tener resistencia natural al sangrado
+  * [[es:rpd:potion_of_healing_item|Poción de Curación]] elimina el sangrado
+  * Carpaccio Congelado (efecto de comida) elimina el sangrado
+  * Algunas criaturas son inmunes al sangrado (por ejemplo, [[es:rpd:golem_mob|Gólem]] y el Elemental de Aire)
 
 ==== Código Fuente ====
-  * Clase Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Bleeding.java|Bleeding.java]]
-  * Recursos de Texto (Inglés): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L561|cadenas de Sangrado (línea 561)]]
+  * Buff en Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Bleeding.lua|Bleeding.lua]]
+  * Indicador de buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/ui/BuffIndicator.java|BuffIndicator.java]] (BLEEDING = 26)
+  * Descripción de muerte: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/ResultDescriptions.java|ResultDescriptions.java]]
+  * Estado del héroe: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]]
+  * Recursos de texto: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|BleedingBuff_Name, BleedingBuff_Info, Bleeding_Death, Char_StaBleeding, Hero_StaBleeding, ResultDescriptions_Bleeding]]
   * Datos legibles por máquina: [[mr:bleeding_buff|mr:bleeding_buff]]
 
 ==== Ver También ====
   * [[es:rpd:status_effects|Efectos de Estado]]
+  * [[es:rpd:buffs|Buffs y Debuffs]]
   * [[es:rpd:potion_of_healing_item|Poción de Curación]]
 
-{{tag> rpd status_effects buffs }}
+{{tag> rpd status_effects buffs bleeding }}

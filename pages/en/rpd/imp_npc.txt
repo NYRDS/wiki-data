@@ -2,77 +2,36 @@
 
 {{ rpd:images:imp_sprite.png|Imp Sprite }}
 
-**Ambitious Imp** — an [[en:rpd:npc|NPC]] in Remixed Dungeon that offers quests to the player in the City (5th dungeon level).
-
-===== General Information =====
-  * **Type:** [[en:rpd:npc|NPC]]
-  * **Behavior:** Friendly [[en:rpd:npc|NPC]], offers quests
-
-===== Description =====
-Imps are low-level demons. They're not known for their strength or magical might, but are quite intelligent and sociable. Many imps prefer to live with non-demons. The Ambitious Imp wants to start a business in the dungeon but faces problems from [[en:rpd:golem_mob|golems]] or [[en:rpd:monk_mob|monks]].
-
-===== Quests =====
-The Ambitious Imp offers two possible quests:
-  * **[[en:rpd:golem_mob|Golem]] Quest:** Kill 6 [[en:rpd:golem_mob|golems]] in the City (5th dungeon level)
-  * **[[en:rpd:monk_mob|Monk]] Quest:** Kill 8 [[en:rpd:monk_mob|monks]] in the City (5th dungeon level)
-
-After completing the quest, the player receives a ring at +2 level, enchanted but cursed (the curse can be removed with a [[en:rpd:scroll_of_remove_curse_item|scroll of remove curse]]).
+**Ambitious Imp** is an [[en:rpd:npc|NPC]] in Remixed Dungeon that offers a kill quest in the [[en:rpd:city_level|City]].
 
 ==== Mechanics ====
-  * **Type:** NPC (Non-Player Character)
-  * **Location:** [[en:rpd:city_level|City]] level (depth 17-22)
-  * **Spawn Chance:** Random chance (higher at lower city depths)
-  * **Spawn Condition:** Dungeon depth > 16 with random chance of (20 - depth)
-  * **Quest Type:** Kill quest with 2 possible variations:
-    * **Golem Quest:** Kill 6 [[en:rpd:golem_mob|Golems]] and collect their tokens
-    * **Monk Quest:** Kill 8 [[en:rpd:monk_mob|Monks]] and collect their tokens
-  * **Defensive Ability:** Cannot be harmed (1000 defense skill, no damage taken)
-  * **Reward:** A specially upgraded ring (level 2, but cursed)
+  * **Type**: NPC (Non-Player Character)
+  * **Location**: City (depths 17+)
+  * **Behavior**: Friendly, unkillable quest giver
+  * **Quest variants** (chosen by quest state):
+    * **Golem quest**: bring 6 [[en:rpd:dwarf_token_item|Dwarf Tokens]] from [[en:rpd:golem_mob|Golems]]
+    * **Monk quest**: bring 8 Dwarf Tokens from [[en:rpd:monk_mob|Monks]]
+  * **Token drops**: During an active quest, killed Golems/Monks drop Dwarf Tokens (except palace servants / CityBossLevel and raised undead)
+  * **Reward**: A random ring from level treasury, upgraded twice and cursed, then identified and given to hero
 
 ==== Behavior ====
-  * Approaches the hero and offers a quest when first seen
-  * Reacts differently depending on whether the hero has tokens from required enemies
-  * Vanishes after quest completion, saying "See you, [Hero Name]!"
-  * If the hero has enough tokens when talking to the Imp, the reward window appears
-  * Quest is only active when the Imp has given the quest and it's not completed
-  * Doesn't attack the player
-  * Interacts with the player when approached
-  * Respawns in the City after killing [[en:rpd:golem_mob|golems]] or [[en:rpd:monk_mob|monks]] depending on the quest
-  * May disappear after completing the quest
+  * Greets the hero when first seen (if quest not yet given)
+  * When quest is given, checks hero inventory for enough Dwarf Tokens
+  * If enough tokens: offers reward, removes tokens, gives ring, completes quest, removes itself
+  * If not enough: shows reminder text
 
-==== Quest Mechanics ====
-  * **Golem Quest Option:** Alternative quest requiring 6 [[en:rpd:golem_mob|Golem]] tokens
-  * **Monk Quest Option:** Alternative quest requiring 8 [[en:rpd:monk_mob|Monk]] tokens
-  * Each time a targeted enemy is killed during an active Imp quest, a [[en:rpd:dwarf_token_item|Dwarf Token]] will drop
-  * Reward is a random ring from the level treasury, upgraded to +2 but cursed
-
-==== Strategy ====
-  * This quest is generally worth completing as the ring reward is valuable despite being cursed
-  * The quest is often easier if you can avoid the required enemy type until you're stronger
-  * The cursed ring can be uncursed later with a [[en:rpd:scroll_of_remove_curse_item|Scroll of Remove Curse]]
-  * Since Imps are unkillable, they're safe to interact with even when low on health
-
-==== Content Verification ====
-  * Information Source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java|Imp.java]]
-  * Stats and behavior extracted directly from source code
-  * Dialogue from string resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1845-L1853|strings_all.xml]]
-  * Last Updated: December 12, 2025
-
-===== Code Reference =====
-  * Java class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java|Imp.java]]
-  * Java class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java|NPC.java]] (parent class)
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1845-L1853|Imp strings (lines 1845-1853)]]
-  * Quest implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#L70-L137|Imp.Quest class]]
-  * Reward mechanics: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#L127-L131|Reward ring creation]]
-  * Spawn location: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/CityLevel.java#L219-L221|CityLevel.spawnMobs()]]
-  * Journal entry: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Journal.java#L31|Journal.Feature.IMP.desc()]]
+==== Source Code ====
+  * Lua script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/Imp.lua|Imp.lua]]
+  * Quest library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/quest.lua|quest.lua]]
+  * Mob library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/mob.lua|mob.lua]]
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Imp_* / WndImp_* strings]]
 
 ==== Related ====
-  * [[en:rpd:npc|NPCs]] — Other non-player characters
-  * [[en:rpd:golem_mob|Golem]] — Enemy for one of the quest variations
-  * [[en:rpd:monk_mob|Monk]] — Enemy for one of the quest variations
-  * [[en:rpd:dwarf_token_item|Dwarf Token]] - The quest item that drops from quest targets
-  * [[en:rpd:scroll_of_remove_curse_item|Scroll of Remove Curse]] — For removing curse from the reward
-  * [[en:rpd:city_level|City]] - The level where Imp appears
+  * [[en:rpd:npc|NPCs]]
+  * [[en:rpd:golem_mob|Golem]]
+  * [[en:rpd:monk_mob|Monk]]
+  * [[en:rpd:dwarf_token_item|Dwarf Token]]
+  * [[en:rpd:city_level|City]]
+  * [[en:rpd:scroll_of_remove_curse_item|Scroll of Remove Curse]]
 
 {{tag> rpd npcs questgivers demons quest city}}
