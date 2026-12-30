@@ -3,51 +3,51 @@
 {{ rpd:images:cripple_buff.png|Cripple Buff }}
 
 ===== Java Classes =====
-  * ''com/watabou/pixeldungeon/actors/buffs/Cripple.java'' - Main buff implementation
-  * Extends: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/FlavourBuff.java|FlavourBuff]]
-  * Registered in: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]]
+  * ''com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java'' - Registers the Cripple buff kind
+  * ''com/watabou/pixeldungeon/actors/buffs/FlavourBuff.java'' - Base buff class
+  * ''com/watabou/pixeldungeon/ui/BuffIndicator.java'' - Buff indicator icon (CRIPPLE = 23)
+  * ''com/watabou/pixeldungeon/levels/features/Chasm.java'' - Applies Cripple on fall
+  * ''com/watabou/pixeldungeon/actors/hero/Hero.java'' - Shows crippled status message
 
-===== Java Class Content =====
-<code java>
-package com.watabou.pixeldungeon.actors.buffs;
+===== Lua Script =====
+  * ''scripts/buffs/Cripple.lua'' - Buff implementation (migrated from Java)
+  * ''scripts/lib/commonClasses.lua'' - Registers RPD.Buffs.Cripple
+  * ''scripts/lib/buff.lua'' - Buff library
 
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.sprites.CharSprite;
-import com.watabou.pixeldungeon.ui.BuffIndicator;
+===== Lua Script Content =====
+<code lua>
+---
+--- Cripple: halves movement speed (was actors/buffs/Cripple.java)
+---
+local RPD  = require "scripts/lib/commonClasses"
+local buff = require "scripts/lib/buff"
 
-import com.nyrds.LuaInterface;
-
-@LuaInterface
-public class Cripple extends FlavourBuff {
-
-        public static final float DURATION      = 10f;
-
-        @Override
-        public int icon() {
-                return BuffIndicator.CRIPPLE;
+return buff.init{
+    desc  = function ()
+        return {
+            icon          = 23, -- BuffIndicator.CRIPPLE
+            name          = "CrippleBuff_Name",
+            info          = "CrippleBuff_Info",
         }
+    end,
 
-        @Override
-        public float speedMultiplier(Char chr) {
-                return 0.5f;
-        }
+    speedMultiplier = function(self, buff)
+        return 0.5
+    end,
 
-        @Override
-        public void attachVisual() {
-        target.showStatus(CharSprite.NEGATIVE, StringsManager.getVar(R.string.Char_StaCrippled));
-        }
+    attachVisual = function(self, buff)
+        buff.target:showStatus(RPD.CharSprite.NEGATIVE, RPD.statusLabel(buff.target, "Char_StaCrippled"))
+    end
 }
 </code>
 
 ===== Key Constants =====
-  * Duration: ''DURATION = 10f'' (10 turns)
-  * Speed Multiplier: ''speedMultiplier() = 0.5f'' (reduces movement speed by 50%)
+  * Duration: ''10'' (10 turns) - passed by callers via affectBuff/prolong
+  * Speed Multiplier: ''speedMultiplier() = 0.5'' (reduces movement speed by 50%)
   * Buff Indicator: ''BuffIndicator.CRIPPLE = 23''
 
 ===== JSON Configuration =====
-No dedicated JSON configuration file found. Buff is implemented entirely in Java.
+No dedicated JSON configuration file found. Buff is implemented in Lua.
 
 ===== String Resources =====
 English (''values/strings_all.xml''):
@@ -66,19 +66,23 @@ Russian (''values-ru/strings_all.xml''):
 <string name="Hero_StaCripple">Вы покалечены!</string>
 </code>
 
-===== Lua Scripts =====
-No Lua script implementation. This buff is implemented entirely in Java.
-
 ===== Usage in Code =====
 Applied by:
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Javelin.java|Javelin.java]] - On hit
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Javelin.lua|Javelin.lua]] - On hit
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/features/Chasm.java|Chasm.java]] - Falling into chasm
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/traps/GrippingTrap.java|GrippingTrap.java]] - Trap trigger
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Scorpio.java|Scorpio.java]] - Mob attack
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/traps/GrippingTrap.lua|GrippingTrap.lua]] - Trap trigger
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Scorpio.lua|Scorpio.lua]] - Mob attack (50% chance)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Acidic.lua|Acidic.lua]] - Mob attack
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/LastRites.lua|LastRites.lua]] - Spell effect
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Buffer.lua|Buffer.lua]] - Buff application
 
 Removed by:
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfHealing.java|PotionOfHealing.java]] - Healing potion
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/FrozenCarpaccio.java|FrozenCarpaccio.java]] - Food effect
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfHealing.lua|PotionOfHealing.lua]] - Healing potion (via potion.heal)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrozenCarpaccio.lua|FrozenCarpaccio.lua]] - Food effect
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Tengu.lua|Tengu.lua]] - Detaches on encounter
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Lich.lua|Lich.lua]] - Detaches
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/YogsHeart.lua|YogsHeart.lua]] - Detaches
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/potion.lua|potion.lua]] - Potion library
 
 ===== Related Buffs =====
   * [[mr:roots_buff|Roots Buff]] - Another movement-impairing buff
@@ -86,7 +90,7 @@ Removed by:
   * [[mr:paralysis_buff|Paralysis Buff]] - Complete movement prevention
 
 ===== See Also =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/FlavourBuff.java|FlavourBuff Base Class]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/ui/BuffIndicator.java|BuffIndicator]]
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/CharSprite.java|CharSprite]]
 
