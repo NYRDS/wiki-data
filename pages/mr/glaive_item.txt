@@ -5,23 +5,22 @@
 ===== Overview =====
 The Glaive is a tier-5 polearm weapon in Remixed Dungeon. It is a melee weapon that consists of a sword blade mounted on the end of a pole, providing extended reach.
 
-===== Java Classes =====
-  * Main Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Glaive.java|Glaive.java]]
-  * Parent Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Polearm.java|Polearm.java]]
-  * Inheritance: Glaive → Polearm → MeleeWeapon → Weapon
+===== Implementation (Lua) =====
+  * Current definition: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Glaive.lua|Glaive.lua]] (migrated from weapon/melee/Glaive.java)
+  * Weapon framework (damage/STR/range formulas): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]]
+  * Kind wrapper: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
 
 ===== Weapon Stats =====
-  * **Tier:** 5 (highest tier)
-  * **Accuracy:** 1.2 (20% accuracy bonus)
-  * **Delay:** 1.4 (40% slower attack speed)
-  * **Range:** 2 (can attack enemies 2 tiles away)
-  * **Slot:** Weapon slot (main hand)
-  * **Block Slot:** Left hand
-  * **Animation:** SPEAR_ATTACK
-  * **Flight:** Projectiles fly straight (isFliesStraight() returns true)
+  * **Tier:** 5
+  * **Accuracy:** 1.2
+  * **Delay:** 1.4
+  * **Range:** 2 (melee reach one tile beyond adjacent; desc `range = 2`)
+  * **STR:** typical 18 (`8 + 2 × tier`), reduced by 1 per upgrade
+  * **Slot:** Weapon slot (main hand); one-handed (`twoHanded` is not set)
+  * **Animation:** spear thrust (`anim = "spear"`)
 
-===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration file exists.
+===== JSON / Data =====
+No dedicated item JSON defines it; stats come from the Lua desc table. It appears with weight 1 in the WEAPON block of levelsDesc/Treasury.json (line 158), is stocked by ShopPainter, and is paired with WarHammer in WaterOfTransmutation.lua.
 
 ===== String Resources =====
 English (values/strings_all.xml):
@@ -133,7 +132,8 @@ Malay (values-ms/strings_all.xml):
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Glaive.lua|Glaive.lua]] - the item definition (family "melee", anim "spear")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/WaterOfTransmutation.lua|WaterOfTransmutation.lua]] - Glaive↔WarHammer transmutation pair
 
 ===== Sprite Reference =====
   * Sprite: ItemSpriteSheet.GLAIVE

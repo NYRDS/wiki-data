@@ -1,45 +1,42 @@
-====== Ring Of Thorns Item - Code References ======
+====== Ring of Thorns Item - Code References ======
 
 {{ rpd:images:ring_of_thorns_item.png|Ring of Thorns }}
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfThorns.java|RingOfThorns.java]] - Main item class extending Ring
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring.java]] - Parent class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Badges.java]] - Badge validation (validateRingOfThorns method)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/DM300.java|DM300.java]] - Boss drop source (33.3% chance)
+===== Implementation (Lua) =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfThorns.lua|RingOfThorns.lua]] - Current entity definition (migrated from items/rings/RingOfThorns.java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|ring.lua]] - Ring kind library the script extends
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/DM300.lua|DM300.lua]] - Boss drop logic (spawn hook)
+
+===== Java References =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Badges.java|Badges.java]] - validateRingOfThorns() (grants Badge.RING_OF_THORNS when the kind is known)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - Ring kind registry, ring gem sprite array, defenceProc dispatch
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+This entity is defined in Lua; no dedicated JSON configuration exists. Its boss drop is scripted in DM300.lua rather than a mob JSON loot table.
 
 ===== String Resources =====
+Located in values/strings_all.xml lines 1751-1752:
+
 <code xml>
 <string name="RingOfThorns_Name">Ring of Thorns</string>
 <string name="RingOfThorns_Info">Though this ring doesn\'t provide real thorns, an enemy that attacks you will itself be wounded by a fraction of the damage that it inflicts. Upgrading this ring won\'t give any additional bonuses.</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+===== Lua Definition (current facts) =====
+  * **Entity kind:** RingOfThorns (ring family, via scripts/lib/ring)
+  * **desc table:** `{ buff = "Thorns", price = 80, upgradable = false }`
+  * **random():** calls `item:level(1)`, so a freshly generated ring is +1
+  * **doPickUp():** calls `item:identify()`, `Badges:validateRingOfThorns()` and `Badges:validateItemLevelAcquired(item)`
+  * **defenceProc(self, item, buff, defender, enemy, damage):** `dmg = RPD.Random:IntRange(0, damage)`; when `dmg > 0` calls `enemy:damage(dmg, buff)`; always returns the original `damage`
+  * **Badge condition:** `Badges.validateRingOfThorns()` unlocks `Badge.RING_OF_THORNS` only when `EquipableItem.isRingKindKnown("RingOfThorns")` is true
 
-===== Implementation Details =====
-  * **Class**: com.watabou.pixeldungeon.items.rings.RingOfThorns
-  * **Extends**: Ring
-  * **Sprite**: ItemSpriteSheet.RING_DIAMOND or ItemSpriteSheet.RING_OPAL (varies)
-  * **Level**: Automatically set to +1 on random()
-  * **Upgradable**: No (isUpgradable() returns false)
-  * **Identify on pickup**: Yes (identify() called in doPickUp)
-  * **Badge**: Badge.RING_OF_THORNS (unlocked when ring is known)
-
-===== Special Properties =====
-  * **Thorns Effect**: Enemy takes random damage (0 to damage dealt) when attacking the wearer
-  * **Buff Class**: RingOfThorns.Thorns (inner class extending RingBuff)
-  * **Defence Proc**: damages the enemy with a random amount between 0 and the original damage dealt
-  * **Special Drop**: DM300 boss (33.3% chance, alternative to Chaos Crystal)
-
-===== Mob Drops =====
-  * DM300: 33.3% drop rate (alternative drop with Chaos Crystal)
+===== Drop Source =====
+  * **DM300** (`scripts/mobs/DM300.lua`, spawn hook guarded by a one-time `lootGranted` flag): a 50/50 branch chooses `ChaosCrystal` or `RingOfThorns:random()`; the chosen item is then registered with `self:loot(item, 0.333)`.
 
 ===== Related mr Entities =====
   * [[mr:ring_item|Ring (Item)]]
   * [[mr:dm300_mob|DM300 (Mob)]]
   * [[mr:chaos_crystal_item|Chaos Crystal (Item)]]
   * [[mr:badges_mechanic|Badges Mechanic]]
+
+{{tag> mr items reference rings}}

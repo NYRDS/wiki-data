@@ -2,52 +2,58 @@
 
 {{ rpd:images:ruby_crossbow_item.png|Ruby Crossbow }}
 
-The Ruby Crossbow is a masterwork ranged weapon combining dwarven engineering with magical ruby enchantments. It represents the pinnacle of crossbow technology.
+The Ruby Crossbow is a heavy tier-6 crossbow-kind ranged weapon in Remixed Dungeon. Its description calls it a deadly masterpiece of dwarven engineering.
 
 ==== Stats ====
   * **Tier**: 6
-  * **Damage**: 6 (1d6+6 base)
-  * **Speed**: 1.1x (Slower than normal)
-  * **Accuracy**: 1.6x (High accuracy)
-  * **Required Strength**: 20
-  * **Range**: 7 tiles
+  * **Own Base Damage**: 6-6 (for bow/crossbow kinds `min = max = tier`; fired arrows are scaled by the damage factor)
+  * **Delay**: 1.6 (slow reload)
+  * **Accuracy**: 1.1
+  * **Required Strength**: 20 (`8 + 2 × tier`)
+  * **Ammunition**: Arrows (uses [[en:rpd:common_arrow_item|Common Arrows]])
+
+==== Scaling ====
+  * **Damage Factor**: `1 + 1.1 * level` (`dmgFactor`)
+  * **Delay Factor**: `1 + 0.20 * level` (`dlyFactor`)
+  * **Accuracy Factor**: 1 (`acuFactor`, does not scale)
+  * The damage factor multiplies the fired arrow's base damage in `EquipableItem`, rather than adding to the weapon's own value of 6.
 
 ==== Description ====
-The Ruby Crossbow is a heavy crossbow with a ruby-embedded mechanism that enhances its power and accuracy. Its bolts hit with devastating force, making it one of the most damaging ranged weapons in the game. However, its weight and slow reload time require careful positioning.
+The Ruby Crossbow is a heavy crossbow with a ruby-embedded mechanism. Its bolts hit hard, but its weight and slow reload require careful positioning.
 
 ==== Mechanics ====
   * **Projectile**: Arrows (uses [[en:rpd:common_arrow_item|Common Arrows]] as ammunition)
-  * **Attack Range**: 7 tiles
   * **Damage Type**: Physical (piercing)
   * **Upgradeable**: Can be upgraded with [[en:rpd:scroll_of_upgrade_item|Scrolls of Upgrade]]
   * **Enchantments**: Compatible with [[en:rpd:enchantments|weapon enchantments]]
 
 ==== Special Properties ====
-  * **High Accuracy**: 1.6x accuracy multiplier makes it very reliable
-  * **High Damage**: Tier 6 damage output
-  * **Slow Reload**: 1.1x delay between shots
+  * **High Tier**: Tier 6, the highest weapon tier in the game
+  * **Slow Reload**: 1.6 base delay between shots
+  * **High Strength Requirement**: 20 base STR; insufficient strength applies the usual penalties
 
 ==== Strategy ====
   * Excellent for sniping high-value targets from a distance
-  * High accuracy makes it reliable even at max range
+  * High accuracy makes it reliable even at range
   * Slow fire rate means positioning is critical
   * Best used by characters with high strength (20+)
   * Synergizes well with [[en:rpd:ring_of_accuracy_item|Ring of Accuracy]]
 
 ==== Availability ====
-  * Rarely found in shops on later floors
-  * Can be found in treasure rooms
-  * Occasionally dropped by ranged enemies
+  * Appears in the RANGED table of `Treasury.json` with weight 1, making it a very rare find.
 
 ==== Code References ====
-  * Java Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/weapon/ranged/RubyCrossbow.java|RubyCrossbow.java]]
-  * Parent Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/guts/weapon/ranged/Crossbow.java|Crossbow.java]]
-  * Registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]]
+  * Lua Definition: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RubyCrossbow.lua|RubyCrossbow.lua]] - `tier=6, acu=1.1, dly=1.6, image=5, anim="crossbow"`
+  * Weapon Library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
+  * Framework and formulas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]]
+  * Treasury entry: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L54|Treasury.json line 54 (RubyCrossbow: 1)]]
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (RubyCrossbow_Name, RubyCrossbow_Info)
 
 ==== See Also ====
   * [[en:rpd:ranged_weapons|Ranged Weapons]]
   * [[en:rpd:crossbow_item|Crossbow]]
   * [[en:rpd:common_arrow_item|Common Arrow]]
   * [[en:rpd:arrows_item|Arrows]]
+  * [[en:rpd:ruby_bow_item|Ruby Bow]]
 
 {{tag> rpd weapons ranged crossbow tier6 }}

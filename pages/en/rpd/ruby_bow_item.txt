@@ -1,48 +1,48 @@
 ====== Ruby Bow ======
 {{ rpd:images:ruby_bow_item.png|Ruby Bow }}
 
-**Ruby Bow** is a unique [[en:rpd:bow_item|bow]] in Remixed Dungeon, a powerful bow for expert archers implemented via Lua script.
+**Ruby Bow** is a unique [[en:rpd:bow_item|bow]] in Remixed Dungeon, a powerful bow for expert archers defined by a Lua script.
 
 ==== General Information ====
-  * **Type:** [[en:rpd:bow_item|Bow]]
-  * **Rarity:** Very Rare (Treasury weight: 1)
+  * **Type:** [[en:rpd:bow_item|Bow]] (family `bow`)
+  * **Rarity:** Very Rare (Treasury RANGED weight: 1)
   * **Slot:** Main Hand (Ranged Weapon)
-  * **Range:** 5 tiles
-  * **Base Damage:** 5 (tier 5)
+  * **Tier:** 5
+  * **Own Base Damage:** 5-5 (for bows `min = max = tier`)
   * **Delay:** 1.5 (slow)
   * **Accuracy:** 0.8
-  * **Tier:** 5
+  * **Base Strength Requirement:** 18 (`8 + 2 × tier`)
 
 ==== Damage Scaling ====
-  * **Damage Factor:** `1 + 1.0 * level` (scales with upgrade level)
-  * **Delay Factor:** `1 + 0.20 * level`
-  * **Accuracy Factor:** 1 (does not scale)
-  * At level 0: 5 damage, 1.5 delay, 0.8 accuracy
-  * At level +3: 8 damage, 2.4 delay, 0.8 accuracy
+  * **Damage Factor:** `1 + 1.0 * level` (`dmgFactor`)
+  * **Delay Factor:** `1 + 0.20 * level` (`dlyFactor`)
+  * **Accuracy Factor:** 1 (`acuFactor`, does not scale)
+  * The damage factor multiplies the fired arrow's base damage in `EquipableItem` (projectile MIN/MAX are multiplied by `dmgFactor`), rather than adding to the bow's own value of 5.
+  * Delay is multiplied by its factor: at +3 the delay is `1.5 × (1 + 0.20 × 3) = 2.4`.
 
 ==== Special Properties ====
-  * Almost every arrow fired from it pierces through the enemy, leaving a huge hole in their body
-  * Requires significant strength for effective use (high STR requirement)
-  * Very difficult to pull the bowstring (high delay)
+  * According to its description, almost every arrow fired from it pierces through the enemy, leaving a huge hole in their body.
+  * Requires significant strength for effective use (base STR requirement 18).
+  * Very difficult to draw the bowstring (high base delay of 1.5).
 
 ==== Strategy ====
   * Excellent for experienced players with high stats
   * Ideal for attacking multiple enemies in a line due to piercing shots
-  * Requires appropriate strength level to use without penalties
+  * Requires an appropriate strength level to use without penalties
   * Superior weapon for ranged carnage at medium range
 
 ==== Obtaining ====
-  * Can be found as rare loot from strong enemies
-  * Sometimes appears in treasure chests (Treasury.json weight: 1)
-  * May result from [[en:rpd:alchemy_mechanic|alchemical]] recipes
+  * The Ruby Bow appears in the RANGED table of `Treasury.json` with weight 1, making it a very rare find.
+  * No specific mob drop or alchemy recipe is defined for it in the current data; the Treasury table is its only defined acquisition route.
 
 ==== Code References ====
   * Lua script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RubyBow.lua|RubyBow.lua]] - Complete item definition
-  * Tier 5 bow: base damage = tier = 5, min = max = tier
-  * desc table: `tier=5, acu=0.8, dly=1.5, image=4, anim="bow"`
+  * Weapon library: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
+  * Factor application and formulas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]]
+  * `desc` table: `tier=5, acu=0.8, dly=1.5, image=4, anim="bow"`
   * Hooks: `dmgFactor = 1 + 1.0*lvl`, `dlyFactor = 1 + 0.20*lvl`, `acuFactor = 1`
-  * Treasury reference: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json (RubyBow entry)]]
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1928-L1930|RubyBow strings]] - Name: "ruby bow", Info: "Only the greatest archers can use this ruby bow..."
+  * Treasury reference: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L57|Treasury.json line 57 (RubyBow: 1)]]
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1804-L1805|RubyBow_Name, RubyBow_Info]]
 
 ==== Related Items ====
   * [[en:rpd:weapon_item|Weapons]] - Other weapons

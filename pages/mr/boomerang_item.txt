@@ -1,60 +1,46 @@
-====== Boomerang Item ======
+====== Boomerang Item - Code References ======
 
 {{ rpd:images:boomerang_item.png|Boomerang }}
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Boomerang.java|Boomerang.java]] - Main Boomerang class implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java|MissileWeapon.java]] - Base class for Boomerang
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]] - Weapon base class
-  * Item factory: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L345|ItemFactory.java#L345]] (`registerItemClass(Boomerang.class)`)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L31|ItemSpriteSheet.java#L31]] - Sprite constant `BOOMERANG = 106`
+===== Implementation (Lua) =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Boomerang.lua|Boomerang.lua]] - Current data missile kind (migrated from items/weapon/missiles/Boomerang.java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]] - Shared weapon-kind wrapper (family "missile")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - Generic missile framework: return-to-hand, upgrade damage, enchant reroll, cast/circleBack
 
-===== JSON Configuration =====
-  * Starting items: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json#L87-L96|initHeroes.json#L87-L96]] (Huntress starts with Boomerang)
-  * Starting items (debug): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroesDebug.json#L87-L96|initHeroesDebug.json#L87-L96]] (Huntress starts with Boomerang)
-  * Treasury: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L152|Treasury.json#L152]] (Boomerang drop chance)
-  * Spiders Treasury: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L149|SpidersTreasury.json#L149]] (Boomerang drop chance)
-  * Note: No dedicated `MissileWeapons.json` exists; Boomerang damage is defined in the Java class (MIN=1, MAX=4 at base, +1/+2 per upgrade)
+===== JSON / Data References =====
+  * Starting item: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json#L87-L97|initHeroes.json]] - Huntress starts with an identified Boomerang in both items and quickslot
+  * Treasury: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L152|Treasury.json line 152]] - `"Boomerang": 0` (excluded from random WEAPON loot)
+  * No dedicated missile-weapons JSON entry; base stats live in the Lua desc table.
 
-===== String Resources (All Languages) =====
-  * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L315-L317|strings_all.xml#L315-L317]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Spanish: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L317-L319|strings_all.xml#L317-L319]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Portuguese (Brazilian): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L312-L314|strings_all.xml#L312-L314]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Russian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L314-L316|strings_all.xml#L314-L316]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Chinese (Simplified): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rCN/strings_all.xml#L311-L313|strings_all.xml#L311-L313]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Chinese (Traditional): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-zh-rTW/strings_all.xml#L314-L316|strings_all.xml#L314-L316]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * French: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml#L313-L315|strings_all.xml#L313-L315]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * German: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-de/strings_all.xml#L317-L319|strings_all.xml#L317-L319]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Italian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-it/strings_all.xml#L317-L319|strings_all.xml#L317-L319]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Japanese: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ja/strings_all.xml#L311-L313|strings_all.xml#L311-L313]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Korean: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ko/strings_all.xml#L306-L308|strings_all.xml#L306-L308]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Polish: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pl/strings_all.xml#L318-L320|strings_all.xml#L318-L320]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Ukrainian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-uk/strings_all.xml#L326-L328|strings_all.xml#L326-L328]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Hungarian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-hu/strings_all.xml#L311-L313|strings_all.xml#L311-L313]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Turkish: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-tr/strings_all.xml#L316-L318|strings_all.xml#L316-L318]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Greek: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-el/strings_all.xml#L311-L313|strings_all.xml#L311-L313]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Indonesian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-in/strings_all.xml#L316-L318|strings_all.xml#L316-L318]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Malay: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ms/strings_all.xml#L312-L314|strings_all.xml#L312-L314]] - Boomerang_Gender, Boomerang_Info, Boomerang_Name
-  * Dutch (partial): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-nl/strings_all.xml#L121|strings_all.xml#L121]] - Boomerang_Info only (Name and Gender missing)
-  * Vietnamese (partial): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-vi/strings_all.xml#L109|strings_all.xml#L109]] - Boomerang_Gender only (Name and Info missing)
-  * Arabic (partial): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ar/strings_all.xml#L124|strings_all.xml#L124]] - Boomerang_Info only (Name and Gender missing)
-  * Hebrew: not present in `values-he/strings_all.xml`
+===== String Resources =====
+English values/strings_all.xml lines 323-324 contain only `Boomerang_Info` and `Boomerang_Name` (there is no `Boomerang_Gender` key in the default file):
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+<code xml>
+<string name="Boomerang_Info">When thrown at the enemy this flat, curved, wooden missile will return to the hands of its thrower.</string>
+<string name="Boomerang_Name">boomerang</string>
+</code>
 
-===== Key Methods =====
-  * `attackProc(Char attacker, Char defender, int damage)` - On hit, calls `circleBack()` if the boomerang is the hero's ranged weapon
-  * `miss(int cell, Char thrower, Char enemy)` - On miss, also calls `circleBack()`
-  * `circleBack(int from, Char owner)` - Animates the boomerang back to the owner via `MissileSprite`, restores it to the originating inventory slot and quickslot
-  * `cast(Char user, int dst)` - Records `throwSlot` so `circleBack` can restore the original slot
-  * `upgrade()` / `upgrade(boolean enchant)` / `degrade()` - Each upgrade adds +1 MIN, +2 MAX; `degrade()` subtracts 1 MIN and 2 MAX
-  * `isFliesStraight()` - Returns false (boomerang returns in an arc)
-  * `isFliesFastRotating()` - Returns true
-  * `isUpgradable()` - Returns true
-  * `enchant(Enchantment ench)` - Re-rolls if the chosen enchant is `Piercing` or `Swing` (to prevent infinite loops)
-  * `time2equipBase()` - Returns 0
-  * `price()` - Returns 100
+Localized `Boomerang_*` keys exist under values-ru, values-es, values-fr, values-de, values-it, values-pl, values-pt-rBR, values-uk, values-nl, values-ar (Name/Info/Gender), values-ja, values-ko, values-hu, values-tr, values-el, values-in, values-ms, values-vi, values-zh-rCN, values-zh-rTW (Name/Info only), and values-he (Name/Gender, no Info). Line numbers drift between releases, so link to the language file rather than a fixed anchor.
+
+===== Lua Definition (current facts) =====
+  * **family:** missile
+  * **STR:** 10
+  * **min / max:** 1 / 4
+  * **dly:** 1.0
+  * **image:** 106 (ItemSpriteSheet boomerang region)
+  * **price:** 100
+  * **time2equip:** 0
+  * **returnsToHand:** true
+  * **rerollForbiddenEnchants:** true
+  * **upgradable:** true
+  * **isFliesStraight:** false (returns in an arc)
+  * **isFliesFastRotating:** true
+
+===== Framework Mechanics (EquipableItem.java) =====
+  * **Upgrade scaling:** for the missile family with `returnsToHand`, each upgrade does `MIN += 1; MAX += 2` (the old `Boomerang.upgrade()` override; EquipableItem.java around lines 1465-1469).
+  * **Enchant reroll:** with `rerollForbiddenEnchants`, a Piercing or Swing enchant is re-rolled in `EquipableItem.enchant()`; the same guard exists in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/enchants/Instability.lua|Instability.lua]].
+  * **Return flight:** `cast()` records `throwSlot`; `circleBack()` (formerly `Boomerang.circleBack`) restores the item to its originating inventory/quickslot slot. In MP lockstep the return is settled at throw time and the flight is cosmetic.
+  * **Spell synergy:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/ShootInEye.lua|ShootInEye.lua]] uses the equipped weapon's `damageRoll`.
 
 ===== Related Entities =====
   * [[en:rpd:huntress_class|Huntress]] - The class that starts with a Boomerang
