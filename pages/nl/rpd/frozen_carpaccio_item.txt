@@ -1,0 +1,56 @@
+====== Bevroren Carpaccio ======
+
+{{ rpd:images:frozen_carpaccio_item.png|Bevroren Carpaccio }}
+
+Bevroren Carpaccio is een voedselitem in Remixed Dungeon dat een willekeurig gunstig effect geeft wanneer het wordt geconsumeerd.
+
+==== Beschrijving ====
+Het is een stuk bevroren rauw vlees. De enige manier om het te eten is door er dunne plakjes van te snijden. En op die manier is het verrassend lekker. Bij consumptie geeft het een van de vier willekeurige gunstige effecten.
+
+==== Effecten ====
+Bij consumptie rolt Bevroren Carpaccio `Random.Int(5)` en past een van de vier effecten toe (gevallen 0-3; een worp geeft geen effect):
+  * **Onzichtbaarheid (geval 0):** Past Onzichtbaarheid-buff toe voor 15 beurten
+  * **Boomschors (geval 1):** Past Boomschors toe en verhoogt het niveau naar `chr:ht() / 4` indien lager
+  * **Reiniging (geval 2):** Verwijdert Vergiftiging, Verlamming, Verzwakking en Bloeding debuffs
+  * **Genezing (geval 3):** Geneest de held voor `chr:hp() + chr:ht() / 4`
+
+==== Verkrijging ====
+  * Laat vallen door [[nl:rpd:ice_elemental_mob|IJs Elementalen]] met een kans van 10% (`lootChance 0.1`)
+  * Laat vallen door [[nl:rpd:ice_guardian_mob|IJs Guardians]] met een kans van 20% (`lootChance 0.2`)
+  * Kan worden verkregen door [[nl:rpd:mystery_meat_item|Mysterieus Vlees]] te bevriezen (MysteryMeat `freeze()` hook retourneert FrozenCarpaccio)
+  * Verkocht door Herbergier NPC (hoeveelheid 10)
+
+==== Eigenschappen ====
+  * **Energie:** 120 (`Hunger.STARVING - Hunger.HUNGRY`)
+  * **Prijs:** 10 goud per eenheid
+  * **Branden:** Verandert in [[nl:rpd:mystery_meat_item|Mysterieus Vlees]] bij blootstelling aan vuur
+  * **Afbeelding:** 116 (ItemSpriteSheet.CARPACCIO)
+
+==== Strategie ====
+  * Zeer waardevol item vanwege willekeurige maar altijd gunstige effecten
+  * Bijzonder nuttig voor het verwijderen van negatieve statuseffecten in gevaarlijke situaties
+  * Het genezingseffect kan levensreddend zijn in noodsituaties (geneest voor meer dan volledige HP)
+  * Het onzichtbaarheidseffect kan helpen ontsnappen uit gevaarlijke situaties
+  * Het boomschorseffect biedt tijdelijke schadereductie
+
+==== Technische Details ====
+  * **Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrozenCarpaccio.lua|scripts/items/FrozenCarpaccio.lua]]
+  * **Implementatie:** Lua voedselsoort via `scripts/lib/food.lua`
+  * **Afbeelding:** 116 (ItemSpriteSheet.CARPACCIO)
+  * **Effectselectie:** Gebruikt `Random.Int(5)` (gevallen 0-3)
+  * **Brandtransformatie:** `burn()` retourneert `MysteryMeat`
+
+==== Inhoudsverificatie ====
+  * Informatiebron: Lua script `scripts/items/FrozenCarpaccio.lua` en mob loot JSONs
+  * Stats verificatie: Rechtstreeks uit script en `IceGuardian.json` / `IceElemental.json` gehaald
+  * Effectbeschrijvingen: Gebaseerd op scriptlogica en string resources
+  * Broncode: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrozenCarpaccio.lua|FrozenCarpaccio.lua]]
+
+==== Gerelateerd ====
+  * [[nl:rpd:food_item|Voedsel]] - Andere eetbare items in het spel
+  * [[nl:rpd:mystery_meat_item|Mysterieus Vlees]] - Kan worden omgezet in bevroren carpaccio door vuur
+  * [[nl:rpd:ice_elemental_mob|IJs Elementaal]] - Wezen dat dit item laat vallen
+  * [[nl:rpd:ice_guardian_mob|IJs Guardian]] - Wezen dat dit item laat vallen
+  * [[nl:rpd:ice_caves_level|IJs Grotten]] - Gebied waar dit item vaak wordt gevonden
+
+{{tag> rpd items food}}
