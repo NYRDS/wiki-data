@@ -2,10 +2,10 @@
 
 {{ rpd:images:spirit_of_pain_mob.png|Дух Боли }}
 
-**Дух Боли** (Spirit of Pain) — это призываемый моб в Remixed Dungeon, появляющийся когда Предательский дух получает урон. Эти духи имеют ограниченное время жизни и умирают через несколько ходов.
+**Дух Боли** (Spirit of Pain) — это призываемый моб в Remixed Dungeon. Предательский дух призывает его при проведении атаки с шансом 1/4; кроме того, бафф Heart of Darkness при получении урона призывает такого духа как питомца. Дух теряет 6 здоровья от собственной атаки каждый ход и при 80 HP погибает примерно за 14 ходов, если его не убить раньше.
 
 ==== Описание ====
-Осколок живой тьмы. Эти духи призываются Предательскими духами во время боя для помощи в сражении.
+Осколок ожившей тьмы. Эти духи призываются Предательскими духами во время боя для помощи в сражении.
 
 ==== Характеристики ====
   * **Здоровье:** 80
@@ -16,17 +16,18 @@
   * **Опыт за убийство:** 0 (опыт не даётся)
   * **Особенности:**
     * Летает (не ограничен препятствиями)
-    * Умирает автоматически через несколько ходов из-за самоповреждения
+    * Каждый ход получает 6 урона от самого себя и в итоге погибает
     * Призываемый моб
 
 ==== Способности ====
-  * **Таймер самоуничтожения:** Получает 6 урона каждый ход, пока не умрёт
+  * **Самоповреждение:** Получает 6 урона каждый ход, пока не умрёт; при 80 HP это примерно 14 ходов
   * **ИИ охоты:** Активно преследует врагов в состоянии охоты
   * **Полёт:** Может перемещаться над препятствиями и местностью
 
 ==== Появление ====
-  * Призывается Предательским духом (Treacherous Spirit)
-  * Связан с тёмной магией и внутренностями (Guts)
+  * Призывается Предательским духом ([[ru:rpd:treacherous_spirit_mob|Предательский дух]]) в обработчике атаки `attackProc` с шансом 1/4 (`scripts/mobs/TreacherousSpirit.lua`)
+  * Бафф Heart of Darkness в обработчике защиты `defenceProc` призывает Дух Боли как питомца (`scripts/buffs/HeartOfDarknessBuff.lua`)
+  * Механика Heart of Darkness происходит из набора guts
 
 ==== Тактика ====
   * Эти духи умирают сами по себе из-за самоповреждения
@@ -34,14 +35,16 @@
   * Сосредоточьтесь на Предательском духе-призывателе, а не на призванных Духах боли
 
 ==== Добыча ====
-  * Отсутствует (нет добычи, так как 0 опыта)
+  * Отсутствует: `lootChance` и `carcassChance` равны 0
 
 ==== Ссылки на код ====
   * Конфигурация моба: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/SpiritOfPain.json|mobsDesc/SpiritOfPain.json]]
   * Lua-скрипт поведения: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/SpiritOfPain.lua|scripts/mobs/SpiritOfPain.lua]] — наносит 6 урона самому себе каждый ход
+  * Призыватель: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/TreacherousSpirit.lua|TreacherousSpirit.lua]] — шанс 1/4 в `attackProc`
+  * Второй источник призыва: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/HeartOfDarknessBuff.lua|HeartOfDarknessBuff.lua]]
   * Спрайт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/SpiritOfPain.json|spritesDesc/SpiritOfPain.json]]
-  * Строковые ресурсы (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2115-L2118|SpiritOfPain строки (RU)]]
-  * Строковые ресурсы (EN): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2222-L2225|SpiritOfPain strings (EN)]]
+  * Строковые ресурсы (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2461-L2463|SpiritOfPain строки (RU)]]
+  * Строковые ресурсы (EN): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2038-L2039|SpiritOfPain strings (EN)]]
 
 ==== См. также ====
   * [[ru:rpd:treacherous_spirit_mob|Предательский дух]] — моб, который призывает этих духов

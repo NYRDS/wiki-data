@@ -2,7 +2,7 @@
 
 {{ rpd:images:spirit_of_pain_mob.png|Espírito da Dor }}
 
-O **Espírito da Dor** (Spirit of Pain) é um mob invocado que aparece quando um Espírito Traiçoeiro recebe dano. Estes espíritos têm uma vida limitada e morrem após alguns turnos.
+O **Espírito da Dor** (Spirit of Pain) é um mob invocado. Um Espírito Traiçoeiro invoca um quando realiza um ataque (chance de 1/4 no `attackProc`); o buff Heart of Darkness também invoca um como mascote quando seu portador é atingido. Os Espíritos da Dor recebem 6 de dano de si mesmos a cada turno e, com 80 de vida, morrem após cerca de 14 turnos se não forem mortos antes.
 
 ==== Descrição ====
 Um fragmento de escuridão viva. Estes espíritos são invocados por Espíritos Traiçoeiros durante o combate para auxiliar na batalha.
@@ -14,15 +14,19 @@ Um fragmento de escuridão viva. Estes espíritos são invocados por Espíritos 
   * **Dano:** 5-10
   * **Classificação de Defesa:** 20
   * **Experiência por Morte:** 0 (nenhuma experiência ganha)
-  * **Especial:** Morre automaticamente após alguns turnos devido a auto-dano
+  * **Especial:** Recebe 6 de auto-dano a cada turno e acaba morrendo por causa disso
 
 ==== Habilidades ====
-  * **Temporizador de Auto-destruição:** Recebe 6 de dano a cada turno até morrer
+  * **Temporizador de Auto-dano:** Recebe 6 de dano a cada turno até morrer; com 80 de vida, são cerca de 14 turnos
   * **IA de Caça:** Persegue ativamente inimigos quando em estado de caça
   * **Voo:** Pode mover-se sobre obstáculos e terreno
 
+==== Invocação ====
+  * Espírito Traiçoeiro: chance de 1/4 ao atacar (`attackProc` em `scripts/mobs/TreacherousSpirit.lua`)
+  * Buff Heart of Darkness: invocado como mascote na defesa (`defenceProc` em `scripts/buffs/HeartOfDarknessBuff.lua`)
+
 ==== Drope ====
-  * Nenhum (sem drops já que têm 0 EXP)
+  * Nenhum: `lootChance` e `carcassChance` são 0
 
 ==== Estratégia ====
   * Estes espíritos morrem por conta própria devido ao auto-dano
@@ -36,9 +40,10 @@ Um fragmento de escuridão viva. Estes espíritos são invocados por Espíritos 
 ==== Referências de Código Fonte ====
   * Configuração do Mob: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/SpiritOfPain.json|mobsDesc/SpiritOfPain.json]]
   * Script Lua de Comportamento: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/SpiritOfPain.lua|scripts/mobs/SpiritOfPain.lua]] — causa 6 de dano a si mesmo por turno
+  * Script do Invocador: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/TreacherousSpirit.lua|TreacherousSpirit.lua]] — chance de 1/4 no `attackProc`
   * Configuração do Sprite: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/SpiritOfPain.json|spritesDesc/SpiritOfPain.json]]
-  * Recursos de Strings (PT-BR): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L2218-L2221|SpiritOfPain strings (PT-BR)]]
-  * Recursos de Strings (EN): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2222-L2225|SpiritOfPain strings]]
+  * Recursos de Strings (PT-BR): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml#L2244-L2246|SpiritOfPain strings (PT-BR)]]
+  * Recursos de Strings (EN): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2038-L2039|SpiritOfPain strings]]
   * Anteriormente Java: SpiritOfPain.java (migrado para JSON + Lua)
 
 {{tag> rpd mobs espíritos vísceras invocados }}

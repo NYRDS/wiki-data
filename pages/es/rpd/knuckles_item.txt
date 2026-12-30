@@ -1,45 +1,51 @@
-====== Puños de Hierro ======
+====== Nudillera ======
 
-{{ rpd:images:knuckles_item.png|Puños de Hierro }}
+{{ rpd:images:knuckles_item.png|Nudillera }}
 
-Los **Puños de Hierro** (también conocidos como Nudilleras) son un arma cuerpo a cuerpo en Remixed Dungeon. Es una pieza de hierro moldeada para ajustarse alrededor de los nudillos.
+La **Nudillera** (nombre interno **Knuckles**; antes llamada «Puños de Hierro» en la wiki) es un arma cuerpo a cuerpo de Remixed Dungeon. Es una pieza de hierro moldeada para ajustarse alrededor de los nudillos.
 
 ==== Descripción ====
-Según el juego: "Una pieza de hierro moldeada para ajustarse alrededor de los nudillos." Es un arma de nivel 1 que requiere 10 de fuerza para usar efectivamente. El daño promedio de este arma es 3. Es un arma bastante rápida, y puede usarse sin pérdida seria de eficiencia incluso con fuerza insuficiente. Una característica distintiva de los Puños de Hierro es que no pueden ser desarmados.
+Según el juego: "Un pedazo de hierro moldeado para ajustarse alrededor de los nudillos." Es un arma de nivel (tier) 1 que requiere 10 de fuerza. Su daño base es 1-5 (promedio 3) y su retraso de ataque es 0.5, por lo que es un arma muy rápida. Un rasgo distintivo de la Nudillera es que no puede ser desarmada: el Monje no puede desarmar a un héroe que la lleve.
 
-==== Clase en Código ====
-  * **Clase Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Knuckles.java|Knuckles.java]]
-  * **Hereda de:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
+==== Implementación ====
+  * **Definición Lua del objeto:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Knuckles.lua|scripts/items/Knuckles.lua]] — tipo de arma de datos con `tier=1, acu=1.0, dly=0.5`
+  * **Marco compartido de armas:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] — fórmulas de fuerza, daño, precio y velocidad (antes `MeleeWeapon.java`)
+  * **Inmunidad al desarme:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java#L204|CharUtils.java:204]] — el desarme del Monje omite la entidad `Knuckles`
+  * La clase Java `Knuckles.java` se eliminó durante la migración de objetos a Lua/JSON.
 
 ==== Propiedades ====
-  * **Tipo de Arma:** Arma Cuerpo a Cuerpo
-  * **Nivel:** 1
-  * **Requisito de Fuerza:** 10
-  * **Daño Promedio:** 3
-  * **Velocidad de Ataque:** Rápida
-  * **Bonificación de Fuerza:** 1x (mejora normal de fuerza)
-  * **No puede ser desarmado:** Sí
-  * **Precio:** 15 oro
+  * **Tipo de Arma:** Arma cuerpo a cuerpo
+  * **Nivel (Tier):** 1
+  * **Requisito de Fuerza:** 10 (`8 + tier*2`)
+  * **Daño Base:** 1-5, promedio 3
+  * **Retraso de Ataque:** 0.5 (muy rápida)
+  * **Multiplicador de Precisión:** 1.0
+  * **Precio Base:** 20 oro (`20 * 2^(tier-1)`)
+  * **No puede ser desarmada:** Sí (inmune al desarme del Monje)
+  * **Mejora:** cada mejora reduce la fuerza requerida en 1 (mínimo 2) y aumenta el daño
+
+==== Interacción con la Fuerza ====
+  * Si la fuerza es inferior a la requerida, cada punto de sobrecarga multiplica el retraso de ataque por 1.2 y divide la precisión entre 1.5
+  * El retraso base de 0.5 mantiene a la Nudillera rápida incluso con déficit de fuerza, aunque las penalizaciones de precisión y velocidad siguen aplicándose
 
 ==== Estrategia ====
-  * **Arma inicial:** Buena opción para principiantes ya que no reduce la velocidad de ataque con fuerza insuficiente
-  * **Seguridad:** No puede ser desarmada, haciéndola segura para usar en combate cercano
-  * **Asequibilidad:** Precio bajo la hace accesible para comprar y mejorar
+  * **Arma inicial:** Buena opción para principiantes por su bajo requisito de fuerza y sus ataques muy rápidos
+  * **Seguridad:** No puede ser desarmada, lo que la hace fiable en combates prolongados contra Monjes
+  * **Economía:** Su bajo precio base la hace accesible para comprar y mejorar
 
 ==== Comparación con otras armas ====
-  * **Ventajas:** No puede ser desarmada, mantiene velocidad de ataque incluso con fuerza insuficiente
-  * **Desventajas:** Daño base bajo comparado con otras armas del mismo nivel
+  * **Ventajas:** No puede ser desarmada, ataque muy rápido, bajo requisito de fuerza
+  * **Desventajas:** Daño base bajo comparado con armas de niveles superiores
 
 ==== Contenido Verificado ====
-  * Fuente de información: Clase Java [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Knuckles.java|Knuckles.java]]
-  * Verificación de stats: Extraída directamente de los métodos de la clase Knuckles.java
-  * Descripciones de efectos: Basadas en análisis de código y recursos de texto
-  * Recursos de texto: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|Cadenas de Puños de Hierro en español]] (localización española)
+  * Fuente: script Lua [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Knuckles.lua|Knuckles.lua]] y las fórmulas de `EquipableItem.java`
+  * Verificación de estadísticas: derivada del descriptor `tier/acu/dly` y de las fórmulas compartidas de armas
+  * Recursos de texto: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L1260-L1261|Knuckles_Info / Knuckles_Name]] (localización española)
 
 ==== Páginas Relacionadas ====
-  * [[es:rpd:melee_weapon|Arma Cuerpo a Cuerpo]] - Información general sobre armas cuerpo a cuerpo
-  * [[es:rpd:weapon|Arma]] - Información general sobre sistema de armas
-  * [[es:rpd:strength|Fuerza]] - Mecánicas de requisito de fuerza
+  * [[es:rpd:melee_weapon_item|Arma Cuerpo a Cuerpo]] - Información general sobre armas cuerpo a cuerpo
+  * [[es:rpd:weapon_item|Arma]] - Información general sobre el sistema de armas
+  * **Fuerza** - Mecánicas de requisito de fuerza
   * [[es:rpd:hero_class|Héroe]] - Personaje jugable principal
   * [[es:rpd:mechanics_mechanic|Mecánicas]] - Mecánicas generales del juego
 

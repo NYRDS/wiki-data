@@ -2,43 +2,49 @@
 
 {{ rpd:images:knuckles_item.png|Knuckles }}
 
-**Knuckles** (also known as Knuckleduster) is a melee weapon in Remixed Dungeon. It is a piece of iron shaped to fit around the knuckles.
+**Knuckles** (the English in-game name is "knuckleduster") is a melee weapon in Remixed Dungeon. It is a piece of iron shaped to fit around the knuckles.
 
 ==== Description ====
-According to the game: "A piece of iron shaped to fit around the knuckles." This is a tier 1 weapon that requires 10 strength to use effectively. The average damage of this weapon is 3. This is a fairly fast weapon, and it can be used without serious loss of efficiency even with insufficient strength. A distinctive feature of Knuckles is that it cannot be disarmed.
+According to the game: "A piece of iron shaped to fit around the knuckles." This is a tier 1 weapon that requires 10 strength. Its base damage range is 1-5 (average 3) and its attack delay is 0.5, making it a very fast weapon. A distinctive feature of Knuckles is that it cannot be disarmed: the Monk cannot disarm a hero carrying this weapon.
 
-==== Class in Code ====
-  * **Java class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Knuckles.java|Knuckles.java]]
-  * **Inherits from:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
+==== Implementation ====
+  * **Lua item definition:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Knuckles.lua|scripts/items/Knuckles.lua]] — data-weapon kind with `tier=1, acu=1.0, dly=0.5`
+  * **Shared weapon framework:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] — strength, damage, price and speed formulas (formerly `MeleeWeapon.java`)
+  * **Disarm immunity:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java#L204|CharUtils.java:204]] — Monk disarm skips the `Knuckles` entity kind
+  * The Java class `Knuckles.java` was removed during the item migration to Lua/JSON.
 
 ==== Properties ====
   * **Weapon Type:** Melee Weapon
   * **Tier:** 1
-  * **Strength Requirement:** 10
-  * **Average Damage:** 3
-  * **Attack Speed:** Fast
-  * **Strength Bonus:** 1x (normal strength enhancement)
-  * **Cannot be disarmed:** Yes
-  * **Price:** 15 gold
+  * **Strength Requirement:** 10 (`8 + tier*2`)
+  * **Base Damage:** 1-5, average 3
+  * **Attack Delay:** 0.5 (very fast)
+  * **Accuracy Multiplier:** 1.0
+  * **Base Price:** 20 gold (`20 * 2^(tier-1)`)
+  * **Cannot be disarmed:** Yes (immune to the Monk's disarm)
+  * **Upgrading:** each upgrade lowers the required strength by 1 (minimum 2) and raises damage
+
+==== Strength Interaction ====
+  * When strength is below the requirement, each point of encumbrance multiplies attack delay by 1.2 and divides accuracy by 1.5
+  * The base 0.5 delay keeps Knuckles fast even under a strength deficit, although accuracy and speed penalties still apply
 
 ==== Strategy ====
-  * **Starting weapon:** A good choice for beginners since it doesn't reduce attack speed with insufficient strength
-  * **Safety:** Cannot be disarmed, making it safe to use in close combat
-  * **Affordability:** Low price makes it accessible for purchasing and upgrading
+  * **Starting weapon:** A good choice for beginners thanks to its low strength requirement and very fast attacks
+  * **Safety:** It cannot be disarmed, making it reliable in prolonged melee fights against Monks
+  * **Affordability:** Its low base price makes it accessible for purchasing and upgrading
 
 ==== Comparison with other weapons ====
-  * **Advantages:** Cannot be disarmed, maintains attack speed even with insufficient strength
-  * **Disadvantages:** Low base damage compared to other weapons of the same tier
+  * **Advantages:** Cannot be disarmed, very fast attack, low strength requirement
+  * **Disadvantages:** Low base damage compared to higher-tier weapons
 
 ==== Content Verified ====
-  * Information source: Java Class [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/Knuckles.java|Knuckles.java]]
-  * Stats verification: Extracted directly from Knuckles.java class methods
-  * Effect descriptions: Based on code analysis and string resources
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1116-L1117|Knuckles strings]] (English localization)
+  * Source: Lua script [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Knuckles.lua|Knuckles.lua]] and the `EquipableItem.java` formulas
+  * Stats verification: Derived from the `tier/acu/dly` descriptor and the shared weapon formulas
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1147-L1148|Knuckles_Name / Knuckles_Info]] (English localization)
 
 ==== Related Pages ====
-  * [[en:rpd:melee_weapon|Melee Weapon]] - General information about melee weapons
-  * [[en:rpd:weapon|Weapon]] - General information about weapon system
+  * [[en:rpd:melee_weapon_item|Melee Weapon]] - General information about melee weapons
+  * [[en:rpd:weapon|Weapon]] - General information about the weapon system
   * [[en:rpd:strength|Strength]] - Strength requirement mechanics
   * [[en:rpd:hero_class|Hero]] - Main playable character
   * [[en:rpd:mechanics_mechanic|Mechanics]] - General game mechanics

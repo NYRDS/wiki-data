@@ -2,7 +2,7 @@
 
 {{ rpd:images:spirit_of_pain_mob.png|Spirit of Pain }}
 
-The Spirit of Pain is a summoned mob that appears when a Treacherous Spirit takes damage. These spirits have a limited lifespan and will die after a few turns.
+The Spirit of Pain is a summoned mob. A Treacherous Spirit summons one when it performs an attack (1/4 chance in its `attackProc`); the Heart of Darkness buff also summons one as a pet when its bearer is hit. Spirits of Pain take 6 damage from themselves every turn and, with 80 HP, die after roughly 14 turns if not killed sooner.
 
 ==== Description ====
 A shard of living darkness. These spirits are summoned by Treacherous Spirits during combat to assist in battle.
@@ -14,15 +14,19 @@ A shard of living darkness. These spirits are summoned by Treacherous Spirits du
   * **Damage:** 5-10
   * **Defense Rating:** 20
   * **Exp for Kill:** 0 (no experience gained)
-  * **Special:** Dies automatically after a few turns due to self-damage
+  * **Special:** Takes 6 self-damage each turn and eventually dies from it
 
 ==== Abilities ====
-  * **Self-Destruct Timer:** Takes 6 damage each turn until it dies
+  * **Self-Damage Timer:** Takes 6 damage each turn until it dies; at 80 HP this is about 14 turns
   * **Hunting AI:** Actively pursues enemies when in hunting state
   * **Flying:** Can move over obstacles and terrain
 
+==== Summoning ====
+  * Treacherous Spirit: 1/4 chance on attack (`attackProc` in `scripts/mobs/TreacherousSpirit.lua`)
+  * Heart of Darkness buff: summoned as a pet on defense (`defenceProc` in `scripts/buffs/HeartOfDarknessBuff.lua`); the Heart of Darkness mechanic originates from the guts content set
+
 ==== Drops ====
-  * None (no drops since they have 0 EXP)
+  * None: `lootChance` and `carcassChance` are both 0
 
 ==== Strategy ====
   * These spirits will die on their own due to self-damage
@@ -36,9 +40,11 @@ A shard of living darkness. These spirits are summoned by Treacherous Spirits du
 ==== Source Code References ====
   * Mob Configuration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/SpiritOfPain.json|mobsDesc/SpiritOfPain.json]]
   * Lua Behavior Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/SpiritOfPain.lua|scripts/mobs/SpiritOfPain.lua]] — deals 6 damage to self per turn
+  * Summoner Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/TreacherousSpirit.lua|TreacherousSpirit.lua]] — 1/4 chance in `attackProc`
+  * Second Summon Source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/HeartOfDarknessBuff.lua|HeartOfDarknessBuff.lua]]
   * Sprite Configuration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/SpiritOfPain.json|spritesDesc/SpiritOfPain.json]]
-  * String Resources (EN): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2222-L2225|SpiritOfPain strings]]
-  * String Resources (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2115-L2118|SpiritOfPain strings (RU)]]
+  * String Resources (EN): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2038-L2039|SpiritOfPain strings]]
+  * String Resources (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2461-L2463|SpiritOfPain strings (RU)]]
   * Formerly Java: SpiritOfPain.java (migrated to JSON + Lua)
 
 {{tag> rpd mobs spirits guts summoned}}

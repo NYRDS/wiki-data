@@ -1,0 +1,48 @@
+====== Kastet ======
+
+{{ rpd:images:knuckles_item.png|Kastet }}
+
+**Kastet** (wewnętrzna nazwa **Knuckles**, angielska nazwa w grze „knuckleduster”) to broń biała w Remixed Dungeon. Jest to kawałek żelaza dopasowany do knykci, ciasno obejmujący palce.
+
+==== Opis ====
+Zgodnie z opisem w grze: „Kawałek żelaza dopasowany do knykci.” To broń 1 poziomu (tier 1), wymagająca 10 siły. Jej podstawowe obrażenia wynoszą 1–5 (średnio 3), a opóźnienie ataku to 0.5, co czyni ją bardzo szybką. Cechą szczególną Kastetu jest to, że nie można go wytrącić z rąk: Mnich nie może rozbroić bohatera, który go nosi.
+
+==== Implementacja ====
+  * **Definicja Lua przedmiotu:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Knuckles.lua|scripts/items/Knuckles.lua]] — rodzaj broni danych z `tier=1, acu=1.0, dly=0.5`
+  * **Wspólny szkielet broni:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] — wzory siły, obrażeń, ceny i szybkości (dawniej `MeleeWeapon.java`)
+  * **Odporność na rozbrojenie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java#L204|CharUtils.java:204]] — rozbrojenie Mnicha pomija encję `Knuckles`
+  * Klasa Java `Knuckles.java` została usunięta podczas migracji przedmiotów do Lua/JSON.
+
+==== Właściwości ====
+  * **Typ broni:** Broń biała (melee)
+  * **Poziom (tier):** 1
+  * **Wymagana siła:** 10 (`8 + tier*2`)
+  * **Podstawowe obrażenia:** 1–5, średnio 3
+  * **Opóźnienie ataku:** 0.5 (bardzo szybka)
+  * **Mnożnik celności:** 1.0
+  * **Cena podstawowa:** 20 złota (`20 * 2^(tier-1)`)
+  * **Nie można wytrącić z rąk:** Tak (odporność na rozbrojenie przez Mnicha)
+  * **Ulepszanie:** każde ulepszenie obniża wymaganą siłę o 1 (minimum 2) i zwiększa obrażenia
+
+==== Wpływ siły ====
+  * Gdy siła jest niższa od wymaganej, każdy punkt przeciążenia mnoży opóźnienie ataku przez 1.2 i dzieli celność przez 1.5
+  * Podstawowe opóźnienie 0.5 sprawia, że Kastet pozostaje szybki nawet przy niedoborze siły, choć kary do celności i szybkości nadal obowiązują
+
+==== Strategia ====
+  * **Broń początkowa:** Dobry wybór dla początkujących dzięki niskiemu wymaganiu siły i bardzo szybkim atakom
+  * **Bezpieczeństwo:** Nie można go wytrącić z rąk, więc jest niezawodny w długich walkach w zwarciu z Mnichami
+  * **Oszczędność:** Niska cena podstawowa ułatwia zakup i ulepszanie
+
+==== Porównanie z inną bronią ====
+  * **Zalety:** Odporność na rozbrojenie, bardzo szybki atak, niskie wymaganie siły
+  * **Wady:** Niskie podstawowe obrażenia w porównaniu z bronią wyższych poziomów
+
+==== Weryfikacja treści ====
+  * Źródło: skrypt Lua [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Knuckles.lua|Knuckles.lua]] oraz wzory w `EquipableItem.java`
+  * Statystyki wyprowadzone z deskryptora `tier/acu/dly` i wspólnych wzorów broni
+  * Zasoby tekstowe: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pl/strings_all.xml#L1344-L1345|Knuckles_Info / Knuckles_Name]] (polska lokalizacja)
+
+==== Zobacz także ====
+  * [[en:rpd:knuckles_item|English]] — angielska wersja tej strony
+
+{{tag> rpd items weapons melee knuckles }}

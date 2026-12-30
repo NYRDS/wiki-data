@@ -1,41 +1,44 @@
 ====== Strength Attribute ======
 
-The **Strength** attribute in Remixed Dungeon determines a character's physical power and ability to effectively use various equipment.
+The **Strength** attribute in Remixed Dungeon determines whether a character can use weapons and armor without penalties. It is not a carrying-capacity stat: the backpack has a fixed size (18 slots) and Strength does not add inventory slots.
 
 ==== Mechanics ====
-  * **Equipment Usage**: Determines whether a character can effectively use weapons and armor
-  * **Carrying Capacity**: Higher strength allows carrying more items
-  * **Melee Damage**: Strength directly impacts the damage dealt in melee combat
-  * **Breaking Items**: Required strength to use certain items effectively
+  * **Equipment Requirements**: Each weapon and piece of armor has a required Strength; meeting it avoids penalties
+  * **Melee Damage**: Weapons roll their own damage range; Strength mainly gates whether that weapon can be used efficiently. Excess Strength adds bonus damage only for specific cases (Gnoll melee and Huntress ranged attacks)
+  * **Accuracy and Speed Penalties**: When required Strength exceeds effective Strength, each point of encumbrance divides accuracy by 1.5 and multiplies attack delay by 1.2
+  * **Armor**: Armor below its Strength requirement applies evasion and movement penalties
 
 ==== Strength Requirements ====
-  * **Weapons**: Each weapon has a minimum strength requirement
-  * **Armor**: Heavier armor often requires more strength to use effectively
-  * **Penalty**: Using equipment above your strength capacity applies penalties
+  * **Weapons**: Melee weapons use `requiredSTR = 8 + tier*2` unless the kind overrides it (tier 1 therefore needs 10)
+  * **Armor**: Armor requirement is `max(typicalSTR - upgradeLevel, 2)`, so upgraded armor needs less Strength
+  * **Upgrades**: Each Scroll of Upgrade on a melee weapon also lowers its required Strength by 1 (minimum 2) while raising its damage
+  * **Penalty**: Using equipment above your effective Strength applies the accuracy/delay/evasion penalties above
 
 ==== Improving Strength ====
-  * **Potion of Might**: Permanently increases the hero's strength by 1-2 points
-  * **Training**: Some classes or subclasses may have unique strength-boosting mechanics
-  * **Equipment**: Some items may temporarily or permanently boost strength
+  * **[[en:rpd:potion_of_might_item|Potion of Might]]**: Permanently raises Strength by exactly 1, and also raises maximum HP by 5 and heals 5 HP
+  * **[[en:rpd:potion_of_strength_item|Potion of Strength]]**: A separate potion that also permanently raises Strength by 1 (and turns moistened arrows into Amok arrows)
+  * **Equipment and Buffs**: Some items or buffs modify effective Strength temporarily; the Weakness debuff reduces it
 
-==== Equipment Strength Calculations ====
-  * **Effective Strength**: Your actual strength minus any penalties
-  * **Strength Bonus**: Additional strength provided by items or buffs
-  * **Required vs. Actual**: How your strength compares to equipment requirements
+==== Effective Strength ====
+  * **Base Strength**: Stored on the hero (new heroes start at 10)
+  * **Effective Strength**: `max(STR - weaknessPenalty, 1)`; Weakness applies a logarithmic reduction
+  * **Required vs Effective**: The difference drives the encumbrance penalties described above
 
 ==== Related Items ====
-  * [[en:rpd:potion_of_might_item|Potion of Might]] - Permanently increases strength
-  * [[en:rpd:weightstone_item|Weightstone]] - Used to increase or decrease strength requirements
-  * [[en:rpd:scroll_of_upgrade_item|Scroll of Upgrade]] - Can reduce strength requirements of equipment
+  * [[en:rpd:potion_of_might_item|Potion of Might]] - Permanently +1 Strength, +5 max HP
+  * [[en:rpd:potion_of_strength_item|Potion of Strength]] - Permanently +1 Strength
+  * [[en:rpd:weightstone_item|Weightstone]] - Rebalances a weapon between speed and accuracy (it does not change Strength requirements)
+  * [[en:rpd:scroll_of_upgrade_item|Scroll of Upgrade]] - Raises weapon damage and lowers equipment Strength requirements
 
 ==== Code Implementation ====
-  * **Hero Strength**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]] - Hero strength management
-  * **Strength Calculation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L125-L130|Hero.java:125-130]] - How effective strength is calculated
-  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1701-L1703|Strength strings]] - Strength-related text
+  * **Hero Strength**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L171-L182|Hero.java:171-182]] - `effectiveSTR()` and `STR()`
+  * **Equipment Formulas**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] - `requiredSTR()`, `typicalSTR()`, accuracy/delay factors and upgrade Strength changes
+  * **Potion of Might**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfMight.lua|PotionOfMight.lua]] - +1 STR, +5 HT, heal 5
+  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
 
 ==== Related Pages ====
   * [[en:rpd:stats|Stats]] - Other character statistics
-  * [[en:rpd:equipment|Equipment]] - Items that require strength
+  * [[en:rpd:equipment|Equipment]] - Items that require Strength
   * [[en:rpd:hero|Hero]] - Main hero page
 
 {{tag> rpd attributes stats strength}}
