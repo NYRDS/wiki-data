@@ -6,48 +6,32 @@
 Caged Kobold is an NPC mob found in the Ice Caves level. He is part of a quest where the player must free him from a cage using an Ice Key.
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/npc/CagedKobold.java|CagedKobold.java]] - Main implementation of the Caged Kobold NPC
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/npc/ImmortalNPC.java|ImmortalNPC.java]] - Base class (CagedKobold extends ImmortalNPC)
+  * No dedicated Java class exists (migrated to JSON + Lua). Base mob logic: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mobs/common/MobFactory.java|MobFactory.java]] registers `CagedKobold`.
 
 ===== Code Analysis =====
-**Class Structure:**
-  * **Package**: com.nyrds.pixeldungeon.mobs.npc
-  * **Inheritance**: CagedKobold extends ImmortalNPC
-  * **Spawn Method**: static spawn(RegularLevel level, Room room)
-  * **Interaction Method**: interact(Char hero)
+**Implementation (current):**
+  * **Kind**: `CagedKobold` (MobFactory constant `CAGED_KOBOLD`)
+  * **JSON config**: `mobsDesc/CagedKobold.json` (npc, neutral, immovable/passive, `scriptFile: scripts/npc/CagedKobold`, `persistOnReset: true`)
+  * **Lua script**: `scripts/npc/CagedKobold.lua` (quest state in lib/quest storage under `cagedKobold`)
+  * **Spawn**: `scripts/levels/IceCavesLevel.lua` spawns `CagedKobold` in exit room (depth 18 Ice Caves flow)
 
-**Quest Mechanics:**
-  * **Quest State Class**: Quest (inner static class)
-  * **State Variables**:
-    - `spawned`: Tracks if NPC has been spawned (resets per game)
-    - `given`: Quest given to player
-    - `processed`: Quest has been processed
-    - `completed`: Quest completed
-    - `depth`: Dungeon depth where quest is active
-
+**Quest Mechanics (from CagedKobold.lua):**
+  * **Quest state**: stored via `scripts/lib/quest` under key `cagedKobold` (`given`, `completed`)
   * **Quest Flow**:
     1. Player approaches Caged Kobold in Ice Caves
-    2. NPC gives quest dialogue (CagedKobold_Intro)
-    3. Quest.given = true, Quest.processed = true
-    4. Journal entry added (Journal.Feature.CAGEDKOBOLD)
-    5. Player finds Ice Key
-    6. Player returns and exchanges Ice Key for CandleOfMindVision
-    7. Quest.complete() called
-    8. Journal entry removed
-    9. NPC transforms into candle (killAndErase)
+    2. NPC gives quest dialogue (`CagedKobold_Intro`)
+    3. Quest `given = true`, journal entry added (`Journal_Caged_Kobold`)
+    4. Player finds Ice Key
+    5. Player returns; script exchanges `IceKey` for `CandleOfMindVision` (`exchangeItem`)
+    6. Quest completed, journal removed, quest-end window shown (`CagedKobold_Quest_End`)
+    7. NPC emits light speck and removes itself (`killAndErase` / `remove`)
 
-**Interaction Logic:**
-  * If Quest.completed: No interaction (returns true)
-  * If Quest.given:
-    - Checks if player has IceKey
-    - If has IceKey: Exchanges for CandleOfMindVision, completes quest
-    - If no IceKey: Says random phrase (Message1, Message2, or Message3)
-  * If not Quest.given: Gives intro dialogue, starts quest
-
-**Spawn Behavior:**
-  * Spawns only once per game (checks `spawned` flag)
-  * Spawns in random cell within room (not on EXIT tiles)
-  * Called from IceCavesLevel.java:exitRoom(0)
+**Interaction Logic (from CagedKobold.lua):**
+  * If quest completed: no interaction
+  * If quest given:
+    - Tries to exchange `IceKey` for `CandleOfMindVision`; on success completes quest and disappears
+    - If no IceKey: says random phrase (`CagedKobold_Message1..3`)
+  * If not given: shows intro, sets `given`, adds journal entry
 
 ===== JSON Configuration =====
 Sprite configuration (spritesDesc/CagedKobold.json):
