@@ -11,11 +11,11 @@ Gelo é um efeito de status no Remixed Dungeon que congela temporariamente um pe
 
 ==== Aplicação ====
 O efeito de Gelo pode ser aplicado através de várias fontes:
-  * [[pt:rpd:potion_of_frost_item|Poção de Gelo]] - Quando quebrada, cria uma nuvem congelante
-  * [[pt:rpd:wand_of_frost_item|Varinha de Gelo]] - Dano direto e efeito de congelamento
-  * [[pt:rpd:ice_elemental_mob|Elementais de Gelo]] - Podem aplicar gelo através de ataques
-  * [[pt:rpd:ice_trap_level_object|Armadilhas de Gelo]] - Podem aplicar gelo quando ativadas
-  * [[pt:rpd:freeze_globe_spell|Feitiça de Esfera Congelante]] - Feitiço que cria efeitos de congelamento
+  * [[en:rpd:potion_of_frost_item|Poção de Gelo]] - Quando quebrada, cria uma nuvem congelante
+  * [[en:rpd:wand_of_icebolt_item|Varinha de Gelo]] - Dano direto e efeito de congelamento
+  * [[en:rpd:ice_elemental_mob|Elementais de Gelo]] - Podem aplicar gelo através de ataques
+  * [[en:rpd:ice_trap_level_object|Armadilhas de Gelo]] - Podem aplicar gelo quando ativadas
+  * [[en:rpd:freeze_globe_spell|Feitiço de Esfera Congelante]] - Feitiço que cria efeitos de congelamento
 
 ==== Imunidades e Resistências ====
   * Alguns inimigos são imunes a efeitos de congelamento
@@ -29,23 +29,22 @@ O efeito de Gelo pode ser aplicado através de várias fontes:
   * **Contra-medidas**: Personagens afetados podem ser alvejados mais facilmente enquanto congelados
 
 ==== Mecânicas ====
-  * Aplicado através do efeito de blob [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Freezing.java|Freezing.java]]
-  * Personagem permanece no lugar até a duração expirar
-  * Não interrompe ações em andamento que já foram iniciadas
-  * Efeito de gelo causa paralisia, impedindo completamente a ação
-  * Efeito de queimadura é removido quando gelo é aplicado
-  * Efeito de gelo é removido quando o personagem afetado recebe dano
+  * O efeito de congelamento pode ser aplicado pelo blob/helper [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Freezing.java|Freezing.java]]
+  * O buff atual de gelo é implementado em Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Frost.lua|Frost.lua]]
+  * Ao ser aplicado, paralisa o alvo, remove [[pt:rpd:burning_buff|Queimadura]] e pode congelar itens carregados
+  * O efeito termina quando a duração acaba ou quando o personagem afetado recebe dano
+  * Não interrompe ações que já foram iniciadas antes da aplicação
 
 ==== Verificação de Conteúdo ====
-  * Implementação Principal: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Freezing.java|Freezing.java]]
-  * Classe Buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Frost.java|Frost.java]]
-  * Recursos de Texto: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L572-L574|Strings de Gelo]]
+  * Helper de congelamento: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Freezing.java|Freezing.java]]
+  * Buff Lua atual: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Frost.lua|Frost.lua]]
+  * Recursos de texto: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (FrostBuff_Name / FrostBuff_Info)
   * Dados legíveis por máquina: [[mr:frost_buff|mr:frost_buff]]
 
 ==== Efeitos Relacionados ====
-  * [[pt:rpd:freeze_globe_spell|Feitiça de Esfera Congelante]] - Feitiço que cria efeitos de gelo
-  * [[pt:rpd:potion_of_frost_item|Poção de Gelo]] - Item que cria nuvens de gelo
-  * [[pt:rpd:wand_of_frost_item|Varinha de Gelo]] - Varinha que aplica gelo
+  * [[en:rpd:freeze_globe_spell|Feitiço de Esfera Congelante]] - Feitiço que cria efeitos de gelo
+  * [[en:rpd:potion_of_frost_item|Poção de Gelo]] - Item que cria nuvens de gelo
+  * [[en:rpd:wand_of_icebolt_item|Varinha de Gelo]] - Varinha que aplica gelo
   * [[pt:rpd:chill_buff|Arrepio]] - Versão de efeito reduzido de gelo
   * [[pt:rpd:freezing_buff|Congelamento]] - O efeito de blob que cria gelo
   * [[pt:rpd:paralysis_buff|Paralisia]] - Outro efeito imobilizador
