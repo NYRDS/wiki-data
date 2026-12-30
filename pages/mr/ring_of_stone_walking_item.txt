@@ -1,14 +1,13 @@
 ====== Ring of Stone Walking - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfStoneWalking.java|RingOfStoneWalking.java]] - Main ring implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfStoneWalking.java#L27|StoneWalking buff class]] - Inner buff class implementing Doom interface
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Registers the StoneWalking buff
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java|ItemFactory.java]] - Registers the RingOfStoneWalking item class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Registers the "artifactBuffStoneWalking" buff kind (RING_OF_STONE_WALKING), stable across the rings' java -> lua migration
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/KindRingBuff.java|KindRingBuff.java]] - Runtime ring buff (extends ArtifactBuff implements Doom); dispatches the Lua icon/name/info/death hooks
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/ui/BuffIndicator.java|BuffIndicator.java]] - STONEBLOOD buff icon (index 37)
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java|ItemSpriteSheet.java]] - Sprite index RING_OF_STONE_WALKING = 133
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists.
+This ring is data-defined in Lua (see Lua Scripts); no JSON configuration exists.
 
 ===== String Resources =====
 <code xml>
@@ -18,24 +17,21 @@ This entity is implemented in Java, no JSON configuration exists.
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfStoneWalking.lua|RingOfStoneWalking.lua]] - ring definition (buff "StoneWalking", price 80, identified = true, upgradable = false, image 133), STONEBLOOD icon, StoneBlood name/info, and the onHeroDeath immured-death hook
 
 ===== Additional Information =====
-  * The RingOfStoneWalking extends Artifact (not Ring base class)
-  * When equipped, applies the StoneWalking buff (ArtifactBuff implementing Doom)
+  * Data-driven ring via the Lua ring library (scripts/lib/ring.lua); the equipped buff is KindRingBuff kind "artifactBuffStoneWalking" (an ArtifactBuff implementing Doom)
   * StoneWalking buff:
     - Icon: BuffIndicator.STONEBLOOD
     - Name/desc from string resources: StoneBloodBuff_Name, StoneBloodBuff_Info
-    - On hero death: validates DeathInStone badge, fails game with "immured in stone" message
-  * Stored in keyring bag (Bag.KEYRING)
-  * Identified by default (identify() called in constructor)
+    - On hero death: validates the DeathInStone badge, fails the run with the IMMURED result and the "immured in stone" message (onHeroDeath in the Lua script)
+  * Identified by default (identified = true in the Lua desc; RingOfStoneWalking is also in EquipableItem alwaysKnownRingKinds)
   * Image: ItemSpriteSheet.RING_OF_STONE_WALKING (index 133)
-  * The buff effect allows walking through solid walls
-  * Health cost per step in walls: max(currentHP / 2, 2)
-  * Does not function on boss levels (checked in movement logic)
-  * Death while buffed results in "immured in stone" game over
+  * The buff lets the hero step through solid walls (Hero.getCloser: level.solid[target]); it is inactive on boss levels (!level.isBossLevel())
+  * Health cost per wall step: max(currentHP / 2, 2) (Hero.java, damage(dmg, wallWalkerBuff))
+  * Death while buffed results in the "immured in stone" game over
 
 ===== Related mr Entities =====
-  * [[mr:stoneblood_buff|StoneBlood Buff]]
+  * [[mr:stone_walking_buff|StoneWalking (StoneBlood) Buff]]
   * [[mr:artifact_item|Artifact Item]]
-  * [[mr:badges|Badges]] (DEATH_IN_STONE)
+  * [[mr:badges_mechanic|Badges]] (DEATH_IN_STONE)

@@ -38,24 +38,24 @@
   * Выпадает определенными врагами
 
 ==== Проверка содержания ====
-  * Java класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfThorns.java|RingOfThorns.java]]
-  * Местоположение исходного кода: RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfThorns.java
-  * Строковый ресурс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L67|RingOfThorns_Name]] и [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L68|RingOfThorns_Info]]
-  * Механика: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfThorns.java#L46-L52|defenceProc метод]] - Обратный урон атакующему (от 0 до величины нанесенного урона)
-  * Уникальная механика: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfThorns.java#L35-L36|isUpgradable() возвращает false]] - Улучшения не дают бонусов
-  * Реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L301|registerItemClass(RingOfThorns.class)]]
-  * Вид сущности: ring_of_thorns (via getEntityKind())
+  * Скрипт Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfThorns.lua|RingOfThorns.lua]] (реализация мигрировала из Java)
+  * Местоположение исходного кода: RemixedDungeon/src/main/assets/scripts/items/RingOfThorns.lua
+  * Строковый ресурс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2081-L2082|RingOfThorns_Name и RingOfThorns_Info]]
+  * Механика: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfThorns.lua|defenceProc]] - случайный урон атакующему (от 0 до величины нанесенного урона)
+  * Уникальная механика: в desc() задано upgradable = false - улучшения не дают бонусов; кольцо появляется с уровнем +1 и опознаётся при подборе
+  * Реализация: предмет определён в Lua и регистрируется кольцевым фреймворком ([[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|scripts/lib/ring.lua]]); DM300 получает его через ItemFactory:itemByName("RingOfThorns")
+  * Вид сущности: ring_of_thorns (бафф "Thorns")
   * Машиночитаемые данные: [[mr:ring_of_thorns_item|mr:ring_of_thorns_item]]
 
 ==== Ссылки на исходный код ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/RingOfThorns.java|RingOfThorns.java]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L301|ItemFactory Registration]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L67-L68|Russian Strings (Localization)]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L120|ItemSpriteSheet Reference]]
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/Ring.java|Ring Base Class]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfThorns.lua|RingOfThorns.lua]] - основная реализация
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/ring.lua|ring.lua]] - общий фреймворк колец
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/rings/KindRingBuff.java|KindRingBuff.java]] - рантайм баффа кольца (defenceProc)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2081-L2082|Russian Strings (Localization)]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/DM300.lua|DM300.lua]] - возможный источник добычи (альтернатива Chaos Crystal, шанс 33.3%)
 
 ==== Связанные элементы ====
-  * [[ru:rpd:enchantments|Кольца]] - Другие кольца в игре
+  * [[ru:rpd:rings|Кольца]] - Другие кольца в игре
   * [[ru:rpd:glyph|Глифы доспехов]] - Защитные улучшения для доспехов
   * [[en:rpd:ring_of_shadows_item|Кольцо Теней]] (На английском)
   * [[ru:rpd:ring_of_frost_item|Кольцо Мороза]] - Наступательное кольцо на основе мороза

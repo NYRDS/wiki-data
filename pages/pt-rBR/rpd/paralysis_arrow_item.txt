@@ -1,0 +1,61 @@
+====== Flecha de Paralisia ======
+
+{{ rpd:images:paralysis_arrow_item.png|Flecha de Paralisia }}
+
+**Flecha de Paralisia** (nome no jogo: //flecha paralisante//) é uma flecha especial de munição do Remixed Dungeon que aplica o efeito de atordoamento ao acertar o alvo.
+
+==== Estatísticas ====
+  * **Dano:** 0-4 (baseMin 0, baseMax 4)
+  * **Atraso:** 0.75 (baseDly)
+  * **Peso:** 1
+  * **Preço:** 5 ouro por unidade; quantidade aleatória de 15-30
+  * **Família:** flecha (arrow); imagem de munição índice 10
+
+==== Efeitos ====
+  * **Atordoamento:** ao acertar, aplica o buff [[pt-rBR:rpd:stun_buff|Atordoamento]] ("Stun") por 4 turnos (RPD.affectBuff(defensor, "Stun", 4)), impedindo o alvo de agir
+  * **Não é Paralisia:** a flecha aplica o buff Stun (Atordoado), não o buff Paralysis
+  * **Arremessável:** pode ser lançada em inimigos distantes; segue a mecânica padrão de armas de projétil
+  * **Uso Único:** consumida após o uso; é empilhável
+
+==== Descrição ====
+Esta flecha é revestida com curare, um veneno paralisante. Flechas de Paralisia são munições especiais que atordoam temporariamente o alvo, sendo eficazes para controlar inimigos e obter vantagem tática em situações de combate.
+
+==== Obtenção ====
+  * Criada pelo sistema de umidecimento: use a [[pt-rBR:rpd:potion_of_paralytic_gas_item|Poção de Gás Paralítico]] em [[pt-rBR:rpd:common_arrow_item|Flechas Comuns]] através da alquimia
+  * O script da poção (moistenArrow) retorna "ParalysisArrow"
+  * Pode ser encontrada ocasionalmente em lojas ou em objetos de nível, como caixas e montes
+
+==== Uso e Estratégia ====
+  * Arremesse nos inimigos para aplicar atordoamento e ganhar espaço
+  * Particularmente valiosa contra inimigos perigosos ou grupos
+  * Pode ser usada como mecanismo tático de fuga
+  * Eficaz para interromper inimigos perigosos durante o combate
+
+==== Mecânicas ====
+  * Dano base 0-4; o acoplamento com arcos (fator de dano do disparo e retransmissão de encantamentos do arco) continua no lado Java
+  * O efeito especial só é disparado quando activateSpecial retorna verdadeiro; então o buff Stun é aplicado por 4
+  * Segue a mecânica padrão de [[pt-rBR:rpd:throwing_weapons|armas arremessáveis]] e [[pt-rBR:rpd:missile_weapons|projéteis]]
+  * A quantidade depende da poção usada e da qualidade das flechas
+
+==== Verificação de Conteúdo ====
+  * **Script Lua (item):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ParalysisArrow.lua|ParalysisArrow.lua]] (implementação atual; era weapon/missiles/ParalysisArrow.java)
+  * **Poção (umidecimento):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfParalyticGas.lua|PotionOfParalyticGas.lua]] (moistenArrow retorna "ParalysisArrow")
+  * **Buff aplicado:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Stun.lua|scripts/buffs/Stun.lua]] (Stun; era actors/buffs/Stun.java)
+  * **Strings pt-rBR:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml|values-pt-rBR/strings_all.xml]] (ParalysisArrow_Name/Info/Gender; StunBuff_Name/Info; PotionOfParalyticGas_Name)
+  * **Dados legíveis por máquina:** [[mr:paralysis_arrow_item|mr:paralysis_arrow_item]]
+
+==== Veja Também ====
+  * [[pt-rBR:rpd:arrows_item|Flechas]] - todos os tipos de flechas
+  * [[pt-rBR:rpd:arrow_item|Flecha]] - munição base
+  * [[pt-rBR:rpd:stun_buff|Atordoamento]] - buff de controle aplicado pela flecha
+  * [[pt-rBR:rpd:potion_of_paralytic_gas_item|Poção de Gás Paralítico]] - usada na criação
+  * [[pt-rBR:rpd:missile_weapons|Armas de Projétil]] e [[pt-rBR:rpd:throwing_weapons|Armas Arremessáveis]]
+  * [[pt-rBR:rpd:alchemy_mechanic|Alquimia]]
+
+==== Outros Idiomas ====
+  * [[en:rpd:paralysis_arrow_item|English]]
+  * [[ru:rpd:paralysis_arrow_item|Русский]]
+  * [[es:rpd:paralysis_arrow_item|Español]]
+  * [[cn:rpd:paralysis_arrow_item|中文]]
+
+{{tag> rpd itens flechas projéteis paralisia atordoamento }}
