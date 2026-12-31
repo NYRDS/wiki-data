@@ -1,13 +1,56 @@
 ====== Shielded Mob - Code References ======
 
-===== Java Classes =====
-This entity is implemented as data; the Java class Shielded.java has been deleted (batch 17d). The entity is configured via JSON with optional Lua behavior.
+{{ rpd:images:shielded_mob.png|Shielded Brute }}
 
-===== JSON Configuration =====
-  * Mob config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Shielded.json|Shielded.json]]
-  * Sprite config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Shielded.json|Shielded.json]]
+Machine-readable reference page for the Shielded mob entity in Remixed Dungeon.
 
-===== String Resources =====
+==== JSON Configuration ====
+Mob config (`RemixedDungeon/src/main/assets/mobsDesc/Shielded.json`):
+<code json>
+{
+  "name":"Shielded_Name",
+  "name_objective":"Shielded_Name_Objective",
+  "description":"Shielded_Desc",
+  "gender":"Shielded_Gender",
+  "attackSkill":15,
+  "defenseSkill":20,
+  "dmgMin":8,
+  "dmgMax":18,
+  "dr":10,
+  "str":14,
+  "ht":40,
+  "exp":8,
+  "maxLvl":15,
+  "baseSpeed":1,
+  "attackDelay":1,
+  "viewDistance":8,
+  "walkingType":"NORMAL",
+  "flying":false,
+  "spriteDesc":"spritesDesc/Shielded.json",
+  "lootChance":0.5,
+  "loot":{"kind":"Gold"},
+  "immunities":["Terror"],
+  "isHumanoid":true,
+  "canBePet":true,
+  "friendly":false,
+  "fraction":"DUNGEON"
+}
+</code>
+
+Sprite config (`RemixedDungeon/src/main/assets/spritesDesc/Shielded.json`):
+<code json>
+{"idle":{"looped":true,"frames":[21,21,21,22,21,21,22,22],"fps":2},"height":16,"texture":"brute.png","width":12,"die":{"looped":false,"frames":[29,30,31],"fps":12},"attack":{"looped":false,"frames":[23,24],"fps":12},"run":{"looped":true,"frames":[25,26,27,28],"fps":12},"bloodColor":"0xffbb0000"}
+</code>
+
+==== Spawn (Bestiary.json) ====
+  * CavesLevel 12: "Shielded":0.03
+  * CavesLevel 13: "Shielded":0.01
+  * CavesLevel 14: "Shielded":0.1
+
+Source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]]
+
+==== String Resources ====
+English (`values/strings_all.xml`):
 <code xml>
 <string name="Shielded_Name">shielded brute</string>
 <string name="Shielded_Gender">masculine</string>
@@ -16,5 +59,18 @@ This entity is implemented as data; the Java class Shielded.java has been delete
 <string name="Shielded_Desc">Brutes are the largest, strongest and toughest of all gnolls. When severely wounded, they go berserk, inflicting even more damage to their enemies. This brute is wearing a gigantic shield!</string>
 </code>
 
-===== Lua Scripts =====
-This entity is implemented via JSON (mobsDesc/Shielded.json) with optional Lua behavior; no dedicated Lua script file exists.
+Portuguese (pt-BR, `values-pt-rBR/strings_all.xml`):
+<code xml>
+<string name="Shielded_Name">brutamonte blindado</string>
+<string name="Shielded_Name_Indef">um brutamonte blindado</string>
+</code>
+
+==== Lua Scripts ====
+No dedicated Lua script. Behavior comes from base mob + JSON config.
+
+==== Java Classes ====
+No dedicated Java class (JSON-driven mob).
+
+==== Related mr Entities ====
+  * [[mr:brute_mob|Brute (Mob)]]
+  * [[mr:gnoll_mob|Gnoll (Mob)]]

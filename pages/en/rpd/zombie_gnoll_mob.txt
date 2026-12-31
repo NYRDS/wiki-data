@@ -2,35 +2,46 @@
 
 {{ rpd:images:zombie_gnoll_mob.png|Zombie Gnoll }}
 
-**Zombie Gnoll** (original code name: ZombieGnoll) is a special monster type in Remixed Dungeon, appearing exclusively on the [[en:rpd:guts_level|Guts]] levels (floors 26-30).
+**Zombie Gnoll** (internal name: ZombieGnoll) is an undead gnoll enemy in Remixed Dungeon, found on the [[en:rpd:guts_level|Guts]] levels (floors 26-30).
 
 ==== Description ====
 A mangled, twisted body of a gnoll that no longer resembles either a hyena or humanoid. All that remains is a pile of rotting flesh and bones filled with the desire to kill and devour.
 
-==== Features ====
-  * **Stats:** HP: 210, Damage: 15-35, Armor: 20 (DR), EXP: 7
-  * **Revival:** Can revive after death with 35% chance (unless killed by fire)
-  * **Immunities:** Immune to Paralysis and Toxic Gas
-  * **Experience:** 7 EXP per kill (max level 35)
-  * **Location:** Appears exclusively on [[en:rpd:guts_level|Guts]] levels (floors 26-30)
-  * **Category:** [[en:rpd:undead_mob|Undead]]
-  * **Drops:** Gold (2% chance)
+==== Stats ====
+  * **HP:** 210
+  * **Attack Skill:** 25
+  * **Defense Skill:** 27
+  * **Damage:** 15-35
+  * **Damage Reduction (DR):** 20
+  * **EXP per Kill:** 7
+  * **Max Level:** 35
+  * **Loot:** [[en:rpd:gold_item|Gold]] (2% chance)
+
+==== Special Abilities ====
+  * **Revival:** 35% chance to resurrect after death unless killed by [[en:rpd:burning_buff|Burning]] damage (Lua `scripts/mobs/ZombieGnoll.lua`)
+  * **Immunities:** Immune to [[en:rpd:paralysis_buff|Paralysis]] and [[en:rpd:toxic_gas_buff|Toxic Gas]]
+  * **Undead:** An undead gnoll found in the Guts
+
+==== Location ====
+  * Appears exclusively on [[en:rpd:guts_level|Guts]] levels (floors 26-30, see Bestiary.json)
 
 ==== Tactics ====
-The Gnoll Zombie is especially dangerous due to its 35% chance to resurrect after death. This makes combat with it more challenging as it can return to life after seeming to be killed. Fire-based attacks prevent its resurrection. Be sure to have means to deal with undead creatures at the ready.
+The Zombie Gnoll is dangerous because it can rise again after being defeated. Fire-based attacks prevent its resurrection. Be ready to finish it safely and avoid getting surrounded by other Guts enemies while it revives.
 
 ==== Content Verification ====
-  * Information source: JSON mob config (`mobsDesc/ZombieGnoll.json`) plus Lua behavior (`scripts/mobs/ZombieGnoll.lua`); the former `ZombieGnoll.java` was migrated to these data/script files
-  * Verified: Yes, stats and mechanics cross-checked against the current JSON and Lua implementation
-  * Effect descriptions: Generated from code analysis and string resources
-  * Last updated: December 28, 2026 — re-grounded against ZombieGnoll.json and ZombieGnoll.lua
+  * Mob config: `mobsDesc/ZombieGnoll.json` (HP 210, atk 25, def 27, dmg 15-35, dr 20, exp 7, maxLvl 35, loot Gold 2%, immunities Paralysis/ToxicGas, script `scripts/mobs/ZombieGnoll`)
+  * Behavior script: `scripts/mobs/ZombieGnoll.lua` (35% resurrection unless cause is Burning; shows "!!!" and logs ZombieGnoll_Info)
+  * Sprite: `spritesDesc/ZombieGnoll.json` (`mobs/gnoll_zombie.png`)
+  * Spawn: `levelsDesc/Bestiary.json` (GutsLevel 26-30)
+  * Strings (en): `values/strings_all.xml` (`ZombieGnoll_Name`, `ZombieGnoll_Desc`, `ZombieGnoll_Info`)
+  * Last verified: 2026-12-31, grounded against current JSON/Lua (Java class was migrated out)
 
 ==== Data Sources ====
-  * JSON Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/ZombieGnoll.json|ZombieGnoll.json]]
-  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/mobs/ZombieGnoll.lua|ZombieGnoll.lua]]
-  * String Resources (en.): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1897-L1900|ZombieGnoll_Name, ZombieGnoll_Desc, ZombieGnoll_Info]]
-  * String Resources (other langs.): Various string files in Res/values-* directories
-  * Spawn Configuration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]]
+  * Mob config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/ZombieGnoll.json|ZombieGnoll.json]]
+  * Lua script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/ZombieGnoll.lua|ZombieGnoll.lua]]
+  * Sprite config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/ZombieGnoll.json|ZombieGnoll.json (spritesDesc)]]
+  * Spawn config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]]
+  * String resources (en): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
   * Machine-readable data: [[mr:zombie_gnoll_mob|mr:zombie_gnoll_mob]]
 
 ==== See Also ====
@@ -39,4 +50,4 @@ The Gnoll Zombie is especially dangerous due to its 35% chance to resurrect afte
   * [[en:rpd:zombie_mob|Zombie]]
   * [[ru:rpd:gnoll_zombie_mob|Зомби-Гнолл]] (Russian Version)
 
-{{tag> rpd mobs undead zombie}}
+{{tag> rpd mobs undead zombie guts}}
