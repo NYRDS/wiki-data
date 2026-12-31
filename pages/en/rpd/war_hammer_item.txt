@@ -1,44 +1,48 @@
 ====== War Hammer ======
 {{ rpd:images:war_hammer_item.png|War Hammer }}
 
-The War Hammer is a type of [[en:rpd:melee_weapons|melee weapon]] in Remixed Dungeon that focuses on dealing heavy damage with slow, powerful strikes.
+The War Hammer is a type of [[en:rpd:melee_weapons|melee weapon]] in Remixed Dungeon that focuses on heavy damage with powerful strikes. It is a two-handed tier-5 weapon.
 
 ==== Description ====
-The War Hammer is a heavy, blunt weapon designed for dealing massive damage to enemies. It sacrifices speed for devastating impact power, making it a high-damage melee option.
+The War Hammer is a heavy, blunt weapon designed for massive damage. In the current data it does **not** pay a speed penalty: its delay factor is normal (`dly = 1.0`) and its accuracy factor is increased (`acu = 1.2`). The `"heavy"` value is its attack animation, not a slower attack speed. Only the strongest adventurers can use it effectively.
 
 ==== Weapon Properties ====
   * **Damage Type:** Physical melee damage
-  * **Speed:** Slow attack speed (1.2f delay factor)
-  * **Accuracy:** Average accuracy (1f)
+  * **Speed:** Normal attack speed (`dly = 1.0`)
+  * **Accuracy:** Increased accuracy (`acu = 1.2`)
   * **Upgrade Potential:** Can be upgraded with [[en:rpd:scroll_of_upgrade_item|Scrolls of Upgrade]]
   * **Enchantments:** Compatible with [[en:rpd:weapon_enchantments_mechanic|weapon enchantments]]
-  * **High Damage:** Significant damage output per hit (tier 5 weapon)
+  * **High Damage:** Significant damage per hit (tier 5, two-handed)
+  * **Animation:** Uses the `"heavy"` attack animation
 
 ==== Stats ====
-  * **Damage:** 5–36 (base min 5, base max 36 at tier 5)
-  * **Speed:** 1.2f delay factor (relatively slow)
-  * **Accuracy:** 1f accuracy factor
-  * **Strength Requirement:** 18 (typical for tier 5 weapons)
+  * **Tier:** 5
+  * **Base damage range (+0):** 5–25 (`min = tier = 5`; `max = (tier² − tier + 10) / acu × dly = 30 / 1.2 = 25`)
+  * **Accuracy factor (acu):** 1.2
+  * **Delay factor (dly):** 1.0
+  * **Two-handed:** Yes
+  * **Image index:** 23 (ItemSpriteSheet)
+  * **Strength Requirement:** 18 (`8 + 2 × tier`, the standard melee `typicalSTR`)
   * **Durability:** Standard melee weapon durability
 
 ==== Mechanics ====
-  * **Heavy Hitter:** High base damage range (5–36) trades speed for power
-  * **Slow but Powerful:** 1.2f delay factor means careful positioning is essential
-  * **Strength Dependent:** Damage scales with hero's strength; requires 18 STR for no penalty
-  * **Heavy Attack:** Uses HEAVY_ATTACK animation class for special combat animations
-  * **Upgrade Scaling:** Each upgrade increases min damage by 1 and max damage by tier (5)
+  * **Heavy Hitter:** The high base range (5–25 at +0) comes from tier 5; unlike older wiki text, speed is not sacrificed (`dly = 1.0`).
+  * **Strength Dependent:** Damage scales with the hero's strength; below 18 STR the weapon incurs an accuracy penalty.
+  * **Heavy Attack:** Uses the `"heavy"` animation hook for special combat animations.
+  * **Upgrade Scaling:** Each upgrade raises minimum damage by 1 and maximum damage by `tier` (5); degradation reverses this.
+  * **Two-handed:** Cannot be combined with a shield.
 
 ==== Obtaining ====
-  * War hammers can be found throughout the dungeon
-  * May be available in shops, depending on the level
-  * Relatively rare due to high power level
+  * War hammers can be found throughout the dungeon.
+  * They may appear in shops; `ShopPainter` stocks them via `stock(..., kmd1("WarHammer"))`.
+  * Relatively rare due to their high power level.
 
 ==== Code References ====
-  * Base weapon implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
-  * War hammer implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/WarHammer.java|WarHammer.java]]
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1127-L1129|WarHammer strings]]
-  * Weapon sprite: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L115|ItemSpriteSheet.WAR_HAMMER]]
-  * Attack animation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java#L45|HEAVY_ATTACK animation class]]
+  * War hammer data/behavior: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WarHammer.lua|scripts/items/WarHammer.lua]] (was `WarHammer.java`)
+  * Weapon framework helpers: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
+  * Generic melee formulas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] (`min()`, `max()`, `typicalSTR()`, upgrade scaling)
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (`WarHammer_Name`, `WarHammer_Info`)
+  * Shop stock: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/ShopPainter.java|ShopPainter.java]]
 
 ==== See Also ====
   * [[en:rpd:melee_weapons|Melee Weapons]] - Other close combat weapons

@@ -2,50 +2,49 @@
 
 {{ rpd:images:slow_buff.png|Efecto de Lentitud }}
 
-La **Lentitud** es un efecto de estado negativo en Remixed Dungeon que reduce la velocidad de acción de un personaje.
+La **Lentitud** (Slow) es un efecto de estado negativo en Remixed Dungeon que reduce la velocidad de acción de un personaje. Su nombre en el juego es "Ralentizado" (SlowBuff_Name).
 
 ==== Resumen del Efecto ====
-  * **Tipo:** [[es:rpd:debuffs_mechanic|Debuff]]
-  * **Duración:** Variable, basada en la fuente y el nivel del objetivo
+  * **Tipo:** [[es:rpd:buffs|Buff / Debuff]]
+  * **Duración:** Variable, según la fuente y el factor de resistencia del objetivo
   * **Efecto:** Reduce la velocidad de acción significativamente
-  * **Remoción:** Expiración natural o [[es:rpd:potion_of_purity_item|Po pureza]]
+  * **Remoción:** Solo expiración natural; ningún objeto elimina la Lentitud directamente
 
 ==== Mecánicas ====
-  * **Reducción de Velocidad:** Los personajes afectados actúan a velocidad reducida
-  * **Cálculo de Duración:** La duración varía según la fuente del efecto
-  * **Apilamiento:** No se apila con otros efectos reductores de velocidad
-  * **Efectividad:** Hace que los personajes afectados se muevan y ataquen más lentamente
-  * **Acciones Afectadas:** Movimiento, ataques y otras acciones se vuelven más lentos
+  * **Penalización de velocidad:** La implementación actual (`scripts/buffs/Slow.lua`) devuelve `hasteLevel = -7.27254`; el motor lo convierte con `1.1^(-hasteLevel)`, por lo que el retraso de las acciones se aproxima al doble (alrededor de media velocidad).
+  * **Cálculo de duración:** Varía según la fuente; por ejemplo, la Varita de Lentitud aplica `durationFactor × 10/3 + nivel de la varita`.
+  * **Acumulación:** La Lentitud es un único buff por objetivo; reaplicarlo refresca/extiende su duración en lugar de crear varias instancias. Todas las contribuciones de `hasteLevel` se suman, así que puede coexistir y combinarse con otros modificadores de movimiento como Frío.
+  * **Acciones afectadas:** Movimiento, ataques y otras acciones que consumen turnos se ralentizan.
 
 ==== Aplicación ====
-  * **Varillas:** Aplicada por [[es:rpd:wand_of_slowness_item|Varilla de Lentitud]]
-  * **Hechizos:** Algunos hechizos pueden aplicar efectos de lentitud
-  * **Enemigos:** Ciertos enemigos pueden aplicar lentitud
-  * **Trampas:** Algunas trampas pueden tener efectos de lentitud
+  * **Varitas:** Aplicada por la Varita de Lentitud (Wand of Slowness)
+  * **Anillos y munición:** el Anillo de Escarcha y las Flechas de Escarcha pueden aplicarla
+  * **Enemigos:** Elementales de Hielo, Kobold Hielomante y otros
+  * **Encantamientos y hechizos:** el encantamiento de Lentitud y varios hechizos de hielo
 
 ==== Estrategia ====
-  * **Como Enemigo:** Úsalo para ralentizar enemigos rápidos que son difíciles de golpear
-  * **Ventaja Táctica:** Proporciona tiempo para planear acciones contra objetivos ralentizados
-  * **Control de Grupos:** Ralentiza grupos de enemigos para manejarlos más fácilmente
-  * **Uso Defensivo:** Ralentiza enemigos que se acercan para ganar tiempo
-  * **Combinación:** Funciona bien con otros efectos de control
-  * **Manejo Propio:** Si estás afectado, intenta moverte a ubicaciones más seguras o usa efectos instantáneos
+  * **Como enemigo:** úsala para ralentizar enemigos rápidos difíciles de golpear
+  * **Ventaja táctica:** da tiempo a planear contra objetivos ralentizados
+  * **Control de grupos:** ralentiza grupos de enemigos para gestionarlos mejor
+  * **Uso defensivo:** ralentiza a los enemigos que se acercan para ganar tiempo
+  * **Combinación:** funciona bien con otros efectos de control
+  * **Uno mismo:** si te afecta, busca una posición segura o usa efectos instantáneos
 
 ==== Contramedidas ====
-  * [[es:rpd:potion_of_purity_item|Po pureza]] remueve el efecto instantáneamente
   * Esperar a la expiración natural
-  * [[es:rpd:resistances|Resistencias]] pueden reducir la duración
+  * [[es:rpd:resistances|Resistencias]] (en concreto el factor de duración del Anillo de los Elementos) pueden reducir la duración
+  * La [[es:rpd:potion_of_purity_item|Poción de Pureza]] solo otorga inmunidad a los gases y los limpia; **no** elimina la Lentitud
 
 ==== Referencias de Código ====
-  * **Implementación Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow.java]]
+  * **Implementación Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Slow.lua|Slow.lua]]
   * **Clase Base Buff:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]]
-  * **Cálculo de Duración:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java#L18-L20|Método Slow.duration()]]
-  * **Recursos de String:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Recursos de string para nombre/descripción del buff Lentitud]]
+  * **Buff Factory:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] (BuffFactory.SLOW)
+  * **Aplicación por la varita:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfSlowness.lua|WandOfSlowness.lua]]
 
 ==== Buffs Relacionados ====
-  * [[es:rpd:chill_buff|Frío]] - Similar pero reducción de velocidad más débil
   * [[es:rpd:paralysis_buff|Parálisis]] - Restricción de movimiento más severa
-  * [[es:rpd:freezing_buff|Congelamiento]] - Similar a parálisis pero puede romperse con daño
-  * [[es:rpd:amok_buff|Amok]] - Efecto opuesto (aceleración)
+  * [[es:rpd:freezing_buff|Congelamiento]] - Similar a la parálisis, pero puede romperse con daño
+  * Frío (Chill) - Reducción de velocidad similar pero más débil
+  * Amok - Estado de furia que hace que el objetivo ataque a criaturas cercanas; no es una aceleración
 
-{{tag> rpd buffs debuffs efectos_de_estado }}
+{{tag> rpd buffs debuffs efectos_de_estado}}

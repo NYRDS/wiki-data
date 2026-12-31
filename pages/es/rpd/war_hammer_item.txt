@@ -2,57 +2,54 @@
 
 {{ rpd:images:war_hammer_item.png|Martillo de Guerra }}
 
-El Martillo de Guerra es un tipo de [[en:rpd:melee_weapons|arma cuerpo a cuerpo]] en Remixed Dungeon que se enfoca en infligir daño contundente pesado.
+El Martillo de Guerra es un tipo de [[en:rpd:melee_weapons|arma cuerpo a cuerpo]] en Remixed Dungeon que se enfoca en infligir daño contundente pesado. Es un arma de dos manos de nivel (tier) 5.
 
 ==== Descripción ====
-El Martillo de Guerra es un arma pesada y contundente diseñada para infligir un daño masivo a los enemigos. Sacrifica velocidad para obtener un poder de impacto demoledor, lo que lo hace particularmente efectivo contra oponentes con armadura pesada.
+El Martillo de Guerra es un arma pesada y contundente diseñada para infligir un daño masivo. En los datos actuales **no** tiene penalización de velocidad: su factor de retraso es normal (`dly = 1.0`) y su factor de precisión es mayor (`acu = 1.2`). El valor `"heavy"` corresponde a la animación de ataque, no a una velocidad más lenta. Solo los aventureros más fuertes pueden usarlo con eficacia.
 
 ==== Propiedades del arma ====
-  * **Tipo de daño:** Daño contundente que a menudo ignora la armadura
-  * **Velocidad:** Velocidad de ataque lenta
-  * **Precisión:** Precisión promedio
+  * **Tipo de daño:** Daño físico cuerpo a cuerpo
+  * **Velocidad:** Velocidad de ataque normal (`dly = 1.0`)
+  * **Precisión:** Precisión aumentada (`acu = 1.2`)
   * **Potencial de mejora:** Puede mejorarse con [[en:rpd:scroll_of_upgrade_item|Pergaminos de Mejora]]
   * **Encantamientos:** Compatible con [[en:rpd:weapon_enchantments|encantamientos de armas]]
-  * **Alto daño:** Salida de daño significativa por golpe
+  * **Alto daño:** Salida de daño significativa por golpe (tier 5, dos manos)
+  * **Animación:** Usa la animación de ataque `"heavy"`
 
 ==== Estadísticas ====
-  * **Daño:** 5 de daño (base)
-  * **Velocidad:** 1.2f factor de velocidad (relativamente lenta)
-  * **Precisión:** 1f factor de precisión
-  * **Requisito de fuerza:** Requisito de fuerza alto para usarlo eficazmente
-  * **Durabilidad:** Arma generalmente duradera
+  * **Tier:** 5
+  * **Rango de daño base (+0):** 5–25 (`min = tier = 5`; `max = (tier² − tier + 10) / acu × dly = 30 / 1.2 = 25`)
+  * **Precisión (acu):** 1.2
+  * **Retraso (dly):** 1.0
+  * **Dos manos:** Sí
+  * **Índice de imagen:** 23 (ItemSpriteSheet)
+  * **Requisito de fuerza:** 18 (`8 + 2 × tier`, la fórmula estándar de `typicalSTR`)
+  * **Durabilidad:** Durabilidad estándar de arma cuerpo a cuerpo
 
 ==== Mecánicas ====
-  * **Perforación de armadura:** El daño a menudo evita o reduce la armadura del enemigo
-  * **Impacto contundente:** Particularmente efectivo contra enemigos con armadura
-  * **Lento pero potente:** Intercambia velocidad por potencial de daño alto (factor de velocidad 1.2f, daño base 5)
-  * **Dependiente de la fuerza:** El daño se escala con la fuerza del héroe
-  * **Ataque pesado:** Usa la clase de animación HEAVY_ATTACK para animaciones de combate especiales
-
-==== Estrategia ====
-  * Efectivo contra enemigos con armadura pesada debido a la perforación de armadura
-  * Mejor usarse con suficiente fuerza para cumplir los requisitos
-  * La velocidad lenta significa que se requiere una colocación y un timing cuidadosos
-  * Bueno para acabar rápidamente con oponentes debilitados
-  * Excelente contra enemigos con altas calificaciones de defensa
+  * **Golpe pesado:** El alto rango base (5–25 en +0) proviene del tier 5; a diferencia de textos antiguos de la wiki, no se sacrifica velocidad (`dly = 1.0`).
+  * **Dependiente de la fuerza:** El daño escala con la fuerza del héroe; por debajo de 18 STR el arma sufre una penalización de precisión.
+  * **Ataque pesado:** Usa el gancho de animación `"heavy"` para animaciones especiales.
+  * **Escalado por mejora:** Cada mejora aumenta el daño mínimo en 1 y el máximo en `tier` (5); la degradación lo invierte.
+  * **Dos manos:** No puede combinarse con escudo.
 
 ==== Obtención ====
-  * Los martillos de guerra se pueden encontrar en todo el calabozo
-  * Pueden estar disponibles en tiendas, dependiendo del nivel
-  * Relativamente raros debido al alto nivel de poder
+  * Los martillos de guerra se pueden encontrar en todo el calabozo.
+  * Pueden aparecer en tiendas; `ShopPainter` los incluye con `stock(..., kmd1("WarHammer"))`.
+  * Relativamente raros debido a su alto poder.
 
 ==== Referencias de código ====
-  * Implementación base del arma: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
-  * Implementación del martillo de guerra: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/WarHammer.java|WarHammer.java]]
-  * Recursos de cadenas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1127-L1129|WarHammer strings]]
-  * Sprite del arma: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L115|ItemSpriteSheet.WAR_HAMMER]]
-  * Animación de ataque: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java#L45|HEAVY_ATTACK animation class]]
+  * Datos/comportamiento: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WarHammer.lua|scripts/items/WarHammer.lua]] (antes `WarHammer.java`)
+  * Utilidades de armas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
+  * Fórmulas cuerpo a cuerpo: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] (`min()`, `max()`, `typicalSTR()`, escalado de mejora)
+  * Recursos de cadenas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (`WarHammer_Name`, `WarHammer_Info`)
+  * Stock de tienda: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/ShopPainter.java|ShopPainter.java]]
 
 ==== Ver también ====
-  * [[en:rpd:melee_weapons|Armas cuerpo a cuerpo]] - Otras armas de combate cuerpo a cuerpo
-  * [[es:rpd:melee_mechanic|Mecánicas de combate cuerpo a cuerpo]] - Mecánicas generales de combate cuerpo a cuerpo
+  * [[en:rpd:melee_weapons|Armas cuerpo a cuerpo]] - Otras armas de combate cercano
+  * [[es:rpd:melee_mechanic|Mecánicas de combate cuerpo a cuerpo]] - Mecánicas generales
   * [[en:rpd:weapon_item|Armas]] - Todos los tipos de armas
   * [[en:rpd:maces_mechanic|Mazas]] - Otras armas de daño contundente
-  * [[en:rpd:strength_attribute|Fuerza]] - Atributo que afecta el daño
+  * [[en:rpd:strength_attribute|Fuerza]] - Atributo que afecta al daño
 
 {{tag> rpd weapons melee hammer }}

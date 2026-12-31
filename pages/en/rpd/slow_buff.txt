@@ -2,26 +2,25 @@
 
 {{ rpd:images:slow_buff.png|Slow Effect }}
 
-The **Slow** is a negative status effect in Remixed Dungeon that reduces a character's action speed.
+The **Slow** buff is a negative status effect in Remixed Dungeon that reduces a character's action speed. Its in-game name is "Slowed" (SlowBuff_Name).
 
 ==== Effect Overview ====
   * **Type:** [[en:rpd:debuffs_mechanic|Debuff]]
-  * **Duration:** Variable, based on source and target level
+  * **Duration:** Variable, based on the source and the target's resistance factor
   * **Effect:** Reduces action speed significantly
   * **Removal:** Natural expiration only (no item directly removes Slow)
 
 ==== Mechanics ====
-  * **Speed Reduction:** Affected characters act at reduced speed
-  * **Duration Calculation:** Duration varies based on the source of the effect
-  * **Stacking:** Does not stack with other speed-reducing effects
-  * **Effectiveness:** Makes affected characters move and attack more slowly
-  * **Affected Actions:** Movement, attacks, and other actions are slowed
+  * **Speed Penalty:** The current implementation (`scripts/buffs/Slow.lua`) returns `hasteLevel = -7.27254`; the engine converts this with `1.1^(-hasteLevel)`, so a slowed character's action delay is roughly doubled (about half speed).
+  * **Duration Calculation:** Duration varies by source; for example the [[en:rpd:wand_of_slowness_item|Wand of Slowness]] applies `durationFactor × 10/3 + wand level`.
+  * **Stacking:** Slow is a single buff per target, so reapplying it refreshes/extends its duration rather than creating multiple Slow instances. All buff `hasteLevel` contributions are summed, so Slow can coexist and combine with other movement modifiers such as Chill.
+  * **Affected Actions:** Movement, attacks, and other turn-consuming actions are slowed.
 
 ==== Application ====
-  * **Wands:** Applied by [[en:rpd:wand_of_slowness_item|Wand of Slowness]]
-  * **Spells:** Some spells may apply slow effects
-  * **Enemies:** Certain enemies can apply slow
-  * **Traps:** Some traps may have slow effects
+  * **Wands:** Applied by the [[en:rpd:wand_of_slowness_item|Wand of Slowness]]
+  * **Rings & Ammo:** Ring of Frost and Frost Arrows can apply it
+  * **Enemies:** Ice Elementals, Kobold Icemancers and others can apply it
+  * **Enchantments/Spells:** The Slow enchantment and several ice spells apply it
 
 ==== Strategy ====
   * **As Enemy:** Use to slow down fast enemies that are hard to hit
@@ -29,24 +28,24 @@ The **Slow** is a negative status effect in Remixed Dungeon that reduces a chara
   * **Group Control:** Slow groups of enemies to handle them more easily
   * **Defensive Use:** Slow approaching enemies to buy time
   * **Combination:** Works well with other control effects
-  * **Self-Handling:** If affected, try to move to safer locations or use instant effects
+  * **Self-Handling:** If affected, move to safer locations or use instant effects
 
 ==== Counters ====
   * Wait for natural expiration
-  * [[en:rpd:resistances|Resistances]] (via Ring of Elements) may reduce duration
-  * No potion or item directly removes Slow
+  * [[en:rpd:resistances|Resistances]] (specifically the Ring of Elements duration factor) may reduce duration
+  * No potion or item directly removes Slow; the [[en:rpd:potion_of_purity_item|Potion of Purity]] only grants gas immunity and clears gases
 
 ==== Code References ====
   * **Lua Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Slow.lua|Slow.lua]]
   * **Buff Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]]
   * **Buff Factory:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] (registration: BuffFactory.SLOW)
-  * **String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|String resources for Slow buff name/description]]
-  * **Wand Application:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java|WandOfSlowness.java]] (applies Slow buff)
+  * **String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (SlowBuff_Name, SlowBuff_Info)
+  * **Wand Application:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfSlowness.lua|WandOfSlowness.lua]] (applies the Slow buff)
 
 ==== Related Buffs ====
-  * [[en:rpd:chill_buff|Chill]] - Similar but weaker speed reduction
+  * [[en:rpd:chill_buff|Chill]] - Similar speed reduction
   * [[en:rpd:paralysis_buff|Paralysis]] - More severe movement restriction
   * [[en:rpd:freezing_buff|Freezing]] - Similar to paralysis but can be broken by damage
-  * [[en:rpd:amok_buff|Amok]] - Opposite effect (speeding up)
+  * [[en:rpd:amok_buff|Amok]] - Berserk state that makes the target attack nearby creatures, not a speed-up
 
 {{tag> rpd buffs debuffs status_effects}}

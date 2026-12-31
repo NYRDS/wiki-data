@@ -1,0 +1,45 @@
+====== Gaz de confusion ======
+
+{{ rpd:images:vertigo_buff.png|Gaz de confusion }}
+
+Le **gaz de confusion** (Confusion Gas) est un nuage de gaz (blob) qui peut être créé par de la [[fr:rpd:rotten_food_item|nourriture avariée]] mangée ou lancée, ainsi que par la plante Dreamweed.
+
+==== Effets ====
+  * Applique l'effet Vertige à toutes les créatures dans la zone du nuage
+  * Volume de gaz : 150 + 10 × profondeur du donjon (nourriture avariée) ou 300 + 20 × profondeur (Dreamweed)
+  * Durée du Vertige : facteur de résistance de la cible × 10 tours
+
+==== Obtention ====
+  * La nourriture avariée effectue un tirage `Random:Int(4)` lorsque son jet de gaz se déclenche (en mangeant ou en lançant) : le résultat 0 crée le gaz de confusion, soit une chance de 1/4 (~25 %) par déclenchement ; l'un des trois gaz apparaît sur 3/4 des déclenchements.
+  * Le gaz de confusion issu de la nourriture avariée est créé avec un volume de 150 + 10 × profondeur.
+  * La plante Dreamweed en génère également (300 + 20 × profondeur).
+
+==== Mécanique ====
+  * Le gaz est créé par la logique partagée de `scripts/lib/rotten_food.lua` (fonction `molder`) et par `scripts/plants/Dreamweed.lua`.
+  * À chaque tick d'évolution, `scripts/blobs/ConfusionGas.lua` cherche les personnages sur chaque cellule couverte et prolonge Vertige de `CharUtils.durationFactor(ch) * 10`.
+  * `CharUtils.durationFactor` renvoie le facteur de durée de l'Anneau des Éléments lorsque ce buff est présent ; les héros équipés de cet anneau voient donc la durée réduite.
+  * L'explosion de la nourriture avariée émet des particules `Speck.CONFUSION` (couleur aléatoire avec une composante bleue minimale, sur la trame de vapeur).
+
+==== Stratégie ====
+  * Évitez de manger de la nourriture avariée pour ne pas déclencher de nuage de gaz.
+  * En lançant de la nourriture avariée, anticipez le risque de gaz.
+  * Utilisez le gaz délibérément contre les ennemis.
+  * Un Anneau des Éléments réduit la durée du Vertige si vous êtes pris dans le nuage.
+
+==== Pages liées ====
+  * [[fr:rpd:rotten_food_item|Nourriture avariée]] - Source du gaz
+  * Vertige - Effet appliqué par le gaz
+  * [[fr:rpd:paralytic_gas_buff|Gaz paralysant]] - Autre gaz produit par la nourriture avariée
+  * Gaz toxique - Autre gaz produit par la nourriture avariée
+  * [[fr:rpd:potion_of_purity_item|Potion de Purification]] - Accorde une immunité aux gaz et dissipe les gaz à l'impact
+
+==== Références de code ====
+  * **Implémentation :** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ConfusionGas.lua|ConfusionGas.lua]]
+  * **Buff appliqué :** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Vertigo.lua|Vertigo.lua]]
+  * **Source :** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/rotten_food.lua|rotten_food.lua]]
+  * **Dreamweed :** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Dreamweed.lua|Dreamweed.lua]]
+
+==== Ressources textuelles ====
+  * **Français (ConfusionGas_Info) :** « Un nuage de gaz de confusion flotte par ici. »
+
+{{tag> rpd gas effects confusion}}

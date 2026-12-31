@@ -2,40 +2,46 @@
 
 {{ rpd:images:vertigo_buff.png|Газ спутанности }}
 
-**Газ спутанности** — это газ (blob), который может быть создан [[ru:rpd:rotten_food_item|тухлой едой]] при употреблении или броске.
+**Газ спутанности** (Confusion Gas) — это газ (blob), который может быть создан [[ru:rpd:rotten_food_item|тухлой едой]] при употреблении или броске, а также растением Dreamweed.
 
 ==== Эффекты ====
   * Накладывает эффект [[ru:rpd:vertigo_buff|Вертиго]] на всех существ в области действия
-  * Продолжительность зависит от глубины подземелья (базовая длительность Vertigo = 10ф, умножается на resistance factor)
-  * Визуальный индикатор: частицы CONFUSION (фиолетовые)
+  * Объём газа: 150 + 10 × глубина подземелья (от тухлой еды) или 300 + 20 × глубина (от Dreamweed)
+  * Длительность Вертиго: фактор сопротивления цели × 10 ходов
 
 ==== Получение ====
-  * С вероятностью 25% может образоваться при употреблении или броске [[ru:rpd:rotten_food_item|тухлой еды]]
+  * Тухлая еда выполняет бросок `Random:Int(4)` при срабатывании газового выброса (при поедании или броске): результат 0 создаёт газ спутанности, то есть шанс 1/4 (~25%) за срабатывание; один из трёх газов появляется в 3/4 срабатываний.
+  * Газ спутанности от тухлой еды создаётся с объёмом 150 + 10 × глубина.
+  * Растение Dreamweed также создаёт его (300 + 20 × глубина).
 
 ==== Механика ====
-  * Газ образуется, когда тухлая еда портится (см. RottenFood.java)
-  * На каждом такте эволюции газа (метод evolve()) накладывает Vertigo на всех персонажей в области
-  * Продолжительность Vertigo зависит от текущей глубины подземелья и сопротивления цели
-  * Gaz использует Speck.CONFUSION для визуальных частиц
+  * Газ создаётся общей логикой `scripts/lib/rotten_food.lua` (хук `molder`) и `scripts/plants/Dreamweed.lua`.
+  * На каждом такте эволюции `scripts/blobs/ConfusionGas.lua` находит персонажей на покрытых клетках и продлевает Вертиго на `CharUtils.durationFactor(ch) * 10`.
+  * `CharUtils.durationFactor` возвращает фактор длительности кольца стихий (Ring of Elements), когда соответствующий бафф активен, поэтому у героев с этим кольцом длительность меньше.
+  * При выбросе от тухлой еды используются частицы `Speck.CONFUSION` (случайный цвет с минимальным синим каналом, а не фиксированные фиолетовые).
 
 ==== Стратегия ====
-  * Избегайте употребления тухлой еды, чтобы не вызвать газ
-  * При броске тухлой еды учитывайте возможность образования газа
-  * Используйте газ сознательно, чтобы оказать воздействие на врагов
-  * Герои с кольцом RingOfElements (сопротивление Vertigo) получают уменьшенную длительность
+  * Избегайте употребления тухлой еды, чтобы не вызвать газ.
+  * При броске тухлой еды учитывайте вероятность газового выброса.
+  * Используйте газ сознательно против врагов.
+  * Кольцо стихий сокращает длительность Вертиго, если вы попали в облако.
 
 ==== Связанные страницы ====
   * [[ru:rpd:rotten_food_item|Тухлая еда]] — источник газа
   * [[ru:rpd:vertigo_buff|Вертиго]] — эффект, который накладывает газ
-  * [[ru:rpd:toxic_gas_buff|Токсичный газ]] — другой тип газа, создаваемого тухлой едой
+  * [[ru:rpd:paralytic_gas_buff|Парализующий газ]] — другой газ от тухлой еды
+  * [[ru:rpd:toxic_gas_buff|Токсичный газ]] — другой газ от тухлой еды
+  * [[ru:rpd:potion_of_purity_item|Зелье чистоты]] — даёт иммунитет к газам и очищает газ при разбитии
   * [[en:rpd:confusion_gas_buff|Confusion Gas]] — английская версия
 
 ==== Код ====
-  * Реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ConfusionGas.java|ConfusionGas.java]]
-  * Накладываемый бафф: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java|Vertigo.java]]
+  * Реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ConfusionGas.lua|ConfusionGas.lua]]
+  * Накладываемый бафф: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Vertigo.lua|Vertigo.lua]]
+  * Источник (тухлая еда): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/rotten_food.lua|rotten_food.lua]]
+  * Dreamweed: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Dreamweed.lua|Dreamweed.lua]]
 
 ==== Строковые ресурсы ====
   * Английский: ConfusionGas_Info — "A cloud of confusion gas is swirling here."
   * Русский: ConfusionGas_Info — "Здесь витает облако дурманящего газа."
 
-{{tag> rpd gas blob effects}}
+{{tag> rpd gas blob confusion effects}}

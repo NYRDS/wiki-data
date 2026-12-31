@@ -1,43 +1,50 @@
-====== 緩慢 ======
+====== 缓速 ======
 
-{{ rpd:images:slow_buff.png|緩慢效果 }}
+{{ rpd:images:slow_buff.png|缓速效果 }}
 
-**緩慢** 是 Remixed Dungeon 中的一種負面狀態效果，會降低角色的行動速度。
+**缓速**（Slow）是 Remixed Dungeon 中的一种负面状态效果，会降低角色的行动速度。官方简体中文名称为「缓速」（SlowBuff_Name）。
 
-==== 效果概覽 ====
-  * **類型:** [[cn:rpd:debuff_buff|減益]]
-  * **持續時間:** 根據來源和目標等級而變化
-  * **效果:** 顯著降低行動速度
-  * **解除:** 自然結束或 [[cn:rpd:potion_of_purity_item|純化藥水]]
+==== 效果概览 ====
+  * **类型：** [[cn:rpd:buffs|增益与减益]]
+  * **持续时间：** 根据来源和目标的抗性因子而变化
+  * **效果：** 显著降低行动速度
+  * **解除：** 只能等待自然结束；没有药水或物品能直接解除缓速
 
-==== 機制 ====
-  * **速度降低:** 受影響角色行動速度減慢
-  * **持續時間計算:** 持續時間依來源而異
-  * **疊加:** 不與其他減速效果疊加
-  * **有效性:** 使受影響角色移動和攻擊變慢
-  * **受影響行動:** 移動、攻擊及其他行動均被減慢
+==== 机制 ====
+  * **速度惩罚：** 当前实现 `scripts/buffs/Slow.lua` 提供 `hasteLevel = -7.27254`，引擎以 `1.1^(-hasteLevel)` 换算，因此缓速会使行动延迟大约加倍（速度约为平时的一半）。
+  * **持续时间：** 不同来源不同；例如缓慢法杖施加的时间为 `durationFactor × 10/3 + 法杖等级`。
+  * **叠加：** 同一目标身上的缓速是同一个 Buff，重复施加只会刷新／延长持续时间，不会产生多个缓速实例；所有 Buff 的 hasteLevel 会相加，因此缓速可与寒冷等其他速度修正并存并一起结算。
+  * **受影响行为：** 移动、攻击及其他消耗回合的行为都会变慢。
 
-==== 應用 ====
-  * **魔杖:** 由 [[en:rpd:wand_of_slowness_item|緩慢魔杖]] 施加
-  * **法術:** 某些法術可施加緩慢效果
-  * **敵人:** 某些敵人可施加緩慢
-  * **陷阱:** 某些陷阱可能具有緩慢效果
+==== 应用 ====
+  * **法杖：** 由缓慢法杖（Wand of Slowness）施加
+  * **戒指与弹药：** 寒冰戒指、冰霜箭等可以施加
+  * **敌人：** 冰元素、冰法师狗头人等
+  * **附魔与法术：** 缓速附魔以及部分冰霜法术
 
 ==== 策略 ====
-  * **作為敵人:** 用於減慢難以擊中的快速敵人
-  * **戰術優勢:** 提供時間對抗被減速的目標
-  * **群體控制:** 同時減慢多個敵人以便應對
-  * **防禦使用:** 減慢接近的敵人以爭取時間
-  * **組合:** 與其他控制效果配合良好
-  * **自身應對:** 如受影響，嘗試移動到更安全的位置或使用即時效果
+  * **作为敌人：** 用来减速难以命中的快速敌人
+  * **战术优势：** 为对抗被减速目标争取规划时间
+  * **群体控制：** 同时减速多个敌人以便应对
+  * **防御用途：** 减速逼近的敌人以争取时间
+  * **组合：** 与其他控制效果配合良好
+  * **自身应对：** 被缓速时移动到更安全的位置或使用即时效果
 
 ==== 解除方法 ====
-  * [[en:rpd:potion_of_purity_item|純化藥水]] 可立即解除效果
-  * 等待自然結束
-  * [[en:rpd:resistances|抗性]] 可能減少持續時間
+  * 等待自然结束
+  * [[cn:rpd:resistances|抗性]]（尤其是元素之戒的持续时间因子）可缩短持续时间
+  * [[cn:rpd:potion_of_purity_item|纯化药水]] 只会提供气体免疫并清除气体，**不会**解除缓速
 
-==== 代碼參考 ====
-  * **Java 實現:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow.java]]
-  * **減益基類:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]]
+==== 代码参考 ====
+  * **Lua 实现：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Slow.lua|Slow.lua]]
+  * **减益基类：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]]
+  * **Buff 工厂：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]]（BuffFactory.SLOW）
+  * **法杖施加：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfSlowness.lua|WandOfSlowness.lua]]
 
-{{tag> rpd 增益 負面 緩慢 狀態 }}
+==== 相关 Buff ====
+  * [[cn:rpd:paralysis_buff|瘫痪]] - 更严重的行动限制
+  * [[cn:rpd:freezing_buff|冻结]] - 类似瘫痪，但受到伤害可能解除
+  * 寒冷（Chill）- 类似的较弱减速
+  * 狂暴（Amok）- 使目标攻击附近生物的狂乱状态，并非加速
+
+{{tag> rpd buffs debuffs 缓速 减益 状态效果}}

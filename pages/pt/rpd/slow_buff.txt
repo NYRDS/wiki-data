@@ -2,26 +2,25 @@
 
 {{ rpd:images:slow_buff.png|Efeito de Lentidão }}
 
-A **Lentidão** é um efeito de status negativo no Remixed Dungeon que reduz a velocidade de ação de um personagem.
+A **Lentidão** (Slow) é um efeito de status negativo no Remixed Dungeon que reduz a velocidade de ação de um personagem. Seu nome no jogo é "Lento" (SlowBuff_Name).
 
 ==== Visão Geral do Efeito ====
   * **Tipo:** [[pt:rpd:debuffs|Debuff]]
-  * **Duração:** Variável, baseada na fonte e no nível do alvo
+  * **Duração:** Variável, com base na fonte e no fator de resistência do alvo
   * **Efeito:** Reduz significativamente a velocidade de ação
-  * **Remoção:** Apenas expiração natural (nenhum item remove diretamente a Lentidão)
+  * **Remoção:** Apenas expiração natural (nenhum item remove a Lentidão diretamente)
 
 ==== Mecânicas ====
-  * **Redução de Velocidade:** Personagens afetados agem a velocidade reduzida
-  * **Cálculo de Duração:** A duração varia com base na fonte do efeito
-  * **Acumulação:** Não acumula com outros efeitos redutores de velocidade
-  * **Efetividade:** Faz com que os alvos se movam e ataquem mais lentamente
-  * **Ações Afetadas:** Movimento, ataques e outras ações são reduzidos
+  * **Penalidade de velocidade:** A implementação atual (`scripts/buffs/Slow.lua`) retorna `hasteLevel = -7.27254`; o motor converte isso com `1.1^(-hasteLevel)`, de modo que o atraso das ações fica aproximadamente dobrado (cerca de meia velocidade).
+  * **Cálculo de Duração:** Varia conforme a fonte; por exemplo, a [[pt:rpd:wand_of_slowness_item|Varinha de Lentidão]] aplica `durationFactor × 10/3 + nível da varinha`.
+  * **Acumulação:** A Lentidão é um único buff por alvo; reaplicá-la renova/estende a duração em vez de criar várias instâncias. Todas as contribuições de `hasteLevel` são somadas, então ela pode coexistir e se combinar com outros modificadores de movimento, como o Frio.
+  * **Ações Afetadas:** Movimento, ataques e outras ações que consomem turnos são reduzidos.
 
 ==== Aplicação ====
   * **Varinhas:** Aplicada pela [[pt:rpd:wand_of_slowness_item|Varinha de Lentidão]]
-  * **Magias:** Algumas magias podem aplicar efeitos de lentidão
-  * **Inimigos:** Certos inimigos podem aplicar lentidão
-  * **Armadilhas:** Algumas armadilhas podem ter efeitos de lentidão
+  * **Anéis e munição:** o Anel de Gelo e as Flechas de Gelo podem aplicá-la
+  * **Inimigos:** Elementais de Gelo, Kobold Gelomante e outros
+  * **Encantamentos e magias:** o encantamento de Lentidão e várias magias de gelo
 
 ==== Estratégia ====
   * **Como Inimigo:** Use para reduzir a velocidade de inimigos rápidos e difíceis de acertar
@@ -33,20 +32,20 @@ A **Lentidão** é um efeito de status negativo no Remixed Dungeon que reduz a v
 
 ==== Contramedidas ====
   * Aguarde a expiração natural
-  * [[pt:rpd:resistances|Resistências]] (via Anel dos Elementos) podem reduzir a duração
-  * Nenhuma poção ou item remove diretamente a Lentidão
+  * [[pt:rpd:resistances|Resistências]] (especificamente o fator de duração do Anel dos Elementos) podem reduzir a duração
+  * Nenhuma poção ou item remove a Lentidão diretamente; a Poção de Pureza apenas concede imunidade a gases e limpa gases
 
 ==== Referências de Código ====
   * **Implementação Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Slow.lua|Slow.lua]]
   * **Classe Base de Buff:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]]
   * **Buff Factory:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] (registro: BuffFactory.SLOW)
-  * **Recursos de String:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Recursos de string para nome/descrição da Lentidão]]
-  * **Aplicação pela Varinha:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java|WandOfSlowness.java]] (aplica buff de Lentidão)
+  * **Recursos de String:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (SlowBuff_Name, SlowBuff_Info)
+  * **Aplicação pela Varinha:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfSlowness.lua|WandOfSlowness.lua]]
 
 ==== Efeitos Relacionados ====
-  * [[pt:rpd:chill_buff|Frio]] - Redução de velocidade similar mas mais fraca
+  * [[pt:rpd:chill_buff|Frio]] - Redução de velocidade similar, porém mais fraca
   * [[pt:rpd:paralysis_buff|Paralisia]] - Restrição de movimento mais severa
-  * [[pt:rpd:freezing_buff|Congelamento]] - Similar à paralisia mas pode ser quebrado por dano
-  * [[pt:rpd:amok_buff|Amok]] - Efeito oposto (aceleração)
+  * [[pt:rpd:freezing_buff|Congelamento]] - Similar à paralisia, mas pode ser quebrado por dano
+  * [[pt:rpd:amok_buff|Amok]] - Estado de fúria que faz o alvo atacar criaturas próximas; não é um efeito de aceleração
 
 {{tag> rpd buffs debuffs status_effects}}

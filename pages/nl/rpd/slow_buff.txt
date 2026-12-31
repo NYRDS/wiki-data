@@ -2,21 +2,27 @@
 
 {{ rpd:images:slow_buff.png|Vertraagd effect }}
 
-**Vertraagd** is een negatief statuseffect in Remixed Dungeon dat de actiesnelheid van het getroffen personage vermindert.
+**Vertraagd** (Slow) is een negatief statuseffect in Remixed Dungeon dat de actiesnelheid van het getroffen personage vermindert. De in-game naam is "Vertraagd" (SlowBuff_Name).
 
 ==== Effect Overzicht ====
-  * **Type:** [[nl:rpd:debuffs|Debuff]]
-  * **Duur:** Variabel, afhankelijk van bron en doelwitniveau
-  * **Effect:** Vermindert actiesnelheid aanzienlijk
-  * **Verwijdering:** Natuurlijke afloop of [[nl:rpd:potion_of_purity_item|Drankje van Zuiverheid]]
+  * **Type:** [[nl:rpd:buffs|Buff / Debuff]]
+  * **Duur:** Variabel, afhankelijk van de bron en de weerstandsfactor van het doelwit
+  * **Effect:** Vermindert de actiesnelheid aanzienlijk
+  * **Verwijdering:** Alleen natuurlijke afloop; geen enkel item verwijdert Vertraagd direct
 
 ==== Mechanieken ====
-  * **Snelheidsvermindering:** Getroffen personages handelen langzamer
-  * **Duur:** Varieert op basis van de bron
-  * **Stapelbaar:** Stapelt niet met andere snelheidsverminderende effecten
+  * **Snelheidsstraf:** De huidige implementatie (`scripts/buffs/Slow.lua`) geeft `hasteLevel = -7.27254`; de engine rekent dit om met `1.1^(-hasteLevel)`, waardoor de actievertraging ongeveer verdubbelt (ruim de helft snelheid).
+  * **Duur:** Verschilt per bron; de Staf van Vertraging geeft bijvoorbeeld `durationFactor × 10/3 + stafniveau`.
+  * **Stapelen:** Vertraagd is één buff per doelwit; opnieuw toepassen verfrist/verlengt de duur in plaats van meerdere exemplaren te maken. Alle `hasteLevel`-bijdragen worden opgeteld, dus het kan samengaan met andere snelheidsaanpassingen zoals Koude (Chill).
 
 ==== Strategie ====
-  * Gebruik om snelle vijanden te vertragen
-  * Biedt tijd om acties te plannen
+  * Gebruik het om snelle vijanden te vertragen.
+  * Het biedt tijd om acties te plannen.
+  * [[nl:rpd:resistances|Weerstanden]] (met name de duurfactor van de Ring der Elementen) kunnen de duur verkorten.
+  * De [[nl:rpd:potion_of_purity_item|Drank van Zuiverheid]] geeft alleen gasimmuniteit en ruimt gas op; hij verwijdert Vertraagd **niet**.
 
-{{tag> nl:rpd buffs debuffs status_effecten }}
+==== Code Referenties ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Slow.lua|Slow.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandOfSlowness.lua|WandOfSlowness.lua]]
+
+{{tag> rpd buffs debuffs status_effecten}}

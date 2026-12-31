@@ -1,11 +1,13 @@
 ====== Elf Class - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]] (enum constant `ELF = byName("ELF")`)
 
 ===== JSON Configuration =====
+
+Starting loadout and base stats come from `hero/initHeroes.json` (the `ELF` key). Note that this block contains **no** `immunities` field:
+
 <code json>
-{
   "ELF": {
     "weapon": {
       "kind": "ElvenBow",
@@ -31,28 +33,59 @@
         "spell": "MagicArrow"
       }
     ],
-
-    "immunities": [
-      "Roots"
-    ],
     "magicAffinity": "Elf",
     "str": 9,
     "hp": 15
   }
+</code>
+
+Class metadata and the Roots immunity live in a separate descriptor, `heroesDesc/ELF.json`:
+
+<code json>
+{
+  "title": "HeroClass_Elf",
+  "perks": "HeroClass_ElfPerks",
+  "armorKind": "ElfArmor",
+  "masteryBadge": "MASTERY_ELF",
+  "immunities": [
+    "Roots"
+  ]
 }
 </code>
 
 ===== String Resources =====
+
+From `values/strings_all.xml`:
+
 <code xml>
-<string name="TXT_CLASS_ELF">Elf</string>
-<string name="ELF_NAME">elf</string>
-<string name="Hero_Info_Elf_1">The Elf is a hero class in Remixed Dungeon with natural magic affinity and unique abilities. The Elf has enhanced natural speed and immunity to root effects.</string>
-<string name="Hero_Info_Elf_2">Starting Equipment:\n- Elven Bow +1\n- 20 Common Arrows\n- Elven Dagger\n- Magic Arrow Spell\n- Cloth armor</string>
-<string name="Hero_Info_Elf_3">Class Stats:\n- Strength: 9 (Lower than other classes)\n- Health Points: 15 (Lower than most classes)\n- Natural Speed: 1.5× (Faster than other classes)\n- Immunity: Immune to root effects (no movement speed penalty)</string>
+<string name="HeroClass_Elf">elf</string>
+<string name="HeroClass_ElfPerks_0">Elves start with 15 points of Health. and 9 points of Strength.</string>
+<string name="HeroClass_ElfPerks_1">Elves are immune to rooting.</string>
+<string name="HeroClass_ElfPerks_2">Elves start with an upgraded wooden bow and a bunch of arrows.</string>
+<string name="HeroClass_ElfPerks_3">Elves are extremely proficient with bows and are agile.</string>
+<string name="HeroClass_ElfPerks_4">Elves gain a lot more health from dewdrops.</string>
+<string name="HeroClass_ElfPerks_5">Elves are less proficient with melee weapons.</string>
 </code>
 
+Unlock condition string: `StartScene_UnlockElf` — "To unlock this character class, slay the King boss with any other class". Code (`StartScene.java`): `elfUnlocked = Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_4) || (GamePreferences.supporterLevel() >= 2)`.
+
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+
+The class powers that used to live in `HeroClass.dewBonus/hasteLevel` are now in `scripts/heroes/ELF.lua` ([[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/heroes/ELF.lua|ELF.lua]]):
+
+<code lua>
+local hero = require "scripts/lib/hero"
+
+return hero.init{
+    dewBonus = function(self, cls, chr)
+        return 1
+    end,
+
+    hasteLevel = function(self, cls, chr)
+        return 1
+    end,
+}
+</code>
 
 ===== Related mr Entities =====
   * [[mr:hero_class|Hero Class]]

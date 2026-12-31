@@ -2,55 +2,52 @@
 
 {{ rpd:images:war_hammer_item.png|Martelo de Guerra }}
 
-O Martelo de Guerra é um tipo de arma corpo a corpo em Remixed Dungeon que se concentra em causar dano contundente pesado.
+O Martelo de Guerra é um tipo de arma corpo a corpo em Remixed Dungeon que se concentra em causar dano contundente pesado. É uma arma de duas mãos de tier 5.
 
 ==== Descrição ====
-O Martelo de Guerra é uma arma pesada e contundente projetada para causar danos massivos aos inimigos. Sacrifica velocidade para obter um poder de impacto devastador, tornando-o particularmente eficaz contra oponentes fortemente armados.
+O Martelo de Guerra é uma arma pesada e contundente projetada para causar dano massivo. Nos dados atuais, ele **não** tem penalidade de velocidade: seu fator de atraso é normal (`dly = 1.0`) e seu fator de precisão é maior (`acu = 1.2`). O valor `"heavy"` é a animação de ataque, não uma velocidade de ataque mais lenta. Apenas os aventureiros mais fortes podem usá-lo com eficácia.
 
 ==== Propriedades da Arma ====
-  * **Tipo de dano:** Dano contundente que frequentemente ignora armadura
-  * **Velocidade:** Velocidade de ataque lenta
-  * **Precisão:** Precisão média
+  * **Tipo de dano:** Dano físico corpo a corpo
+  * **Velocidade:** Velocidade de ataque normal (`dly = 1.0`)
+  * **Precisão:** Precisão aumentada (`acu = 1.2`)
   * **Potencial de Aprimoramento:** Pode ser aprimorado com Pergaminhos de Aprimoramento
   * **Encantamentos:** Compatível com encantamentos de armas
-  * **Alto Dano:** Saída de dano significativa por golpe
+  * **Alto Dano:** Dano significativo por golpe (tier 5, duas mãos)
+  * **Animação:** Usa a animação de ataque `"heavy"`
 
 ==== Estatísticas ====
-  * **Dano:** 5 de dano (base)
-  * **Velocidade:** 1.2f fator de velocidade (relativamente lenta)
-  * **Precisão:** 1f fator de precisão
-  * **Requisito de Força:** Requisito de força alto para usar efetivamente
-  * **Durabilidade:** Arma geralmente durável
+  * **Tier:** 5
+  * **Faixa de dano base (+0):** 5–25 (`min = tier = 5`; `max = (tier² − tier + 10) / acu × dly = 30 / 1.2 = 25`)
+  * **Precisão (acu):** 1.2
+  * **Atraso (dly):** 1.0
+  * **Duas mãos:** Sim
+  * **Índice de imagem:** 23 (ItemSpriteSheet)
+  * **Requisito de Força:** 18 (`8 + 2 × tier`, a fórmula padrão de `typicalSTR`)
+  * **Durabilidade:** Durabilidade padrão de arma corpo a corpo
 
 ==== Mecânicas ====
-  * **Furação de Armadura:** Dano frequentemente ignora ou reduz a armadura do inimigo
-  * **Impacto Contundente:** Particularmente eficaz contra inimigos com armadura
-  * **Lento mas Poderoso:** Troca velocidade por potencial de dano alto (fator de velocidade 1.2f, dano base 5)
-  * **Dependente de Força:** Dano é escalado com a força do herói
-  * **Ataque Pesado:** Usa a classe de animação HEAVY_ATTACK para animações de combate especiais
-
-==== Estratégia ====
-  * Eficiente contra inimigos com armadura pesada devido à furação de armadura
-  * Melhor utilizado com força suficiente para atender aos requisitos
-  * Velocidade lenta significa que posicionamento e timing cuidadosos são essenciais
-  * Bom para finalizar rapidamente oponentes enfraquecidos
-  * Excelente contra inimigos com altas classificações de defesa
+  * **Golpe Pesado:** A alta faixa base (5–25 em +0) vem do tier 5; diferentemente de textos antigos da wiki, a velocidade não é sacrificada (`dly = 1.0`).
+  * **Dependente de Força:** O dano escala com a força do herói; abaixo de 18 STR a arma sofre penalidade de precisão.
+  * **Ataque Pesado:** Usa o gancho de animação `"heavy"` para animações especiais.
+  * **Escala de Aprimoramento:** Cada aprimoramento aumenta o dano mínimo em 1 e o máximo em `tier` (5); a degradação reverte isso.
+  * **Duas mãos:** Não pode ser combinado com escudo.
 
 ==== Obtenção ====
-  * Martelos de guerra podem ser encontrados em todo o calabouço
-  * Podem estar disponíveis em lojas, dependendo do nível
-  * Relativamente raros devido ao alto nível de poder
+  * Martelos de guerra podem ser encontrados em todo o calabouço.
+  * Podem aparecer em lojas; `ShopPainter` os inclui com `stock(..., kmd1("WarHammer"))`.
+  * Relativamente raros devido ao alto poder.
 
 ==== Referências de Código ====
-  * Implementação base da arma: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
-  * Implementação do Martelo de Guerra: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/WarHammer.java|WarHammer.java]]
-  * Recursos de strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1127-L1129|WarHammer strings]]
-  * Sprite da arma: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L115|ItemSpriteSheet.WAR_HAMMER]]
-  * Animação de ataque: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java#L45|classe de animação HEAVY_ATTACK]]
+  * Dados/comportamento: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WarHammer.lua|scripts/items/WarHammer.lua]] (antes `WarHammer.java`)
+  * Biblioteca de armas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
+  * Fórmulas corpo a corpo: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] (`min()`, `max()`, `typicalSTR()`, escala de aprimoramento)
+  * Recursos de strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (`WarHammer_Name`, `WarHammer_Info`)
+  * Estoque da loja: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/painters/ShopPainter.java|ShopPainter.java]]
 
-==== Ver também ====
-  * Armas Corpo a Corpo - Outras armas de combate corpo a corpo
-  * Combate Corpo a Corpo - Mecânicas gerais de combate corpo a corpo
+==== Veja Também ====
+  * Armas Corpo a Corpo - Outras armas de combate próximo
+  * Combate Corpo a Corpo - Mecânicas gerais
   * Armas - Todos os tipos de armas
   * Maças - Outras armas de dano contundente
   * Força - Atributo que afeta o dano

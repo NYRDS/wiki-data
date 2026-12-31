@@ -2,29 +2,41 @@
 
 {{ rpd:images:vertigo_buff.png|Gas de Confusión }}
 
-**Gas de Confusión** es un gas que puede ser generado por [[es:rpd:rotten_food_item|comida podrida]] al consumirse o lanzarse.
+El **Gas de Confusión** (Confusion Gas) es una nube de gas (blob) que puede generar la [[es:rpd:rotten_food_item|comida podrida]] al consumirse o lanzarse, además de la planta Dreamweed.
 
 ==== Efectos ====
-  * Aplica el efecto [[es:rpd:vertigo_buff|Vértigo]] a todas las criaturas en el área de efecto
-  * Causa vértigo por 150+10*profundidad_mazmorra turnos
-  * La duración depende de la profundidad de la mazmorra
+  * Aplica el efecto [[es:rpd:vertigo_buff|Vértigo]] a todas las criaturas dentro del área
+  * Volumen de gas: 150 + 10 × profundidad de la mazmorra (comida podrida) o 300 + 20 × profundidad (Dreamweed)
+  * Duración del Vértigo: factor de resistencia del objetivo × 10 turnos
 
 ==== Obtención ====
-  * Con probabilidad del 25% puede generarse al consumir o lanzar [[es:rpd:rotten_food_item|comida podrida]]
+  * La comida podrida realiza una tirada `Random:Int(4)` cuando se activa su explosión de gas (al comerla o lanzarla): el resultado 0 crea el Gas de Confusión, con una probabilidad de 1/4 (~25%) por activación; aparece uno de los tres gases en 3/4 de las activaciones.
+  * El Gas de Confusión de la comida podrida se crea con un volumen de 150 + 10 × profundidad.
+  * La planta Dreamweed también lo genera (300 + 20 × profundidad).
 
 ==== Mecánica ====
-  * El gas se genera cuando la comida podrida se echa a perder
-  * Aplica el efecto de vértigo a todas las criaturas en el radio de efecto
-  * La duración depende de la profundidad actual de la mazmorra
+  * El gas se crea mediante la lógica compartida de `scripts/lib/rotten_food.lua` (función `molder`) y de `scripts/plants/Dreamweed.lua`.
+  * En cada tick de evolución, `scripts/blobs/ConfusionGas.lua` busca personajes en las casillas cubiertas y prolonga Vértigo durante `CharUtils.durationFactor(ch) * 10`.
+  * `CharUtils.durationFactor` devuelve el factor de duración del Anillo de los Elementos cuando ese buff está presente, por lo que los héroes que lo llevan sufren una duración menor.
+  * La explosión de la comida podrida usa partículas `Speck.CONFUSION` (color aleatorio con un canal azul mínimo, no partículas moradas fijas).
 
 ==== Estrategia ====
-  * Evite consumir comida podrida para no generar el gas
-  * Al lanzar comida podrida, considere la posibilidad de generar gas
-  * Use el gas conscientemente para afectar a los enemigos
+  * Evita consumir comida podrida para no generar el gas.
+  * Al lanzar comida podrida, considera la posibilidad de generar gas.
+  * Usa el gas deliberadamente contra los enemigos.
+  * Un Anillo de los Elementos reduce la duración del Vértigo si quedas atrapado en la nube.
 
 ==== Páginas Relacionadas ====
   * [[es:rpd:rotten_food_item|Comida Podrida]] - Fuente del gas
-  * [[es:rpd:vertigo_buff|Vértigo]] - Efecto que el gas aplica
-  * [[es:rpd:toxic_gas_buff|Gas Tóxico]] - Otro tipo de gas generado por la comida podrida
+  * [[es:rpd:vertigo_buff|Vértigo]] - Efecto que aplica el gas
+  * [[es:rpd:paralytic_gas_buff|Gas Paralizante]] - Otro gas de la comida podrida
+  * [[es:rpd:toxic_gas_buff|Gas Tóxico]] - Otro gas de la comida podrida
+  * [[es:rpd:potion_of_purity_item|Poción de Pureza]] - Otorga inmunidad a los gases y los limpia al romperse
 
-{{tag> rpd gas effects buff}}
+==== Referencias de Código ====
+  * **Implementación:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ConfusionGas.lua|ConfusionGas.lua]]
+  * **Buff aplicado:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Vertigo.lua|Vertigo.lua]]
+  * **Fuente:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/rotten_food.lua|rotten_food.lua]]
+  * **Dreamweed:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Dreamweed.lua|Dreamweed.lua]]
+
+{{tag> rpd gas effects confusion}}

@@ -2,45 +2,48 @@
 
 {{ rpd:images:vertigo_buff.png|غاز الارتباك }}
 
-**غاز الارتباك** هو سحابة غاز (blob) يمكن إنشاؤها بواسطة [[ar:rpd:rotten_food_item|الطعام الفاسد]] عند تناوله أو رميه.
+**غاز الارتباك** (Confusion Gas) هو سحابة غاز (blob) يمكن إنشاؤها بواسطة [[ar:rpd:rotten_food_item|الطعام الفاسد]] عند تناوله أو رميه، وكذلك بواسطة نبتة Dreamweed.
 
 ==== التأثيرات ====
   * يطبق تأثير [[ar:rpd:vertigo_buff|الدوار]] على جميع الكائنات في منطقة التأثير
-  * القوة: 150 + 10 × عمق الزنزانة
-  * تعتمد مدة الدوار على عمق الزنزانة الحالي ومقاومة الهدف
+  * حجم الغاز: 150 + 10 × عمق الزنزانة (من الطعام الفاسد) أو 300 + 20 × العمق (من Dreamweed)
+  * مدة الدوار: معامل مقاومة الهدف × 10 أدوار
 
 ==== الحصول ====
-  * احتمال 25% عند تناول أو رمي [[ar:rpd:rotten_food_item|الطعام الفاسد]]
-  * ينتج أيضاً بواسطة نباتات Dreamweed (قوة 300 + 20 × عمق الزنزانة)
+  * يجري الطعام الفاسد سحبة `Random:Int(4)` عند تشغيل انفجار الغاز (عند الأكل أو الرمي): الناتج 0 يصنع غاز الارتباك، أي فرصة 1/4 (~25%) لكل تشغيل؛ ويظهر أحد الغازات الثلاثة في 3/4 التشغيلات.
+  * يُنشأ غاز الارتباك من الطعام الفاسد بحجم 150 + 10 × العمق.
+  * تنتجه نبتة Dreamweed أيضاً بحجم 300 + 20 × العمق.
 
 ==== الآلية ====
-  * يتشكل الغاز عندما يفسد الطعام الفاسد (انظر RottenFood.java)
-  * عند كل دورة تطور للغاز، يطبق الدوار على جميع الشخصيات في المنطقة
-  * تعتمد مدة الدوار على عمق الزنزانة ومقاومة الهدف
-  * يستخدم Speck.CONFUSION للجزيئات المرئية (جزيئات بنفسجية)
+  * يُنشأ الغاز عبر المنطق المشترك في `scripts/lib/rotten_food.lua` (دالة `molder`) وعبر `scripts/plants/Dreamweed.lua`.
+  * في كل دورة تطور للغاز، تبحث `scripts/blobs/ConfusionGas.lua` عن الكائنات في الخلايا المغطاة وتطيل الدوار بـ `CharUtils.durationFactor(ch) * 10`.
+  * تُرجع `CharUtils.durationFactor` معامل مدة خاتم العناصر عند وجوده، لذا تقل المدة على الأبطال الذين يرتدونه.
+  * يصدر عن انفجار الطعام الفاسد جسيمات `Speck.CONFUSION` بلون عشوائي مع حد أدنى للقناة الزرقاء (وليست جسيمات بنفسجية ثابتة).
 
 ==== الاستراتيجية ====
-  * تجنب تناول الطعام الفاسد لمنع توليد الغاز
-  * عند رمي الطعام الفاسد، ضع في الاعتبار احتمال توليد الغاز
-  * استخدم الغاز عمداً للتأثير على الأعداء
-  * يحصل الأبطال الذين يمتلكون خاتم العناصر (مقاومة الدوار) على مدة مخففة
+  * تجنب تناول الطعام الفاسد لمنع توليد الغاز.
+  * عند رمي الطعام الفاسد، ضع في الاعتبار احتمال توليد الغاز.
+  * استخدم الغاز عمداً للتأثير على الأعداء.
+  * يقلل خاتم العناصر مدة الدوار إذا علقت في السحابة.
 
 ==== الصفحات ذات الصلة ====
   * [[ar:rpd:rotten_food_item|الطعام الفاسد]] - مصدر الغاز
   * [[ar:rpd:vertigo_buff|الدوار]] - التأثير الذي يطبقه الغاز
-  * [[ar:rpd:paralytic_gas_buff|الغاز الشللي]] - نوع غاز آخر من الطعام الفاسد
-  * [[ar:rpd:toxic_gas_buff|الغاز السام]] - نوع غاز آخر من الطعام الفاسد
+  * [[ar:rpd:paralytic_gas_buff|الغاز الشللي]] - غاز آخر من الطعام الفاسد
+  * [[ar:rpd:toxic_gas_buff|الغاز السام]] - غاز آخر من الطعام الفاسد
+  * [[ar:rpd:potion_of_purity_item|جرعة النقاء]] - تمنح مناعة من الغازات وتزيل الغاز عند التكسر
   * [[en:rpd:confusion_gas_buff|Confusion Gas]] - النسخة الإنجليزية
 
 ==== مراجع الكود ====
-  * **التنفيذ:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ConfusionGas.java|ConfusionGas.java]]
-  * **التأثير المطبق:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Vertigo.java|Vertigo.java]]
-  * **المصدر:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]]
+  * **التنفيذ:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ConfusionGas.lua|ConfusionGas.lua]]
+  * **التأثير المطبق:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Vertigo.lua|Vertigo.lua]]
+  * **المصدر:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/rotten_food.lua|rotten_food.lua]]
+  * **Dreamweed:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/plants/Dreamweed.lua|Dreamweed.lua]]
 
 ==== موارد السلاسل ====
   * **الإنجليزية:** ConfusionGas_Info — "A cloud of confusion gas is swirling here."
   * **الروسية:** ConfusionGas_Info — "Здесь витает облако дурманящего газа."
   * **الإسبانية:** ConfusionGas_Info — "Una nube de gas de confusión flota en el aire."
-  * **البرتغالية:** ConfusionGas_Info — "Uma nuvem de gás de confusão flutua no ar."
+  * **البرتغالية (pt-rBR):** ConfusionGas_Info — "Uma nuvem de gás da confusão está pairando por aqui."
 
-{{tag> rpd buffs debuffs status_effects gas }}
+{{tag> rpd gas blob confusion effects}}
