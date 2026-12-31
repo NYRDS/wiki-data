@@ -2,38 +2,41 @@
 
 {{ rpd:images:rotten_ration_item.png|Nausea }}
 
-**Nausea** is an effect that occurs when consuming [[en:rpd:rotten_food_item|rotten food]] in Remixed Dungeon.
+**Nausea** is the in-game reaction to eating spoiled food in Remixed Dungeon. It is not a separate timed buff/debuff in code; the effect comes from [[en:rpd:rotten_food_item|rotten food]] consumption.
 
 ==== Description ====
-When consuming rotten food, the character displays the message "Disgusting!". This is not a formal debuff with duration, but rather an instant negative reaction to spoiled food.
+When a character eats rotten food, the game shows the message "Disgusting!". Rotten food also restores less hunger than normal food and may create a harmful gas cloud.
 
 ==== Effects ====
-  * Displays "Disgusting!" message when consuming rotten food
-  * Rotten food restores less hunger than normal food
-  * Consuming rotten food releases a cloud of toxic/paralytic/confusion gas (random effect)
+  * Shows the "Disgusting!" message when eaten (RottenFood_Message)
+  * Restores only 60 hunger energy (half of a normal ration's hunger value, as implemented in rotten_food.lua)
+  * On eating, calls the rotten-food molder effect: 75% chance to create a gas cloud (Confusion, Paralytic, or Toxic gas; 25% chance no gas)
 
-==== Obtaining ====
-  * By consuming [[en:rpd:rotten_food_item|rotten food]]
-  * Rotten food is obtained when normal food spoils over time in inventory
+==== Obtaining / Cause ====
+  * Caused by consuming [[en:rpd:rotten_food_item|rotten food]] / Rotten Ration
+  * Rotten Ration is produced when normal rations spoil (for example Ration/OverpricedRation can become RottenRation in script logic)
 
 ==== Mechanics ====
-  * This is not a formal buff/debuff, but an instant effect
-  * Has no duration or stacking mechanism
-  * Related to the food spoilage mechanic in inventory
+  * Not a formal buff class with duration/stacking; it is an immediate food-consumption effect
+  * Rotten food can also trigger its gas effect when handled as rotten food (molder behavior in `scripts/lib/rotten_food.lua`)
+  * Purification of rotten food is supported by item code (`Item.purify()` calls the script `purify()` hook for food-family items)
 
 ==== Strategy ====
-  * Avoid consuming rotten food when possible
-  * Use [[en:rpd:potion_of_purity_item|Potion of Purity]] to convert rotten food back to edible form
+  * Avoid eating rotten food when possible
   * Rotten food can be used tactically to create gas clouds
+  * Purification methods depend on available items/mechanics in your run; verify before relying on them
 
 ==== Related Pages ====
   * [[en:rpd:rotten_food_item|Rotten Food]] - Item that causes the effect
-  * [[en:rpd:potion_of_purity_item|Potion of Purity]] - Means to neutralize rotten food
+  * [[en:rpd:potion_of_purity_item|Potion of Purity]] - Potion related to purity/gas protection mechanics
   * [[en:rpd:food_item|Food]] - General information about food
   * [[en:rpd:buffs|Buffs and Debuffs]] - General information about status effects
 
 ==== Code References ====
-  * Java Class: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]]
-  * String Resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Strings (RottenFood_Message)]]
+  * Lua item: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RottenRation.lua|RottenRation.lua]]
+  * Shared rotten-food behavior: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/rotten_food.lua|rotten_food.lua]]
+  * Food base behavior: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/food.lua|food.lua]]
+  * Item purification hook (Java): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] (`purify()` checks food-family script `purify()`)
+  * String resource: RottenFood_Message in `values/strings_all.xml`
 
 {{tag> rpd food effects status}}

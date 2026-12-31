@@ -2,21 +2,19 @@
 
 {{ rpd:images:frost_arrow_item.png|Frost Arrow }}
 
-The Frost Arrow is a special type of missile weapon that causes the Slow status effect when it hits a target. The arrow is created by using a [[en:rpd:potion_of_frost_item|Potion of Frost]] on regular [[en:rpd:common_arrow_item|Common Arrows]] in a process known as "moistening".
+The Frost Arrow is a special arrow (missile ammo) that can inflict the [[en:rpd:slow_buff|Slow]] status effect when its special proc triggers. It is created by moistening regular [[en:rpd:common_arrow_item|Common Arrows]] with a [[en:rpd:potion_of_frost_item|Potion of Frost]].
 
 ==== Stats ====
   * **Damage**: 0-6 (baseMin: 0, baseMax: 6)
   * **Delay**: 0.75 (baseDly: 0.75)
-  * **Min Strength Required**: 9 (setSTR: 9)
   * **Price**: 5 gold per arrow
-  * **Image**: ammo.png, index 6 (FROST_ARROW_IMAGE constant)
+  * **Image index**: 6 (ammo sprite index in Lua desc)
   * **Random Quantity**: 15-30 arrows when randomly generated
 
 ==== Special Abilities ====
-  * **Slowing Effect**: When the arrow hits a target, it has a 25% chance to apply the [[en:rpd:slow_buff|Slow]] status effect for 5 turns
-  * **Mechanism**: Uses Buff.prolong(defender, Slow.class, DURATION) where DURATION = 5f
-  * **Chance Activation**: The special effect only triggers with 25% probability on successful hits (activateSpecial() method)
-  * **Bows**: When fired from a bow, damage, accuracy, and delay are affected by the bow's properties
+  * **Slowing Effect**: When the arrow hits a target and the special activation triggers, it applies the [[en:rpd:slow_buff|Slow]] buff for 5 turns
+  * **Mechanism**: `attackProc()` calls `item:activateSpecial(attacker, defender, damage)`; on success it applies `RPD.affectBuff(defender, "Slow", 5)`
+  * **Bows**: When fired from a bow, damage/accuracy/delay coupling is handled by the bow/arrow framework on the Java side
 
 ==== Acquisition ====
   * Can be created by using [[en:rpd:potion_of_frost_item|Potion of Frost]] on regular [[en:rpd:common_arrow_item|Common Arrows]] (moistening process)
@@ -33,28 +31,25 @@ The Frost Arrow is a special type of missile weapon that causes the Slow status 
   * Works synergistically with bow equipment that increases damage and accuracy
 
 ==== Content Verification ====
-  * **Information source**: Java class [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java|FrostArrow.java]]
-  * **Stats verification**: Extracted directly from FrostArrow constructor and Arrow base class
-  * **Effect descriptions**: Based on attackProc method implementation in code
+  * **Information source**: Lua item script [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrostArrow.lua|FrostArrow.lua]] (migrated from Java; no FrostArrow.java in current codebase)
+  * **Stats verification**: Extracted directly from FrostArrow.lua desc() (baseMin/baseMax/baseDly/image/pricePerUnit/randomLo/randomHi)
+  * **Effect descriptions**: Based on attackProc() in FrostArrow.lua and Arrow base behavior
   * **String resources**: Verified against values/strings_all.xml
-  * **Last updated**: December 2025
-  * **Source file**: FrostArrow.java
+  * **Last updated**: 2026-03-31
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java|FrostArrow.java]] - Complete implementation of Frost Arrow mechanics, including damage (0-6), delay (0.75), and special effect (25% chance to apply 5-turn slow)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (base class) - Base missile implementation providing common functionality
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow.java]] (effect applied) - Slow effect implementation with duration mechanics
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java#L28-L30|Arrow.java#L28-L30]] - Definition of FROST_ARROW_IMAGE constant
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java#L25-L38|FrostArrow.java#L25-L38]] - Price method implementation (5 gold per arrow)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FrostArrow.java#L41-L46|FrostArrow.java#L41-L46]] - Special attackProc implementation with 25% chance to apply slow effect
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/FrostArrow.lua|FrostArrow.lua]] - Current implementation: damage 0-6, delay 0.75, image 6, price 5 gold, random quantity 15-30, 25% activateSpecial chance applies Slow for 5 turns
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfFrost.lua|PotionOfFrost.lua]] - Moistening regular arrows creates FrostArrow (moistenArrow returns "FrostArrow")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]] - Shared arrow/weapon script framework used by FrostArrow.lua
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Slow.java|Slow.java]] - Slow effect implementation
 
 ==== String Resources ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L865|FrostArrow_Name]]: frost arrow
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L866|FrostArrow_Info]]: You can feel a freezing aura emanating from the arrow head.
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L867|FrostArrow_Gender]]: feminine
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|FrostArrow_Name]]: frost arrow
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|FrostArrow_Info]]: You can feel a freezing aura emanating from the arrow head.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|FrostArrow_Gender]]: feminine
 
 ==== Configuration Files ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] (base missile implementation)
+  * No JSON mob/item desc for this arrow; it is implemented as a Lua-scripted item kind (`scripts/items/FrostArrow.lua`).
 
 ==== See Also ====
   * [[en:rpd:slow_buff|Slow]] - The status effect applied by this arrow
