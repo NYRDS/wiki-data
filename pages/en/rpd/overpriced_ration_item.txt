@@ -3,35 +3,42 @@
 {{ rpd:images:overpriced_ration_item.png|Overpriced Ration }}
 
 ==== Description ====
-The **Overpriced Ration** is an upgraded version of the standard food ration, providing more health restoration when consumed. It's a more substantial meal compared to the basic ration, though it comes with a higher opportunity cost in terms of inventory space.
+The **Overpriced Ration** is a food item that looks exactly like a standard ration but is smaller. Despite its higher price, it actually restores less hunger than a standard ration (120 vs 280 hunger). It is sometimes sold at shop prices.
 
 ==== Mechanics ====
   * **Type:** Food
-  * **Healing:** Restores approximately 50% of the hero's max HP
-  * **Weight:** 5
-  * **Stacking:** No
-  * **Perishable:** No (doesn't rot)
+  * **Hunger restored:** 120 (standard ration restores 280)
+  * **Price:** 20 gold
+  * **Weight:** N/A (inventory is strength-based)
+  * **Stacking:** Yes
+  * **Perishable:** Yes (rots into Rotten Ration when poisoned)
+  * **Special:** Warriors gain +5 HP when eating it (Hero.eat())
 
 ==== Acquisition ====
   * Occasionally sold in shops
-  * Sometimes found in chests
-  * Better alternative to standard rations when health is critically low
+  * Sometimes found in chests (Treasury.json, SpidersTreasury.json, spawn rate 0.1)
+  * Found in Town shop (Shop_Town.json, TownShopTreasury.json)
 
 ==== Usage ====
-  * Eaten as a food source when health is low
-  * Particularly valuable at deeper dungeon levels where healing opportunities become scarce
-  * Better than standard ration due to superior healing effect
+  * Eaten as a food source when hungry
+  * Note: restores less hunger than a standard ration despite higher cost
+  * Warrior heroes gain a small HP bonus when consuming it
 
 ==== Strategy ====
-Although overpriced rations are more expensive in terms of inventory space, they provide more efficient healing compared to standard rations. This makes them valuable for emergency healing during deep dungeon dives.
+Overpriced rations are more expensive and restore less hunger than standard rations, making them a poor value. They are mainly notable for the small HP bonus warriors receive when eating them.
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/OverpricedRation.lua|OverpricedRation.lua]] - Main implementation (Lua, migrated from Java)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1320-L1321|strings_all.xml]] - String resources
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/scripts/items/OverpricedRation.lua|OverpricedRation.lua]] - Main implementation (Lua, migrated from Java)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L810|Hero.java eat() method]] - Warrior +5 HP bonus
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Chest spawn
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - Chest spawn
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Shop_Town.json|Shop_Town.json]] - Shop inventory
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1447-L1449|strings_all.xml]] - String resources
 
 ==== See Also ====
   * [[en:rpd:ration_item|Standard Ration]]
-  * [[en:rpd:food|Food]]
-  * [[en:rpd:hunger|Hunger]]
+  * [[en:rpd:food_item|Food]]
+  * [[en:rpd:hunger_buff|Hunger]]
+  * [[en:rpd:rotten_ration_item|Rotten Ration]]
 
-{{tag> rpd items food ration healing}}
+{{tag> rpd items food ration}}

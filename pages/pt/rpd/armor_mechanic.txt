@@ -1,0 +1,56 @@
+====== Mecânica de Armadura ======
+
+{{ rpd:images:plate_armor_item.png|Armadura de Placas }}
+
+A armadura em Remixed Dungeon fornece proteção reduzindo o dano de ataques físicos. Cada peça de armadura tem uma classificação de defesa que contribui para a sobrevivência geral do herói.
+
+==== Estatísticas da Armadura ====
+  * **Classificação de Defesa (DR):** Quanto dano é reduzido dos ataques recebidos
+  * **Nível/Aprimoramentos:** A armadura pode ser aprimorada para melhorar sua classificação de defesa
+  * **Penalidade de Velocidade:** Armaduras mais pesadas podem reduzir a velocidade de movimento do herói
+  * **Penalidade de Furtividade:** Armaduras mais pesadas podem reduzir a eficácia da furtividade
+  * **Força Necessária:** Força mínima necessária para usar a armadura sem penalidades (calculada pelo método ''requiredSTR()'')
+
+==== Tipos de Armadura ====
+  * [[pt:rpd:cloth_armor_item|Armadura de Tecido]] - A armadura mais leve com proteção mínima
+  * [[pt:rpd:leather_armor_item|Armadura de Couro]] - Proteção e mobilidade equilibradas
+  * [[pt:rpd:mail_armor_item|Armadura de Malha]] - Boa proteção com penalidades moderadas
+  * [[pt:rpd:armor_item|Armadura de Placas]] - Proteção máxima com penalidades significativas
+  * [[pt:rpd:class_armor_item|Armadura de Classe]] - Armadura especial para cada classe de herói
+
+==== Mecânicas de Armadura ====
+  * **Absorção:** A armadura absorve uma porcentagem do dano físico recebido
+  * **Identificação:** A maioria das armaduras deve ser identificada para mostrar as estatísticas completas
+  * **Aprimoramento:** A armadura pode ser aprimorada usando [[pt:rpd:scroll_of_upgrade_item|Pergaminho de Aprimoramento]] ou itens similares
+  * **Glifos:** A armadura pode ser encantada com [[pt:rpd:armor_glyphs|Glifos]] para ganhar propriedades especiais
+  * **Cálculo de Defesa:** A defesa efetiva é calculada no método ''effectiveDr()'': ''tier * 2 + level() * tier + (glyph != null ? tier : 0)''
+  * **Requisito de Força:** Calculado no método ''requiredSTR()'': ''Math.max(typicalSTR() - level(),2)''
+  * **Defesa Típica:** O método ''typicalDR()'' retorna ''tier * 2''
+  * **Força Típica:** O método ''typicalSTR()'' retorna ''7 + tier * 2''
+
+==== Armaduras Especiais ====
+  * [[pt:rpd:class_armor_item|Armadura específica de classe]] - Armadura única para cada classe de herói com habilidades especiais
+  * [[pt:rpd:armor_glyphs|Glifos]] - Propriedades mágicas que podem ser adicionadas à armadura
+  * [[pt:rpd:upgrading|Aprimoramentos]] - Aumento da eficácia da armadura através de pergaminhos e outros meios
+
+==== Referências de Código ====
+  * **Classe base:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java|Armor.java]]
+  * **Implementações de armadura:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/|Diretório de Implementações de Armadura]]
+  * **Sistema de glifos:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/|Diretório de Glifos de Armadura]]
+  * **Cálculo de defesa:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L137-L139|método effectiveDr()]]
+  * **Cálculo de força:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L149-L150|método requiredSTR()]]
+  * **Fórmula de defesa:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L133-L135|métodos typicalDR() e typicalSTR()]]
+  * **Implementação de glifagem:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L120-L122|método inscribe()]]
+  * **Processamento de defesa de dano:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L73-L84|método defenceProc()]]
+  * **Processo de aprimoramento de armadura:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Armor.java#L57-L69|método upgrade()]]
+  * **Recursos de string (Inglês):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1926-L1941|Strings de armadura]]
+  * **Recursos de string (Russo):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1970-L1985|Strings de armadura]]
+
+==== Relacionado ====
+  * [[pt:rpd:items|Itens]]
+  * [[pt:rpd:equipment|Equipamento]]
+  * [[pt:rpd:defence|Defesa]]
+  * [[pt:rpd:armor_glyphs|Glifos]]
+  * [[pt:rpd:upgrading|Aprimoramento]]
+
+{{tag> rpd items armor mechanics defense}}
