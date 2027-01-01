@@ -12,15 +12,15 @@ La **Espada Corta** es un arma cuerpo a cuerpo básica en Remixed Dungeon. Es el
   * **Propiedades Especiales:** Puede mejorarse con pergaminos y reforjarse con otras armas
 
 ==== Estadísticas ====
-  * **Daño:** 4-8 (base, afectado por mejoras y encantamientos)
+  * **Daño:** 1-12 (base, afectado por mejoras y encantamientos)
   * **Velocidad:** Rápida (multiplicador de velocidad 1.0x)
   * **Precisión:** Normal (multiplicador de precisión 1.0x)
   * **Nivel:** 1 (Arma básica)
-  * **Fuerza Requerida:** 10 (para usar sin penalizaciones)
+  * **Fuerza Requerida:** 11 (para usar sin penalizaciones)
   * **Durabilidad:** 100/100 inicialmente
 
 ==== Mecánicas Especiales ====
-  * **Reforjado:** Puede reforjarse con otra arma cuerpo a cuerpo para mejorar esa arma en +1 nivel
+  * **Reforjado:** Puede usarse para reforjar otra arma cuerpo a cuerpo y mejorarla en +1 nivel (la Espada Corta se consume)
   * **Mejorable:** Puede mejorarse usando Pergaminos de Mejora para aumentar daño y precisión
   * **Encantable:** Puede recibir encantamientos de arma para proporcionar efectos especiales
   * **Objeto Inicial:** Los Guerreros empiezan con una Espada Corta +1 única que puede reforjarse
@@ -43,16 +43,14 @@ La **Espada Corta** es un arma cuerpo a cuerpo básica en Remixed Dungeon. Es el
 Las espadas en Remixed Dungeon son armas bien equilibradas que no se especializan en ninguna área particular pero rinden adecuadamente en todas las situaciones. La Espada Corta ejemplifica esto con daño, velocidad y precisión equilibrados.
 
 ==== Referencias de Código ====
-  * **Implementación Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/ShortSword.java|ShortSword.java]]
-  * **Clase Base Arma:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java|Weapon.java]]
-  * **Clase Base Arma Cuerpo a Cuerpo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
-  * **Mecánicas de Reforjado:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java#L85-L95|MeleeWeapon.java#L85-L95]]
-  * **Equipo Inicial Guerrero:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json#L24-L34|initHeroes.json#L24-L34]]
-  * **Recursos de Texto (Inglés):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L534-L537|ShortSword_Name, ShortSword_Info, ShortSword_Gender]]
-  * **Recursos de Texto (Español):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|Cadenas de Espada Corta en español]]
-  * **Configuración:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/itemsDesc/Weapons.json|Weapons.json]] - Configuración de armas
-  * **Verificación de Stats:** Extraída directamente de los métodos de la clase ShortSword.java
-  * **Descripciones de Efectos:** Basadas en análisis de código y recursos de texto
+  * **Implementación actual (Lua):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ShortSword.lua|ShortSword.lua]]
+  * **Base de armas (Lua):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|weapon.lua]]
+  * **Mecánica de reforjado (Java):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] (acción ''ShortSword_ACReforge'')
+  * **Equipo inicial del Guerrero:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]]
+  * **Recursos de texto (Inglés):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] (ShortSword_Name/Info/Reforged/Select)
+  * **Recursos de texto (Español):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|strings_all.xml (es)]]
+  * **Verificación de stats:** Extraída de ''scripts/items/ShortSword.lua'' (tier 1, STR 11, daño 1-12, acu/dly 1.0, reforger=true) y equipo inicial en ''initHeroes.json''
+  * **Descripciones de efectos:** Basadas en código y recursos de texto
 
 ==== Objetos Relacionados ====
   * [[es:rpd:weapon_item|Armas]] - Información general sobre armas
@@ -60,8 +58,8 @@ Las espadas en Remixed Dungeon son armas bien equilibradas que no se especializa
   * [[es:rpd:swords|Espadas]] - Todas las armas tipo espada
   * [[es:rpd:melee_weapons|Armas Cuerpo a Cuerpo]] - Información general de armas cuerpo a cuerpo
   * [[es:rpd:warrior_class|Clase Guerrero]] - Clase que empieza con esta arma
-  * [[es:rpd:upgrading|Mejoras]] - Información sobre mejorar armas
+  * [[es:rpd:scroll_of_upgrade_item|Pergamino de Mejora]] - Información sobre mejorar armas
   * [[es:rpd:enchantments|Encantamientos]] - Información sobre encantamientos de armas
-  * [[es:rpd:equipment|Equipamiento]] - Todos los tipos de equipamiento
+  * [[es:rpd:weapon_item|Armas]] - Información general sobre armas
 
 {{tag> rpd items weapons melee sword short_sword}}

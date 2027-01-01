@@ -1,18 +1,19 @@
 ====== Fire Blob - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]] - Main fire blob implementation
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Blob.java|Blob.java]] - Base blob class
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/BlobFactory.java|BlobFactory.java]] - Blob kind registry (FIRE = "Fire")
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ScriptBlob.java|ScriptBlob.java]] - Scripted blob implementation
+
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/Fire.lua|Fire.lua]] - Fire blob implementation (mode fire, tileDesc Fire_Info, burn body)
 
 ===== Implementation Details =====
-  * **Class:** `com.watabou.pixeldungeon.actors.blobs.Fire`
-  * **Extends:** `Blob`
-  * **Lua Interface:** `@LuaInterface` annotation present
-  * **Key Methods:**
-    - `evolve()` - Handles fire spread and burning of flammable terrain
-    - `burn(int pos)` - Static method that applies burning to characters, burns items, and converts flammable terrain to embers
-    - `use(BlobEmitter)` - Emits flame particles
-    - `tileDesc()` - Returns fire info string from resources
+  * **Kind:** `Fire` (registered in BlobFactory)
+  * **Implementation:** `ScriptBlob` driven by `scripts/blobs/Fire.lua`
+  * **Mode:** fire
+  * **Tile Desc:** `Fire_Info` ("Fire. Hot. Dangerous.")
+  * **Affect:** burns chars, heaps, level objects, flammable terrain (via RPD.ScriptBlob:burn)
 
 ===== String Resources =====
 <code xml>

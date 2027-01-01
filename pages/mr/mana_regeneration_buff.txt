@@ -1,13 +1,12 @@
 ====== Mana Regeneration Buff - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/ManaRegeneration.java|ManaRegeneration.java]] - Main buff implementation
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]] - Base buff class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Character class with manaRegenerationBonus method
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Buff registration and factory
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] - Character class with manaRegenerationBonusSum method
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]] - Buff registration and factory (MAGIC_REGENERATION = "ManaRegeneration")
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no specific JSON configuration exists
+This entity is implemented in Lua, no specific JSON configuration exists
 
 ===== String Resources =====
 <code xml>
@@ -35,39 +34,41 @@ This entity is implemented in Java, no specific JSON configuration exists
   * **Bonus Calculation**: spend time = REGENERATION_DELAY / 1.2^bonus (where bonus = sum of manaRegenerationBonus from other buffs)
   * **Fast Mana Regeneration**: Adds +10 bonus when Fast Mana Regeneration facilitation is enabled
   * **Skill Points**: Accumulates 1 skill point per tick in unsafe areas
-  * **Buff Attachment**: Only attaches if target already has this buff
 
 ===== Code Fragment =====
-<code java>
-public class ManaRegeneration extends Buff {
+<code lua>
+local RPD  = require "scripts/lib/commonClasses"
+local buff = require "scripts/lib/buff"
 
-    private static final float REGENERATION_DELAY = 20;
+local REGENERATION_DELAY = 20
 
-    @Override
-    public void act() {
-        if (target.isAlive()) {
-            if (!target.level().isSafe()) {
-                target.accumulateSkillPoints(1);
-            }
-
-            final int[] bonus = {0};
-
-            if(Dungeon.isFacilitated(Facilitations.FAST_MANA_REGENERATION)) {
-                bonus[0] += 10;
-            }
-
-            target.forEachBuff(b-> bonus[0] +=b.manaRegenerationBonus(target));
-
-            spend((float) (REGENERATION_DELAY / Math.pow(1.2, bonus[0])));
-        } else {
-            deactivateActor();
+return buff.init{
+    desc  = function ()
+        return {
+            icon          = -1, -- no indicator icon
+            name          = "ManaRegenerationBuff_Name",
+            info          = "ManaRegenerationBuff_Info",
         }
-    }
+    end,
 
-	@Override
-	public boolean attachTo(@NotNull Char target ) {
-        return target.buffLevel(getEntityKind()) > 0 || super.attachTo(target);
-    }
+    act = function(self, buff)
+        local target = buff.target
+        if not target:isAlive() then
+            buff:deactivateActor()
+            return
+        end
+
+        if not target:level():isSafe() then
+            target:accumulateSkillPoints(1)
+        end
+
+        local bonus = target:manaRegenerationBonusSum()
+        if RPD.Dungeon:isFacilitated(RPD.Facilitations.FAST_MANA_REGENERATION) then
+            bonus = bonus + 10
+        end
+
+        buff:spend(REGENERATION_DELAY / math.pow(1.2, bonus))
+    end
 }
 </code>
 
