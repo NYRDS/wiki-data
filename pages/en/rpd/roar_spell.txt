@@ -2,62 +2,61 @@
 
 {{ rpd:images:roar_spell.png|Roar Spell Icon }}
 
-**Roar** is a Witchcraft-affinity spell in Remixed Pixel Dungeon that terrifies enemies. Based on source code: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]]
+**Roar** is a Witchcraft-affinity spell in Remixed Dungeon that terrifies enemies. It is implemented in Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]]
 
 ==== Description ====
-The mighty roar will surely terrify your enemies and inspire allies. When cast, Roar creates a terror effect on random enemies equal to the caster's level.
+The mighty roar will surely terrify your enemies and inspire allies. When cast, Roar applies the Terror buff to random enemies: the Terror duration equals the caster's character level (`caster:lvl()`), while the number of target rolls is driven by the caster's skill level.
 
 ==== Stats ====
-  * **Magic Affinity:** Witchcraft (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L14|Roar.lua:14]])
-  * **Targeting:** Self (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L15|Roar.lua:15]])
-  * **Level:** 1 (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L17|Roar.lua:17]])
-  * **Mana Cost:** 1 (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L19|Roar.lua:19]])
-  * **Cast Time:** 0 seconds (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L18|Roar.lua:18]])
+  * **Magic Affinity:** Witchcraft (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L20|Roar.lua:20]])
+  * **Targeting:** Self (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L21|Roar.lua:21]])
+  * **Level:** 1 (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L22|Roar.lua:22]])
+  * **Mana Cost:** 1 (`spellCost`, source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L24|Roar.lua:24]])
+  * **Cast Time:** 0 seconds (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L23|Roar.lua:23]])
   * **Effect:** Applies Terror to random enemies
-  * **Image File:** spellsIcons/witchcraft.png (image index 0) (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L12-L13|Roar.lua:12-13]])
+  * **Image File:** spellsIcons/witchcraft.png (image index 0) (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L16-L17|Roar.lua:16-17]])
 
 ==== Mechanics ====
-  * Creates a visual flare effect (6 rays, 32 pixels, red color #FF0000) on the caster for 2 seconds (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L25|Roar.lua:25]])
-  * Plays the challenge sound effect ('snd_challenge') (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L26|Roar.lua:26]])
-  * Duration of Terror effect equals the caster's level (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L28|Roar.lua:28]])
-  * Affects up to the caster's skill level number of random enemies (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L29|Roar.lua:29]])
-  * For each affected enemy, creates a visual flare effect (4 rays, 16 pixels, red color #FF0000) for 2 seconds (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L32|Roar.lua:32]])
-  * Uses the Terror buff class with caster as the source (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L33|Roar.lua:33]])
+  * Creates a visual flare effect (6 rays, 32 pixels, red color #FF0000) on the caster for 2 seconds (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L29|Roar.lua:29]])
+  * Plays the challenge sound effect (`snd_challenge`) (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L30|Roar.lua:30]])
+  * Terror duration equals the caster's character level (`caster:lvl()`), not the spell level (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L32|Roar.lua:32]])
+  * The spell loops `caster:skillLevel()` times; each iteration picks one random enemy, so it can affect up to that many targets (invalid targets are skipped and the same enemy may be chosen more than once) (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L33-L34|Roar.lua:33-34]])
+  * For each valid target, creates a visual flare effect (4 rays, 16 pixels, red color #FF0000) for 2 seconds (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L37|Roar.lua:37]])
+  * Applies the Terror buff with the caster set as its source (source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L38|Roar.lua:38]])
 
 ==== Usage ====
 The Roar spell is primarily used for:
   * Frightening enemies with the Terror status effect
   * Creating opportunities to escape from dangerous situations
-  * Disrupting enemies' actions as Terror prevents them from taking offensive actions
-  * Supporting tactical positioning during combat
+  * Disrupting enemies' actions as Terror prevents them from attacking
 
 ==== Classes ====
 Classes with Witchcraft affinity have primary access to this spell:
-  * [[en:rpd:gnoll_class|Gnoll Class]] - Has [[en:rpd:witchcraft_affinity|Witchcraft affinity]] (the Gnoll is the only Witchcraft-affinity hero class and starts with Roar)
+  * [[en:rpd:gnoll_class|Gnoll Class]] - Has [[en:rpd:witchcraft_affinity|Witchcraft affinity]] (the Gnoll is the only Witchcraft-affinity hero class and starts with Roar in its starting spell list)
 
 ==== Strategy ====
-Roar is most effective when used in groups of enemies where multiple targets can be terrorized simultaneously. The duration of the Terror effect scales with the caster's level, making it more effective at higher levels. Since Terror prevents enemies from attacking, it's particularly useful when surrounded or when facing dangerous enemies.
+Roar is most effective when used in groups of enemies where multiple targets can be terrorized simultaneously. The duration of the Terror effect scales with the caster's character level, making it more effective at higher levels. Since Terror prevents enemies from attacking, it is particularly useful when surrounded or when facing dangerous enemies.
 
 ==== Content Verification ====
   * Information source: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]]
-  * Stats verification: Extracted directly from desc() function in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L9-L19|Roar.lua:9-19]]
-  * Mechanics verification: Based on cast() function in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L23-L35|Roar.lua:23-35]]
-  * Last updated: December 2025
+  * Stats verification: Extracted directly from the `desc()` table in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L14-L26|Roar.lua:14-26]]
+  * Mechanics verification: Based on the `cast()` function in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua#L28-L43|Roar.lua:28-43]]
+  * Last verified against current code: January 2027
 
 ==== Code References ====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/spells/Roar.lua|Roar.lua]] - Main implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2675-L2676|strings_all.xml:2675-2676]] - Name and description
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2676-L2677|strings_all.xml (ru):2676-2677]] - Russian name and description
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1774-L1775|strings_all.xml:1774-1775]] - Roar_Info and Roar_Name
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2105-L2106|strings_all.xml (ru):2105-2106]] - Russian name and description
   * [[mr:roar_spell|Machine-readable reference page]]
 
 ==== Configuration References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json#L183|initHeroes.json:183]] - Roar spell availability for hero classes
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroesDebug.json#L216|initHeroesDebug.json:216]] - Debug configuration for Roar spell
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json#L179|initHeroes.json:179]] - Roar in the Gnoll starting spell list
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroesDebug.json#L179|initHeroesDebug.json:179]] - Debug configuration for Roar
 
 ==== Source Strings ====
-Name: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2675|Roar_Name]] = "Roar"
+Name: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1775|Roar_Name]] = "Roar"
 
-Description: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2676|Roar_Info]] = "The mighty roar will surely terrify your enemies and inspire allies."
+Description: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1774|Roar_Info]] = "The mighty roar will surely terrify your enemies and inspire allies."
 
 ==== See Also ====
   * [[en:rpd:spells_overview|Spells]]
@@ -65,6 +64,5 @@ Description: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDunge
   * [[en:rpd:witchcraft_affinity|Witchcraft Affinity]]
   * [[en:rpd:gnoll_class|Gnoll Class]]
   * [[en:rpd:buffs|Buffs]]
-  * [[en:rpd:spells_overview|Spell Mechanics]]
 
 {{tag> rpd spells witchcraft }}

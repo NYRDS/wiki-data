@@ -1,0 +1,43 @@
+====== Amok ======
+
+{{ rpd:images:amok_buff.png|Amok-statuseffect }}
+
+**Amok** is een statuseffect in Remixed Dungeon dat getroffen personages in razernij brengt, waardoor ze zonder onderscheid elk nabij personage aanvallen — bondgenoten en vijanden. De Nederlandse speltekst luidt: «Voel de amok, die het leven neemt van de ongelukkigen.» (`AmokBuff_Info`).
+
+==== Effecten ====
+  * **Razernij:** getroffen personages aanvallen het dichtstbijzijnde personage, ongeacht factie.
+  * **AI:** de `RunningAmok`-AI selecteert het dichtstbijzijnde wezen als doel; de AI-afhandeling wordt vanuit `Mob.add` aangestuurd.
+  * **Beweging:** getroffen wezens bewegen zich grillig en kunnen hun eigen bondgenoten aanvallen.
+  * **Duur:** hangt van de bron af; het effect verdwijnt vanzelf of kan worden gezuiverd.
+
+==== Oorzaken ====
+Amok kan worden veroorzaakt door:
+  * [[nl:rpd:wand_of_amok_item|Toverstaf van Amok]] — op niet-held-doelwitten duurt Amok `3 + effectiveLevel()` beurten; als de held het doelwit is, krijgt deze in plaats daarvan [[nl:rpd:vertigo_buff|Vertigo]] voor `durationFactor × 10` beurten.
+  * **Amokdart** — brengt 20 beurten Amok aan, plus 20 beurten Speed en een permanente RageBuff.
+  * **Amokpijl** — heeft bij een geactiveerde speciale aanval hetzelfde effect (20 beurten Amok/Speed + RageBuff).
+  * Bepaalde monsterlijke vaardigheden of chaotische effecten kunnen eveneens Amok veroorzaken.
+
+==== Immuniteiten ====
+Sommige wezens zijn immuun voor Amok:
+  * [[nl:rpd:monk_mob|Monnik]] — de Monnik heeft natuurlijke immuniteit voor zowel Amok als Terror (vastgelegd in de monster-JSON).
+
+==== Tegenmaatregelen ====
+  * [[nl:rpd:resistances|Weerstanden]] en immuniteiten kunnen het effect voorkomen of verkorten.
+  * Zuiverende voorwerpen of effecten kunnen Amok verwijderen.
+  * Houd afstand van een getroffen personage om zijn aanvallen te ontwijken.
+
+==== Code Referentie ====
+  * Lua-buff: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Amok.lua|scripts/buffs/Amok.lua]] (icoon 9 = `BuffIndicator.AMOK`)
+  * AI: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/RunningAmok.lua|scripts/ai/RunningAmok.lua]]
+  * Registratie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java#L73|BuffFactory.java:73]] (`AMOK = "Amok"`)
+  * Nederlandse strings: `AmokBuff_Name` (regel 51) en `AmokBuff_Info` (regel 50) in `values-nl/strings_all.xml`
+  * Engelse strings: `AmokBuff_Name` (regel 46) en `AmokBuff_Info` (regel 45) in `values/strings_all.xml`
+  * Machine-readable data: [[mr:amok_buff|mr:amok_buff]]
+
+==== Zie Ook ====
+  * [[nl:rpd:status_effects|Statuseffecten]]
+  * [[nl:rpd:wand_of_amok_item|Toverstaf van Amok]]
+  * [[nl:rpd:buffs|Buffs en debuffs]]
+  * [[nl:rpd:chaos_staff_item|Chaosstaf]]
+
+{{tag> rpd status_effects buffs amok}}

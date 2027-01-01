@@ -1,0 +1,53 @@
+====== 漂浮藥水 ======
+
+{{ rpd:images:potion_of_levitation_item.png|漂浮藥水 }}
+
+**漂浮藥水**（Potion of Levitation）是 Remixed Dungeon 中常見的[[zh:rpd:potion_item|藥水]]，飲用後會讓飲用者漂浮，越過陷阱與特定地形危害。
+
+==== 物品概覽 ====
+  * **類型：** [[zh:rpd:potion_item|藥水]]（消耗品）
+  * **價格：** 鑑定後 35 [[zh:rpd:gold_item|金幣]]（`price = 35`）
+  * **特殊效果：** 施加 [[zh:rpd:levitation_buff|漂浮]] 增益，持續 `20 × 藥水品質因子（qualityFactor）` 回合
+  * **飲用後：** 呼叫 `setKnown()` 直接標記為已知，並顯示 `PotionOfLevitation_Apply` 訊息
+  * **浸潤用途：** 可用來浸潤箭矢、[[zh:rpd:scrolls|卷軸]]與[[zh:rpd:rotten_food_item|腐爛食物]]
+
+==== 特殊機制 ====
+  * **漂浮：** 飲用後獲得 [[zh:rpd:levitation_buff|漂浮]]，可越過裂隙、陷阱等基於重量的危害而不觸發它們。
+  * **不防護氣體與火焰：** 根據遊戲內說明，火焰與氣體充斥空氣，漂浮時仍會受到它們影響。
+  * **移除纏繞：** 漂浮附加時會移除當前的 [[zh:rpd:roots_buff|纏繞]] 效果。
+  * **落地按壓：** 漂浮結束時呼叫 `Dungeon.level.press()`，可能在角色所在格觸發地板效果。
+  * **浸潤數量：** 浸潤箭矢可移除 `floor(10 × qualityFactor)` 個彈藥；卷軸為 `floor(3 × qualityFactor)`；腐爛食物為 `floor(1 × qualityFactor)`。
+
+==== 策略 ====
+  * 穿越陷阱密布或有裂隙的區域時非常實用。
+  * 面對壓力板、機械陷阱時，漂浮可避免觸發多數基於重量的陷阱。
+  * 無法用來閃避毒氣或火焰，因為它們彌漫在空氣中。
+  * 基礎持續時間為 20 回合，實際長度受藥水品質因子影響。
+  * 效果結束前留意落點，避免落在危險地板上。
+
+==== 取得方式 ====
+  * 可在[[zh:rpd:levels|地牢關卡]]中探索取得，也可能出現在寶箱、容器與商店中。
+  * 可攜帶多瓶以備不時之需。
+
+==== 效果文本 ====
+繁體中文遊戲內說明（`PotionOfLevitation_Info`，strings_all.xml 第 1488 行）：「飲用這種奇怪的藥水能讓你漂浮到空中，從而輕易地越過陷阱和裂隙。然而當火焰和氣體充斥在空氣當中時，在空中漂浮並不能避免它們的危險。」
+
+飲用訊息（`PotionOfLevitation_Apply`，第 1487 行）：「你漂浮到了空中！」
+
+==== 代碼參考 ====
+  * 藥水腳本：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLevitation.lua|scripts/items/PotionOfLevitation.lua]] — 第 17 行施加 `20 * qualityFactor()` 回合的漂浮，第 12 行設定價格
+  * 漂浮增益：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Levitation.lua|scripts/buffs/Levitation.lua]]
+  * 英文字符串：`PotionOfLevitation_Name`（第 1589 行）、`PotionOfLevitation_Info`（第 1588 行）、`PotionOfLevitation_Apply`（第 1587 行）
+  * 繁體中文字符串：`PotionOfLevitation_Name`（第 1489 行）、`PotionOfLevitation_Info`（第 1488 行）、`PotionOfLevitation_Apply`（第 1487 行）
+  * 機器可讀資料：[[mr:potion_of_levitation_item|mr:potion_of_levitation_item]]
+
+==== 相關頁面 ====
+  * [[zh:rpd:levitation_buff|漂浮增益]] - 此藥水施加的狀態效果
+  * [[zh:rpd:potion_item|藥水]] - 藥水物品類型
+  * [[zh:rpd:roots_buff|纏繞]] - 漂浮會移除的效果
+  * [[zh:rpd:traps|陷阱]] - 可藉由漂浮避開的危害
+  * [[zh:rpd:mechanics_mechanic|遊戲機制]] - 其他核心系統
+  * [[zh:rpd:items|物品]] - 所有物品
+  * [[zh:rpd:consumables|消耗品]] - 消耗性物品
+
+{{tag> rpd items potions levitation traps}}
