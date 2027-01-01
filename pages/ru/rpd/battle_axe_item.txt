@@ -2,51 +2,36 @@
 
 {{ rpd:images:battle_axe_item.png|Боевой топор }}
 
-**Боевой топор** (Battle Axe) — это тяжелое оружие ближнего боя 4-го порядка в Remixed Dungeon. В каждом взмахе этого грозного оружия чувствуется вес огромного стального лезвия.
+**Боевой топор** — оружие ближнего боя 4-го тира в Remixed Dungeon. По внутриигровому описанию: «В каждом взмахе этого грозного оружия чувствуется вес огромного стального лезвия».
 
 ==== Описание ====
-Боевой топор является мощным оружием ближнего боя, предназначенным для нанесения значительного урона врагам. Его массивное лезвие обеспечивает высокую эффективность в ближнем бою, но требует значительной силы для управления. Из-за своего размера и веса он занимает слот основного оружия и слот левой руки, не позволяя использовать два оружия одновременно.
+Боевой топор реализован как data-оружие в Lua-скрипте `scripts/items/BattleAxe.lua`. Это двуручное оружие с тяжёлой анимацией атаки: оно занимает слот левой руки.
 
-==== Свойства ====
-  * **Порядок:** 4
-  * **Урон:** 4-18 (MIN=4, MAX=18)
-  * **Скорость:** 1.2x медленнее стандартного оружия (анимация тяжелой атаки)
-  * **Точность:** 1.0x (стандартная точность)
-  * **Требуемая сила:** 16
-  * **Прочность:** Нормальная
-  * **Вес:** 5
-  * **Цена:** 160 золота (базовая цена; при продаже магазинам — цена ниже)
+==== Характеристики (из текущего скрипта) ====
+  * **Тир:** 4
+  * **Точность (acu):** 1.2
+  * **Задержка атаки (dly):** 1.0
+  * **Двуручное:** да (`twoHanded = true`, блокирует левую руку)
+  * **Анимация:** `heavy`
+  * **Индекс спрайта:** 22
 
-==== Особенности ====
-  * **Двуручное:** Не может использоваться с вторым оружием в левой руке (блокирует слот левой руки)
-  * **Тяжелая атака:** Использует анимацию тяжелой атаки при вооружении
-  * **Потенциал улучшения:** Может быть улучшен с помощью [[ru:rpd:scroll_of_weapon_upgrade_item|Свитков улучшения оружия]]
-  * **Зачарования:** Совместим с [[ru:rpd:weapon_enchantments|зачарованиями оружия]]
+==== Примечания ====
+  * Базовый урон и требуемая сила вычисляются оружейным фреймворком по тиру/уровню (в скрипте `min/max/STR` не заданы отдельно).
+  * Оружие можно улучшать и зачаровывать по обычным правилам игры, если это не ограничено конкретной механикой.
 
 ==== Стратегия ====
-  * Лучше всего подходит для игроков с достаточной силой (16+) для эффективного использования
-  * Отлично подходит для добивания ослабленных врагов благодаря высокому урону
-  * Более низкая скорость атаки требует осторожного позиционирования и тайминга
-  * Из-за блокировки слота левой руки несовместим со щитами или двойным вооружением
-  * Эффективен против врагов с низкими значениями брони, где высокий урон может проявить себя
-  * Улучшение увеличивает как урон, так и требуемую силу (на 2 за каждый уровень улучшения)
+  * Подходит героям, которым нужен надёжный вариант ближнего боя 4-го тира.
+  * Из-за двуручности топор нельзя сочетать со щитом или вторым оружием в левой руке.
+  * Для сравнения см. другие тяжёлые оружия 4-5 тиров, например [[ru:rpd:halberd_item|Алебарда]] или [[ru:rpd:glaive_item|Глефа]].
 
-==== Класс в коде ====
-  * **Java класс:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/BattleAxe.java|BattleAxe.java]]
-  * **Наследуется от:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|MeleeWeapon.java]]
-
-==== Ссылки на код ====
-  * **Реализация на Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/BattleAxe.java|BattleAxe.java]]
-  * **Спрайт:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L42|ItemSpriteSheet.BATTLE_AXE]]
-  * **Строковые ресурсы:**
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L221-L223|BattleAxe_Name, BattleAxe_Info, BattleAxe_Gender]] (Русская локализация)
-  * **Механика:**
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|Базовая реализация MeleeWeapon]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Belongings.java#L15-L16|Блокировка слотов оружия и левой руки]]
+==== Проверка по исходникам ====
+  * Lua-скрипт: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BattleAxe.lua|scripts/items/BattleAxe.lua]]
+  * Строки: `BattleAxe_Name`, `BattleAxe_Info` в `RemixedDungeon/src/main/res/values-ru/strings_all.xml`
+  * Фреймворк оружия: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
 
 ==== Связанные страницы ====
-  * [[ru:rpd:melee_weapon_item|Оружие ближнего боя]] — Все типы оружия ближнего боя
-  * [[ru:rpd:enchantments|Зачарования]] — Специальные свойства для оружия
-  * [[ru:rpd:scroll_of_weapon_upgrade_item|Свиток Улучшения Оружия]] — Для улучшения оружия
+  * [[ru:rpd:melee_weapon_item|Оружие ближнего боя]]
+  * [[ru:rpd:weapon_enchantments|Зачарования оружия]]
+  * [[ru:rpd:scroll_of_weapon_upgrade_item|Свиток улучшения оружия]]
 
-{{tag> ru:rpd ru:items ru:weapons ru:melee ru:battleaxe ru:tier4 ru:heavy ru:two-handed}}
+{{tag> rpd items weapons melee battleaxe tier4 heavy two-handed}}

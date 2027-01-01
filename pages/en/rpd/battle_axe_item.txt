@@ -2,48 +2,37 @@
 
 {{ rpd:images:battle_axe_item.png|Battle Axe }}
 
-**Battle Axe** is a heavy melee weapon in Remixed Dungeon. The enormous steel head of this battle axe puts considerable heft behind each stroke.
+**Battle Axe** is a tier-4 melee weapon in Remixed Dungeon. According to in-game strings, "The enormous steel head of this battle axe puts considerable heft behind each stroke."
 
 ==== Description ====
-The Battle Axe is a heavy Tier 4 melee weapon. It's designed for players who want to maximize their damage output, trading speed for devastating blows. Due to its size and weight, it occupies both the main weapon slot and the left hand slot, preventing dual wielding.
+The Battle Axe is a two-handed melee weapon implemented as a data weapon script (`scripts/items/BattleAxe.lua`). It uses the heavy attack animation and occupies the left hand slot.
 
-==== Stats ====
+==== Scripted stats (current implementation) ====
   * **Tier:** 4
-  * **Damage:** 4-18 (MIN=4, MAX=18)
-  * **Speed:** 1.2x slower than standard weapons (Heavy attack animation)
-  * **Accuracy:** 1.0x (standard accuracy)
-  * **Strength Required:** 16
-  * **Durability:** Normal
-  * **Weight:** 5
-  * **Price:** 160 gold (base price; selling price is lower)
+  * **Accuracy (acu):** 1.2
+  * **Delay (dly):** 1.0
+  * **Two-handed:** yes (`twoHanded = true`, blocks left hand slot)
+  * **Attack animation:** `heavy`
+  * **Image index:** 22
 
-==== Properties ====
-  * **Two-handed:** Cannot be used with a second weapon in the left hand (blocks left hand slot)
-  * **Heavy Attack:** Uses the heavy attack animation when wielded
-  * **Upgrade Potential:** Can be upgraded with [[en:rpd:scroll_of_upgrade_item|Scrolls of Upgrade]]
-  * **Enchantments:** Compatible with [[en:rpd:weapon_enchantments|weapon enchantments]]
+==== Notes ====
+  * Base damage and strength requirement are calculated by the weapon framework from tier/level (the script does not override `min/max/STR`).
+  * Can be upgraded and enchanted through normal weapon mechanics unless otherwise restricted by game logic.
 
 ==== Strategy ====
-  * Best suited for players with sufficient strength (16+) to wield effectively
-  * Excellent for finishing off weakened enemies with high damage output
-  * The slower attack speed requires careful positioning and timing
-  * Due to blocking the left hand slot, it's incompatible with shields or dual wielding
-  * Effective against enemies with low armor values where the high damage can shine
-  * Upgrading increases both damage and required strength (by 2 per upgrade level)
+  * Good for heroes who want a reliable tier-4 melee option with a heavy hit animation.
+  * Because it is two-handed, it cannot be paired with a shield or a second weapon in the left hand.
+  * Compare with other tier-4/5 heavy weapons such as [[en:rpd:war_hammer_item|War Hammer]].
 
-==== Code References ====
-  * **Java Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/BattleAxe.java|BattleAxe.java]]
-  * **Sprite**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L42|ItemSpriteSheet.BATTLE_AXE]]
-  * **String Resources**: 
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1107-L1109|BattleAxe_Name, BattleAxe_Info, BattleAxe_Gender]]
-  * **Mechanics**:
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/melee/MeleeWeapon.java|Base MeleeWeapon implementation]]
-    * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Belongings.java#L15-L16|Weapon and Left Hand slot blocking]]
+==== Source Verification ====
+  * Lua script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/BattleAxe.lua|scripts/items/BattleAxe.lua]]
+  * String: `BattleAxe_Name`, `BattleAxe_Info` in `RemixedDungeon/src/main/res/values/strings_all.xml`
+  * Weapon framework: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/weapon.lua|scripts/lib/weapon.lua]]
 
 ==== Related ====
-  * [[en:rpd:melee_weapons|Melee Weapons]] - All melee weapon types
-  * [[en:rpd:weapon_enchantments|Weapon Enchantments]] - Special properties for weapons
-  * [[en:rpd:axes_item|Axes]] - Category page for axe weapons
-  * [[en:rpd:war_hammer_item|War Hammer]] - Another heavy weapon option
+  * [[en:rpd:melee_weapons|Melee Weapons]]
+  * [[en:rpd:weapon_enchantments|Weapon Enchantments]]
+  * [[en:rpd:axes_item|Axes]]
+  * [[en:rpd:war_hammer_item|War Hammer]]
 
 {{tag> rpd items weapons melee battleaxe tier4 heavy two-handed}}

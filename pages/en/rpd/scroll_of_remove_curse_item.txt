@@ -2,49 +2,37 @@
 
 {{ rpd:images:scroll_of_remove_curse_item.png|Scroll of Remove Curse }}
 
-The **Scroll of Remove Curse** is a common scroll in Remixed Dungeon that removes curses from all equipped items and known cursed items in the inventory.
+The **Scroll of Remove Curse** is a [[en:rpd:scrolls|scroll]] in Remixed Dungeon that removes curses from equipped items and known cursed items in the inventory.
 
 ==== Item Overview ====
   * **Type:** Scroll
-  * **Rarity:** Common
-  * **Special Effect:** Removes curses from equipped items and known cursed items
-  * **Usage:** Single use item (consumed upon reading)
+  * **Price (script):** 30 gold
+  * **Special Effect:** Removes curses from items
+  * **Usage:** Single-use (consumed on reading)
 
 ==== Special Mechanics ====
-  * **Curse Removal:** When read, removes curses from all currently equipped items
-  * **Inventory Curses:** Also removes curses from known cursed items in the inventory
-  * **Weakness Removal:** Also removes the **Weakness** debuff from the reader
-  * **Equipment Only:** Does not affect items that are not equipped or not known to be cursed
-  * **Limited Effect:** Only affects items that are cursed, has no effect on normal items
+  * **Curse Removal:** Removes curses from all currently equipped items.
+  * **Inventory Curses:** Also removes curses from known cursed items in inventory (via `RPD.Scroll:uncurseAll`).
+  * **Weakness Removal:** Removes the [[en:rpd:weakness_buff|Weakness]] debuff from the reader.
+  * **Invisibility:** Dispels the reader's [[en:rpd:invisibility_buff|Invisibility]] when read.
+  * **Feedback:** Shows a cleansing flare and either a success or no-effect message depending on whether any curse was removed.
 
 ==== Strategy ====
-  * Essential for removing curses from weapons and armor that have been equipped
-  * Should be kept available for emergency use when cursed with important equipment
-  * Particularly valuable after being hit by a curse effect from enemies or traps
-  * Useful when intentionally equipping cursed items to test their effects
+  * Keep one for emergencies when cursed weapon or armor becomes stuck after equipping.
+  * Useful before upgrading important gear, especially if an item may be cursed.
+  * Helpful after risky interactions with traps, cursed loot, or unknown equipment.
 
 ==== Obtaining ====
-  * Found throughout dungeon levels
-  * Available in shops at moderate prices (when identified)
-  * Dropped by various enemies
-  * Found in containers and special rooms
-  * Starting item that is known for the [[en:rpd:priest_class|Priest]] class
+  * Found in normal dungeon loot, shops, and containers.
+  * Known at game start for the [[en:rpd:priest_class|Priest]] class.
 
-==== Effect ====
-When read, the Scroll of Remove Curse removes curses from all cursed equipped items and known cursed items in the inventory.
-
-According to the game's string resources: "The eldritch words written on this scroll will instantly clear the accursed effect from all equipped items and known cursed items in the inventory."
-
-==== Content Verification ====
-  * Information source: Lua Script [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScrollOfRemoveCurse.lua|ScrollOfRemoveCurse.lua]]
-  * Stats verification: Extracted directly from ScrollOfRemoveCurse.lua (price 30)
-  * Effect descriptions: Based on code analysis and string resources
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2062-L2065|ScrollOfRemoveCurse strings]] (English localization)
+==== Source Verification ====
+  * Lua script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ScrollOfRemoveCurse.lua|ScrollOfRemoveCurse.lua]] (price 30, `uncurseAll`, removes `Weakness`, dispels invisibility, success/no-proc messages).
+  * String resources: `ScrollOfRemoveCurse_Name/Info/Proced/NoProced` in `values/strings_all.xml`.
 
 ==== Related Items ====
   * [[en:rpd:scrolls|Scrolls]] - General information about scrolls
-  * [[en:rpd:curse_mechanic|Curses]] - General mechanics about cursed items
-  * [[en:rpd:priest_class|Priest Class]] - Starting class that knows this scroll
-  * [[en:rpd:hero_mechanic|Hero]] - Main playable character
+  * [[en:rpd:curse_mechanic|Curses]] - Cursed item mechanics
+  * [[en:rpd:priest_class|Priest]] - Starting class that knows this scroll
 
-{{tag> rpd items scrolls curses }}
+{{tag> rpd items scrolls curses}}
