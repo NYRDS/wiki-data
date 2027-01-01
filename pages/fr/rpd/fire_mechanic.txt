@@ -1,0 +1,82 @@
+====== Mécanique du Feu ======
+
+**Le Feu** est un danger environnemental dans Remixed Dungeon qui endommage les personnages et se propage au terrain inflammable.
+
+==== Description ====
+Le feu est un effet environnemental nuisible qui endommage tout personnage entrant dans une case en feu. Le feu provient de diverses sources et se propage au terrain inflammable adjacent à chaque tour. Lorsque le feu s'éteint sur un terrain naturel, il devient des [[fr:rpd:embers_level_object|braises]].
+
+==== Mécaniques ====
+  * **Dégâts :** Le feu endommage les personnages chaque tour qu'ils restent dans la case en feu
+  * **Propagation :** Le feu se propage au terrain inflammable adjacent à chaque tour
+  * **Durée :** Le feu brûle pendant 4 tours à chaque endroit (diminue de 1 à chaque tour)
+  * **Changement de terrain :** Lorsque le feu s'éteint sur un terrain naturel, il devient des [[fr:rpd:embers_level_object|braises]]
+  * **Combustion d'objets :** Le feu brûle les objets dans les tas et les objets portés par les personnages affectés
+  * **Effet de statut :** Les personnages dans le feu reçoivent l'effet de statut [[fr:rpd:burning_buff|Burning]] avec une durée de 8 tours
+  * **Objets de niveau :** Le feu affecte les [[fr:rpd:level_objects|objets de niveau]] (coffres, statues, etc.) ainsi que les personnages
+
+==== Sources de feu ====
+Le feu peut être créé par :
+  * [[fr:rpd:ignite_spell|Spreuk Ignite]] - Crée un blob de feu de 5 tours (implémentation spéciale)
+  * [[fr:rpd:wand_of_firebolt_item|Baguette de Trait de Feu]] - Les attaques enflamment les cibles
+  * [[fr:rpd:fire_arrow_item|Flèches de Feu]] - Armes de jet qui enflamment les cibles
+  * [[fr:rpd:fire_enchantment|Enchantement de Feu]] - [[fr:rpd:weapon_enchantments|Enchantement d'arme]]
+  * [[fr:rpd:firebloom_plant|Firebloom]] - [[fr:rpd:plants|Plantes]] qui enflamment les personnages
+  * [[fr:rpd:fire_elemental_mob|Élémentaires de Feu]] - Ennemis qui attaquent avec le feu
+  * [[fr:rpd:mage_armor_item|Armure de Mage]] - Effet d'armure spécial
+  * [[fr:rpd:incendiary_dart_item|Dards Incendiaires]] et autres objets basés sur le feu
+  * Sources environnementales et [[fr:rpd:traps|pièges]]
+
+==== Effets sur les personnages ====
+Les personnages debout dans le feu reçoivent :
+  * Des dégâts chaque tour tant qu'ils sont dans le feu
+  * L'effet de statut [[fr:rpd:burning_buff|Burning]] avec une durée de 8 tours
+  * Des effets visuels de particules de flamme sur leur sprite
+  * Des effets sonores de combustion
+  * Des [[fr:rpd:damage_over_time|dégâts au fil du temps]]
+
+==== Stratégie ====
+Comment utiliser efficacement le feu :
+  * **Pour les joueurs :** Utiliser pour endommager les ennemis et créer une zone d'interdiction
+  * **Pour la défense :** Être conscient que le feu vous endommagera autant que les ennemis
+  * **Combat :** Forcer les ennemis dans le feu pour gagner un avantage de [[fr:rpd:damage|dégâts]]
+  * **Terrain :** Utiliser dans les zones inflammables pour propager l'effet
+  * **Environnement :** Mettre le [[fr:rpd:high_grass|gazon]] et autre terrain inflammable en feu pour créer des obstacles durables
+
+==== Contrer le feu ====
+  * Éviter de rester dans le feu autant que possible
+  * Utiliser des objets ou des [[fr:rpd:spells_overview|sorts]] basés sur le [[fr:rpd:frost_buff|Givre]] pour éteindre le feu
+  * Utiliser des capacités de vol pour éviter le feu au sol
+  * Supprimer l'effet de statut [[fr:rpd:burning_buff|burning]] avec les objets appropriés
+
+==== Immunités ====
+  * [[fr:rpd:fire_elemental_mob|Élémentaires de Feu]] - Immunes au feu et à la [[fr:rpd:burning_buff|combustion]]
+  * [[fr:rpd:ice_elemental_mob|Élémentaires de Glace]] - Peuvent être résistants
+  * Certains créatures [[fr:rpd:undead_mob|mortes-vivantes]] peuvent avoir de la résistance
+  * Les créatures [[fr:rpd:mechanical_enemies_mob|mécaniques]] peuvent être immunes
+  * Les personnages avec une protection basée sur le givre
+  * Les [[fr:rpd:champions_mechanic|Champions]] avec l'effet de champion de feu
+
+==== Vérification du contenu ====
+  * Source d'information : classe Java [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]]
+  * Vérification des stats : Extraite de l'implémentation de Fire.java et Burning.java
+  * Descriptions des effets : Basées sur les ressources de chaînes et les mécaniques du jeu
+  * Dernière mise à jour : Décembre 2025, source : Remixed Dungeon 1.9.3
+
+==== Code source ====
+  * Mécaniques de base : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java|Fire.java]]
+  * Effet de combustion : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Burning.java|Burning.java]]
+  * Ressources de chaînes : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L541|Fire strings]]
+  * Interaction avec le terrain : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Fire.java#L23-L48|Implémentation de la combustion dans Fire.java]]
+
+==== Code associé ====
+  * Objets qui créent du feu : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/IncendiaryDart.java|IncendiaryDart.java]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/plants/Firebloom.java|Firebloom.java]]
+  * Sorts qui créent du feu : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/spells/Ignite.java|Ignite.java]]
+  * Mobs immunisés au feu : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/FireElemental.java#L35|FireElemental.java immunité]]
+
+==== Voir aussi ====
+  * [[fr:rpd:spells_overview|Sorts]]
+  * [[fr:rpd:mechanics|Mécaniques du jeu]]
+  * [[fr:rpd:burning_buff|Burning]] - Effet de statut appliqué par le feu
+  * [[fr:rpd:ignite_spell|Sort Ignite]] - Sort qui crée du feu
+
+{{tag> rpd status effects environment }}
