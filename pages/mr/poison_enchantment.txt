@@ -1,0 +1,44 @@
+====== Poison Enchantment - Code References ======
+
+{{ rpd:images:enchantment.png|Poison Enchantment}}
+
+===== Entity Kind =====
+PoisonEnchantment
+
+===== Implementation =====
+Lua enchant script: scripts/enchants/Poison.lua (migrated from weapon/enchantments/Poison.java)
+
+===== Lua Script =====
+<code lua>
+return {
+    desc = function()
+        return {
+            chance  = 10,
+            glowing = { color = 0x4400AA },
+        }
+    end,
+
+    proc = function(self, enchant, weapon, attacker, defender, damage)
+        local level = math.max(0, weapon:level())
+
+        if RPD.Random:Int(level + 3) >= 2 then
+            RPD.Buffs.Buff:affect(defender, "Poison", RPD.CharUtils:durationFactor(defender) * (level + 1))
+            return true
+        end
+
+        return false
+    end,
+}
+</code>
+
+===== Mechanics =====
+  * Proc chance: Random:Int(level + 3) >= 2 (level 0 ~33%, level 1 ~50%, level 2 ~60%)
+  * On proc: applies Poison buff for durationFactor(defender) * (level + 1)
+  * Glowing color: 0x4400AA
+
+===== Related mr Entities =====
+  * [[mr:weapon_enchantments|Weapon Enchantments]]
+  * [[mr:weapon_item|Weapon Item]]
+  * [[mr:poison_buff|Poison Buff]]
+
+{{tag> mr items weapons enchantments poison}}

@@ -1,0 +1,61 @@
+====== Régénération ======
+
+{{ rpd:images:regeneration_buff.png|Régénération }}
+
+**Régénération** est un effet de statut bénéfique dans Remixed Dungeon qui restaure progressivement la santé au fil du temps.
+
+==== Description de l'effet ====
+  * **Type :** Effet de statut bénéfique (Buff)
+  * **Effet :** Restaure progressivement les PV au fil du temps en fonction des statistiques et de l'équipement du héros
+  * **Durée :** Période limitée (continue jusqu'à suppression manuelle ou mort du héros)
+  * **Cumul :** Ne se cumule pas avec d'autres effets de soin dans la plupart des cas
+  * **Taux :** Affecté par le délai de régénération (REGENERATION_DELAY = 10) et divers bonus
+
+==== Comment l'obtenir ====
+  * À partir de certaines potions (par ex. Potion de soin)
+  * À partir d'équipements avec propriétés de soin (par ex. Anneau de réparation)
+  * À partir des capacités de classe et de sous-classe du héros
+  * À partir de caractéristiques environnementales de certains niveaux (hors zones sûres)
+  * Par les facilitations de jeu (FAST_REGENERATION)
+
+==== Mécanique ====
+  * Restaure une petite quantité de PV chaque tour en fonction des statistiques et de l'équipement du héros
+  * L'effet s'applique périodiquement avec REGENERATION_DELAY = 10 (d'après le code source)
+  * Le taux est modifié par regenerationBonus du héros (équipement, sous-classes, etc.)
+  * Ne fonctionne pas dans les zones/niveaux sûrs (comme la ville) - vérifié via level().isSafe()
+  * Ne fonctionne pas si le personnage a faim (vérifié via isStarving())
+  * Plus efficace combiné à d'autres méthodes de soin (effet synergique)
+
+==== Références de code ====
+  * **Buff Lua :** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Regeneration.lua|Regeneration.lua]] (migré depuis Java)
+  * **Emplacement du code source :** RemixedDungeon/src/main/assets/scripts/buffs/Regeneration.lua
+  * **Constante de délai :** REGENERATION_DELAY = 10
+  * **Facilitations :** FAST_REGENERATION définie dans Facilitations.java
+  * **Interaction avec le héros :** Le héros applique automatiquement la Régénération
+  * **Interface CharModifier :** Le taux peut être modifié via CharModifier.regenerationBonus()
+
+==== Ressources de chaînes ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml|RegenerationBuff_Name]] - "Régénération"
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml|RegenerationBuff_Info]]
+
+==== Stratégie ====
+  * Utiliser dans les zones non sûres du donjon pour restaurer la santé sans consommer de potions
+  * Particulièrement précieux lors de longues explorations du donjon
+  * Ne fonctionne pas au repos dans les zones sûres comme la ville (par conception)
+  * Prioritaire pendant le combat pour maintenir le niveau de santé dans les zones dangereuses
+  * Combiner avec l'équipement comme l'Anneau de réparation pour une régénération plus rapide
+
+==== Contres ====
+  * Les effets de dégâts dans le temps (Poison, Saignement) peuvent réduire l'efficacité
+  * Les effets de dissipation peuvent supprimer la régénération
+  * L'état de faim empêche la régénération de fonctionner
+  * Les zones sûres empêchent la régénération de fonctionner
+
+==== Voir aussi ====
+  * Effets de statut - Autres changements de statut
+  * Potion de soin - Source de régénération
+  * Anneau de réparation - Équipement qui améliore la régénération
+  * Mécaniques de jeu - Autres systèmes fondamentaux
+  * Régénération de mana - Effet similaire pour la mana
+
+{{tag> rpd mechanics status_effects buffs}}

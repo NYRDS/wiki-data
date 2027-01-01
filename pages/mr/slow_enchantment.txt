@@ -1,0 +1,44 @@
+====== Slow Enchantment - Code References ======
+
+{{ rpd:images:enchantment.png|Slow Enchantment}}
+
+===== Entity Kind =====
+SlowEnchantment
+
+===== Implementation =====
+Lua enchant script: scripts/enchants/Slow.lua (migrated from weapon/enchantments/Slow.java)
+
+===== Lua Script =====
+<code lua>
+return {
+    desc = function()
+        return {
+            chance  = 2,
+            glowing = { color = 0x0044FF },
+        }
+    end,
+
+    proc = function(self, enchant, weapon, attacker, defender, damage)
+        local level = math.max(0, weapon:level())
+
+        if RPD.Random:Int(level + 4) >= 3 then
+            RPD.Buffs.Buff:prolong(defender, "Slow", RPD.Random:Float(1, 1.5 + level))
+            return true
+        end
+
+        return false
+    end,
+}
+</code>
+
+===== Mechanics =====
+  * Proc chance: Random:Int(level + 4) >= 3 (level 0 ~25%, level 1 ~40%, level 2 ~50%)
+  * On proc: prolongs Slow buff for Random:Float(1, 1.5 + level)
+  * Glowing color: 0x0044FF
+
+===== Related mr Entities =====
+  * [[mr:weapon_enchantments|Weapon Enchantments]]
+  * [[mr:weapon_item|Weapon Item]]
+  * [[mr:slow_buff|Slow Buff]]
+
+{{tag> mr items weapons enchantments slow}}

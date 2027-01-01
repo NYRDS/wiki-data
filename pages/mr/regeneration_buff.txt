@@ -5,18 +5,14 @@ Machine-readable reference page for the Regeneration buff entity.
 ==== Entity Information ====
   * **Entity Kind:** Regeneration
   * **Type:** Buff (healing over time)
-  * **Implementation:** Java buff class
-  * **File:** `com/watabou/pixeldungeon/actors/buffs/Regeneration.java`
+  * **Implementation:** Lua buff script
+  * **File:** `scripts/buffs/Regeneration.lua` (migrated from Java)
 
 ==== Java Classes ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Regeneration.java|Regeneration.java]] - Main buff implementation
-    * Extends `Buff` class
-    * Default regeneration delay: 10 ticks
-    * Supports fast regeneration facilitation bonus
-    * Applies healing to non-starving targets in unsafe levels
+  * (migrated to Lua; no Java class exists)
 
 ==== JSON Configuration ====
-This entity is implemented in Java, no JSON configuration exists
+This entity is implemented in Lua, no JSON configuration exists
 
 ==== String Resources ====
   * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L605-L606|strings_all.xml]]
@@ -31,7 +27,12 @@ This entity is implemented in Java, no JSON configuration exists
 </code>
 
 ==== Lua Scripts ====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Regeneration.lua|Regeneration.lua]] - Main implementation
+    - REGENERATION_DELAY = 10
+    - attachTo: only if buffLevel("Regeneration") <= 0
+    - act: heals 1 HP per tick scaled by regenerationBonusSum(); FAST_REGENERATION adds 10 for Hero
+    - healRate = 1.2^bonus, capped at 5x (healPoints increases when healRate > 50)
+    - Does not heal if starving or in safe level
 
 ==== Code Details ====
   * **Regeneration Rate:** Base 1 HP per 10 ticks
