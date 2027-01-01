@@ -1,0 +1,49 @@
+====== Ragnatela (Web) ======
+
+{{ rpd:images:spinner_mob.png|Filatore della caverna, la principale fonte di ragnatele }}
+
+**Web** (la ragnatela) è un effetto ambientale di tipo *blob* in Remixed Dungeon. Nonostante il nome storico del file sia `web_level_object`, non è un oggetto di livello JSON in `levelObjects/`: il codice lo registra come tipo blob `Web` (`entities/blobs.txt`, `BlobFactory.WEB`, `scripts/blobs/Web.lua`). La ragnatela blocca (Roots) i personaggi che sostano su una casella coperta, rinnovando continuamente il buff Roots. Viene lasciata dai Filatori della caverna in fuga e può essere generata dall'armatura di ragno.
+
+==== Descrizione ====
+La ragnatela ricopre le caselle del dungeon con una fitta tela. Un personaggio su una casella coperta viene immobilizzato finché non lascia la casella o la ragnatela non decade. La ragnatela non infligge danni e non applica un effetto di rallentamento separato: applica direttamente Roots.
+
+==== Effetto ====
+A ogni tick di gioco, per ogni casella coperta che contiene un personaggio, lo script di Web decide se il personaggio è bloccabile:
+  * Un personaggio con immunità a `"Web"` non viene bloccato.
+  * Un personaggio che indossa l'**armatura di ragno** nello slot armatura non viene bloccato.
+  * Tutti gli altri personaggi ricevono il buff **Roots** (nome di gioco italiano: «Bloccato») prolungato di un tick (`Buff:prolong(ch, "Roots", Actor.TICK)`), quindi restano immobilizzati finché rimangono sulla ragnatela.
+
+==== Creazione ====
+  * **Scia del Filatore:** il Filatore della caverna ha una probabilità di 1/2, quando colpisce, di avvelenare il bersaglio per 7-8 turni (scalati dal fattore di durata) e poi fuggire. Mentre è nello stato FLEEING, il suo hook di movimento piazza un blob Web sulla casella che sta lasciando con volume `math.random(5, 6)`: una scia di ragnatela durante la ritirata.
+  * **Armatura di ragno:** il `defenceProc` dell'armatura ha il 50% di probabilità (`Random:Int(2) == 0`) di seminare un blob Web di volume 1 sotto l'attaccante quando chi la indossa viene colpito.
+  * **Nessuna diffusione:** Web usa l'esecutore `decay`, non la diffusione; le caselle non si propagano alle adiacenti, ma svaniscono soltanto.
+
+==== Meccaniche ====
+  * **Persistenza:** una casella di ragnatela di un Filatore parte da volume 5-6 e perde 1 volume per tick, quindi una scia fresca dura circa 5-6 turni; le ragnatele dell'armatura di ragno (volume 1) svaniscono dopo un tick.
+  * **Immobilizzo:** i personaggi bloccati non possono muoversi, ma possono ancora attaccare, lanciare incantesimi e usare oggetti.
+  * **Immunità:** chi indossa l'armatura di ragno e ogni personaggio con immunità a Web attraversano la tela liberamente.
+  * **Dissipazione:** le ragnatele scompaiono gradualmente quando il volume decade fino a zero.
+
+==== Dettagli Tecnici ====
+  * **Modalità blob:** `decay`: il pass di decadimento di `ScriptBlob` sottrae 1 a ogni volume di cella positivo per tick (`cur[pos] > 0 ? cur[pos] - 1 : 0`).
+  * **Modalità semina:** `max`: la semina porta la cella verso il valore indicato invece di sommarlo semplicemente.
+  * **Testo casella:** usa la stringa `Web_Info` («Ogni cosa è coperta da una fitta ragnatela qui.»).
+  * **Particelle:** `BlobEmitters` riversa `WebParticle.FACTORY` con frequenza 0.4 per la resa visiva.
+  * **Registrazione:** `BlobFactory.WEB = "Web"`.
+
+==== Riferimenti al Codice ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/Web.lua|scripts/blobs/Web.lua]] - comportamento del blob (Roots e immunità)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ScriptBlob.java|ScriptBlob.java]] - framework blob guidato da script ed esecutore `decay`
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/BlobFactory.java#L29|BlobFactory.java:29]] - costante `WEB`
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Spinner.lua|scripts/mobs/Spinner.lua]] - veleno, fuga e scia di ragnatela
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/SpiderArmor.lua|scripts/items/SpiderArmor.lua]] - semina di Web in difesa e immunità
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Roots.lua|scripts/buffs/Roots.lua]] - buff Roots rinnovato dalla ragnatela
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects/particles/WebParticle.java|WebParticle.java]] - effetto particellare
+
+==== Vedi Anche ====
+Nello namespace italiano non esistono ancora pagine dedicate alle entità collegate; i nomi di gioco ufficiali sono: **Filatore della caverna** (Spinner), **armatura di ragno** (Spider Armor), il buff **Roots/«Bloccato»**, e gli altri effetti ambientali Liquid Flame, Freezing e Toxic Gas.
+
+==== Altre Lingue ====
+  * [[en:rpd:web_level_object|English]]
+
+{{tag> rpd mechanics blobs web roots}}
