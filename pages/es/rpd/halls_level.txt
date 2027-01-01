@@ -1,55 +1,61 @@
 ====== Nivel Salas ======
 
-**Salas** (Salas Demoníacas) es el quinto nivel de la mazmorra en Remixed Dungeon, ubicado entre la Ciudad y el nivel final. Es un área desafiante llena de poderosos demonios y características ambientales únicas.
+{{ rpd:images:yog_mob.png|Yog, jefe de las Salas Demoníacas }}
+
+**Salas** (Salas Demoníacas) es la quinta región de la mazmorra en Remixed Dungeon, situada justo después de la Ciudad. Las plantas normales de Salas corresponden a las profundidades 22–24 del grafo de niveles actual; es un área desafiante llena de poderosos demonios y características ambientales únicas.
 
 ==== Descripción ====
 En el pasado, estos niveles eran las afueras de la Metrópolis. Después de la costosa victoria en la guerra contra el dios antiguo, los enanos estaban demasiado debilitados para limpiarlos de los demonios restantes. Gradualmente, los demonios han apretado su control sobre este lugar y ahora se le llama Salas Demoníacas. Muy pocos aventureros han descendido tan lejos...
 
-Las salas presentan tipos únicos de baldosas y peligros ambientales que hacen que la navegación y el combate sean desafiantes. El nivel es más oscuro que los niveles anteriores, lo que hace que el ítem Antorcha sea particularmente valioso aquí.
+Las salas presentan tipos únicos de baldosas y peligros ambientales que hacen que la navegación y el combate sean desafiantes. La visibilidad se reduce con la profundidad: en `CustomLevel.java`, `viewDistance = max(viewDistanceBase - profundidad, 1)` con `viewDistanceBase = 25` en `HallsLevel.lua`, lo que deja un radio de 3, 2 y 1 casillas en las profundidades 22, 23 y 24. Por eso el ítem [[es:rpd:torch_item|Antorcha]] (que aplica el buff Light durante 250 turnos) es especialmente valioso aquí.
 
 ==== Características del nivel ====
-  * **Tipos de baldosas**:
-    * **Lava fría** - Una baldosa que parece lava pero es fría y segura de tocar
-    * **Musgo de ascuas** - Terreno similar a césped en las salas
-    * **Hongos de ascuas** - Terreno similar a césped alto que proporciona ocultamiento
-    * **Pilar** - Estatuas hechas de cráneos humanos reales
-    * **Estantería** - Contiene libros en idiomas antiguos que están humeando
+  * **Tipos de baldosas** (nombres oficiales de `Halls_Tile*` en strings):
+    * **Lava fría** (*Cold lava*) - Una baldosa que parece lava pero está fría y es segura al tacto
+    * **Musgo de ascuas** (*Embermoss*) - Terreno similar a la hierba
+    * **Hongos de ascuas** (*Emberfungi*) - Hierba alta que proporciona ocultamiento
+    * **Pilar** (*Pillar*) - Estatuas hechas con cráneos humanoides reales
+    * **Estantería** (*Bookshelf*) - Contiene libros en idiomas antiguos que humean
 
 ==== Mobs Notables ====
+Según `Bestiary.json`, las plantas 22–24 generan Súcubos y Ojos, con Escorpiones y Escorpiones Ácidos a partir de la profundidad 23:
   * [[es:rpd:eye_mob|Ojo]] - Criaturas oculares flotantes con ataques mágicos de mirada
   * [[es:rpd:succubus_mob|Súcubo]] - Poderoso demonio con habilidades de encanto
   * [[es:rpd:scorpio_mob|Escorpión]] - Enemigo venenoso que aparece en niveles profundos
   * [[es:rpd:acidic_scorpio_mob|Escorpión Ácido]] - Variante ácida rara
 
-==== Jefes (Nivel de Salas del Jefe) ====
-  * **Yog** - Jefe final
-  * [[es:rpd:yogs_heart_mob|Corazón de Yog]] - Parte de la pelea final contra el jefe
-  * [[es:rpd:yogs_eye_mob|Ojo de Yog]] - Parte de la pelea final contra el jefe
-  * [[es:rpd:yogs_brain_mob|Cerebro de Yog]] - Parte de la pelea final contra el jefe
-  * [[es:rpd:yogs_teeth_mob|Dientes de Yog]] - Parte de la pelea final contra el jefe
-  * [[es:rpd:rotting_fist_mob|Puño Putrefacto]] - Parte de la pelea final contra Yog
-  * [[es:rpd:burning_fist_mob|Puño Ardiente]] - Parte de la pelea final contra Yog
+==== Jefe (Nivel de Jefe de las Salas) ====
+El encuentro con **Yog** no tiene lugar en las plantas normales 22–24, sino en el nivel de jefe separado `HallsBossLevel` (profundidad 31 en el grafo actual, tras las profundidades 27–30 de la región de Guts). `Bestiary.json` lista en ese nivel a Yog y sus partes:
+  * **Yog** - Jefe de las Salas Demoníacas
+  * [[es:rpd:yogs_heart_mob|Corazón de Yog]] - Parte de la pelea
+  * [[es:rpd:yogs_eye_mob|Ojo de Yog]] - Parte de la pelea
+  * [[es:rpd:yogs_brain_mob|Cerebro de Yog]] - Parte de la pelea
+  * [[es:rpd:yogs_teeth_mob|Dientes de Yog]] - Parte de la pelea
+  * [[es:rpd:rotting_fist_mob|Puño Putrefacto]] - Parte de la pelea
+  * [[es:rpd:burning_fist_mob|Puño Ardiente]] - Parte de la pelea
 
 ==== Desafíos ====
-  * El nivel es naturalmente oscuro, aumentando el valor de las fuentes de luz
+  * La visión se encoge con la profundidad, aumentando el valor de las fuentes de luz como la Antorcha
   * Enemigos poderosos con habilidades mágicas
   * Peligros ambientales y terreno único
 
 ==== Estrategia ====
-  * Lleva fuentes de luz (Antorcha) ya que el nivel es naturalmente oscuro
-  * Prepárate para ataques mágicos de los enemigos demoníacos
-  * Usa el césped alto y los pilares para ventajas tácticas
-  * Estate preparado para el encuentro final contra el jefe en este nivel
+  * Lleva fuentes de luz (Antorcha), ya que la distancia de visión cae a 3/2/1 casillas
+  * Prepárate para los ataques mágicos de los demonios
+  * Usa la hierba alta y los pilares para ventajas tácticas
+  * El jefe Yog se encuentra en el nivel de jefe separado (`HallsBossLevel`), no en las plantas normales de Salas; reserva recursos para ese encuentro
 
 ==== Verificación de Contenido ====
-  * Fuente de información: Clase Java [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/HallsLevel.java|HallsLevel.java]]
-  * Descripción de: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L2732|Texto de historia en strings_all.xml]]
-  * Descripciones de baldosas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L913-L919|Descripciones de baldosas de Salas en strings_all.xml]]
+  * Script de nivel (migración Java→Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/levels/HallsLevel.lua|HallsLevel.lua]] — decoración, antorcha, Hedgehog y `viewDistanceBase`
+  * Registro del nivel: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/utils/DungeonGenerator.java|DungeonGenerator.java]] (`HallsLevel` como `ScriptedLevel`; `HallsBossLevel` como clase de jefe)
+  * Distancia de visión: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/CustomLevel.java|CustomLevel.java]] (`viewDistanceBase - depth`)
+  * Apariciones: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]] (entradas `HallsLevel` 22–24 y `HallsBossLevel`)
+  * Texto de historia y baldosas: `WndStory_Halls` y `Halls_Tile*` en `values-es/strings_all.xml`
 
 ==== Código Fuente ====
-  * Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/HallsLevel.java|HallsLevel.java]]
-  * Texto de historia: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L2732|WndStory_Halls]]
-  * Descripciones de baldosas: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml#L913-L919|Cadenas de caracteres de las baldosas de Salas]]
+  * Java (nivel de jefe): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/HallsBossLevel.java|HallsBossLevel.java]]
+  * Script de nivel normal: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/levels/HallsLevel.lua|HallsLevel.lua]]
+  * Datos de mazmorra: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Dungeon.json|Dungeon.json]] (profundidades y grafo de niveles)
 
 ==== Ver También ====
   * [[es:rpd:dungeon|Mazmorra]]

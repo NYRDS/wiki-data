@@ -1,0 +1,46 @@
+====== Ausweichen ======
+
+{{ rpd:images:ring_of_evasion_item.png|Ring des Ausweichens }}
+
+**Ausweichen** ist die Fähigkeit eines Charakters, einem Angriff vollständig zu entgehen.
+
+==== Beschreibung ====
+Ausweichen ist eine defensive Mechanik, die die Chance bestimmt, eingehenden Angriffen komplett auszuweichen. Ein höherer Verteidigungswert lässt Gegnerangriffe häufiger verfehlen und verringert so den erlittenen Schaden.
+
+==== Berechnung des Verteidigungswerts ====
+Die gesamte Formel steht in ''Char.defenseSkill()'' (''Char.java''):
+
+  * **Basiswert:** ''baseDefenseSkill + Heldenstufe''.
+  * **Buff-Bonus:** Alle aktiven Buffs liefern ''defenceSkillBonus''-Beiträge; deren Summe ist ''bonus''.
+  * **Ausweich-Multiplikator:** ''1.2^bonus''.
+  * **Lähmung:** Ist der Charakter paralysiert, wird der Multiplikator halbiert (''evasion /= 2'').
+  * **Rüstungsüberlastung:** Ist die Stärkeanforderung der Rüstung höher als die effektive Stärke (''aEnc > 0''), gilt ''Verteidigungswert * Ausweichen / 1.5^aEnc''.
+  * **Freerunner-Bonus:** Für Schurken mit der Freerunner-Unterklasse verdoppelt sich der Ausweich-Multiplikator (''* 2''), solange der Held nicht hungert (''!isStarving()'') und eine Aktion ausführt.
+  * **Anwendung:** Ein erfolgreicher Ausweichwurf führt dazu, dass der Angriff keinen Schaden anrichtet.
+
+Der eigentliche Trefferwurf in ''CharUtils.hit()'' vergleicht ''Random.Float(attackSkill)'' mit ''Random.Float(defenseSkill)''; ein Angriff trifft, wenn der Angriffswurf mindestens so groß wie der Verteidigungswurf ist.
+
+==== Quellen für Ausweich-Boni ====
+  * **Ringe:** Der **Ring des Ausweichens** (''RingOfEvasion.lua'', früher ''RingOfEvasion.java'') gewährt über seinen Ausweichen-Buff einen ''defenceSkillBonus'' in Höhe der Ringstufe (''buff:level()''). Eine eigene de-Seite für den Ring existiert noch nicht.
+  * **Buffs:** Verschiedene Buffs liefern Ausweich-Boni über ''defenceSkillBonus()''.
+  * **Unterklasse:** Die Freerunner-Unterklasse des Schurken verdoppelt das Ausweichen, wenn der Held nicht hungert; eine eigene de-Seite existiert noch nicht.
+  * **Leichte Rüstung:** Nur Rüstung innerhalb der effektiven Stärke vermeidet den ''1.5^aEnc''-Abzug.
+
+==== Einflussfaktoren ====
+  * **Ausrüstungsbonus:** Der Ausweich-Multiplikator wächst exponentiell mit der Summe der Buff-Boni (''1.2^bonus'').
+  * **Rüstungsgewicht:** Überlastete Rüstung teilt das Ausweichen durch ''1.5^aEnc''; dieselbe Überlastung verlangsamt auch die Bewegung (''1.3^-aEnc'').
+  * **Paralyse:** Halbieren den Ausweich-Multiplikator.
+  * **Hunger:** Der Freerunner-Bonus entfällt im Hunger-/Verhunger-Zustand.
+
+==== Code-Referenzen ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] — ''defenseSkill()'' mit Formel, Paralyse, Rüstungslast und Freerunner-Bonus
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] — ''hit()'' mit dem Vergleich der Zufallswürfe
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RingOfEvasion.lua|RingOfEvasion.lua]] — aktuelle datengetriebene Ring-Implementierung
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] / [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] — Schatzkammer-Tabellen, in denen der Ring auftauchen kann
+
+==== Siehe auch ====
+  * [[de:rpd:accuracy|Genauigkeit]] — Angriffswert und Trefferwurf
+  * [[de:rpd:combat_mechanic|Kampfmechanik]] — allgemeine Kampfregeln
+  * [[de:rpd:ranged_combat|Fernkampf]] — Distanzangriffe
+
+{{tag> rpd mechanik kampf ausweichen }}

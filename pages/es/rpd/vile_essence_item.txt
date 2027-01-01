@@ -1,0 +1,49 @@
+====== Esencia Vil ======
+
+{{ rpd:images:vile_essence_item.png|Esencia Vil }}
+
+La **Esencia Vil** es un reactivo alquímico concentrado de Remixed Dungeon, extraído de los enemigos derrotados. Esta sustancia oscura late con energía malévola y es muy valorada en los procesos de alquimia.
+
+==== Descripción ====
+La Esencia Vil es el catalizador principal de la mayoría de las recetas de [[es:rpd:alchemy_mechanic|Alquimia]]. Se necesita para la resurrección de mobs (5 cadáveres + Esencia Vil) y aparece en casi todas las recetas autorizadas de `scripts/alchemy_recipes.json`.
+
+El nombre oficial en la traducción española del juego es **Esencia Vil** (sin acento en «Vil»).
+
+==== Obtención ====
+  * **Receta de alquimia:** se fabrica con 1 Fragmento de hueso + 1 Órgano Podrido + 1 Glándula tóxica (ver `scripts/alchemy_recipes.json`).
+  * Los tres componentes los obtiene el Médico de la Peste al diseccionar cadáveres (ver [[es:rpd:carcass_item|Cadáver]]).
+
+==== Usos ====
+  * **Resurrección de mobs:** 5 cadáveres de cualquier mob + Esencia Vil (cantidad según el mob) lo resucitan como mascota.
+  * **Recetas autorizadas** en `alchemy_recipes.json`, entre ellas:
+    * Armadura de Rata (1 Esencia Vil + 5 Cadáveres de Rata)
+    * Rata Sospechosa (5 Cadáveres de Rata + 10 Esencia Vil)
+    * Rata Pseudo (5 Cadáveres de Rata + 100 Esencia Vil)
+    * Armadura de Araña (1 Esencia Vil + 20 Cadáveres de Guardia Araña)
+    * Pociones de Gas Tóxico y Gas Parálisis (3 Carne Podrida + 1 Esencia Vil)
+    * Espada Sacrificial (10 Fragmentos de hueso + 5 Esencia Vil)
+    * Poción de Poder (1 Semilla de Rotberry + 10 Esencia Vil)
+    * Invocación de zombis (1 Polvo Cadavérico + 10 Esencia Vil → 10 zombis)
+    * Recetas de Bruto, Gnoll Zombi y Goo
+
+==== Mecánicas ====
+  * **Coste de resurrección:** para los mobs sin entrada fija en `alchemy_resurrection.json`, la cantidad de esencia es `max(3, floor((EXP + floor(HT/10))/3))`. Los nombres que contienen King/Boss/Yog usan 20 y los Elemental/Golem/Scorpio/Tengu usan 10 como valores de respaldo.
+  * **Rango de datos:** las 89 recetas confirmadas en `alchemy_resurrection.json` usan entre 3 y 50 de esencia.
+  * **No resucitables:** `MirrorImage`, `Wraith`, `Skeleton`, `FetidRat`, `SuspiciousRat`, `PseudoRat`, `Ghost`, `Undead`, `Shopkeeper`, `TownShopkeeper`, `Sheep`, `Mimic` (y variantes), `Statue` (y variantes), además de cualquier nombre que termine en `NPC`.
+  * **Multiplicador de cadáveres:** los cadáveres mejorados cuentan su `upgradeMultiplier` `(nivel+1)²` para las cantidades de ingredientes.
+
+==== Recursos de texto ====
+  * `VileEssence_Name` = «Esencia Vil»
+  * `VileEssence_Info` = «Una esencia concentrada de corrupción obtenida de un enemigo derrotado…» (`values-es/strings_all.xml`)
+
+==== Referencias de código ====
+  * **Modelo de alquimia:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/alchemy.lua|scripts/lib/alchemy.lua]] — registro de recetas, ejecución y lógica de resurrección
+  * **Recetas principales:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.json|scripts/alchemy_recipes.json]]
+  * **Datos de resurrección:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_resurrection.json|scripts/alchemy_resurrection.json]]
+  * **Definición del objeto:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/VileEssence.lua|scripts/items/VileEssence.lua]]
+
+==== Ver también ====
+  * [[es:rpd:alchemy_mechanic|Alquimia]]
+  * [[es:rpd:carcass_item|Cadáver]]
+
+{{tag> rpd items alchemy crafting reagents }}

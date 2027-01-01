@@ -1,0 +1,49 @@
+====== Cadáver ======
+
+**Cadáver** (en el código, *Carcass*; nombre compuesto «restos de <mob>») es un objeto especial de Remixed Dungeon que representa los restos de un enemigo derrotado. Sirve para varios propósitos según la clase del héroe que lo use y es un ingrediente central de la [[es:rpd:alchemy_mechanic|Alquimia]].
+
+==== Descripción ====
+Los restos de un enemigo caído. La mayoría de los aventureros solo ven carroña, pero quienes tienen conocimientos especializados pueden aprovecharlos mediante nigromancia, alquimia o simple instinto de supervivencia. La cadena oficial es `Carcass_Name = "restos de {0}"` y `Carcass_Info = "Cadáver"`.
+
+==== Propiedades ====
+  * **Tipo:** objeto especial / material de fabricación y alquimia
+  * **Apilable:** sí; los cadáveres del mismo tipo de mob se acumulan
+  * **Identificado:** siempre identificado
+  * **Precio:** `max(1, HT_del_mob_origen * cantidad * multiplicador / 6)`
+  * **Imagen:** usa el sprite de cadáver del mob de origen cuando existe; el respaldo es `items/ammo.png` (índice 1)
+  * **Tipo compuesto:** `Carcass of <MobKind>` (por ejemplo, `Carcass of Rat` / Cadáver de Rata)
+
+==== Obtención ====
+  * Los mobs derrotados pueden dejar un cadáver según su `carcassChance` (el campo de `Mob.java` se inicializa a 0,5 fuera de la capa de mods; los datos de cada mob pueden sobrescribirlo).
+  * El flag `droppedCarcass` evita que un mismo mob suelte más de un cadáver.
+  * No se compra en tiendas.
+
+==== Interacciones por clase ====
+  * **Nigromante:** puede realizar la acción **Nigromancia** para reanimar el cadáver como mascota no-muerta.
+    * El lanzamiento normal daña al nigromante en `floor(HT_del_mob_origen / 4)` (la versión por magia no tiene este coste de vida).
+    * La mascota sube de nivel con `nivel de habilidad del lanzador + nivel del objeto` y su vida se escala con ese valor y el multiplicador de mejora.
+  * **[[es:rpd:gnoll_class|Gnoll]] hambriento:** puede **Devorar** el cadáver para alimentarse y curarse (`HT_origen * multiplicador / 10` de curación).
+  * **Médico de la Peste (Doctor):** puede **Diseccionar** el cadáver para obtener materiales de alquimia.
+    * Si el mob tiene partes del cuerpo (`hasBodyParts()`), obtiene `max(1, floor(HT_origen * multiplicador / 20))` objetos.
+    * Los posibles materiales son Fragmento de hueso, Órgano Podrido y Glándula tóxica.
+    * Los constructos y seres sin cuerpo no producen materiales.
+  * **Cualquier clase:** puede **Patear** el cadáver (solo cuando está en el suelo), lo que lo destruye con un mensaje.
+
+==== Mecánicas ====
+  * **Descomposición:** un cadáver sin dueño desaparece tras 10 marcas de tiempo (`MAX_TTL = 10`); mientras está en el inventario el contador se reinicia.
+  * **Multiplicador de mejora:** `(nivel + 1)²`; aumenta la curación, la vida de la mascota, el botín de disección y el precio.
+  * **Nombres e imagen dinámicos:** el nombre y la descripción reflejan al mob de origen, y el sprite usa el cadáver de ese mob.
+  * **Alquimia:** 5 cadáveres del mismo tipo más [[es:rpd:vile_essence_item|Esencia Vil]] permiten resucitar al mob como mascota, y muchas recetas usan cadáveres concretos (Rata, Gnoll, Araña, etc.).
+
+==== Referencias de código ====
+  * **Objeto Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Carcass.lua|scripts/items/Carcass.lua]]
+  * **Lógica de caída:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] (`carcassChance`, `droppedCarcass`)
+  * **Recetas:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/alchemy_recipes.json|alchemy_recipes.json]] y [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/alchemy.lua|alchemy.lua]]
+  * **Recursos de texto:** `Carcass_Name`, `Carcass_Info`, `Carcass_Kick`, `Carcass_Devoured`, `Carcass_Necromancy`, etc. en `values/strings_all.xml`
+
+==== Ver también ====
+  * [[es:rpd:alchemy_mechanic|Alquimia]]
+  * [[es:rpd:vile_essence_item|Esencia Vil]]
+  * [[es:rpd:gnoll_class|Clase Gnoll]]
+
+{{tag> rpd objetos materiales nigromancia gnoll alquimia }}

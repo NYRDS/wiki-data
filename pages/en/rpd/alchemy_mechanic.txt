@@ -32,7 +32,7 @@ Alchemy allows players to craft new items by combining ingredients in an Alchemy
   * **Blob-based**: The pot places an Alchemy blob; `affectCell` handles transmutation (no persistent blob state needed)
   * **Recipe Matching**: Exact input matching (counts respected, carcasses normalized to mob kind)
   * **Inventory Scan**: Hero's belongings scanned for ingredients; upgraded carcasses count their `upgradeMultiplier`
-  * **Resurrection**: 5 carcasses + Vile Essence (amount by mob tier: 3–20) resurrect mob as pet; non-resurrectable: Mimic, Statue, NPCs, etc.
+  * **Resurrection**: 5 carcasses + Vile Essence resurrect the mob as a pet; for mobs without a committed entry the cost is `max(3, floor((EXP + floor(HT/10))/3))` (the 89 committed `alchemy_resurrection.json` entries span 3–50, with 20/10 fallbacks for boss/elemental kinds). Non-resurrectable: Mimics, Statues, NPCs, Ghosts, Undead, Shopkeepers, Sheep and summons such as MirrorImage, Wraith and Skeleton.
   * **Mod Support**: Mods register recipes via `RPD.AlchemyRecipes.registerRecipeFromLua` at load time
 
 ==== Code References ====

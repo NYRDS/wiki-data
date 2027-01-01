@@ -1,10 +1,31 @@
 ====== Hallen ======
 
-{{ rpd:images:halls_level.png|Hallen Ebene }}
+{{ rpd:images:yog_mob.png|Yog, Boss der Dämonenhallen }}
 
-Die **Hallen** sind Ebenen 21-24 in Remixed Dungeon.
+Die **Hallen** (Dämonenhallen) sind die fünfte Region der Dungeon-Tiefen in Remixed Dungeon, direkt nach der Stadt. Die normalen Hallen-Etagen liegen auf den Tiefen **22–24**; der Boss Yog wird auf der separaten Boss-Ebene `HallsBossLevel` (im aktuellen Stufen-Graph Tiefe 31, nach den Guts-Tiefen 27–30) bekämpft.
 
 ==== Beschreibung ====
-Gefährliche Ebenen mit starken Mobs.
+Früher waren diese Ebenen die Außenbezirke der Metropole. Nach dem verlustreichen Sieg im Krieg gegen den alten Gott waren die Zwerge zu geschwächt, um die verbliebenen Dämonen zu vertreiben. So festigten die Dämonen ihre Herrschaft über diesen Ort, der heute Dämonenhallen genannt wird.
 
-{{tag> de:rpd levels halls }}
+Die Sichtweite schrumpft mit der Tiefe: `viewDistance = max(25 - Tiefe, 1)` (`viewDistanceBase = 25` in `HallsLevel.lua`), was auf den Tiefen 22, 23 und 24 noch 3, 2 bzw. 1 Feld Sicht bedeutet. Der Fackel-Gegenstand (Torch) gewährt den Licht-Buff für 250 Züge; eine eigene de-Seite für die Fackel existiert noch nicht.
+
+==== Besondere Kacheln ====
+  * **Kalte Lava** — sieht aus wie Lava, ist aber kalt und sicher
+  * **Glimm-Moos** und **Glimm-Pilze** — Gras bzw. hohes Gras mit Sichtschutz
+  * **Säulen** — Statuen aus echten menschlichen Schädeln
+  * **Bücherregale** — alte, schwelende Bücher
+
+==== Mobs ====
+Laut `Bestiary.json` erscheinen auf den Tiefen 22–24 Sukkuben und [[de:rpd:eye_mob|Augen]], ab Tiefe 23 zusätzlich Skorpione und seltene Säure-Skorpione. Die Yog-Teile (Herz, Auge, Gehirn, Zähne sowie die beiden Fäuste) gehören zum separaten Bosskampf; das [[de:rpd:yogs_brain_mob|Gehirn von Yog]] ist als eigene de-Seite vorhanden.
+
+==== Strategie ====
+  * Nimm Lichtquellen mit, da die Sichtweite auf bis zu 1 Feld schrumpft
+  * Nutze hohes Gras und Säulen als Deckung
+  * Hebe dir Ressourcen für den Yog-Kampf auf der separaten Boss-Ebene auf
+
+==== Code-Referenzen ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/levels/HallsLevel.lua|HallsLevel.lua]] — Ebenen-Skript (Dekoration, Fackel, Sichtweite)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/HallsBossLevel.java|HallsBossLevel.java]] — Yog-Boss-Ebene
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]] — Spawn-Tabellen für die Tiefen 22–24
+
+{{tag> rpd levels halls }}

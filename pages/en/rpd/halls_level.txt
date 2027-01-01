@@ -1,14 +1,16 @@
 ====== Halls Level ======
 
-The **Halls** (Demon Halls) is the fifth dungeon level in Remixed Dungeon, located between the City and the final level. It is a challenging area filled with powerful demons and unique environmental features.
+{{ rpd:images:yog_mob.png|Yog, boss of the Demon Halls }}
+
+The **Halls** (Demon Halls) is the fifth dungeon region in Remixed Dungeon, immediately after the City. The regular Halls floors are depths **22–24** in the current level graph; the Yog boss fight takes place on the separate `HallsBossLevel` (depth 31, after the [[en:rpd:guts_level|Guts]] depths 27–30). It is a challenging area filled with powerful demons and unique environmental features.
 
 ==== Description ====
 In the past these levels were the outskirts of Metropolis. After the costly victory in the war with the old god, dwarves were too weakened to clear them of remaining demons. Gradually demons have tightened their grip on this place and now it's called Demon Halls. Very few adventurers have ever descended this far...
 
-The halls feature unique tile types and environmental hazards that make navigation and combat challenging. The level is darker than previous levels, which makes the Torch item particularly valuable here.
+The halls feature unique tile types and environmental hazards that make navigation and combat challenging. View distance shrinks with depth: `CustomLevel.java` sets `viewDistance = max(viewDistanceBase - depth, 1)`, and `HallsLevel.lua` supplies `viewDistanceBase = 25`, giving radii of 3, 2 and 1 tiles on depths 22, 23 and 24. This is why the [[en:rpd:torch_item|Torch]] (which applies the Light buff for 250 turns) is particularly valuable here.
 
 ==== Level Features ====
-  * **Tile Types**:
+  * **Tile Types** (official `Halls_Tile*` strings):
     * **Cold lava** - A tile that looks like lava but is cold and safe to touch
     * **Embermoss** - Grass-like terrain in the halls
     * **Emberfungi** - High grass-like terrain that provides concealment
@@ -16,39 +18,49 @@ The halls feature unique tile types and environmental hazards that make navigati
     * **Bookshelf** - Contains books in ancient languages that smoulder
 
 ==== Notable Mobs ====
+Per `Bestiary.json`, depths 22–24 spawn Succubi and Eyes, with Scorpios and rare Acidic Scorpions from depth 23:
   * [[en:rpd:eye_mob|Eye]] - Floating eye creatures with magical gaze attacks
   * [[en:rpd:succubus_mob|Succubus]] - Powerful demon with charm abilities
-  * [[en:rpd:yogs_heart_mob|Yog's Heart]] - Part of the final boss fight
-  * [[en:rpd:yogs_brain_mob|Yog's Brain]] - Part of the final boss fight
-  * [[en:rpd:yogs_teeth_mob|Yog's Teeth]] - Part of the final boss fight
-  * [[en:rpd:rotting_fist_mob|Rotting Fist]] - Part of the final boss fight
-  * [[en:rpd:burning_fist_mob|Burning Fist]] - Part of the final boss fight
+  * [[en:rpd:scorpio_mob|Scorpio]] - Poisonous enemy found on deep levels
+  * [[en:rpd:acidic_scorpio_mob|Acidic Scorpio]] - Rare acid variant
+
+==== Boss (Halls Boss Level) ====
+The encounter with **Yog** does not happen on the regular floors 22–24 but on the separate `HallsBossLevel` (depth 31 in the current graph). `Bestiary.json` lists Yog and its parts on that level:
+  * [[en:rpd:yog_mob|Yog]] - Demon Halls boss
+  * [[en:rpd:yogs_heart_mob|Yog's Heart]] - Part of the boss fight
+  * [[en:rpd:yogs_eye_mob|Yog's Eye]] - Part of the boss fight
+  * [[en:rpd:yogs_brain_mob|Yog's Brain]] - Part of the boss fight
+  * [[en:rpd:yogs_teeth_mob|Yog's Teeth]] - Part of the boss fight
+  * [[en:rpd:rotting_fist_mob|Rotting Fist]] - Part of the boss fight
+  * [[en:rpd:burning_fist_mob|Burning Fist]] - Part of the boss fight
 
 ==== Challenges ====
-  * The level is naturally dark, increasing the value of light sources
+  * View distance shrinks with depth, increasing the value of light sources
   * Powerful enemies with magical abilities
   * Environmental hazards and unique terrain
 
 ==== Strategy ====
-  * Bring light sources (Torch) as the level is naturally dark
+  * Bring light sources (Torch), as view distance falls to 3/2/1 tiles
   * Prepare for magical attacks from demon enemies
   * Use high grass and pillars for tactical advantages
-  * Be prepared for the final boss encounter on this level
+  * Yog is fought on the separate boss level (`HallsBossLevel`), not on the regular Halls floors — save resources for that encounter
 
 ==== Content Verification ====
-  * Information source: Level kind "HallsLevel" registered as [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/utils/DungeonGenerator.java#L121|ScriptedLevel]] with boss level [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/HallsBossLevel.java|HallsBossLevel.java]]
-  * Description from: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2772|Story text in strings_all.xml]]
-  * Tile descriptions: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L913-L919|Halls tile descriptions in strings_all.xml]]
+  * Level script (Java→Lua migration): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/levels/HallsLevel.lua|HallsLevel.lua]] — decoration, torch drop, Hedgehog and `viewDistanceBase`
+  * Level registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/utils/DungeonGenerator.java|DungeonGenerator.java]] (`HallsLevel` as `ScriptedLevel`, `HallsBossLevel` as a boss class)
+  * View distance: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/CustomLevel.java|CustomLevel.java]] (`viewDistanceBase - depth`)
+  * Spawns: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Bestiary.json|Bestiary.json]] (`HallsLevel` 22–24 and `HallsBossLevel`)
+  * Story text: `WndStory_Halls` (strings_all.xml ~L2636); tile strings `Halls_Tile*` (~L862–868)
 
 ==== Source Code ====
   * Java (boss level): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/HallsBossLevel.java|HallsBossLevel.java]]
-  * Level registration: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/utils/DungeonGenerator.java#L121|DungeonGenerator.java]]
-  * Story text: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2772|WndStory_Halls]]
-  * Tile descriptions: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L913-L919|Halls tile strings]]
+  * Regular level script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/levels/HallsLevel.lua|HallsLevel.lua]]
+  * Dungeon data: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Dungeon.json|Dungeon.json]] (depths and level graph)
 
 ==== See Also ====
   * [[en:rpd:dungeon|Dungeon]]
   * [[en:rpd:city_level|City Level]]
+  * [[en:rpd:guts_level|Guts Level]]
   * [[en:rpd:yog_mob|Yog]]
   * [[en:rpd:mobs|Mobs]]
   * [[en:rpd:torch_item|Torch]]

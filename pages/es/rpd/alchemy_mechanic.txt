@@ -10,29 +10,29 @@ La Alquimia permite a los jugadores crear nuevos objetos combinando ingredientes
 ==== Ubicaciones de Alquimia ====
   * **Olla de Alquimia** - Encontrada en el nivel de la Prisión y áreas más profundas
   * **Fuentes de Agua** - No requeridas; el blob interno de la olla maneja el flujo de preparación
-  * **Ingredientes** - Semillas, cadáveres, Esencia Víl, carne podrida, fragmentos de hueso, y otros objetos
+  * **Ingredientes** - Semillas, cadáveres, Esencia Vil, carne podrida, fragmentos de hueso, y otros objetos
 
 ==== Recetas Principales (de alchemy_recipes.json) ====
-  * **Armadura de Rata**: 1 Esencia Víl + 5 Cadáveres de Rata
-  * **Rata Sospechosa**: 5 Cadáveres de Rata + 10 Esencia Víl
-  * **Rata Pseudo**: 5 Cadáveres de Rata + 100 Esencia Víl
-  * **Armadura de Araña**: 1 Esencia Víl + 20 Cadáveres de Guardia Araña
-  * **Poción de Gas Tóxico**: 3 Carne Podrida + 1 Esencia Víl
-  * **Poción de Gas Parálisis**: 3 Carne Podrida + 1 Esencia Víl
+  * **Armadura de Rata**: 1 Esencia Vil + 5 Cadáveres de Rata
+  * **Rata Sospechosa**: 5 Cadáveres de Rata + 10 Esencia Vil
+  * **Rata Pseudo**: 5 Cadáveres de Rata + 100 Esencia Vil
+  * **Armadura de Araña**: 1 Esencia Vil + 20 Cadáveres de Guardia Araña
+  * **Poción de Gas Tóxico**: 3 Carne Podrida + 1 Esencia Vil
+  * **Poción de Gas Parálisis**: 3 Carne Podrida + 1 Esencia Vil
   * **Zombis**: 10 Carne Podrida + 5 Fragmentos de Hueso → 3 Zombis
-  * **Esencia Víl**: 1 Fragmento de Hueso + 1 Órgano Podrido + 1 Glándula Tóxica
-  * **Espada Sacrificial**: 10 Fragmentos de Hueso + 5 Esencia Víl
-  * **Poción de Poder**: 1 Semilla de Rotberry + 10 Esencia Víl
-  * **Zombis**: 1 Polvo Cadavérico + 10 Esencia Víl → 10 Zombis
-  * **Bruto**: 5 Cadáveres de Gnoll + 1 Escudo (cualquier nivel) + 1 Esencia Víl
-  * **Gnoll Zombi**: 5 Cadáveres de Gnoll + 5 Cadáveres de Zombi + 1 Esencia Víl
-  * **Moco**: 5 cada uno de Cadáveres de Babosa, Rata, Gnoll, Cangrejo + 10 Esencia Víl
+  * **Esencia Vil**: 1 Fragmento de Hueso + 1 Órgano Podrido + 1 Glándula Tóxica
+  * **Espada Sacrificial**: 10 Fragmentos de Hueso + 5 Esencia Vil
+  * **Poción de Poder**: 1 Semilla de Rotberry + 10 Esencia Vil
+  * **Zombis**: 1 Polvo Cadavérico + 10 Esencia Vil → 10 Zombis
+  * **Bruto**: 5 Cadáveres de Gnoll + 1 Escudo (cualquier nivel) + 1 Esencia Vil
+  * **Gnoll Zombi**: 5 Cadáveres de Gnoll + 5 Cadáveres de Zombi + 1 Esencia Vil
+  * **Moco**: 5 cada uno de Cadáveres de Babosa, Rata, Gnoll, Cangrejo + 10 Esencia Vil
 
 ==== Mecánicas de Alquimia ====
   * **Basada en Blob**: La olla coloca un blob de Alquimia; `affectCell` maneja la transmutación (no se necesita estado persistente del blob)
   * **Coincidencia de Recetas**: Coincidencia exacta de entradas (las cantidades se respetan, los cadáveres se normalizan al tipo de mob)
   * **Escaneo de Inventario**: Se escanea el inventario del héroe por ingredientes; los cadáveres mejorados cuentan su `upgradeMultiplier`
-  * **Resurrección**: 5 cadáveres + Esencia Víl (cantidad según nivel del mob: 3–20) resucita al mob como mascota; no resucitables: Mimico, Estatua, NPCs, etc.
+  * **Resurrección**: 5 cadáveres + Esencia Vil (coste = `max(3, floor((EXP + floor(HT/10))/3))`; las 89 recetas confirmadas en `alchemy_resurrection.json` usan de 3 a 50) resucita al mob como mascota; no resucitan: Mimico, Estatua, NPCs, Fantasmas, No-muertos, Comerciantes, Ovejas e invocaciones como Imagen Especular, Espectro o Esqueleto.
   * **Soporte de Mods**: Los mods registran recetas vía `RPD.AlchemyRecipes.registerRecipeFromLua` al cargar
 
 ==== Referencias de Código ====
@@ -46,15 +46,14 @@ La Alquimia permite a los jugadores crear nuevos objetos combinando ingredientes
 ==== Ingredientes de Alquimia ====
   * **Semillas**: Usadas en preparaciones específicas de semillas (ponderadas por cantidad cuando 3+ semillas)
   * **Cadáveres**: Cuerpos de mobs (5 por resurrección); cadáveres mejorados valen más
-  * **Esencia Víl**: Catalizador para la mayoría de recetas
+  * **Esencia Vil**: Catalizador para la mayoría de recetas
   * **Carne Podrida / Fragmentos de Hueso / Órganos**: Objetos componentes para recetas específicas
 
 ==== Ver También ====
-  * [[es:rpd:potions|Pociones]]
-  * [[es:rpd:consumables|Consumibles]]
+  * [[es:rpd:potion_item|Pociones]]
   * [[es:rpd:items|Objetos]]
   * [[es:rpd:seeds_mechanic|Semillas]]
-  * [[es:rpd:vile_essence_item|Esencia Víl]]
+  * [[es:rpd:vile_essence_item|Esencia Vil]]
   * [[es:rpd:carcass_item|Cadáver]]
 
 {{tag> rpd mecánicas alquimia crafting }}

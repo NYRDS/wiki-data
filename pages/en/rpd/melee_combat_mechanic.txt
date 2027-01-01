@@ -2,54 +2,49 @@
 
 {{ rpd:images:shortsword_item.png|Melee Weapon }}
 
-**Melee Combat** is the primary form of combat in Remixed Dungeon, where the hero engages enemies directly in hand-to-hand combat using weapons that require close proximity.
+**Melee Combat** is the primary form of combat in Remixed Dungeon, where the hero engages enemies directly with weapons that require close proximity.
 
 ==== Description ====
-Melee combat involves direct physical engagement between characters. The attacking character must be adjacent to their target to perform a melee attack. This form of combat is the standard for most weapons and character abilities.
+Melee combat is direct physical engagement between characters. The attacker must be within the weapon's reach of the target — for most one-handed weapons that means an adjacent cell (diagonals included). The hit, damage and armor logic now lives in `Char.java`; older helpers such as `Combat.java` and the old `Weapon.java` class hierarchy have been folded into the `EquipableItem` data model and Lua kind scripts.
 
-==== Combat Mechanics ====
-  * **Adjacency Requirement**: Attacker and target must be on adjacent cells (including diagonally)
-  * **Attack Roll**: Attacker's accuracy vs target's evasion determines hit chance
-  * **Damage Calculation**: Weapon damage + random variance, reduced by target's armor
-  * **Attack Speed**: Determined by weapon speed and character bonuses
-  * **Critical Hits**: 5% base chance to deal 2x damage (modified by various factors)
+==== Hit Roll ====
+  * `CharUtils.hit()` rolls two independent values: `acuRoll = Random.Float(attackSkill)` and `defRoll = Random.Float(defenseSkill)`.
+  * A normal melee attack hits when `acuRoll >= defRoll`; magic attacks double the attacker's roll.
+  * There is no fixed percentage — hit chance comes from the ratio of [[en:rpd:accuracy|accuracy]] to [[en:rpd:evasion_mechanic|evasion]].
+  * Firing a ranged weapon at point-blank range (distance 1) halves the attack skill (`Char.attackSkill()`).
 
-==== Accuracy and Evasion ====
-  * **Accuracy**: Affected by weapon's accuracy modifier and character's strength
-  * **Evasion**: Based on character's dexterity and armor class
-  * **Penalties**: Various conditions can affect accuracy and evasion (darkness, confusion, etc.)
+==== Attack and Defense Skills ====
+  * **Attack skill:** `(baseAttackSkill + level) * 1.4^buffBonus * weaponAccuracyFactor`; the weapon factor accounts for Strength requirements and is capped at 20 across main and off-hand weapons.
+  * **Defense skill:** `(baseDefenseSkill + level) * 1.2^buffBonus`; paralysis, armor encumbrance and the Freerunner bonus modify it as described on the [[en:rpd:evasion_mechanic|Evasion]] page.
+  * **Attack speed:** `Char.attackDelay()` combines the base delay with the equipped weapons' `attackDelayFactor`; over-encumbered armor also slows movement (`1.3^-aEnc`).
 
 ==== Damage Calculation ====
-  * **Base Damage**: Weapon damage range (min to max value)
-  * **Damage Reduction**: Target's armor DR (Damage Reduction) mitigates incoming damage
-  * **Final Damage**: (Weapon damage) - (Target armor DR) + randomness factor
+  * **Raw damage:** `Char.damageRoll()` = a Strength base (`1`, or `Random.IntRange(1, effectiveSTR - 9)` when effective STR > 10) + the active weapon's damage roll + the off-hand weapon's damage roll (unless a ranged weapon is active).
+  * **Critical hits:** after a hit, `Char.checkCriticalHit()` rolls attack and defense skills again. A critical hit occurs when `acuRoll > defRoll * 2` — a large skill advantage, **not** a flat 5% chance. A critical hit multiplies damage by **1.5** (not 2) and shows "CRIT!".
+  * **Armor mitigation:** `Char.defenseProc()` subtracts a defense roll `defenceRoll = Random.IntRange(0, dr)`, where `dr` is the armor's `effectiveDr()` plus any buff `drBonus`.
+  * **Armor DR:** regular armor uses `DR = tier*2 + upgradeLevel*tier + (glyph ? tier : 0) + drBonus`; class armor carries the DR of the armor consumed by the Armor Kit.
+  * `Char.damage()` then applies resistances and immunities.
 
 ==== Special Considerations ====
-  * **Encumbrance**: Carrying heavy items reduces accuracy and evasion
-  * **Surprise Attacks**: Attacking unaware enemies has increased accuracy
-  * **Environmental Effects**: Terrain, light, and status effects can influence combat
-  * **Weapon Upgrades**: Higher upgrade levels improve both accuracy and damage
+  * **Encumbrance:** if the armor's Strength requirement exceeds effective Strength (`aEnc > 0`), evasion is divided by `1.5^aEnc` and speed by `1.3^aEnc`.
+  * **Surprise attacks:** attacks from the unseen or from invisible attackers use the same rolls; invisibility makes the hit roll automatically succeed.
+  * **Environmental effects:** terrain, light and status effects influence combat through buffs and modifiers.
+  * **Weapon upgrades:** higher upgrade levels raise weapon damage and, through the weapon factors, reliability.
 
 ==== Related ====
-  * [[en:rpd:combat|Combat]] - General combat mechanics
-  * [[en:rpd:melee_mechanic|Melee]] - Close combat overview
-  * [[en:rpd:accuracy|Accuracy]] - Accuracy mechanics
-  * [[en:rpd:evasion|Evasion]] - Evasion mechanics
-  * [[en:rpd:melee_weapons|Melee Weapons]] - Specific weapons for melee
-  * [[en:rpd:weapons|Weapons]] - All weapon types
-  * [[en:rpd:damage|Damage]] - Damage calculation details
-  * [[en:rpd:armor|Armor]] - Armor mechanics and protection
+  * [[en:rpd:combat_mechanic|Combat Mechanics]] — general combat rules
+  * [[en:rpd:melee_mechanic|Melee]] — close-combat overview
+  * [[en:rpd:accuracy|Accuracy]] — attack skill and the hit roll
+  * [[en:rpd:evasion_mechanic|Evasion]] — defense skill, armor encumbrance and Freerunner bonus
+  * [[en:rpd:melee_weapons|Melee Weapons]] — specific melee weapons
+  * [[en:rpd:weapons|Weapons]] — all weapon types
+  * [[en:rpd:damage|Damage]] — damage calculation details
+  * [[en:rpd:armor|Armor]] — armor mechanics and protection
 
 ==== Code References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L609-L623|actMeleeAttack method]] - Detailed melee attack method implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L643|Attack delay calculation]] - How melee attack speed is determined
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Combat.java|Combat.java]] - Detailed combat mechanics including damage calculation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java#L108-L115|Weapon accuracy and damage mechanics]] - How weapon stats affect melee combat
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L549-L568|Hero attack method]] - How the player character performs melee attacks
-
-==== String References ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L158-L167|MeleeWeapon strings]] - UI text for melee weapons
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L170-L171|Attack strings]] - Attack-related UI text
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L168-L169|Hit strings]] - Combat result text
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] — `attack()`, `attackSkill()`, `defenseSkill()`, `damageRoll()`, `defenceRoll()`, `defenseProc()`, `checkCriticalHit()`
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] — `hit()` opposed-roll check
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] — `effectiveDr()`, class-armor `upgrade()` and special-action SP cost
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]] — class-armor special abilities
 
 {{tag> rpd mechanics combat melee}}

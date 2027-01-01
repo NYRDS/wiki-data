@@ -2,54 +2,47 @@
 
 {{ rpd:images:shortsword_item.png|Nahkampfwaffe }}
 
-**Nahkampf** ist die primäre Kampfart in Remixed Dungeon, bei der der Held Feinde direkt im Nahkampf mit Waffen bekämpft, die unmittelbare Nähe erfordern.
+**Nahkampf** ist die primäre Kampfart in Remixed Dungeon: Der Held bekämpft Feinde direkt mit Waffen, die keine Distanz erfordern.
 
 ==== Beschreibung ====
-Nahkampf beinhaltet direkte physische Auseinandersetzung zwischen Charakteren. Der angreifende Charakter muss sich auf einem angrenzenden Feld zu seinem Ziel befinden, um einen Nahkampfangriff auszuführen. Diese Kampfart ist der Standard für die meisten Waffen und Charakterfähigkeiten.
+Ein Nahkampfangriff ist ein direkter physischer Austausch zwischen zwei Charakteren. Der Angreifer muss sich auf einem Feld innerhalb der Waffenreichweite befinden — bei den meisten Einhandwaffen ist das ein angrenzendes Feld (diagonal eingeschlossen). Die gesamte Treffer-, Schadens- und Rüstungslogik liegt heute in ''Char.java'' (frühere Helfer wie ''Combat.java'' und die alte ''Weapon.java''-Hierarchie sind in die ''EquipableItem''-Datenmodelle und Lua-Skripte gewandert).
 
-==== Kampfmechanik ====
-  * **Nachbarschaftsbedingung:** Angreifer und Ziel müssen auf angrenzenden Feldern stehen (inklusive diagonal)
-  * **Angriffswurf:** Angreifers Genauigkeit gegen Ziels Ausweichen bestimmt Trefferchance
-  * **Schadensberechnung:** Waffenschaden + zufällige Varianz, reduziert durch Ziels Rüstung
-  * **Angriffsgeschwindigkeit:** Bestimmt durch Waffengeschwindigkeit und Charakterboni
-  * **Kritische Treffer:** 5% Basischance für 2x Schaden (modifiziert durch verschiedene Faktoren)
+==== Trefferwurf (Hit Roll) ====
+  * ''CharUtils.hit()'' würfelt zwei unabhängige Zufallswerte: ''acuRoll = Random.Float(attackSkill)'' und ''defRoll = Random.Float(defenseSkill)''.
+  * Für einen normalen Nahkampfangriff trifft der Angreifer, wenn ''acuRoll >= defRoll'' gilt; bei magischen Angriffen wird der Angriffswurf verdoppelt.
+  * Es gibt also keine festen Prozentwerte — die Trefferchance ergibt sich aus dem Verhältnis von [[de:rpd:accuracy|Angriffswert]] und [[de:rpd:evasion_mechanic|Verteidigungswert]].
+  * Ein Fernkampfwaffe im Nahkampf (Distanz 1) halbiert den Angriffswert (''Char.attackSkill()'').
 
-==== Genauigkeit und Ausweichen ====
-  * **Genauigkeit:** Beeinflusst durch Waffen-Genauigkeitsmodifikator und Charakter-Stärke
-  * **Ausweichen:** Basiert auf Charakter-Geschicklichkeit und Rüstungsklasse
-  * **Strafen:** Verschiedene Zustände können Genauigkeit und Ausweichen beeinflussen (Dunkelheit, Verwirrung, etc.)
+==== Angriffs- und Verteidigungswert ====
+  * **Angriffswert:** ''(baseAttackSkill + Stufe) * 1.4^Buff-Bonus * Waffen-Genauigkeitsfaktor''; der Waffenfaktor berücksichtigt die Stärkeanforderung und wird über Haupt- und Nebenwaffe auf maximal 20 begrenzt.
+  * **Verteidigungswert:** ''(baseDefenseSkill + Stufe) * 1.2^Buff-Bonus''; Details und die Rüstungsüberlastung stehen auf der Seite [[de:rpd:evasion_mechanic|Ausweichen]].
+  * **Angriffsgeschwindigkeit:** ''Char.attackDelay()'' kombiniert die Basis-Verzögerung mit den ''attackDelayFactor''-Werten der ausgerüsteten Waffen; überlastete Rüstung verlangsamt zusätzlich die Bewegungsgeschwindigkeit (Faktor ''1.3^-aEnc'').
 
 ==== Schadensberechnung ====
-  * **Basisschaden:** Waffenschadensbereich (Mindest- bis Maximalwert)
-  * **Schadensreduktion:** Ziels Rüstungs-DR (Damage Reduction) mindert eingehenden Schaden
-  * **Endgültiger Schaden:** (Waffenschaden) - (Ziels Rüstungs-DR) + Zufallsfaktor
+  * **Rohschaden:** ''Char.damageRoll()'' = Stärkebasis (''1'' bzw. ''Random.IntRange(1, effektiveSTR - 9)'') + Schadenswurf der aktiven Waffe + Schadenswurf der Nebenwaffe (sofern keine Fernkampfwaffe aktiv ist).
+  * **Kritische Treffer:** Nach einem Treffer würfelt ''Char.checkCriticalHit()'' erneut Angriffs- und Verteidigungswert. Kritisch ist ein Treffer, wenn ''acuRoll > defRoll * 2'' — also ein starkes Übergewicht des Angreifers, **keine** feste 5%-Chance. Ein kritischer Treffer multipliziert den Schaden mit **1.5** (nicht 2) und zeigt „CRIT!“ an.
+  * **Rüstungsminderung:** ''Char.defenseProc()'' zieht einen Verteidigungswurf ''defenceRoll = Random.IntRange(0, dr)'' ab. ''dr'' ist die ''effectiveDr()'' der Rüstung plus ''drBonus''-Boni durch Buffs.
+  * **Rüstungs-DR:** Bei gewöhnlicher Rüstung gilt ''DR = Stufe*2 + Upgrade-Stufe*Stufe + (Glyphe ? Stufe : 0) + drBonus''; Klassenrüstungen übernehmen den DR-Wert der bei der Herstellung verbrauchten Rüstung.
+  * Danach wendet ''Char.damage()'' noch Resistenzen und Immunitäten an.
 
 ==== Besondere Überlegungen ====
-  * **Belastung:** Schwere Gegenstände reduzieren Genauigkeit und Ausweichen
-  * **Überraschungsangriffe:** Angriffe auf unvorbereitete Feinde haben erhöhte Genauigkeit
-  * **Umwelteffekte:** Terrain, Licht und Statuseffekte können den Kampf beeinflussen
-  * **Waffenaufwertungen:** Höhere Aufwertungsstufen verbessern sowohl Genauigkeit als auch Schaden
+  * **Rüstungsüberlastung:** Reicht die effektive Stärke nicht für die Rüstungs-Stärkeanforderung, sinkt das Ausweichen um den Faktor ''1.5^aEnc'' und die Geschwindigkeit um ''1.3^aEnc''.
+  * **Waffen-Upgrades:** Höhere Upgrade-Stufen erhöhen den Waffenschaden und über die Rüstungs-/Waffenfaktoren auch die Trefferzuverlässigkeit.
+  * **Statuseffekte:** Lähmung halbiert das Ausweichen; Dunkelheit, Verwirrung und andere Zustände verändern die beteiligten Werte über Buffs.
+  * **Überraschungsangriffe:** Angriffe aus dem Hinterhalt oder von unsichtbaren Angreifern folgen denselben Würfen, wobei Unsichtbarkeit den Trefferwurf automatisch erfolgreich macht.
 
 ==== Verwandte Themen ====
-  * [[de:rpd:combat_mechanic|Kampf]] - Allgemeine Kampfmechanik
-  * [[de:rpd:melee_mechanic|Nahkampf]] - Nahkampfübersicht
-  * [[de:rpd:accuracy|Genauigkeit]] - Genauigkeitsmechanik
-  * [[de:rpd:evasion_mechanic|Ausweichen]] - Ausweichmechanik
-  * [[de:rpd:melee_weapons|Nahkampfwaffen]] - Spezifische Waffen für Nahkampf
-  * [[de:rpd:weapons|Waffen]] - Alle Waffentypen
-  * [[de:rpd:damage|Schaden]] - Schadensberechnungsdetails
-  * [[de:rpd:armor|Rüstung]] - Rüstungsmechanik und Schutz
+  * [[de:rpd:combat_mechanic|Kampfmechanik]] — allgemeine Kampfregeln
+  * [[de:rpd:accuracy|Genauigkeit]] — Angriffswert und Trefferwurf
+  * [[de:rpd:evasion_mechanic|Ausweichen]] — Verteidigungswert, Rüstungslast und Freerunner-Bonus
+  * [[de:rpd:ranged_combat|Fernkampf]] — Distanzangriffe und Munition
+  * [[de:rpd:ring_of_accuracy_item|Ring der Genauigkeit]] — direkte Angriffswert-Boni
+  * Nahkampfwaffen, Waffen, Schaden und Rüstung sind als eigene Übersichtsseiten im de-Namensraum noch nicht angelegt; die entsprechenden englischen Vorlagen existieren (''weapons'', ''damage'', ''armor'').
 
 ==== Code-Referenzen ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L609-L623|actMeleeAttack-Methode]] - Detaillierte Nahkampfangriffs-Methodenimplementierung
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L643|Angriffsverzögerungsberechnung]] - Wie Nahkampfangriffsgeschwindigkeit bestimmt wird
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Combat.java|Combat.java]] - Detaillierte Kampfmechanik inkl. Schadensberechnung
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/Weapon.java#L108-L115|Waffengenauigkeit und Schadensmechanik]] - Wie Waffenwerte den Nahkampf beeinflussen
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L549-L568|Helden-Angriffsmethode]] - Wie der Spielercharakter Nahkampfangriffe ausführt
-
-==== String-Referenzen ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L158-L167|Nahkampfwaffen-Strings]] - UI-Text für Nahkampfwaffen
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L170-L171|Angriffs-Strings]] - Angriffsbezogener UI-Text
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L168-L169|Treffer-Strings]] - Kampfergebnis-Text
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]] — ''attack()'', ''attackSkill()'', ''defenseSkill()'', ''damageRoll()'', ''defenceRoll()'', ''defenseProc()'', ''checkCriticalHit()''
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java|CharUtils.java]] — ''hit()'' mit dem eigentlichen Trefferwurf
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] — ''effectiveDr()'', Klassenrüstungs-''upgrade()'' und SP-Kosten der Spezialaktion
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/classArmorSpecials.lua|classArmorSpecials.lua]] — Lua-Spezialaktionen der Klassenrüstungen
 
 {{tag> rpd mechanics combat melee }}
