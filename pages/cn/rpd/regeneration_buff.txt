@@ -2,55 +2,41 @@
 
 {{ rpd:images:health_buff.png|自然回复 }}
 
-**自然回复**是《Remixed Dungeon》中的一种有益状态效果，可以随着时间的推移逐渐恢复生命值。
+**自然回复**是《Remixed Dungeon》中的一种持续生效的治疗状态效果（由 Buff 脚本实现），会按周期为目标恢复生命值。
 
 ==== 效果描述 ====
-  * **类型：** 有益状态效果（增益）
-  * **效果：** 随时间推移逐渐恢复生命值
-  * **持续时间：** 有限的时间段
-  * **叠加：** 在大多数情况下不会与其他治疗效果叠加
+  * **类型：** 增益状态效果（Buff）
+  * **效果：** 随时间周期性恢复生命值
+  * **持续时间：** 持续存在（会周期性 `spend()` 并继续生效）
+  * **图标：** 无专用状态图标（`icon = -1`）
 
 ==== 获取方式 ====
-  * 从某些药水（例如[[cn:rpd:potion_of_healing_item|治疗药水]]）
-  * 从具有治疗属性的特定装备
-  * 从职业技能或法术
-  * 从特定关卡的环境特征
+  * 英雄会自动附带自然回复机制（`Hero` 在初始化时添加 `BuffFactory.REGENERATION`）。
+  * 其他角色/系统也可通过 Buff 系统附加同名效果（以实际代码为准）。
 
-==== 机制 ====
-  * 每回合根据英雄属性和装备恢复少量生命值
-  * 效果周期性应用，延迟为 REGENERATION_DELAY = 10
-  * 受英雄的 regenerationBonus 修正（来自装备、子职业等）
-  * 在安全区域/关卡（如城镇或城市区域）不起作用 - 通过 level().isSafe() 检查
-  * 当角色挨饿时不起作用 - 通过 isStarving() 检查
-  * 与其他治疗方法结合使用时更有效（协同效果）
+==== 机制（基于当前实现） ====
+  * 回复周期常量：`REGENERATION_DELAY = 10`。
+  * 每次生效时基础回复 `healPoints = 1`，再根据 `target:regenerationBonusSum()` 计算回复速率。
+  * 若目标是英雄且关卡启用了 `FAST_REGENERATION`，额外加成 `+10`。
+  * 若回复速率过高，会把部分速率转为每次更多回复点数（提高单次治疗量）。
+  * 当目标**饥饿**或当前关卡为**安全区域**（`level():isSafe()`）时，不会恢复生命值，但 Buff 仍会继续计时。
+  * 目标死亡时 Buff 会失效。
 
 ==== 策略 ====
-  * 在地牢的非安全区域使用，无需消耗药水即可恢复生命值
-  * 在长时间的地牢探险中尤其有价值
-  * 在安全区域（如城镇或城市）休息时不起作用
-  * 在危险区域的战斗中优先使用以保持生命池
-
-==== 抵消效果 ====
-  * 持续伤害效果（中毒、流血）可能会降低效果
-  * 驱散效果可以移除自然回复
-  * 挨饿状态阻止自然回复功能
-  * 安全区域阻止自然回复功能
+  * 在非安全区域探索时，自然回复可提供稳定续航。
+  * 在城镇等安全区域不会生效，不要依赖它在那里回血。
+  * 饥饿会阻止自然回复，需注意补充食物。
 
 ==== 代码参考 ====
-  * **Java 类：** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/buffs/Regeneration.java|Regeneration.java]]
-  * **源代码位置：** RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Regeneration.java
-  * **回复延迟常量：** REGENERATION_DELAY = 10（见源代码第 13 行）
-  * **英雄交互：** Hero 类在 Hero.java 中自动应用自然回复（第 236 行）
-  * **免疫：** 某些 mobs 如 Shopkeeper 对自然回复免疫（见 Shopkeeper.java）
-
-==== 字符串资源 ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L600|RegenerationBuff_Name]] - "自然回复"
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L601|RegenerationBuff_Info]] - "自然回复功能以增益形式存在，以简化操作。"
+  * Lua Buff 脚本：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Regeneration.lua|Regeneration.lua]]
+  * Buff 工厂常量：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/mechanics/buffs/BuffFactory.java|BuffFactory.java]]（`REGENERATION = "Regeneration"`）
+  * 英雄附加自然回复：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java|Hero.java]]
+  * 字符串资源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]（`RegenerationBuff_Name` / `RegenerationBuff_Info`）
 
 ==== 另请参阅 ====
-  * [[cn:rpd:potion_of_healing_item|治疗药水]] - 自然回复的来源
-  * [[cn:rpd:melee_mechanic|游戏机制]] - 其他核心系统
-  * [[en:rpd:status_effects|状态效果]] - 其他状态变化
-  * [[en:rpd:mana_regeneration_buff|法力回复]] - 类似的法力效果
+  * [[cn:rpd:potion_of_healing_item|治疗药水]]
+  * [[cn:rpd:status_effects|状态效果]]
+  * [[cn:rpd:melee_mechanic|近战机制]]（游戏机制示例页）
+  * [[en:rpd:mana_regeneration_buff|Mana Regeneration (EN)]]
 
 {{tag> rpd mechanics status_effects buffs}}
