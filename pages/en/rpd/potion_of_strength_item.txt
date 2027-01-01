@@ -5,46 +5,41 @@
 The **Potion of Strength** is a rare potion in Remixed Dungeon that permanently increases the drinker's strength by 1 point.
 
 ==== Item Overview ====
-  * **Type:** Potion
+  * **Type:** Potion (potion family)
   * **Rarity:** Very Rare
-  * **Special Effect:** Permanently increases hero's strength by 1 point
-  * **Usage:** Single use item (consumed upon drinking)
-  * **Base Price:** 100 gold (when identified)
+  * **Special Effect:** Permanently +1 strength
+  * **Usage:** Single use (consumed when drunk)
+  * **Base Price:** 100 gold
+  * **Sprite labelIndex:** 6
 
 ==== Special Mechanics ====
-  * **Strength Increase:** When consumed, permanently increases the hero's strength by 1 point, allowing them to equip heavier armor and weapons
-  * **Identification:** Becomes identified when consumed or when seen in inventory after being identified
-  * **Stacking:** Multiple potions can be consumed to increase strength multiple times
-  * **Moistening Arrows:** When used to moisten arrows, converts them to Amok Arrows
+  * **Strength Increase:** On drinking, the hero's STR rises by 1 (''chr:STR(chr:STR() + 1)''), allowing heavier armor and weapons
+  * **Identification:** The potion becomes known when drunk; the Warrior starts with it pre-identified (''knownItems'' in ''initHeroes.json'')
+  * **Stacking:** Multiple potions can be drunk for repeated strength gains
+  * **Moistening Arrows:** When used to moisten arrows, it converts them to Amok Arrows (''AmokArrow'')
 
 ==== Strategy ====
-  * Essential for equipping higher-level weapons and armor that require more strength
-  * Best used when approaching equipment with high strength requirements
-  * Should typically be saved until the hero has equipment that can benefit from the additional strength
-  * Particularly valuable for Warrior and other melee-focused classes
+  * Essential for equipping higher-level weapons and armor with greater strength requirements
+  * Best used when approaching equipment that benefits from the extra strength
+  * Typically saved until the hero has gear that can use the additional strength
+  * Particularly valuable for the Warrior and other melee-focused classes
 
 ==== Obtaining ====
-  * Found in special containers and special rooms
-  * Dropped by rare enemies
-  * Available in some shops at high prices (when identified)
-  * One is found in the [[en:rpd:sewers_level|Sewers Level]] in a special chest
+  * Level generation adds a Potion of Strength to the spawns while the depth quota is not yet met: ''Dungeon.posNeeded()'' (quotas at depths 4, 9, 14, 19, 24), called from ''Level.create()'' around line 647
+  * It is not tied to a fixed "special chest" in the Sewers; the quota distributes these potions across the early levels
+  * The Warrior has the potion in ''knownItems'' (identified from the start), but it is not placed in the starting inventory
 
 ==== Effect ====
-When consumed, the Potion of Strength permanently increases the hero's strength by 1 point, allowing them to equip items with higher strength requirements.
+When consumed, the Potion of Strength permanently increases the hero's strength by 1 point, allowing items with higher strength requirements to be equipped.
 
 According to the game's string resources: "This powerful liquid will course through your muscles, permanently increasing your strength by one point."
 
 ==== Data Sources ====
-  * **Java Class**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfStrength.java|com.watabou.pixeldungeon.items.potions.PotionOfStrength]]
-  * **Drop Locations**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L600-L601|Level.java lines 600-601]]
-  * **Potion System**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion base class]]
-  * **Sprite Index**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemSpriteSheet.java#L43|labelIndex = 6]]
-  * **Base Price**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfStrength.java#L29|basePrice() method in PotionOfStrength.java]]
-
-==== String Resources ====
-  * English: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2213-L2216|PotionOfStrength strings]] - Name, description, and messages
-  * Russian: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L2213-L2216|PotionOfStrength strings]] - Russian localization
-  * All languages: [[https://github.com/NYRDS/remixed-dungeon/tree/master/RemixedDungeon/src/main/res/values-*/strings_all.xml|Localized strings]]
+  * **Lua Implementation**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfStrength.lua|scripts/items/PotionOfStrength.lua]] (migrated from the Java PotionOfStrength class)
+  * **Guaranteed Spawn**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L647-L649|Level.java#L647-L649]]
+  * **Strength Quota**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Dungeon.java#L775-L779|Dungeon.posNeeded()]]
+  * **Potion Base**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/potion.lua|scripts/lib/potion.lua]]
+  * **String Resources**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1608-L1611|PotionOfStrength strings]]
 
 <code xml>
 <string name="PotionOfStrength_Name">Potion of Strength</string>
@@ -56,6 +51,7 @@ According to the game's string resources: "This powerful liquid will course thro
 ==== Related Items ====
   * [[en:rpd:potions|Potions]] - General information about potions
   * [[en:rpd:potion_of_might_item|Potion of Might]] - Alternative strength-enhancing potion
+  * [[en:rpd:strength|Strength]] - The strength attribute
   * [[en:rpd:mechanics|Game Mechanics]] - Equipment and strength mechanics
   * [[en:rpd:hero|Hero]] - Main playable character
 

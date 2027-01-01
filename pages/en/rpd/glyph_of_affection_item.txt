@@ -3,14 +3,14 @@
 The Glyph of Affection is an [[en:rpd:armor_glyphs|armor glyph]] that can appear on certain types of armor in Remixed Dungeon. This glyph provides charm-based defensive abilities to the wearer.
 
 ==== Description ====
-When an enemy hits the wearer of armor with this glyph, there is a chance that the attacker will become charmed, turning to fight alongside the hero for a limited time.
+When an enemy hits the wearer of armor with this glyph, there is a chance that the attacker will become charmed, turning to fight alongside the hero for a limited time. The wearer can also be charmed by the glyph's backlash.
 
 ==== Mechanics ====
-Grounded in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Affection.java|Affection.java]]:
-  * **Activation:** Triggers when the wearer is hit by an enemy that is adjacent to the wearer
-  * **Probability:** Chance is (armor level gated to 0-6)/2 + 4 out of (level/2 + 5), i.e. 80% at level 0, rising to 90% at level 6
-  * **Effect:** The attacker is charmed for a random duration of 2-5 turns (modified by charm resistance)
-  * **Backlash:** The wearer also becomes charmed for half of the attacker's duration, but never longer than the attacker
+Grounded in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Affection.lua|Affection.lua]] (migrated from the old Affection.java):
+  * **Activation:** Triggers when the wearer is hit by an enemy adjacent to the wearer
+  * **Probability:** With the armor upgrade level gated to 0-6, the condition is ''Random:Int(floor(level/2)+5) >= 4'' (''Int(n)'' returns 0..n-1), giving ''(floor(level/2)+1)/(floor(level/2)+5)'' — 20% at +0/+1, ~33% at +2/+3, ~43% at +4/+5, and 50% at +6
+  * **Effect:** The attacker is charmed for a base duration of 2-5 turns, multiplied by the attacker's charm-resistance factor
+  * **Backlash:** The wearer is also charmed for a random duration between half and the full resistance-adjusted duration, never above the base duration
   * **Limitations:** Mindless enemies may be immune to the charm effect
 
 ==== Armor Compatibility ====
@@ -32,8 +32,8 @@ Grounded in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeo
   * [[en:rpd:artificer_npc|Artificer NPC]] services
 
 ==== Code Reference ====
-  * Java Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Charm.java|Charm.java]] - The charm effect
-  * Java Implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Affection.java|Affection.java]] - The glyph implementation
+  * Glyph implementation (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Affection.lua|Affection.lua]]
+  * Charm buff (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Charm.lua|Charm.lua]] - The charm effect
 
 ==== Related ====
   * [[en:rpd:armor_glyphs|Armor Glyphs]] - Other armor glyphs

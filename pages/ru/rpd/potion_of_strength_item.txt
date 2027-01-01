@@ -1,5 +1,54 @@
-====== Зелье силы ======
+====== Зелье Силы ======
 
-Зелье, дающее временный бонус к силе.
+{{ rpd:images:potion_of_strength_item.png|Зелье Силы }}
 
-{{tag> rpd зелья предметы}}
+**Зелье Силы** — редкое зелье в Remixed Dungeon, которое **навсегда** повышает силу выпившего героя на 1 пункт. Прежняя краткая страница ошибочно называла эффект временным: строка описания зелья прямо говорит о постоянном повышении.
+
+==== Свойства ====
+  * **Тип:** Зелье (семейство potion)
+  * **Эффект:** Постоянно +1 к силе (STR)
+  * **Цена:** 100 золота
+  * **Индекс спрайта:** labelIndex = 6
+  * **Использование:** Одноразовое, расходуется при выпивании
+
+==== Механика ====
+Актуальная реализация — Lua-скрипт ''scripts/items/PotionOfStrength.lua'' (ранее — Java-класс PotionOfStrength):
+  * При выпивании вызывается ''item:setKnown()'' — зелье опознаётся.
+  * Если пьёт герой, его сила увеличивается: ''chr:STR(chr:STR() + 1)''.
+  * Над персонажем показывается статус ''PotionOfStrength_StaApply'' («+1 сила»), а в журнал записывается ''PotionOfStrength_Apply''.
+  * Проверяется достижение силы через ''Badges:validateStrengthAttained''.
+  * Если использовать зелье для смачивания стрел, они превращаются в стрелы ярости (''AmokArrow'').
+  * Несколько зелий можно выпить последовательно, суммируя прирост силы.
+
+==== Где найти ====
+  * Генерация уровней добавляет зелье в добычу, пока не выполнена глубинная квота силы: ''Dungeon.posNeeded()'' (квоты на глубинах 4, 9, 14, 19 и 24); вызов находится в ''Level.create()'' около строки 647 (''Level.java'').
+  * У воина зелье силы уже опознано с начала игры: запись ''knownItems'' с ''PotionOfStrength'' в ''hero/initHeroes.json'' и строка ''HeroClass_WarPerks_4'' («зелья силы опознаны с самого начала»). В стартовый инвентарь воина само зелье не выдаётся — ''knownItems'' означает предзнание/идентификацию, а не предмет в рюкзаке.
+
+==== Стратегия ====
+  * Прирост силы позволяет раньше надевать тяжёлое оружие и броню с высокими требованиями к силе.
+  * Зелье стоит приберечь до появления экипировки, для которой не хватает силы.
+  * Особенно ценно для воина и других классов ближнего боя.
+
+==== Строковые ресурсы (ru) ====
+<code xml>
+<string name="PotionOfStrength_Name">Зелье Силы</string>
+<string name="PotionOfStrength_Info">Это сильнодействующее средство нальёт мощью твои мышцы, перманентно повышая твою силу на 1.</string>
+<string name="PotionOfStrength_Apply">Новоприобретённая сила пульсирует в твоём теле.</string>
+<string name="PotionOfStrength_StaApply">+1 сила</string>
+</code>
+
+==== Источники ====
+  * Lua-реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfStrength.lua|PotionOfStrength.lua]]
+  * Гарантированный спавн: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L647-L649|Level.java#L647-L649]]
+  * Квота силы: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Dungeon.java#L775-L779|Dungeon.posNeeded()]]
+  * Строки (ru): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1921-L1924|values-ru/strings_all.xml#L1921-L1924]]
+  * Строки (en): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1608-L1611|values/strings_all.xml#L1608-L1611]]
+
+==== См. также ====
+  * [[ru:rpd:potions|Зелья]]
+  * [[ru:rpd:potion_of_might_item|Зелье Могущества]]
+  * [[ru:rpd:strength|Сила]]
+  * [[ru:rpd:mechanics|Игровые механики]]
+  * [[ru:rpd:hero|Герой]]
+
+{{tag> rpd зелья сила предметы}}

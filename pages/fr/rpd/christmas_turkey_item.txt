@@ -2,52 +2,47 @@
 
 {{ rpd:images:christmas_turkey_item.png|Dinde de Noël }}
 
-La **Dinde de Noël** est un objet alimentaire spécial dans Remixed Dungeon, disponible pendant les événements de vacances.
+La **Dinde de Noël** (nom en jeu : « Dinde festive ») est un aliment spécial de Remixed Dungeon, sur le thème des fêtes de fin d'année (Donjonoël).
 
 ==== Description ====
-La **Dinde de Noël** est un objet alimentaire festif. La meilleure façon de célébrer le Donjonmas est de manger un morceau de dinde rôtie. Afin de célébrer le jour où les monstres ont envahi le donjon. Ce qui, au final, a attiré une quantité incroyable de touristes et de voyageurs du monde entier, améliorant la situation économique de la région.
+La **Dinde festive** est un aliment festif. La meilleure façon de célébrer le Donjonoël est de manger une bonne bouchée de dinde rôtie, pour honorer le jour où les monstres ont envahi le donjon — ce qui a attiré aventuriers et héros du monde entier, boostant le tourisme et les commerces locaux.
 
 ==== Propriétés ====
-  * **Type :** Nourriture
-  * **Énergie :** Remplit complètement la faim (niveau STARVING)
+  * **Type :** Nourriture (famille ''food'')
+  * **Énergie :** 400 (équivalent de ''Hunger.STARVING'') : remplit entièrement la jauge de faim
   * **Prix :** 30 or par objet
-  * **Sprite :** icône de dinde dans la feuille de sprites de nourriture
+  * **Sprite :** index 11 dans la feuille ''items/food.png''
   * **Catégorie :** [[fr:rpd:food_item|Nourriture]]
 
 ==== Effet ====
-Lorsqu'elle est consommée, la Dinde de Noël remplit complètement la barre de faim du joueur, fournissant la même énergie qu'une [[fr:rpd:ration_item|Ration]] standard mais avec un thème festif.
+Quand elle est consommée, la dinde restaure 400 points d'énergie de faim, contre 280 pour une [[fr:rpd:ration_item|ration]] standard. C'est donc un repas plus copieux qu'une ration, qui remplit complètement la jauge.
 
 ==== Disponibilité ====
-La Dinde de Noël est un objet de vacances rare qui peut être trouvé dans des coffres de vacances spéciaux ou comme drop rare pendant les événements festifs.
+Malgré son thème de fête, la dinde apparaît dans les tables de butin standard (poids de l'objet dans la catégorie Nourriture) :
+  * ''TownShopTreasury.json'' (boutique du village) : poids 0.05
+  * ''Treasury.json'' (trésors du donjon) : poids 0.1
+  * ''SpidersTreasury.json'' (trésors des araignées) : poids 0.1
 
 ==== Détails Techniques ====
-  * **Implémentation :** Classe ``ChristmasTurkey`` étendant la classe ``Food``
-  * **Valeur d'énergie :** ``Hunger.STARVING`` (remplit complètement la barre de faim)
-  * **Sprite :** Situé à l'index 11 dans la feuille de sprites ``items/food.png``
-  * **Prix :** 30 or multiplié par la quantité
-
-==== Validation des Données ====
-  * Source d'information : Classe Java ``com.nyrds.pixeldungeon.items.food.ChristmasTurkey``
-  * Vérification du nom : Confirmée depuis les ressources de chaînes (\"ChristmasTurkey_Name\", \"ChristmasTurkey_Info\")
-  * Descriptions d'effets : Basées sur les ressources de chaînes de values/strings_all.xml
-  * Détails techniques : Vérifiés depuis le code source ChristmasTurkey.java
-
-==== Références de Code ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/food/ChristmasTurkey.java|ChristmasTurkey.java]] - Implémentation de l'objet
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Hunger.java|Hunger.java]] - Système de faim et valeurs d'énergie
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1057-L1058|Ressources de chaînes ChristmasTurkey (anglais)]] - Nom et description
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1043-L1044|Ressources de chaînes ChristmasTurkey (russe)]] - Localisation russe
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L401|ItemFactory.java#L401]] - Enregistrement de la classe d'objet
-
-==== Configuration JSON ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]] - La Dinde de Noël peut être trouvée dans la boutique du village (chance 0.05)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - La Dinde de Noël peut être trouvée dans les coffres au trésor (chance 0.1)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - La Dinde de Noël peut être trouvée dans les coffres au trésor des araignées (chance 0.1)
+  * **Implémentation :** script Lua ''scripts/items/ChristmasTurkey.lua'' (migré depuis la classe Java ''com.nyrds.pixeldungeon.items.food.ChristmasTurkey'')
+  * **Valeurs déclarées :** ''image = 11'', ''imageFile = "items/food.png"'', ''energy = 400'' (''Hunger.STARVING''), ''price = 30''
+  * Les constantes de faim sont rappelées dans ''scripts/lib/food.lua'' : ''Hunger.HUNGRY = 280'', ''Hunger.STARVING = 400''
 
 ==== Ressources de Chaînes ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1057|ChristmasTurkey_Name]] - « dinde festive » (anglais)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1058|ChristmasTurkey_Info]] - Description complète de la signification de la fête (anglais)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1043-L1044|Chaînes ChristmasTurkey]] - Localisation russe
+  * Anglais : ''ChristmasTurkey_Name'' = « festive turkey » (''values/strings_all.xml'', lignes 512-513)
+  * Français : ''ChristmasTurkey_Name'' = « Dinde festive » (''values-fr/strings_all.xml'', lignes 538-539)
+
+<code xml>
+<string name="ChristmasTurkey_Name">Dinde festive</string>
+<string name="ChristmasTurkey_Info">La meilleur façon de célébrer le Donjonoël est une bonne bouchée de dinde rôtie. Vous pouvez participer, et honorer le jour où les monstres ont envahi le donjon en attirant aventuriers et héros de partout dans le monde, boostant ainsi le tourisme et profitant à toute sorte de commerces locaux.</string>
+</code>
+
+==== Références de Code ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChristmasTurkey.lua|ChristmasTurkey.lua]] - Implémentation actuelle de l'objet
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]] - Boutique du village (0.05)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Trésors du donjon (0.1)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - Trésors des araignées (0.1)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml|strings_all.xml (fr)]]
 
 ==== Voir Aussi ====
   * [[fr:rpd:food_item|Nourriture]]

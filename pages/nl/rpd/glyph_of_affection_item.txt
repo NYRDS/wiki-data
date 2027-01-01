@@ -3,14 +3,14 @@
 De **Glyph of Affection** is een [[nl:rpd:armor_item|armor glyph]] die op bepaalde pantserstukken kan verschijnen in Remixed Dungeon. Deze glyph biedt defensieve charme-effecten aan de drager.
 
 ==== Beschrijving ====
-Wanneer een vijand de drager raakt die pantser met deze glyph draagt, bestaat de kans dat de aanvaller gecharmeerd wordt en tijdelijk aan de kant van de held vecht.
+Wanneer een vijand de drager raakt die pantser met deze glyph draagt, bestaat de kans dat de aanvaller gecharmeerd wordt en tijdelijk aan de kant van de held vecht. De drager kan door de terugslag ook gecharmeerd raken.
 
 ==== Mechaniek ====
-Gebaseerd op [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Affection.java|Affection.java]]:
+Gebaseerd op [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Affection.lua|Affection.lua]] (gemigreerd van Affection.java):
   * **Activatie:** Wordt geactiveerd wanneer de drager wordt geraakt door een aangrenzende vijand
-  * **Kans:** Kans is (pantserniveau beperkt tot 0-6)/2 + 4 uit (niveau/2 + 5), dus ongeveer 80% op niveau 0 en 90% op niveau 6
-  * **Effect:** De aanvaller wordt gecharmeerd voor een willekeurige duur van 2-5 beurten (aangepast door charmeweerstand)
-  * **Terugslag:** De drager wordt ook gecharmeerd voor de helft van de duur van de aanvaller, maar nooit langer
+  * **Kans:** Met het pantserniveau begrensd op 0-6 is de voorwaarde ''Random:Int(vloer(niveau/2)+5) >= 4'' (''Int(n)'' geeft 0..n-1), wat ''(vloer(niveau/2)+1)/(vloer(niveau/2)+5)'' oplevert: 20% bij +0/+1, ~33% bij +2/+3, ~43% bij +4/+5 en 50% bij +6
+  * **Effect:** De aanvaller wordt gecharmeerd voor een basisduur van 2-5 beurten, vermenigvuldigd met de charmeweerstandsfactor van de aanvaller
+  * **Terugslag:** De drager wordt ook gecharmeerd voor een willekeurige duur tussen de helft en de volledige, door weerstand aangepaste duur, nooit langer dan de basisduur
   * **Beperkingen:** Gedachteloze vijanden kunnen immuun zijn voor het charme-effect
 
 ==== Pantsercompatibiliteit ====
@@ -32,8 +32,8 @@ Gebaseerd op [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDunge
   * [[nl:rpd:artificer_npc|Artificer NPC]] diensten
 
 ==== Codeverwijzingen ====
-  * Java Implementatie: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Affection.java|Affection.java]] - De glyph-implementatie
-  * Charme-effect: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Charm.java|Charm.java]]
+  * Glyph-implementatie (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Affection.lua|Affection.lua]] - De glyph-implementatie
+  * Charme-effect (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Charm.lua|Charm.lua]]
 
 ==== Gerelateerd ====
   * [[nl:rpd:armor_glyphs|Pantser Glyphs]] - Andere pantserglyphen

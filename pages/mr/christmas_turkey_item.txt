@@ -1,26 +1,38 @@
 ====== Christmas Turkey Item - Code References ======
 
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChristmasTurkey.lua|ChristmasTurkey.lua]] - Current implementation (migrated from Java)
+
+Actual desc excerpt:
+<code lua>
+return food.init{
+    desc = function()
+        return {
+            image  = 11,
+            imageFile = "items/food.png",
+            energy = 400, -- Hunger.STARVING
+            price  = 30,
+        }
+    end,
+}
+</code>
+
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/food/ChristmasTurkey.java|ChristmasTurkey.java]] - Java implementation of the Christmas Turkey food item
+No Java class exists; the former `com.nyrds.pixeldungeon.items.food.ChristmasTurkey` was migrated to the Lua script above.
 
 ===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]] - Christmas Turkey can be found in town shop (0.05 chance)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Christmas Turkey can be found in treasure chests (0.1 chance)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - Christmas Turkey can be found in spider treasure chests (0.1 chance)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]] - FOOD entry "ChristmasTurkey": 0.05
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - FOOD entry "ChristmasTurkey": 0.1
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - FOOD entry "ChristmasTurkey": 0.1
 
 ===== String Resources =====
 <code xml>
 <string name="ChristmasTurkey_Name">festive turkey</string>
 <string name="ChristmasTurkey_Info">The best way to celebrate the Dungeonmas, is to eat a piece of baked turkey. In order to celebrate the day when monsters invaded the dungeon. Which in the end, attracted an incredible amount of tourists and travelers from all around the world, improving the economic situation in the region.</string>
 </code>
-
-<code xml>
-<string name="ChristmasTurkey_Name">праздничная индейка</string>
-<string name="ChristmasTurkey_Info">Лучший способ отпраздновать \"Подземьество\" это съесть кусочек печённой индейки. Для того чтобы отпраздновать день, когда монстры наводнили подземелье. Что привлекло невероятное количество туристов и путешественников со всего света, улучшая экономическую ситуацию в регионе.</string>
-</code>
-
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+Russian name: `<string name="ChristmasTurkey_Name">праздничная индейка</string>` (values-ru/strings_all.xml around lines 592-593).
 
 ===== Related mr Entities =====
   * [[mr:food_item|Food (Item)]]
+
+{{tag> mr rpd items food}}

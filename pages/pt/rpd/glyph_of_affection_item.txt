@@ -3,14 +3,14 @@
 O Glifo de Afeto é um [[pt:rpd:armor_glyphs|glifo de armadura]] que pode aparecer em certos tipos de armadura no Remixed Dungeon. Este glifo fornece habilidades defensivas baseadas em charme ao usuário.
 
 ==== Descrição ====
-Quando um inimigo ataca o usuário de uma armadura com este glifo, há uma chance de que o atacante se torne encantado, virando-se para lutar ao lado do herói por um tempo limitado.
+Quando um inimigo ataca o usuário de uma armadura com este glifo, há uma chance de que o atacante se torne encantado, virando-se para lutar ao lado do herói por um tempo limitado. O usuário também pode ser encantado pela reação do glifo.
 
 ==== Mecânicas ====
-Baseado em [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Affection.java|Affection.java]]:
+Baseado em [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Affection.lua|Affection.lua]] (migrado do antigo Affection.java):
   * **Ativação:** Dispara quando o usuário é atingido por um inimigo adjacente ao usuário
-  * **Probabilidade:** A chance é (nível da armadura limitado a 0-6)/2 + 4 de (nível/2 + 5), ou seja, 80% no nível 0, subindo para 90% no nível 6
-  * **Efeito:** O atacante é encantado por uma duração aleatória de 2-5 turnos (modificado pela resistência a charme)
-  * **Retaliação:** O usuário também se torna encantado por metade da duração do atacante, mas nunca por mais tempo que o atacante
+  * **Probabilidade:** Com o nível da armadura limitado a 0-6, a condição é ''Random:Int(piso(nível/2)+5) >= 4'' (''Int(n)'' retorna 0..n-1), resultando em ''(piso(nível/2)+1)/(piso(nível/2)+5)'': 20% em +0/+1, ~33% em +2/+3, ~43% em +4/+5 e 50% em +6
+  * **Efeito:** O atacante é encantado por uma duração base de 2-5 turnos, multiplicada pelo fator de resistência a charme do atacante
+  * **Reação:** O usuário também é encantado por uma duração aleatória entre a metade e a duração total ajustada pela resistência, nunca acima da duração base
   * **Limitações:** Inimigos sem mente podem ser imunes ao efeito de charme
 
 ==== Compatibilidade de Armadura ====
@@ -32,8 +32,8 @@ Baseado em [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon
   * Serviços do [[pt:rpd:artificer_npc|NPC Artesão]]
 
 ==== Referência de Código ====
-  * Implementação Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Charm.java|Charm.java]] - O efeito de charme
-  * Implementação Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/glyphs/Affection.java|Affection.java]] - A implementação do glifo
+  * Implementação do glifo (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/glyphs/Affection.lua|Affection.lua]]
+  * Efeito de charme (Lua): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Charm.lua|Charm.lua]]
 
 ==== Relacionado ====
   * [[pt:rpd:armor_glyphs|Glifos de Armadura]] - Outros glifos de armadura

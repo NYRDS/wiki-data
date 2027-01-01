@@ -2,31 +2,37 @@
 
 {{ rpd:images:christmas_turkey_item.png|Peru de Natal }}
 
-O Peru de Natal é um item de comida especial em Remixed Dungeon, disponível durante eventos de feriado.
+O Peru de Natal (nome no jogo: «peru festivo») é um item de comida especial em Remixed Dungeon, com o tema das festas de fim de ano (Dungeonmas).
 
 ==== Descrição ====
-O **Peru de Natal** é um item de comida festivo. A melhor forma de celebrar o Dungeonmas é comer um pedaço de peru assado. Para celebrar o dia em que os monstros invadiram a masmorra. O que no final atraiu uma quantidade incrível de turistas e viajantes de todo o mundo, melhorando a situação econômica da região.
+O **Peru de Natal** é um alimento festivo. A melhor forma de celebrar o Dungeonmas é comer um pedaço de peru assado, para celebrar o dia em que os monstros invadiram a masmorra — o que acabou atraindo uma quantidade incrível de turistas e viajantes de todo o mundo, melhorando a situação econômica da região.
 
 ==== Propriedades ====
-  * **Tipo:** Comida
-  * **Energia:** Enche a fome completamente (nível STARVING)
+  * **Tipo:** Comida (família food)
+  * **Energia:** 400 (''Hunger.STARVING'') — enche completamente a fome
   * **Preço:** 30 de ouro por item
+  * **Sprite:** índice 11 na folha ''items/food.png''
   * **Categoria:** [[pt:rpd:food_item|Comida]]
 
 ==== Efeito ====
-Quando consumido, o Peru de Natal enche completamente a barra de fome do jogador, fornecendo a mesma energia que uma [[pt:rpd:ration_item|Ração]] comum, mas com um tema festivo.
+Quando consumido, o peru restaura 400 de energia de fome, contra 280 de uma [[pt:rpd:ration_item|Ração]] comum (''Hunger.HUNGRY''). É, portanto, uma refeição mais farta que uma ração e preenche totalmente a barra de fome.
 
 ==== Disponibilidade ====
-O Peru de Natal é um item raro de feriado que pode ser encontrado em baús especiais de feriado ou como queda rara durante eventos festivos.
+Apesar do tema festivo, o peru aparece como uma entrada de baixo peso nas tabelas de tesouro padrão (peso dentro da categoria FOOD):
+  * ''TownShopTreasury.json'' (loja da vila): peso 0.05
+  * ''Treasury.json'' (tesouros da masmorra): peso 0.1
+  * ''SpidersTreasury.json'' (tesouros das aranhas): peso 0.1
 
 ==== Detalhes Técnicos ====
-  * **Implementação:** Classe `ChristmasTurkey` estendendo a classe `Food`
-  * **Valor de Energia:** `Hunger.STARVING` (enche completamente a barra de fome)
-  * **Preço:** 30 de ouro vezes a quantidade
+  * **Implementação:** script Lua ''scripts/items/ChristmasTurkey.lua'' (migrado da classe Java ''com.nyrds.pixeldungeon.items.food.ChristmasTurkey'')
+  * **Valores declarados:** ''image = 11'', ''imageFile = "items/food.png"'', ''energy = 400'' (''Hunger.STARVING''), ''price = 30''
+  * As constantes de fome são documentadas em ''scripts/lib/food.lua'': ''Hunger.HUNGRY = 280'', ''Hunger.STARVING = 400''
 
 ==== Referências de Código ====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/food/ChristmasTurkey.java|ChristmasTurkey.java]] - Implementação do item
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Hunger.java|Hunger.java]] - Sistema de fome e valores de energia
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChristmasTurkey.lua|ChristmasTurkey.lua]] - Implementação atual
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]]
 
 ==== Veja Também ====
   * [[pt:rpd:food_item|Comida]]

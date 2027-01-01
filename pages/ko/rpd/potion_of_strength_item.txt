@@ -1,0 +1,49 @@
+====== 힘의 물약 ======
+
+{{ rpd:images:potion_of_strength_item.png|힘의 물약 }}
+
+**힘의 물약**은 마신 영웅의 힘을 영구적으로 1 올려 주는 희귀 물약이다. 효과가 일시적이라는 설명은 잘못된 것이며, 공식 문자열도 영구적인 힘 증가를 명시한다.
+
+==== 아이템 개요 ====
+  * **유형:** 물약 (potion 계열)
+  * **희귀도:** 매우 희귀
+  * **특수 효과:** 힘 +1 영구 증가
+  * **사용:** 한 번 마시면 소모됨
+  * **가격:** 100 금
+  * **스프라이트:** labelIndex = 6
+
+==== 특수 메커니즘 ====
+  * **힘 증가:** 마시면 영웅의 힘이 1 오른다 (''chr:STR(chr:STR() + 1)'').
+  * **식별:** 마시면 알려진 상태가 된다 (''setKnown''). 전사는 ''initHeroes.json''의 ''knownItems''에 이 물약이 있어 처음부터 식별되어 있다.
+  * **중복:** 여러 개를 마시면 힘이 여러 번 증가한다.
+  * **화살 적심:** 화살을 적시는 데 사용하면 혼란 화살(''AmokArrow'')로 변환된다.
+
+==== 획득 ====
+  * 깊이별 할당량(''Dungeon.posNeeded()'', 깊이 4·9·14·19·24)이 채워지지 않은 동안 레벨 생성이 힘의 물약을 드롭에 추가한다. 호출 위치는 ''Level.create()''의 약 647번 줄이다.
+  * 정해진 “하수도 특별 상자”가 하나 있는 것은 아니며, 할당량에 따라 초반 레벨 전반에 분산된다.
+  * 전사는 ''knownItems'' 덕분에 물약을 미리 식별하지만, 시작 인벤토리에 물약이 들어 있지는 않다.
+
+==== 전략 ====
+  * 힘 요구치가 높은 무기와 방어구를 더 일찍 장착할 수 있게 해 준다.
+  * 추가 힘의 이득을 볼 장비를 갖출 때까지 아껴 두는 것이 좋다.
+  * 전사를 비롯한 근접 전투 계열에 특히 유용하다.
+
+==== 문자열 자원 (ko) ====
+<code xml>
+<string name="PotionOfStrength_Name">힘의 물약</string>
+<string name="PotionOfStrength_Info">이 강력한 액체는 근육으로 퍼져 영구적으로 힘을 1 증가시킨다.</string>
+<string name="PotionOfStrength_Apply">새로운 힘이 당신 몸속으로 밀려든다.</string>
+<string name="PotionOfStrength_StaApply">+1 힘</string>
+</code>
+
+==== 코드 출처 ====
+  * Lua 구현: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfStrength.lua|PotionOfStrength.lua]]
+  * 보장 생성: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L647-L649|Level.java#L647-L649]]
+  * 힘 할당량: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Dungeon.java#L775-L779|Dungeon.posNeeded()]]
+  * 한국어 문자열: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ko/strings_all.xml|values-ko/strings_all.xml]]
+
+==== 관련 ====
+  * 물약, 힘, 힘의 비약(Potion of Might), 게임 메커니즘, 영웅 (한국어 문서가 아직 없어 일반 텍스트로 표기)
+  * [[en:rpd:potion_of_strength_item|Potion of Strength (English)]]
+
+{{tag> rpd items potions strength}}

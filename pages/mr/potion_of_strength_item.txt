@@ -1,23 +1,49 @@
 ====== Potion Of Strength Item - Code References ======
 
 ===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfStrength.java|PotionOfStrength.java]]
+No Java class exists; the former `com.watabou.pixeldungeon.items.potions.PotionOfStrength` was migrated to Lua.
+
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfStrength.lua|PotionOfStrength.lua]]
+
+Actual implementation excerpt:
+<code lua>
+return potion.init{
+    desc = function()
+        return {
+            labelIndex = 6,
+            price      = 100,
+        }
+    end,
+    apply = function(self, item, chr)
+        item:setKnown()
+        if chr:getEntityKind() == "Hero" then
+            chr:STR(chr:STR() + 1)
+            chr:showStatus(RPD.CharSprite.POSITIVE, RPD.textById("PotionOfStrength_StaApply"))
+            RPD.glogp(RPD.textById("PotionOfStrength_Apply"))
+            RPD.Badges:validateStrengthAttained(chr)
+        end
+    end,
+    moistenArrow = function(self, item, arrow, owner)
+        return "AmokArrow"
+    end,
+}
+</code>
 
 ===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+The item itself is not JSON-defined. It appears in `hero/initHeroes.json` under the WARRIOR block as `"knownItems": [ { "kind": "PotionOfStrength" } ]` (pre-identified, not granted to inventory). Level generation also spawns it via `Dungeon.posNeeded()` / `Level.java` around line 647.
 
 ===== String Resources =====
 <code xml>
-<string name="PotionOfStrength_Name">potion of strength</string>
-<string name="PotionOfStrength_Info">This is a very concentrated solution of distilled strength. Your strength will be permanently increased by 1 point after drinking it.</string>
-<string name="PotionOfStrength_Apply">You feel physically stronger!</string>
-<string name="PotionOfStrength_StaApply">!</string>
+<string name="PotionOfStrength_Name">Potion of Strength</string>
+<string name="PotionOfStrength_Info">This powerful liquid will course through your muscles, permanently increasing your strength by one point.</string>
+<string name="PotionOfStrength_Apply">Newfound strength surges through your body.</string>
+<string name="PotionOfStrength_StaApply">+1 str</string>
 </code>
-
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
 
 ===== Related mr Entities =====
   * [[mr:potion_of_might_item|Potion of Might (Item)]]
   * [[mr:wandmaker_npc|Wandmaker NPC]]
   * [[mr:potion_item|Potion (Item)]]
+
+{{tag> mr rpd items potions strength}}

@@ -1,0 +1,67 @@
+====== فئة المحارب ======
+
+{{ rpd:images:warrior_hero.png|المحارب }}
+
+**المحارب** هي إحدى [[ar:rpd:hero_class_system_mechanic|فئات الأبطال]] المبدئية في Remixed Dungeon. وهو مقاتل قريب يركّز على استخدام الأسلحة والدروع لمواجهة الأعداء وجهاً لوجه، ويُعدّ من أسهل الفئات تعلّماً بفضل صحته الجيدة وقتاله المباشر.
+
+==== الوصف ====
+المحارب مقاتل كلاسيكي في [[ar:rpd:combat_mechanic|القتال القريب]]، يبدأ بسيف قصير فريد يمكن إعادة صياغته لاحقاً، وبميزة قوة وصحة أعلى. يعتمد على المواجهة المباشرة والبقاء على قيد الحياة أكثر من اعتماده على التعاويذ.
+
+==== معدات البداية ====
+من ملف ''hero/initHeroes.json'' (قسم WARRIOR والعناصر المشتركة):
+  * سيف قصير +1 مُعرّف (ShortSword، سلاح البداية الفريد)
+  * درع قماشي مُعرّف (ClothArmor)
+  * [[ar:rpd:ration_item|حصة طعام]] (Ration)
+  * 100 [[ar:rpd:gold_item|قطعة ذهبية]]
+  * تعويذة «درع الجسد» (BodyArmor) في خانة الوصول السريع
+  * جرعة القوة (Potion of Strength) في قائمة ''knownItems'' — أي أنها **مُعرّفة مسبقاً**، لكنها ليست في حقيبة البداية (قائمة المعرفة لا تمنح العنصر)
+
+==== الإحصائيات ====
+  * **القوة الابتدائية:** 11 (مقابل 10 للقيمة الافتراضية) — انظر [[ar:rpd:strength_attribute|القوة]]
+  * **الصحة الابتدائية:** 20
+  * **نقاط السحر الابتدائية:** 10
+  * **سعة المخزون:** 19 خانة — انظر [[ar:rpd:items|العناصر]]
+  * **القرابة السحرية:** قتالية (Combat) — تتيح تعاويذ مثل [[ar:rpd:smash_spell|سحق]] و«درع الجسد» و«مت حتى الموت»
+
+==== مزايا الفئة ====
+من سلاسل ''HeroClass_WarPerks'' والكود:
+  * يبدأ بـ 11 نقطة قوة، فيرتدي دروعاً وأسلحة أثقل في وقت مبكر.
+  * يبدأ بسيف قصير فريد يمكن **إعادة صياغته (reforge)** لترقية سلاح اشتباك آخر.
+  * أقل كفاءة مع أسلحة المقذوفات.
+  * **شفاء من الطعام:** أي طعام يأكله المحارب يعيد 5 نقاط صحة إذا كانت صحته دون الحد الأقصى (''Hero.java'': فرع ''HeroClass.WARRIOR'' في دالة ''eat''). انظر [[ar:rpd:health_mechanic|ميكانيكية الصحة]].
+  * **جرعات القوة مُعرّفة من البداية** (''knownItems'' و''HeroClass_WarPerks_4'').
+  * القرابة القتالية تمنح الوصول إلى تعاويذ قتالية عبر [[ar:rpd:spells_overview|نظرة عامة على التعاويذ]].
+
+==== الفئات الفرعية ====
+بعد هزيمة تنغو (الزعيم #2) باستخدام كتاب الإتقان، يختار المحارب مسار إتقان من اثنين:
+  * [[ar:rpd:gladiator_subclass|المصارع (Gladiator)]]
+  * الهائج (Berserker) — لا توجد صفحة عربية له بعد
+
+==== الاستراتيجية ====
+  * استفد من ميزة الصحة والقوة للاشتباك المباشر مع الأعداء.
+  * ركّز على ترقية سيفك القصير الفريد أو إعادة صياغته إلى سلاح أقوى.
+  * استثمر في الدرع مبكراً لأقصى حماية.
+  * استخدم الطعام عندما تكون صحتك منخفضة للاستفادة من الشفاء الإضافي.
+  * اختر فئتك الفرعية حسب أسلوب لعبك: المصارع للضربات المتتالية، والهائج للضرر الهجومي الجامح.
+
+==== مراجع الكود ====
+  * إعدادات البداية: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/hero/initHeroes.json|initHeroes.json]] (قسم WARRIOR)
+  * منطق الفئة: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/HeroClass.java|HeroClass.java]]
+  * شفاء الطعام: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L989-L992|Hero.java#L989-L992]]
+  * مزايا الفئة: ''HeroClass_WarPerks_0..4'' في [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L949-L954|strings_all.xml#L949-L954]]
+
+==== انظر أيضاً ====
+  * [[ar:rpd:hero_class_system_mechanic|فئات الأبطال]]
+  * [[ar:rpd:hero|البطل]]
+  * [[ar:rpd:health_mechanic|ميكانيكية الصحة]]
+  * [[ar:rpd:combat_mechanic|آليات القتال]]
+  * [[ar:rpd:strength_attribute|القوة]]
+  * [[ar:rpd:weapons|الأسلحة]]
+  * [[ar:rpd:ration_item|الحصص]]
+  * [[ar:rpd:gold_item|الذهب]]
+  * [[ar:rpd:spells_overview|التعاويذ]]
+  * [[ar:rpd:smash_spell|سحق]]
+  * [[ar:rpd:gladiator_subclass|المصارع]]
+  * [[en:rpd:warrior_class|Warrior Class (English)]]
+
+{{tag> rpd classes warrior hero}}

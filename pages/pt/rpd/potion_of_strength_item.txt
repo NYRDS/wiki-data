@@ -5,36 +5,39 @@
 A **Poção de Força** é uma poção rara no Remixed Dungeon que aumenta permanentemente a força do bebedor em 1 ponto.
 
 ==== Visão Geral ====
-  * **Tipo:** Poção
+  * **Tipo:** Poção (família potion)
   * **Raridade:** Muito Rara
   * **Efeito Especial:** Aumenta permanentemente a força do herói em 1 ponto
   * **Uso:** Item de uso único (consumido ao beber)
-  * **Preço Base:** 100 de ouro (quando identificada)
+  * **Preço Base:** 100 de ouro
+  * **Índice do sprite:** labelIndex = 6
 
 ==== Mecanismos Especiais ====
-  * **Aumento de Força:** Quando consumida, aumenta permanentemente a força do herói em 1 ponto, permitindo equipar armaduras e armas mais pesadas
-  * **Identificação:** Torna-se identificada quando consumida ou quando vista no inventário após ser identificada
+  * **Aumento de Força:** Ao beber, a FOR do herói sobe 1 ponto (''chr:STR(chr:STR() + 1)''), permitindo equipar armas e armaduras mais pesadas
+  * **Identificação:** Torna-se conhecida ao ser bebida; o Guerreiro começa com ela pré-identificada (''knownItems'' no ''initHeroes.json'')
   * **Empilhamento:** Várias poções podem ser consumidas para aumentar a força múltiplas vezes
-  * **Molhar Flechas:** Quando usada para molhar flechas, converte-as em Flechas Amok
+  * **Molhar Flechas:** Quando usada para molhar flechas, converte-as em Flechas Amok (''AmokArrow'')
 
 ==== Estratégia ====
   * Essencial para equipar armas e armaduras de nível mais alto que exigem mais força
-  * Melhor usada ao se aproximar de equipamentos com requisitos altos de força
-  * Normalmente deve ser guardada até que o herói tenha equipamentos que possam se beneficiar da força adicional
-  * Particularmente valiosa para Guerreiro e outras classes focadas em combate corpo a corpo
+  * Melhor usada ao se aproximar de equipamentos que possam se beneficiar da força adicional
+  * Normalmente deve ser guardada até que o herói tenha equipamentos que se beneficiem do aumento
+  * Particularmente valiosa para o Guerreiro e outras classes focadas em combate corpo a corpo
 
 ==== Obtenção ====
-  * Encontrada em recipientes especiais e salas especiais
-  * Deixada por inimigos raros
-  * Disponível em algumas lojas a preços altos (quando identificada)
-  * Uma é encontrada no [[pt:rpd:sewers_level|Nível Esgotos]] em um baú especial
+  * A geração de níveis adiciona uma Poção de Força às recompensas enquanto a cota por profundidade não for atingida: ''Dungeon.posNeeded()'' (cotas nas profundidades 4, 9, 14, 19 e 24), chamado em ''Level.create()'' por volta da linha 647
+  * As primeiras cotas cobrem os [[pt:rpd:sewers_level|Esgotos]], mas não existe um baú especial fixo garantido
+  * O Guerreiro tem a poção em ''knownItems'' (identificada desde o início), mas ela não é colocada no inventário inicial
 
 ==== Efeito ====
 Quando consumida, a Poção de Força aumenta permanentemente a força do herói em 1 ponto, permitindo equipar itens com requisitos de força mais altos.
 
+Segundo os recursos de texto do jogo: "Este líquido poderoso flui naturalmente através de seus músculos, aumentando permanentemente a sua força por um ponto."
+
 ==== Fontes de Dados ====
-  * **Classe Java**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfStrength.java|PotionOfStrength.java]]
-  * **Locais de Queda**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L600-L601|Level.java linhas 600-601]]
-  * **Sistema de Poções**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Classe base Potion]]
+  * **Implementação Lua**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfStrength.lua|scripts/items/PotionOfStrength.lua]] (migrada da classe Java PotionOfStrength)
+  * **Geração garantida**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/levels/Level.java#L647-L649|Level.java#L647-L649]]
+  * **Cota de força**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/Dungeon.java#L775-L779|Dungeon.posNeeded()]]
+  * **Recursos de texto**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml|strings_all.xml (pt-BR)]]
 
 {{tag> rpd items poções força}}

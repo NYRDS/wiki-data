@@ -1,33 +1,41 @@
 ====== Праздничная Индейка (Christmas Turkey) ======
 
-{{ rpd:images:christmas_turkey_item.png|Christmas Turkey }}
+{{ rpd:images:christmas_turkey_item.png|Праздничная индейка }}
 
-**Праздничная Индейка** — специальный предмет питания, который действует как обычный сухпаёк.
+**Праздничная Индейка** (в строках игры — «праздничная индейка») — особое праздничное блюдо в Remixed Dungeon, тематически связанное с Подземьеством (Dungeonmas).
 
 ==== Описание ====
-Лучший способ отпраздновать "Подземьество" это съесть кусочек печённой индейки. Для того чтобы отпраздновать день, когда монстры наводнили подземелье. Что привлекло невероятное количество туристов и путешественников со всего света, улучшая экономическую ситуацию в регионе.
+Лучший способ отпраздновать Подземьество — съесть кусочек печёной индейки в честь дня, когда монстры наводнили подземелье. Это привлекло невероятное количество туристов и путешественников со всего света и улучшило экономическое положение региона.
 
 ==== Свойства ====
-  * **Питание**: Восполняет голод до состояния "Голоден" (Hunger.STARVING)
-  * **Цена**: 30 золота за единицу
-  * **Вес**: 1
-  * **Не портится**: В отличие от обычной еды, не портится под воздействием токсичного газа
+  * **Тип:** Еда (семейство food)
+  * **Энергия:** 400 (''Hunger.STARVING'') — полностью утоляет голод
+  * **Цена:** 30 золота за штуку
+  * **Спрайт:** индекс 11 в листе ''items/food.png''
+  * **Категория:** [[ru:rpd:food_item|Еда]]
 
-==== Использование ====
-  * Восполняет голод полностью при употреблении
-  * Может храниться неограниченно долго
-  * Полезен для длительных приключений в подземелье
+==== Эффект ====
+При употреблении индейка восстанавливает 400 единиц сытости, тогда как обычный сухпаёк (Ration) — 280 (''Hunger.HUNGRY''). Это более сытная еда, чем сухпаёк, полностью заполняющая шкалу голода.
 
 ==== Где найти ====
-  * Магазин в Таверне (редко)
-  * Сундуки сокровищ в различных уровнях подземелья
+Несмотря на праздничную тему, индейка — редкая запись в стандартных таблицах добычи (вес внутри категории FOOD):
+  * ''TownShopTreasury.json'' (городской магазин): вес 0.05
+  * ''Treasury.json'' (сокровища подземелья): вес 0.1
+  * ''SpidersTreasury.json'' (сокровища пауков): вес 0.1
+
+==== Детали реализации ====
+  * **Реализация:** Lua-скрипт ''scripts/items/ChristmasTurkey.lua'' (мигрировал с Java-класса ''com.nyrds.pixeldungeon.items.food.ChristmasTurkey'')
+  * **Поля:** ''image = 11'', ''imageFile = "items/food.png"'', ''energy = 400'' (''Hunger.STARVING''), ''price = 30''
+  * У индейки нет крючков порчи (''molder''/''poison''), поэтому она не превращается в тухлую еду
+  * Константы голода: ''Hunger.HUNGRY = 280'', ''Hunger.STARVING = 400'' (см. ''scripts/lib/food.lua'')
+
+==== Источники ====
+  * Lua-реализация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChristmasTurkey.lua|ChristmasTurkey.lua]]
+  * Таблицы добычи: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]]
+  * Строки (ru): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L592-L593|ChristmasTurkey_Info/Name]]
+  * Строки (en): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L512-L513|ChristmasTurkey strings]]
 
 ==== См. также ====
   * [[ru:rpd:food_item|Еда]]
 
-==== Источники ====
-  * Java класс: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/food/ChristmasTurkey.java|ChristmasTurkey.java]]
-  * JSON-конфигурация: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]]
-  * Строковые ресурсы (RU): [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L499|ChristmasTurkey_Info (строка 499)]], [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L500|ChristmasTurkey_Name (строка 500)]]
-
-{{tag> rpd items food special }}
+{{tag> rpd items food holiday christmas turkey}}

@@ -2,38 +2,41 @@
 
 {{ rpd:images:rotten_ration_item.png|Nausée }}
 
-**La Nausée** est un effet qui se produit lors de la consommation de [[fr:rpd:rotten_food_item|nourriture avariée]] dans Remixed Dungeon.
+**La Nausée** est la réaction provoquée par la consommation de [[fr:rpd:rotten_food_item|nourriture avariée]] dans Remixed Dungeon. Ce n'est pas un buff/débuff distinct avec une durée : l'effet vient de l'aliment avarié lui-même.
 
 ==== Description ====
-Lors de la consommation de nourriture avariée, le personnage affiche le message « Dégoûtant ! ». Ce n'est pas un malus formel avec une durée, mais plutôt une réaction négative instantanée à la nourriture gâtée.
+Lorsque le personnage mange de la nourriture avariée, le message « Dégoûtant ! » s'affiche. La nourriture avariée restaure moins de faim qu'une ration normale et produit souvent un nuage de gaz nocif.
 
 ==== Effets ====
-  * Affiche le message « Dégoûtant ! » lors de la consommation de nourriture avariée
-  * La nourriture avariée restaure moins de faim que la nourriture normale
-  * La consommation de nourriture avariée libère un nuage de gaz toxique/paralytique/de confusion (effet aléatoire)
+  * Affiche le message « Dégoûtant ! » (''RottenFood_Message'') à la consommation
+  * Ne restaure que 60 points d'énergie de faim (contre 280 pour une ration normale, d'après ''rotten_food.lua'' et ''Ration.lua'')
+  * 3 chances sur 4 (75 %) de produire un nuage de gaz sur la case : [[fr:rpd:confusion_gas_buff|gaz de confusion]], [[fr:rpd:paralytic_gas_buff|gaz paralysant]] ou gaz toxique ; 1 chance sur 4 de ne rien produire
+  * Le gaz de confusion a une puissance de 150 + 10 × profondeur ; les gaz paralysant et toxique ont une puissance de 500
 
 ==== Obtention ====
-  * En consommant de la [[fr:rpd:rotten_food_item|nourriture avariée]]
-  * La nourriture avariée est obtenue quand la nourriture normale pourrit au fil du temps dans l'inventaire
+  * En consommant de la [[fr:rpd:rotten_food_item|nourriture avariée]] ([[fr:rpd:rotten_ration_item|ration avariée]], viande avariée, etc.)
+  * Les rations normales et hors de prix se transforment en ration avariée via le crochet « poison » de leur script, par exposition au gaz ou à la toxicité
 
 ==== Mécaniques ====
-  * Ce n'est pas un buff/malus formel, mais un effet instantané
-  * N'a pas de durée ou de mécanisme d'empilement
-  * Lié à la mécanique de détérioration de la nourriture dans l'inventaire
+  * Ce n'est pas un buff/malus formel avec durée ou accumulation, mais un effet immédiat de la consommation
+  * Le comportement est partagé par le script ''scripts/lib/rotten_food.lua'' (les anciennes classes Java ''RottenFood''/''RottenRation'' ont été migrées en Lua)
+  * La [[fr:rpd:potion_of_purity_item|Potion de Pureté]] peut purifier les aliments avariés : le crochet ''purify'' de la ration avariée redonne une ration normale
 
 ==== Stratégie ====
   * Évitez de consommer de la nourriture avariée quand c'est possible
-  * Utilisez la [[fr:rpd:potion_of_purity_item|Potion de Pureté]] pour convertir la nourriture avariée en forme comestible
+  * Utilisez la [[fr:rpd:potion_of_purity_item|Potion de Pureté]] pour rendre la nourriture avariée à nouveau comestible
   * La nourriture avariée peut être utilisée tactiquement pour créer des nuages de gaz
 
 ==== Pages Connexes ====
   * [[fr:rpd:rotten_food_item|Nourriture Avariée]] - Objet qui cause l'effet
-  * [[fr:rpd:potion_of_purity_item|Potion de Pureté]] - Moyen de neutraliser la nourriture avariée
+  * [[fr:rpd:rotten_ration_item|Ration Avariée]] - Forme avariée de la ration
+  * [[fr:rpd:potion_of_purity_item|Potion de Pureté]] - Moyen de purifier la nourriture
   * [[fr:rpd:food_item|Nourriture]] - Informations générales sur la nourriture
-  * [[fr:rpd:buffs|Effets de Statut]] - Informations générales sur les effets de statut
+  * [[fr:rpd:buffs|Effets de Statut]] - Vue d'ensemble des buffs et débuffs
 
 ==== Références de Code ====
-  * Classe Java : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/food/RottenFood.java|RottenFood.java]]
-  * Ressources de chaînes : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|Strings (RottenFood_Message)]]
+  * Comportement commun (Lua) : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/lib/rotten_food.lua|rotten_food.lua]]
+  * Ration avariée (Lua) : [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/RottenRation.lua|RottenRation.lua]]
+  * Ressource de chaîne (fr) : ''RottenFood_Message'' dans [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-fr/strings_all.xml|values-fr/strings_all.xml]]
 
 {{tag> fr:rpd food effets statut }}

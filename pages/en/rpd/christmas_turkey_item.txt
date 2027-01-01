@@ -2,52 +2,41 @@
 
 {{ rpd:images:christmas_turkey_item.png|Christmas Turkey }}
 
-The Christmas Turkey is a special food item in Remixed Dungeon, available during holiday events.
+The Christmas Turkey (in-game name: "festive turkey") is a special food item in Remixed Dungeon, themed around the Dungeonmas holiday.
 
 ===== Description =====
-The **Christmas Turkey** is a festive food item. The best way to celebrate the Dungeonmas, is to eat a piece of baked turkey. In order to celebrate the day when monsters invaded the dungeon. Which in the end, attracted an incredible amount of tourists and travelers from all around the world, improving the economic situation in the region.
+The **Christmas Turkey** is a festive food item. The best way to celebrate the Dungeonmas is to eat a piece of baked turkey — to celebrate the day when monsters invaded the dungeon, which in the end attracted an incredible amount of tourists and travelers from all around the world, improving the economic situation in the region.
 
 ===== Properties =====
-  * **Type:** Food
-  * **Energy:** Fills hunger completely (STARVING level)
+  * **Type:** Food (food family)
+  * **Energy:** 400 (''Hunger.STARVING'') — fully satisfies hunger
   * **Price:** 30 gold per item
-  * **Sprite:** turkey icon in the food sprite sheet
+  * **Sprite:** index 11 in the ''items/food.png'' sheet
   * **Category:** [[en:rpd:food_item|Food]]
 
 ===== Effect =====
-When consumed, the Christmas Turkey completely fills the player's hunger bar, providing the same energy as a regular [[en:rpd:ration_item|Ration]] but with a festive theme.
+When consumed, the turkey restores 400 hunger energy, compared with 280 for a regular [[en:rpd:ration_item|Ration]] (''Hunger.HUNGRY''). It is therefore a more filling meal than a ration and completely fills the hunger bar.
 
 ===== Availability =====
-The Christmas Turkey is a rare holiday item that can be found in special holiday chests or as rare drops during festive events.
+Despite its holiday theme, the turkey is a low-weight entry in the standard treasury/loot tables (weight within the FOOD category):
+  * ''TownShopTreasury.json'' (town shop): weight 0.05
+  * ''Treasury.json'' (dungeon treasure): weight 0.1
+  * ''SpidersTreasury.json'' (spider treasure): weight 0.1
 
 ===== Technical Details =====
-  * **Implementation:** ''ChristmasTurkey'' class extending ''Food'' class
-  * **Energy Value:** ''Hunger.STARVING'' (completely fills hunger bar)
-  * **Sprite:** Located at index 11 in the ''items/food.png'' sprite sheet
-  * **Price:** 30 gold times quantity
-
-===== Data Validation =====
-  * Information source: Java class ''com.nyrds.pixeldungeon.items.food.ChristmasTurkey''
-  * Name verification: Confirmed from string resources ("ChristmasTurkey_Name", "ChristmasTurkey_Info")
-  * Effect descriptions: Based on string resources from values/strings_all.xml
-  * Technical details: Verified from ChristmasTurkey.java source code
-
-===== Code References =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/food/ChristmasTurkey.java|ChristmasTurkey.java]] - Item implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Hunger.java|Hunger.java]] - Hunger system and energy values
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1057-L1058|ChristmasTurkey string resources (English)]] - Name and description
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1043-L1044|ChristmasTurkey string resources (Russian)]] - Russian localization
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L401|ItemFactory.java#L401]] - Registration of the item class
-
-===== JSON Configuration =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]] - Christmas Turkey can be found in town shop (0.05 chance)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] - Christmas Turkey can be found in treasure chests (0.1 chance)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] - Christmas Turkey can be found in spider treasure chests (0.1 chance)
+  * **Implementation:** Lua script ''scripts/items/ChristmasTurkey.lua'' (migrated from the Java class ''com.nyrds.pixeldungeon.items.food.ChristmasTurkey'')
+  * **Declared values:** ''image = 11'', ''imageFile = "items/food.png"'', ''energy = 400'' (''Hunger.STARVING''), ''price = 30''
+  * Hunger constants are documented in ''scripts/lib/food.lua'': ''Hunger.HUNGRY = 280'', ''Hunger.STARVING = 400''
 
 ===== String Resources =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1057|ChristmasTurkey_Name]] - "festive turkey" (English)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1058|ChristmasTurkey_Info]] - Full description of the holiday significance (English)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1043-L1044|ChristmasTurkey strings]] - Russian localization
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L512-L513|ChristmasTurkey strings (English)]] — Name "festive turkey" and Info
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L592-L593|ChristmasTurkey strings (Russian)]]
+
+===== Code References =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/ChristmasTurkey.lua|ChristmasTurkey.lua]] — current item implementation
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/TownShopTreasury.json|TownShopTreasury.json]] — town shop FOOD table
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json|Treasury.json]] — dungeon treasure FOOD table
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json|SpidersTreasury.json]] — spider treasure FOOD table
 
 ===== See Also =====
   * [[en:rpd:food_item|Food]]
