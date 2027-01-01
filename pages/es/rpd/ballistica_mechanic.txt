@@ -1,0 +1,30 @@
+====== Sistema Ballistica ======
+
+El **sistema Ballistica** es el sistema de línea de visión y cálculo de trayectoria que usa Remixed Dungeon para determinar si un ataque a distancia puede alcanzar su objetivo.
+
+==== Descripción ====
+Ballistica calcula la línea de visión entre dos puntos del nivel y determina rutas válidas para ataques a distancia, proyectiles y habilidades de «zapping». El nombre proviene del término italiano "ballistica".
+
+==== Mecánica ====
+  * **Línea de visión (LoS):** Determina si existe un camino sin bloqueo entre atacante y objetivo.
+  * **Cálculo de trayectoria:** Encuentra una ruta directa para ataques a distancia.
+  * **Límite de alcance:** Define el alcance efectivo máximo de habilidades a distancia.
+  * **Obstáculos:** Tiene en cuenta muros, puertas y otros obstáculos del entorno.
+
+==== Uso ====
+  * **Ataques de zapping:** Se usa para comprobar si un enemigo con ataque a distancia (por ejemplo, [[es:rpd:warlock_mob|Brujo]]) puede impactar al objetivo.
+  * **Uso de varitas:** Determina objetivos válidos para las varitas.
+  * **Armas arrojadizas:** Se usa para apuntar armas a distancia.
+  * **Trampas:** Algunas trampas usan Ballistica para detectar activación.
+
+==== Verificación de código ====
+  * Implementación Java: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/mechanics/Ballistica.java|Ballistica.java]] (`cast(...)` estático, `trace[]`, `distance`, comprobaciones de celdas transitables/LOS, personajes y objetos de nivel).
+  * Usado por sistemas de combate a distancia y puntería (varitas, ataques a distancia de mobs, comprobaciones de línea de visión).
+
+==== Véase también ====
+  * [[en:rpd:zapping|Zapping (mecánica)]]
+  * [[es:rpd:warlock_mob|Brujo]]
+  * [[es:rpd:tengu_mob|Tengu]]
+  * [[en:rpd:mechanics|Mecánicas del juego]]
+
+{{tag> rpd mechanics ballistica line_of_sight ranging pathfinding}}
