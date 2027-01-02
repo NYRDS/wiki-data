@@ -10,8 +10,8 @@ Een glazen fles gevuld met een vreemde vloeistof die ontbrandt bij blootstelling
 ==== Statistieken ====
   * **Type:** Werpbaar Drankje
   * **Gewicht:** 1
-  * **Prijs:** Niet te koop in winkels; gevonden als buit
-  * **Effectgebied:** 3x3 rond impactpunt
+  * **Basisprijs:** 40 goud; gewicht 15 in de POTION-tabel van Treasury (willekeurige buit), en winkels hebben 2 willekeurige drankjes uit die tabel
+  * **Effectgebied:** geen vast 3x3-gebied; zaait 10 × qualityFactor() eenheden LiquidFlame die zich over brandbaar terrein verspreiden
   * **Duur:** Vuur blijft enkele beurten branden
   * **Zeldzaamheid:** Speciaal
   * **Speciale effect:** Creëert een gebied met vuurschade bij breken
@@ -46,31 +46,31 @@ Wanneer het op de grond breekt, creëert het Drankje van Vloeibare Vlam een bran
 Volgens de spelstringbronnen is de beschrijving: "Deze fles bevat een onstabiel mengsel dat heftig in vlammen opgaat bij contact met de open lucht."
 
 ==== Codeverwijzingen ====
-  * **Java Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java|PotionOfLiquidFlame.java]]
-  * **Drankje Basisklasse:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion.java]]
-  * **Breekmechaniek:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L20-L28|breekmethode]] - creëert 10 eenheden vloeibare vlam bij impact
-  * **Vloeibare Vlam Effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|LiquidFlame class]] - behandelt voortdurende vuurschade
-  * **Kwaliteitsfactor:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|qualityFactor()]] - beïnvloedt volume vloeibare vlam
-  * **Spat-effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L24|spatmethode]] - visueel effect bij breken
-  * **Drankje Identificatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L23|setKnown methode]] - markeert als geïdentificeerd bij breken
-  * **Geluidseffect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|SND_SHATTER]] - geluid bij breken
-  * **Bevochtigingsondersteuning:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|moistenArrow methode]] - maakt Vuurpijlen mogelijk
-  * **Basisprijs:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L30|basePrice methode]] - waarde 40 goud
+  * **Java Implementatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua|PotionOfLiquidFlame.lua]]
+  * **Drankje Basisklasse:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Potion.java]]
+  * **Breekmechaniek:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L20-L28|breekmethode]] - creëert 10 eenheden vloeibare vlam bij impact
+  * **Vloeibare Vlam Effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|LiquidFlame class]] - behandelt voortdurende vuurschade
+  * **Kwaliteitsfactor:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L25|qualityFactor()]] - beïnvloedt volume vloeibare vlam
+  * **Spat-effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L24|spatmethode]] - visueel effect bij breken
+  * **Drankje Identificatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L23|setKnown methode]] - markeert als geïdentificeerd bij breken
+  * **Geluidseffect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L25|SND_SHATTER]] - geluid bij breken
+  * **Bevochtigingsondersteuning:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L32-L38|moistenArrow methode]] - maakt Vuurpijlen mogelijk
+  * **Basisprijs:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L30|basePrice methode]] - waarde 40 goud
   * **Stringbronnen:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1652-L1653|PotionOfLiquidFlame_Name, PotionOfLiquidFlame_Info]]
-  * **Item Label Index:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L11|labelIndex = 1]]
-  * **Vuurpijl Creatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|moistenArrow methode]] - maakt Vuurpijl-items van gewone pijlen
-  * **Spelscène Integratie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L27|GameScene.add(vuur)]] - voegt vuurblob toe aan huidige scene
+  * **Item Label Index:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L11|labelIndex = 1]]
+  * **Vuurpijl Creatie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L32-L38|moistenArrow methode]] - maakt Vuurpijl-items van gewone pijlen
+  * **Spelscène Integratie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L27|GameScene.add(vuur)]] - voegt vuurblob toe aan huidige scene
   * **Drankje Upgradable Basisklasse:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/UpgradablePotion.java|UpgradablePotion]] - biedt upgrade-mechanieken
   * **Sprite Afbeelding:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/items/potions.png|items/potions.png]] - drankjesprite-atlas
   * **Item Status Handler:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/ItemStatusHandler.java|ItemStatusHandler class]] - identificatiesysteem
-  * **Spatkleur:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L233-L240|splashColors array]] - kleuren voor spat-effect
-  * **Item Stapelbaar:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L39|stackable = true]] - drankjes stapelbaar
-  * **Item Standaardactie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L81-L87|knownHarmful() methode]] - schadelijke drankjes standaard werpactie
-  * **Acties:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L71-L77|actions() methode]] - voegt drink- en bevochtigingsacties toe
-  * **Drankjesgordel Integratie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L253-L255|bag() methode]] - op te bergen in Drankjesgordel
-  * **Badge Tracking:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L145|Badges.validateAllPotionsIdentified]] - volgt identificatie
-  * **Vuurschade Mechaniek:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|LiquidFlame class]] - vuurschade over tijd
-  * **Vuurverspreiding Mechaniek:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java#L35-L49|spread methode]] - verspreiding naar aangrenzende cellen
+  * **Spatkleur:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L233-L240|splashColors array]] - kleuren voor spat-effect
+  * **Item Stapelbaar:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L39|stackable = true]] - drankjes stapelbaar
+  * **Item Standaardactie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L81-L87|knownHarmful() methode]] - schadelijke drankjes standaard werpactie
+  * **Acties:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L71-L77|actions() methode]] - voegt drink- en bevochtigingsacties toe
+  * **Drankjesgordel Integratie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L253-L255|bag() methode]] - op te bergen in Drankjesgordel
+  * **Badge Tracking:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L145|Badges.validateAllPotionsIdentified]] - volgt identificatie
+  * **Vuurschade Mechaniek:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|LiquidFlame class]] - vuurschade over tijd
+  * **Vuurverspreiding Mechaniek:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua#L35-L49|spread methode]] - verspreiding naar aangrenzende cellen
   * **Vuurbestendigheid:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|Char.resist() methode]] - weerstand tegen vuurschade
   * **Schatkamer Configuratie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L133|Treasury.json]] - spawnrate in schatkamers
   * **Spinnen Schatkamer Configuratie:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L130|SpidersTreasury.json]] - spawnrate bij spinnen

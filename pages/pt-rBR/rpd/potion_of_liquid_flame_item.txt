@@ -10,8 +10,8 @@ Um frasco de vidro preenchido com um líquido estranho que ignita quando exposto
 ==== Estatísticas ====
   * **Tipo:** Poção Arremessável
   * **Peso:** 1
-  * **Preço:** Não pode ser comprada em lojas; encontrada como saque aleatório
-  * **Raio de Efeito:** Área 3x3 ao redor do ponto de impacto
+  * **Preço base:** 40 ouro; peso 15 na tabela POTION do Treasury (saque aleatório), e as lojas têm 2 poções aleatórias sorteadas dessa tabela
+  * **Área de Efeito:** Não há raio fixo de 3x3; cria 10 × qualityFactor() unidades de LiquidFlame que se espalham para o terreno inflamável
   * **Duração:** O fogo persiste por vários turnos antes de extinguir
   * **Raridade:** Especial
   * **Efeito Especial:** Cria uma área de dano de fogo quando se estilhaça no chão
@@ -46,32 +46,32 @@ Quando se estilhaça no chão, a Poção de Chama Líquida cria uma área de fog
 Segundo os recursos de strings do jogo, a descrição diz: "Este frasco contém um composto instável que irá explodir violentamente em chamas, por exposição ao ar livre."
 
 ==== Referências de Código ====
-  * **Implementação Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java|PotionOfLiquidFlame.java]]
-  * **Classe Base Poção:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion.java]]
-  * **Mecânica de Estilhaçamento:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L20-L28|método shatter]] - cria 10 unidades de chama líquida no local de impacto
-  * **Efeito Chama Líquida:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|classe LiquidFlame]] - lida com o dano de fogo contínuo
+  * **Implementação Java:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua|PotionOfLiquidFlame.lua]]
+  * **Classe Base Poção:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Potion.java]]
+  * **Mecânica de Estilhaçamento:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L20-L28|método shatter]] - cria 10 unidades de chama líquida no local de impacto
+  * **Efeito Chama Líquida:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|classe LiquidFlame]] - lida com o dano de fogo contínuo
   * **Método Seed Blob:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Blob.java#L35-L42|Blob.seed]] - cria o efeito de chama líquida
-  * **Fator de Qualidade:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|qualityFactor()]] - afeta o volume de chama líquida produzida
-  * **Efeito Splash:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L24|método splash]] - efeito visual quando se estilhaça
-  * **Identificação de Poção:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L23|método setKnown]] - marca poção como identificada quando se estilhaça
-  * **Efeito Sonoro:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|SND_SHATTER]] - som quando a garrafa quebra
-  * **Suporte a Umidecimento:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|método moistenArrow]] - permite criação de Flechas de Fogo
-  * **Preço Base:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L30|método basePrice]] - valor de 40 moedas de ouro
+  * **Fator de Qualidade:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L25|qualityFactor()]] - afeta o volume de chama líquida produzida
+  * **Efeito Splash:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L24|método splash]] - efeito visual quando se estilhaça
+  * **Identificação de Poção:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L23|método setKnown]] - marca poção como identificada quando se estilhaça
+  * **Efeito Sonoro:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L25|SND_SHATTER]] - som quando a garrafa quebra
+  * **Suporte a Umidecimento:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L32-L38|método moistenArrow]] - permite criação de Flechas de Fogo
+  * **Preço Base:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L30|método basePrice]] - valor de 40 moedas de ouro
   * **Recursos de Strings:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-pt-rBR/strings_all.xml|PotionOfLiquidFlame_Name, PotionOfLiquidFlame_Info]] - exibe "Este frasco contém um composto instável que irá explodir violentamente em chamas, por exposição ao ar livre."
-  * **Índice de Label do Item:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L11|labelIndex = 1]] - identifica tipo de poção na UI
-  * **Criação de Flecha de Fogo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|método moistenArrow]] - cria itens FireArrow de flechas comuns
-  * **Integração GameScene:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L27|GameScene.add(fire)]] - adiciona o blob de fogo criado à cena do jogo atual
+  * **Índice de Label do Item:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L11|labelIndex = 1]] - identifica tipo de poção na UI
+  * **Criação de Flecha de Fogo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L32-L38|método moistenArrow]] - cria itens FireArrow de flechas comuns
+  * **Integração GameScene:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L27|GameScene.add(fire)]] - adiciona o blob de fogo criado à cena do jogo atual
   * **Classe Base Poção de Cura:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/UpgradablePotion.java|UpgradablePotion]] - fornece mecânicas de melhoria
   * **Imagem do Sprite:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/items/potions.png|items/potions.png]] - Atlas de sprites de poções contendo o tile desta poção
   * **Manipulador de Status do Item:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/ItemStatusHandler.java|classe ItemStatusHandler]] - Lida com o sistema de identificação para este item
-  * **Cores do Splash:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L233-L240|array splashColors]] - Extrai cor do sprite da poção para efeitos de splash
-  * **Empilhável do Item:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L39|stackable = true]] - Poções podem ser empilhadas
-  * **Ação Padrão do Item:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L81-L87|método knownHarmful()]] - Poções prejudiciais têm ação padrão de arremesso
-  * **Ações:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L71-L77|método actions()]] - Adiciona ações de beber e umidecer
-  * **Integração Cinto de Poções:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L253-L255|método bag()]] - Pode ser armazenada no Cinto de Poções
-  * **Rastreamento de Insígnias:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L145|Badges.validateAllPotionsIdentified]] - Rastreia quando todas as poções são identificadas
-  * **Mecânicas de Dano de Fogo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|classe LiquidFlame]] - Implementação de dano de fogo ao longo do tempo
-  * **Mecânicas de Espalhamento de Fogo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java#L35-L49|método spread]] - Como o fogo se espalha para células adjacentes
+  * **Cores do Splash:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L233-L240|array splashColors]] - Extrai cor do sprite da poção para efeitos de splash
+  * **Empilhável do Item:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L39|stackable = true]] - Poções podem ser empilhadas
+  * **Ação Padrão do Item:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L81-L87|método knownHarmful()]] - Poções prejudiciais têm ação padrão de arremesso
+  * **Ações:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L71-L77|método actions()]] - Adiciona ações de beber e umidecer
+  * **Integração Cinto de Poções:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L253-L255|método bag()]] - Pode ser armazenada no Cinto de Poções
+  * **Rastreamento de Insígnias:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L145|Badges.validateAllPotionsIdentified]] - Rastreia quando todas as poções são identificadas
+  * **Mecânicas de Dano de Fogo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|classe LiquidFlame]] - Implementação de dano de fogo ao longo do tempo
+  * **Mecânicas de Espalhamento de Fogo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua#L35-L49|método spread]] - Como o fogo se espalha para células adjacentes
   * **Resistência a Fogo:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|método Char.resist()]] - Como personagens resistem a dano de fogo
   * **Configuração Treasury:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L133|Treasury.json]] - taxa de spawn em locais regulares de tesouro
   * **Configuração Spider Treasury:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L130|SpidersTreasury.json]] - taxa de spawn em locais de tesouro de aranhas

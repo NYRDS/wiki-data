@@ -2,49 +2,52 @@
 
 {{ rpd:images:king_mob.png|Rey de los Enanos }}
 
-El **Rey de los Enanos** es el jefe del nivel de los Salones (Metrópolis Enana) en Remixed Dungeon. Es un poderoso rey enano vivo que invoca esbirros no-muertos para luchar a su lado.
+El **Rey de los Enanos** es el jefe del nivel de jefe de la **Ciudad** (la Metrópolis Enana), a la profundidad 20, en Remixed Dungeon. Es un poderoso rey enano vivo que invoca sirvientes no-muertos desde los pedestales de su sala del trono. No debe confundirsele con el jefe de los Salones (profundidad 25), que es Yog.
 
 ==== Estadísticas ====
-  * **Tipo:** Jefe
-  * **Nivel:** 25 (Nivel de los Salones)
+  * **Tipo:** Jefe (''isBoss = true'')
+  * **Ubicación:** ''CityBossLevel'', profundidad 20 (la Ciudad Ocupa las profundidades 16-19)
   * **PV:** 300
-  * **Ataque:** Daño mágico 20-38
-  * **Defensa:** 25 habilidad de defensa, 14 DR
+  * **Habilidad de ataque:** 32
+  * **Ataque:** Daño físico cuerpo a cuerpo de 20-38
+  * **Defensa:** 25 de habilidad de defensa, 14 de DR
   * **Fuerza:** 40
   * **EXP por Matar:** 40
-  * **Estado:** Enano vivo (jefe del nivel de los Salones)
-  * **Resistencias:** Gas Tóxico, Varita de Desintegración
+  * **Velocidad / Retraso de ataque:** 1 / 1
+  * **Resistencias:** Gas Tóxico, Vara de Desintegración
   * **Inmunidades:** Aturdimiento, Parálisis
+  * **Música de combate:** ''ost_boss_4_fight''
 
 ==== Descripción ====
-El Rey fue una vez el gobernante de la Metrópolis Enana antes de que la mazmorra fuera corrompida. Ahora gobierna sobre los habitantes no-muertos de los niveles más profundos como un poderoso rey enano vivo. Tiene poderosas habilidades mágicas y puede invocar guerreros no-muertos para luchar a su lado.
+El Rey fue el último soberano de los enanos y poseía un amplio conocimiento de los procesos de la vida y la muerte. Convenció a los miembros de su corte para participar en un ritual que debía garantizarles la juventud eterna; al final, él fue el único que la consiguió... junto con un ejército de no-muertos como premio.
 
 ==== Habilidades ====
-  * **Ataque Mágico:** Usa poderosos ataques mágicos en lugar de ataques físicos
-  * **Invocación de No-Muertos:** Invoca periódicamente guerreros [[es:rpd:undead_mob|No-Muertos]] para luchar a su lado
-  * **Área de Efecto:** Tiene ataques que afectan múltiples casillas
-  * **Alta Resistencia:** Resistente a muchos efectos de estado
+  * **Ataque cuerpo a cuerpo:** Golpea físicamente con su arma; el rango de daño 20-38 corresponde a su ataque normal, no a ataques mágicos
+  * **Invocación en pedestales:** Cuando el número de sirvientes no-muertos es inferior al máximo, camina hasta un pedestal libre (nunca el mismo que usó en la invocación anterior) y al llegar invoca a un ejército
+  * **Composición del ejército:** Cada sirviente es un [[es:rpd:undead_mob|enano no-muerto]] (''Undead'') la mitad de las veces; la otra mitad son versiones no-muertas de Monje, Brujo, Gólem o Anciano (''Monk'', ''Warlock'', ''Golem'', ''Senior''), teñidas de verde y sin recompensa de EXP
+  * **Límite creciente:** El tamaño máximo de su ejército aumenta a medida que pierde vida
+  * **Invocación sin perder el turno:** Si el héroe está adyacente, el Rey sigue atacando cuerpo a cuerpo antes de continuar con la invocación
 
 ==== Tácticas ====
-  * **Preparación:** Lleva muchas pociones de curación y items resistentes a daño mágico
-  * **Control de Área:** Ten cuidado con sus capacidades de ataque de área
-  * **Gestión de Esbirros:** Trata con los no-muertos invocados para evitar ser abrumado
-  * **Distancia:** Enfréntalo desde la distancia si es posible para evitar sus poderosas alternativas cuerpo a cuerpo
+  * **Preparación:** Lleva suficientes pociones de curación y equipo para el combate prolongado
+  * **Control de esbirros:** Los no-muertos invocados pueden rodearte; los ataques de área y el fuego ayudan a limpiarlos
+  * **Rompe la invocación:** Acércate al Rey para que gaste turnos en combate cuerpo a cuerpo en lugar de caminar a los pedestales
+  * **Gestión de pedestal:** Cuando se dirija a un pedestal, puedes interceptarlo o dañarlo durante el trayecto
+  * **No dependas de aturdirlo o paralizarlo:** Es inmune a ambos efectos
 
 ==== Objetos que Suelta ====
-  * [[es:rpd:armor_kit_item|Kit de Armadura]] - Esencial para mejorar armaduras a armaduras específicas de clase
-  * Varios items valiosos y oro
-  * Artefactos y equipo raro
+Al generarse, el Rey recoge en su inventario una [[es:rpd:armor_kit_item|Kit de Armadura]] y una Llave Esquelética (''SkeletonKey''), que caen al derrotarlo, además de oro y otros objetos valiosos.
 
 ==== Referencias de Código ====
-  * Config JSON: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/King.json|King.json]]
-  * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]]
-  * Recursos de strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|King strings (ES)]]
+  * Configuración JSON: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/King.json|King.json]]
+  * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]] — equipo inicial (llave y kit), diálogos y la posible rendición en la misión del Bibliotecario
+  * IA de invocación: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]] — movimiento a pedestales, tope del ejército y composición de los invocados
+  * Recursos de strings: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-es/strings_all.xml|strings_all.xml (ES)]] — ''King_Name'', ''King_Desc''
 
 ==== Relacionado ====
   * [[es:rpd:bosses|Jefes]] - Todos los enemigos de nivel jefe
-  * [[es:rpd:undead_mob|No-Muertos]] - Esbirros invocados por el Rey
-  * [[es:rpd:halls_level|Nivel de los Salones]] - El nivel donde se encuentra el Rey
+  * [[es:rpd:undead_mob|Enano no-muerto]] - Esbirro básico invocado por el Rey
+  * [[es:rpd:city_level|Nivel Ciudad]] - La Ciudad (Metrópolis Enana), donde se encuentra el Rey
   * Metrópolis Enana - El área que gobierna el Rey
 
-{{tag> rpd mobs jefes no-muertos magia }}
+{{tag> rpd mobs jefes no-muertos ciudad }}

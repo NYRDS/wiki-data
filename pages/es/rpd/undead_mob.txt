@@ -1,0 +1,53 @@
+====== Enano no-muerto ======
+
+{{ rpd:images:undead_mob.png|Enano no-muerto }}
+
+El **enano no-muerto** (''Undead'') es un mob del juego invocado por el [[es:rpd:king_mob|Rey de los Enanos]] durante el combate en la Ciudad. Según los recursos de texto, son los miembros de la corte del rey, convertidos en esqueletos con una sorprendente cantidad de vello facial.
+
+==== Estadísticas ====
+  * **PV:** 28
+  * **Habilidad de ataque:** 16
+  * **Habilidad de defensa:** 15
+  * **Daño:** 12-16
+  * **DR (armadura):** 5
+  * **Fuerza:** 15
+  * **EXP por matar:** 0
+  * **Velocidad / Retraso:** 1 / 1
+  * **IA inicial:** Wandering (errante)
+  * **Tipo:** No-muerto nacido como tal (''undead: true'') y humanoide
+
+==== Descripción ====
+Estos enanos no-muertos, resucitados por la voluntad del Rey de los Enanos, fueron miembros de su corte. Aparecen como esqueletos con una increíble cantidad de vello facial.
+
+==== Comportamiento ====
+  * **Invocación del Rey:** El Rey camina hasta los pedestales de su sala y, al llegar, levanta un ejército; la mitad de las veces el sirviente es un ''Undead'' básico
+  * **Deambular:** Permanece errante hasta que detecta al héroe; entonces pasa a cazar
+  * **Golpe aturdidor:** Su ataque tiene una probabilidad de 1 entre 5 (''math.random(5) == 1'') de prolongar el efecto ''Stun'' (aturdimiento) durante 1 turno
+  * **Sonido de muerte:** Al morir reproduce el sonido de huesos (''snd_bones'') si es visible
+  * **Sin recompensa:** No otorga EXP (''exp = 0'')
+
+==== Inmunidades y Resistencias ====
+El marcador ''undead'' (activado por ''Char.setUndead(true)'' a partir de ''Undead.json'') concede inmunidad a:
+  * [[es:rpd:poison_buff|Veneno]] y [[es:rpd:bleeding_buff|Sangrado]]
+  * Sueño, Parálisis y Aturdimiento
+  * Gas Tóxico, Terror, Amok, Ceguera y Vértigo
+  * Encantamientos de Muerte y regeneración
+
+==== Estrategia ====
+  * Individualmente es débil, pero el Rey puede invocar varios a la vez; las armas de área y el fuego ayudan a limpiarlos
+  * Su golpe puede aturdirte; no te rodees de varios
+  * Conviene concentrar el daño en el Rey para que deje de invocar
+
+==== Referencias de Código ====
+  * **Configuración JSON:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json|Undead.json]]
+  * **Script Lua:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua|Undead.lua]] — ''attackProc'' con aturdimiento 1/5 y sonido de muerte
+  * **Invocación:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]] — composición y límite del ejército del Rey
+  * **Recursos de strings (ES):** ''Undead_Name'', ''Undead_Desc'' en ''values-es/strings_all.xml''
+  * **Datos legibles por máquina:** [[mr:undead_mob|mr:undead_mob]]
+
+==== Relacionado ====
+  * [[es:rpd:king_mob|Rey de los Enanos]] - El jefe que los invoca
+  * [[es:rpd:skeleton_mob|Esqueleto]] - Otra criatura no-muerta
+  * [[es:rpd:city_level|Nivel Ciudad]] - Zona donde el Rey los invoca
+
+{{tag> rpd mobs no-muertos esbirros_jefe }}

@@ -10,8 +10,8 @@
 ==== 屬性 ====
   * **類型:** 可投擲藥水
   * **重量:** 1
-  * **價格:** 不能在商店購買；作為隨機戰利品被發現
-  * **效果範圍:** 3x3 區域圍繞撞擊點
+  * **基礎價格:** 40 金幣；在 Treasury 的 POTION 表中權重為 15（隨機戰利品），商店也會從該表隨機上架 2 瓶藥水
+  * **效果範圍:** 沒有固定的 3x3 半徑；在落點生成 10 × qualityFactor() 單位的 LiquidFlame，並向可燃地形擴散
   * **持續時間:** 火焰在幾個回合後熄滅
 
 ==== 物品概覽 ====
@@ -31,7 +31,7 @@
   * **火焰傷害:** 對受影響區域內的所有敵人每回合造成傷害
   * **地形點燃:** 可以點燃易燃地形，創造持續的火焰危險
   * **無直接治療:** 不能像其他藥水一樣飲用治療
-  * **僅破碎:** 此藥水只能破碎，不能飲用
+  * **可以飲用:** 所有藥水都有飲用操作（有害藥水需二次確認）；飲用會在英雄自身格子觸發破碎效果，等於把火焰引到自己腳下，已知有害時的預設操作仍是投擲
   * **識別:** 破碎後被識別
   * **火焰抗性:** 有火焰抗性的敵人受到較少傷害
 
@@ -64,33 +64,33 @@
 根據遊戲的字符串資源："這實際上是一個非常巧妙的煉金製備，暴露在空氣中時會點燃。"
 
 ==== 代碼引用 ====
-  * **Java 實現:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java|PotionOfLiquidFlame.java]]
-  * **藥水基類:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion.java]]
-  * **破碎機制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L20-L28|破碎方法]] - 在撞擊位置創建 10 單位液火
-  * **液火效果:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|LiquidFlame 類]] - 處理持續的火焰傷害
+  * **Java 實現:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua|PotionOfLiquidFlame.lua]]
+  * **藥水基類:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Potion.java]]
+  * **破碎機制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L20-L28|破碎方法]] - 在撞擊位置創建 10 單位液火
+  * **液火效果:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|LiquidFlame 類]] - 處理持續的火焰傷害
   * **Blob 種子方法:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Blob.java#L35-L42|Blob.seed]] - 創建液火效果
-  * **質量因子:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|qualityFactor()]] - 影響產生的液火量
-  * **濺射效果:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L24|濺射方法]] - 破碎時視覺效果
-  * **藥水識別:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L23|setKnown method]] - 破碎時標記藥水為已識別
-  * **聲音效果:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|SND_SHATTER]] - 瓶子破碎時的聲音
-  * **濕潤支持:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|moistenArrow method]] - 啟用創造火焰箭
-  * **基礎價格:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L30|basePrice method]] - 40 金幣價值
+  * **質量因子:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L25|qualityFactor()]] - 影響產生的液火量
+  * **濺射效果:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L24|濺射方法]] - 破碎時視覺效果
+  * **藥水識別:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L23|setKnown method]] - 破碎時標記藥水為已識別
+  * **聲音效果:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L25|SND_SHATTER]] - 瓶子破碎時的聲音
+  * **濕潤支持:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L32-L38|moistenArrow method]] - 啟用創造火焰箭
+  * **基礎價格:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L30|basePrice method]] - 40 金幣價值
   * **字符串資源:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2197-L2198|PotionOfLiquidFlame_Name, PotionOfLiquidFlame_Info]] - 顯示 "這個瓶子裡裝著一種不穩定的化合物，一旦暴露在空氣中就會猛烈地燃燒起來。"
-  * **物品標籤索引:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L11|labelIndex = 1]] - 在 UI 中識別藥水類型
-  * **火焰箭創建:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|moistenArrow method]] - 從普通箭矢創建火焰箭物品
-  * **遊戲場景集成:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L27|GameScene.add(fire)]] - 將創建的火焰添加到當前遊戲場景
+  * **物品標籤索引:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L11|labelIndex = 1]] - 在 UI 中識別藥水類型
+  * **火焰箭創建:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L32-L38|moistenArrow method]] - 從普通箭矢創建火焰箭物品
+  * **遊戲場景集成:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua#L27|GameScene.add(fire)]] - 將創建的火焰添加到當前遊戲場景
   * **治療藥水基類:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/UpgradablePotion.java|UpgradablePotion]] - 提供升級機制
   * **精靈圖像:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/items/potions.png#L33-L45|items/potions.png]] - 資源文件中的精靈位置
   * **精靈索引:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites/ItemsSlices.txt#L33-L45|ItemsSlices.txt]] - 定義此藥水精靈在精靈文件中的位置
   * **物品狀態處理:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/ItemStatusHandler.java|ItemStatusHandler 類]] - 處理此物品的識別系統
-  * **濺射顏色:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L233-L240|splashColors array]] - 從藥水精靈提取顏色用於濺射效果
-  * **物品堆疊性:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L39|stackable = true]] - 藥水可以堆疊
-  * **物品默認動作:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L81-L87|knownHamful() method]] - 有害藥水默認為投擲動作
-  * **動作:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L71-L77|actions() method]] - 添加飲用和濕潤動作
-  * **藥水腰帶集成:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L253-L255|bag() method]] - 可以存儲在藥水腰帶中
-  * **徽章追蹤:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L145|Badges.validateAllPotionsIdentified]] - 追蹤何時所有藥水都被識別
-  * **火焰傷害機制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|LiquidFlame class]] - 持續火焰傷害實現
-  * **火焰蔓延機制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java#L35-L49|spread method]] - 火焰如何蔓延到相鄰單元
+  * **濺射顏色:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L233-L240|splashColors array]] - 從藥水精靈提取顏色用於濺射效果
+  * **物品堆疊性:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L39|stackable = true]] - 藥水可以堆疊
+  * **物品默認動作:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L81-L87|knownHamful() method]] - 有害藥水默認為投擲動作
+  * **動作:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L71-L77|actions() method]] - 添加飲用和濕潤動作
+  * **藥水腰帶集成:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L253-L255|bag() method]] - 可以存儲在藥水腰帶中
+  * **徽章追蹤:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L145|Badges.validateAllPotionsIdentified]] - 追蹤何時所有藥水都被識別
+  * **火焰傷害機制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|LiquidFlame class]] - 持續火焰傷害實現
+  * **火焰蔓延機制:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua#L35-L49|spread method]] - 火焰如何蔓延到相鄰單元
   * **火焰抗性:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|Char.resist() method]] - 角色如何抵抗火焰傷害
   * **寶庫配置:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L133|Treasury.json]] - 在常規寶藏位置的生成率
   * **蜘蛛寶庫配置:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L130|SpidersTreasury.json]] - 在蜘蛛寶藏位置的生成率

@@ -2,89 +2,61 @@
 
 {{ rpd:images:potion_of_liquid_flame_item.png|Potion of Liquid Flame }}
 
-The **Potion of Liquid Flame** is a throwable potion in Remixed Pixel Dungeon that creates fire when thrown.
+The **Potion of Liquid Flame** is a harmful throwable potion in Remixed Dungeon that creates spreading fire when shattered.
 
 ==== Description ====
-A glass vial filled with a strange liquid that ignites when exposed to air. When thrown at a location, it creates a patch of fire that burns enemies and can spread to flammable terrain. According to the string resources: "This flask contains an unstable compound which will burst violently into flame upon exposure to open air."
+A glass vial filled with a strange liquid that ignites when exposed to air. When thrown to a location, it creates a blob of liquid flame that burns creatures and spreads to flammable terrain. According to the string resources: "This flask contains an unstable compound which will burst violently into flame upon exposure to open air."
 
 ==== Stats ====
-  * **Type:** Throwable Potion
-  * **Weight:** 1
-  * **Price:** Cannot be purchased in shops; found as random loot
-  * **Effect Radius:** 3x3 area around impact point
-  * **Duration:** Fire persists for several turns before extinguishing
-  * **Rarity:** Special
-  * **Special Effect:** Creates an area of fire damage when shattered on the ground
-  * **Usage:** Shatter on ground to create fire damage in area (consumed upon shattering)
+  * **Type:** Potion family (throwable / harmful)
+  * **Base Price:** 40 gold
+  * **Flame Volume:** 10 × ''qualityFactor()'' units of [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|LiquidFlame]] seeded at the impact cell
+  * **Area:** There is no fixed 3x3 radius; the flame is a spreading blob that propagates onto flammable cells
+  * **Duration:** The fire blob evolves and decays over several turns; the script sets no fixed duration
+  * **Identification:** Becomes known when shattered (''setKnown()'')
+
+==== Mechanics ====
+  * **Shatter:** Identifies the potion, plays the splash visual and shatter sound, then seeds the LiquidFlame blob
+  * **Fire Damage:** Creatures standing in the burning cells take fire damage each turn; fire resistance reduces it
+  * **Spread:** The fire spreads to adjacent flammable terrain such as tall grass and wooden barricades
+  * **Drinking:** All potions have a Drink action; harmful ones show a confirmation dialog. Drinking runs the shatter effect on the hero's own cell, so drinking it sets the drinker on fire. The default action for a known harmful potion is Throw
+  * **Moisten Arrows:** ''moistenArrow'' converts regular arrows into Fire Arrows (''FireArrow'')
+  * **Stacking:** Potions are stackable
 
 ==== Usage ====
-  * **Offensive:** Use to damage groups of enemies
-  * **Area denial:** Block passages or prevent enemy approach
-  * **Environmental interaction:** Ignite flammable terrain for tactical advantage
-  * **Alchemy:** Required to create Fire Arrows through moistening
+  * **Offensive:** Damage groups of enemies in corridors or small rooms
+  * **Area Denial:** Block passages and discourage enemy approaches
+  * **Environmental Interaction:** Ignite flammable terrain for ongoing fire zones
+  * **Ammunition:** Moisten arrows to create Fire Arrows
 
 ==== Strategy ====
-  * Excellent for clearing groups of enemies in corridors or small rooms
-  * Effective against large groups of weak enemies
-  * Useful for creating barriers of fire to block enemy movement
-  * Good to use when surrounded by enemies
-  * Can be used to ignite flammable terrain for ongoing area denial
-  * Consider using before engaging boss fights to deal initial damage
-  * Invaluable for creating Fire Arrows through the moistening process
-  * Be careful not to trap yourself in fire
-  * Useful against groups of enemies that have cornered you
+  * Excellent for clearing groups of weak enemies in corridors and small rooms
+  * Useful for creating fire barriers that block movement
+  * Can ignite flammable terrain for prolonged area denial
+  * Do not trap yourself in the fire, and remember drinking it applies the flames to your own tile
+  * Use it to prepare Fire Arrows before a long fight
 
 ==== Obtaining ====
-  * Created by alchemy using Firebloom seeds
-  * Found in special containers and secret areas
-  * Occasionally dropped by fire-based enemies
-  * Part of special recipes and alchemy combinations
-
-==== Effect ====
-When shattered on the ground, the Potion of Liquid Flame creates an area of burning fire that damages all creatures in the area for several turns.
-
-According to the game's string resources, the description reads: "This flask contains an unstable compound which will burst violently into flame upon exposure to open air."
+  * **Alchemy:** The Firebloom seed (''Firebloom.Seed'') defines ''alchemyKind = "PotionOfLiquidFlame"'', so the potion can be brewed from Firebloom seeds
+  * **Random Loot:** It appears in the ''POTION'' table of [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L133|Treasury.json]] with weight 15, and in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L130|SpidersTreasury.json]] with weight 15
+  * **Shops:** ''ShopPainter'' stocks two random potions drawn from the Treasury ''POTION'' table in dungeon shops, so it can appear as random shop stock, but it is not a fixed shop item
 
 ==== Code References ====
-  * **Java Implementation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java|PotionOfLiquidFlame.java]]
-  * **Potion Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion.java]]
-  * **Shatter Mechanics:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L20-L28|shatter method]] - creates 10 units of liquid flame at impact location
-  * **Liquid Flame Effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|LiquidFlame class]] - handles the ongoing fire damage
-  * **Blob Seed Method:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/Blob.java#L35-L42|Blob.seed]] - creates the liquid flame effect
-  * **Quality Factor:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|qualityFactor()]] - affects the volume of liquid flame produced
-  * **Splash Effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L24|splash method]] - visual effect when shattered
-  * **Potion Identification:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L23|setKnown method]] - marks potion as identified when shattered
-  * **Sound Effect:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L25|SND_SHATTER]] - sound when bottle breaks
-  * **Moistening Support:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|moistenArrow method]] - enables creation of Fire Arrows
-  * **Base Price:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L30|basePrice method]] - value of 40 gold
-  * **String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1652-L1653|PotionOfLiquidFlame_Name, PotionOfLiquidFlame_Info]] - displays "This flask contains an unstable compound which will burst violently into flame upon exposure to open air."
-  * **Item Label Index:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L11|labelIndex = 1]] - identifies potion type in UI
-  * **Fire Arrow Creation:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L32-L38|moistenArrow method]] - creates FireArrow items from regular arrows
-  * **Game Scene Integration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#L27|GameScene.add(fire)]] - adds the created fire blob to the current game scene
-  * **Healing Potion Base Class:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/UpgradablePotion.java|UpgradablePotion]] - provides upgrade mechanics
-  * **Sprite Image:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/items/potions.png|items/potions.png]] - Potion sprite atlas containing this potion's tile
-  * **Item Status Handler:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/ItemStatusHandler.java|ItemStatusHandler class]] - Handles the identification system for this item
-  * **Splash Colors:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L233-L240|splashColors array]] - Extracts color from potion sprite for splash effects
-  * **Item Stackability:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L39|stackable = true]] - Potions can be stacked
-  * **Item Default Action:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L81-L87|knownHarmful() method]] - Harmful potions default to throwing action
-  * **Actions:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L71-L77|actions() method]] - Adds drink and moisten actions
-  * **Potion Belt Integration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L253-L255|bag() method]] - Can be stored in Potion Belt
-  * **Badge Tracking:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java#L145|Badges.validateAllPotionsIdentified]] - Tracks when all potions are identified
-  * **Fire Damage Mechanics:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|LiquidFlame class]] - Implementation of fire damage over time
-  * **Fire Spread Mechanics:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java#L35-L49|spread method]] - How fire spreads to adjacent cells
-  * **Fire Resistance:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java#L154-L159|Char.resist() method]] - How characters resist fire damage
-  * **Treasury Configuration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L133|Treasury.json]] - spawn rate in regular treasure locations
-  * **Spider Treasury Configuration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L130|SpidersTreasury.json]] - spawn rate in spider treasure locations
+  * **Item Script (Lua):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua|PotionOfLiquidFlame.lua]] — replaces the deleted Java class ''items/potions/PotionOfLiquidFlame.java''
+  * **Flame Blob (Lua):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|LiquidFlame.lua]] — spreading fire that burns touched cells
+  * **Alchemy Link:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Firebloom.Seed.lua|Firebloom.Seed.lua]]
+  * **Potion Actions / Drink Dispatch:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] — the potion family now lives in the base item class (Drink/Moisten/Throw actions and the harmful-potion confirmation)
+  * **Treasury Tables:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L133|Treasury.json]] and [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L130|SpidersTreasury.json]]
+  * **String Resources:** ''PotionOfLiquidFlame_Name'' / ''PotionOfLiquidFlame_Info'' in ''values/strings_all.xml''
   * **Machine-readable data:** [[mr:potion_of_liquid_flame_item|mr:potion_of_liquid_flame_item]]
 
 ==== Related Items ====
   * [[en:rpd:potion_item|Potions]] - General information about potions
   * [[en:rpd:potion_of_frost_item|Potion of Frost]] - Opposing element effect
   * [[en:rpd:liquid_flame_blob|Liquid Flame]] - The environmental effect created
-  * [[en:rpd:burning_buff|Fire/Burning]] - General fire mechanics and burning status effect
-  * [[en:rpd:moisten_mechanic|Moisten]] - Process to create Fire Arrows
+  * [[en:rpd:burning_buff|Burning]] - General fire damage-over-time status
+  * [[en:rpd:moisten_mechanic|Moisten]] - Process used to create Fire Arrows
   * [[en:rpd:fire_arrow_item|Fire Arrow]] - Ammunition created using this potion
-  * [[en:rpd:burning_buff|Burning Status Effect]] - Effects of being on fire
   * [[en:rpd:alchemy_mechanic|Alchemy]] - Information about brewing potions
   * [[en:rpd:fire_trap|Fire Trap]] - Similar fire-based mechanics
   * [[en:rpd:wand_of_firebolt_item|Wand of Firebolt]] - Fire-based wand alternative

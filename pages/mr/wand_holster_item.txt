@@ -1,89 +1,49 @@
-====== mr:wand_holster_item ======
+====== Wand Holster Item - Code References ======
 
-Machine-readable reference page for Wand Holster item in Remixed Dungeon.
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandHolster.lua|WandHolster.lua]] (replaces deleted ''items/bags/WandHolster.java'')
 
-==== Java Implementation ====
+<code lua>
+return weapon.init{
+    image     = function() return 111 end, -- ItemSpriteSheet.WANDHOLSTER
+    price     = function() return 50 end,
 
-**Class File:**
-  * File: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/WandHolster.java|WandHolster.java]]
-  * Package: com.watabou.pixeldungeon.items.bags
-  * Extends: Bag
-  * Entity Kind: WandHolster
-
-**Item Properties:**
-  * Type: Bag/Container
-  * Image: ItemSpriteSheet.HOLSTER
-  * Price: 50 gold
-  * Capacity: Holds up to a configurable number of wands (specified in WandHolster_Info string)
-
-==== Code Implementation ====
-
-<code java>
-package com.watabou.pixeldungeon.items.bags;
-
-import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
-
-public class WandHolster extends Bag {
-
-	{
-		image = ItemSpriteSheet.HOLSTER;
-	}
-
-	@Override
-	public int price() {
-		return 50;
-	}
+    desc = function()
+        return {
+            image = 111,
+        }
+    end,
 }
 </code>
 
-==== String Resources ====
+The kind is registered as a plain ''Bag'': ''ItemFactory.registerItemKind("WandHolster", Bag::new)'' (''ItemFactory.java'').
 
-**English (values/strings_all.xml):**
-  * WandHolster_Name - "wand holster"
-  * WandHolster_Info - "This slim holder is made of leather of some exotic animal. It allows to compactly carry up to %d wands."
+===== Java Bag Framework =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]]
+    * ''grab(item)'': ''getOwner().useBags() && item.bag().equals(getEntityKind())'' — only items whose ''bag()'' returns ''"WandHolster"'' (wands) are accepted.
+    * ''desc()'': ''Utils.format(super.desc(), getSize())'' — fills the ''{0}'' slot.
+    * ''getSize()'': ''Belongings.getBackpackSize()'' for a hero owner; ''Belongings.BACKPACK_SIZE = 18''.
+    * Default ''bagPrice = 50'', overridable by the kind script's ''price'' function.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java|EquipableItem.java]] — wand family ''bag()'' hook returns ''"WandHolster"'' (~line 2038).
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows/WndBag.java|WndBag.java]] — ''WAND'' mode selects the owner's ''WandHolster'' bag.
 
-**Russian (values-ru/strings_all.xml):**
-  * WandHolster_Name - Russian item name
-  * WandHolster_Info - Russian description
+===== Acquisition / Shop Configuration =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] stocks all six bag kinds, including ''WandHolster''.
+  * Shop data: ''levelsDesc/Shop_Town.json'' (''"kind": "WandHolster"'') and ''levelsDesc/Shop_2021_03.json''.
+  * Not present in ''Treasury.json'' or any loot table; the old "found in dungeon chests" claim has no current code support.
 
-==== Acquisition ====
+===== String Resources =====
+<code xml>
+<string name="WandHolster_Info">This slim holder is made of leather of some exotic animal. It allows to compactly carry up to {0} wands.</string>
+<string name="WandHolster_Name">wand holster</string>
+</code>
+Russian (''values-ru/strings_all.xml''):
+<code xml>
+<string name="WandHolster_Name">чехол для палочек</string>
+<string name="WandHolster_Info">Изящное изделие, сработанное из кожи экзотического зверя, уместит в себе волшебные палочки в количестве до {0}.</string>
+</code>
 
-**Primary Source:**
-  * Found in dungeon chests
-  * Available in shops
-
-**Alternative Sources:**
-  * Mod-dependent spawns
-
-==== Mechanics ====
-
-**Bag Functionality:**
-  * Extends Bag class for inventory management
-  * Specifically designed to hold wands
-  * Capacity defined by configuration (typically specified in the %d format string)
-
-**Price:**
-  * Fixed price of 50 gold when sold
-  * Uses price() method override
-
-==== Related Entities ====
-
-**Related Items:**
-  * [[mr:wand_item|mr:wand_item]] - Wands that can be stored
-  * [[mr:scroll_holder_item|mr:scroll_holder_item]] - Similar container for scrolls
-  * [[mr:potion_belt_item|mr:potion_belt_item]] - Similar container for potions
-
-==== Wiki Pages ====
-
-**English:**
-  * [[en:rpd:wand_holster_item|Wand Holster]] - Main wiki page
-
-**Russian:**
-  * [[ru:rpd:wand_holster_item|Кобура для жезлов]] - Russian wiki page
-
-==== Code References ====
-
-  * Item implementation: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/WandHolster.java|WandHolster.java]]
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]]
-
-{{tag> mr items bag wand_holster reference machine-readable}}
+===== Related mr Entities =====
+  * [[mr:wand_item|Wand Item]]
+  * [[mr:scroll_holder_item|Scroll Holder Item]]
+  * [[mr:potion_belt_item|Potion Belt Item]]

@@ -2,49 +2,50 @@
 
 {{ rpd:images:king_mob.png|矮人國王 }}
 
-**矮人國王** 是 Remixed Dungeon 中大廳（矮人都市）關卡的首領。他是一位強大的活體矮人國王，會召喚不死僕從與他並肩作戰。
+**矮人國王** 是 Remixed Dungeon 中**城市（矮人都市）Boss 層**的首領（CityBossLevel，深度 20；一般城市層為深度 16-19），不是大廳層（深度 25 的首領是 Yog）。他是強大的活體矮人國王，會在王座大廳的基座旁召喚不死僕從。
 
 ==== 統計數值 ====
-  * **類型：** 首領
-  * **等級：** 25（大廳關卡）
+  * **類型：** 首領（''isBoss = true''）
+  * **等級：** 20，CityBossLevel
   * **生命值：** 300
-  * **攻擊：** 魔法傷害 20-38
+  * **攻擊技能：** 32
+  * **攻擊：** 近戰物理傷害 20-38（不是魔法傷害）
   * **防禦：** 25 防禦技能，14 DR
   * **力量：** 40
   * **擊殺經驗：** 40
-  * **狀態：** 活體矮人（大廳關卡首領）
+  * **速度 / 攻擊延遲：** 1 / 1
   * **抗性：** 毒氣、分解魔杖
   * **免疫：** 眩暈、麻痺
 
 ==== 描述 ====
-矮人國王曾是矮人都市的統治者，在地下城被腐化之前。如今他作為一位強大的活體矮人國王，統治著最深層的不死居民。他擁有強大的魔法能力，能召喚不死戰士與他並肩作戰。
+矮人國王曾是矮人都市的統治者，精通生命與死亡的儀式。他說服宮廷成員參與追求永恆青春的儀式，最後只有他自己獲得青春——以及一支不死軍隊。
 
 ==== 能力 ====
-  * **魔法攻擊：** 使用強大的魔法攻擊而非物理攻擊
-  * **不死召喚：** 定期召喚 [[zh:rpd:undead_mob|不死生物]] 戰士與他並肩作戰
-  * **範圍效果：** 擁有影響多個格子的攻擊
-  * **高抗性：** 對多種狀態效果具有抗性
+  * **近戰攻擊：** 20-38 是普通的近戰物理攻擊；目前實作中沒有獨立的魔法或範圍攻擊
+  * **基座召喚：** 當不死僕從數量低於軍隊上限時，他會走向最近的空閒基座（不重複上一個），在該處召喚軍隊
+  * **召喚構成：** 一半是普通的 [[zh:rpd:undead_mob|不死生物]]（''Undead''）；另一半是被轉化為不死的武僧、術士、魔像或長老（''Monk''、''Warlock''、''Golem''、''Senior''），帶有綠色色調且無經驗值
+  * **上限成長：** 國王失去的生命越多，軍隊上限越高
+  * **召喚不壓制近戰：** 若英雄在相鄰格，國王會先普通攻擊，再繼續召喚
 
 ==== 戰術 ====
-  * **準備：** 攜帶大量治療藥水和抗魔法傷害的物品
-  * **區域控制：** 注意他的範圍攻擊能力
-  * **僕從管理：** 處理召喚的不死僕從以避免被淹沒
-  * **距離：** 盡可能從遠處交戰以避免他強大的近戰替代方案
+  * **準備：** 攜帶大量治療藥水與適合持久戰的裝備
+  * **僕從管理：** 被召喚的不死生物可能包圍你，範圍攻擊與火焰可快速清理
+  * **中斷召喚：** 保持貼身，讓他把回合花在近戰而不是走向基座
+  * **控制限制：** 眩暈與麻痺對他無效
 
 ==== 掉落 ====
-  * [[zh:rpd:armor_kit_item|護甲套裝]] - 升級護甲為職業專用護甲的關鍵物品
-  * 各種貴重物品和金幣
-  * 神器和稀有裝備
+國王生成時會把 [[zh:rpd:skeleton_key_item|骷髏鑰匙]] 與 [[zh:rpd:armor_kit_item|護甲套裝]] 放進自己的物品欄，擊敗後連同金幣與貴重物品一起掉落。
 
 ==== 代碼參考 ====
   * JSON 配置：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/King.json|King.json]]
   * Lua 腳本：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]]
-  * 字串資源：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1364-L1366|King strings (EN)]]
+  * 召喚 AI：[[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]]
+  * 字串資源：''King_Name''、''King_Desc''（values/strings_all.xml）
 
 ==== 相關內容 ====
-  * [[zh:rpd:bosses|首領]] - 所有首領級敵人
-  * [[zh:rpd:undead_mob|不死生物]] - 國王召喚的僕從
-  * [[zh:rpd:halls_level|大廳關卡]] - 國王所在的關卡
-  * 矮人都市 - 國王統治的區域
+  * [[zh:rpd:undead_mob|不死生物]] - 國王召喚的基本僕從
+  * [[zh:rpd:armor_kit_item|護甲套裝]] - 擊敗後掉落
+  * 城市關卡（矮人都市，深度 20）- 國王所在的區域；繁體中文城市頁面尚未建立
+  * 首領 - 其他首領級敵人（繁體中文首領總覽頁面尚未建立）
 
-{{tag> rpd mobs bosses undead magic}}
+{{tag> rpd mobs bosses undead city}}

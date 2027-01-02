@@ -1,51 +1,55 @@
-====== גמדים מתים-חיים ======
+====== גמד מת-חי ======
 
-{{ rpd:images:undead_mob.png|גמדים מתים-חיים }}
+{{ rpd:images:undead_mob.png|גמד מת-חי }}
 
-**גמדים מתים-חיים** הם מובים ב-Remixed Dungeon שזומנו על ידי בוס מלך הגמדים. אלו לוחמים גמדיים מונפשים מחדש המשרתים את המלך ברמות הסופיות של הצינוק.
+**הגמד המת-חי** (באנגלית ''Undead'', שם בתוך המשחק "undead dwarf") הוא מוב שמזמן [[he:rpd:king_mob|מלך הגמדים]] ליד הפדסטלים בחדר הכס שלו, בשלב בוס העיר (עומק 20). אלו לוחמי חצר גמדיים שהוחזרו לחיים.
 
 ==== נתונים ====
   * **חיים:** 28
-  * **מיומנות הגנה:** 15
   * **מיומנות התקפה:** 16
+  * **מיומנות הגנה:** 15
   * **נזק:** 12-16
-  * **דרג שריון:** 5
-  * **ניסיון:** 0
-  * **סטטוס מת:** כן (חסין להשפעות סטטוס המכוונות ליצורים חיים)
+  * **דרג שריון (DR):** 5
+  * **כוח:** 15
+  * **ניסיון על הריגה:** 0
+  * **מהירות / השהייה:** 1 / 1
+  * **AI התחלתי:** Wandering (שיטוט)
+  * **דגלים:** מת-חי מלידה (''undead: true'') והומנואיד
 
 ==== תיאור ====
-הגמדים מתים-חיים הם לוחמים גמדיים מונפשים מחדש המשרתים את מלך הגמדים. הם זומנים על ידי המלך במהלך קרב ונלחמים לצידו. הם היו חברים לשעבר בצבאו של מלך הגמדים, שהוחזרו באמצעות קסם אפל.
+גמדים מתים-חיים אלה, שהוקמו ברצון מלך הגמדים, היו חברי חצרו. הם נראים כשלדים עם כמות מדהימה של שיער פנים.
 
 ==== התנהגות ====
-  * **זימון:** נוצרים על ידי המלך במהלך קרב כשהוא זקוק לכוחות נוספים
-  * **התקפה:** סיכוי ל[[he:rpd:stun_buff|להמם]] מטרות בפגיעה (1 ל-MAX_ARMY_SIZE סיכוי)
-  * **צליל מוות:** משמיע צליל מוות של עצמות נשברות כשהם מובסים
+  * **זימון:** המלך מקים אותם ליד פדסטלים; מחצית מהמשרתים המזומנים הם ''Undead'' רגילים
+  * **שיטוט:** הם מסתובבים עד שמבחינים בגיבור ואז עוברים לצוד
+  * **מכת הלם:** בפגיעה יש סיכוי של 1 מתוך 5 (''math.random(5) == 1'') להחיל ''Stun'' למשך תור אחד
+  * **צליל מוות:** בהריגה, אם הם נראים, מושמע צליל שקשוק עצמות (''snd_bones'')
+  * **ללא ניסיון:** הניסיון על הריגה הוא 0
+
+==== חסינויות ====
+דגל ''undead'' (''Char.setUndead(true)'', מופעל מ-''Undead.json'') מעניק חסינות ל:
+  * [[he:rpd:poison_buff|רעל]] ול[[he:rpd:bleeding_buff|דימום]]
+  * שינה, שיתוק והלם
+  * גז רעיל, טרור, אמוק, עיוורון וסחרחורת
+  * קסמי מוות והתחדשות
+
+בקוד הנוכחי אין לוגיקה שגורמת לריפוי לפגוע במת-חי זה; קסמי ריפוי פועלים עליו כרגיל. התנהגות ישנה בג'אווה שניקתה את ענן הגז הרעיל בעת פגיעה הוסרה בהגירת הלואה.
 
 ==== אסטרטגיה ====
-  * המלך יזמן מתים-חיים כשהוא מתחת לגודל הצבא המקסימלי
-  * הם לא מסוכנים במיוחד בנפרד אבל יכולים להציף אם רבים זומנו
-  * התמקדו במלך כדי למנוע זימון נוספים
-  * שקלו להשתמש בהתקפות שטח כשיש מספר מתים-חיים נוכחים
-  * שימו לב ש[[he:rpd:heal_spell|קסמי ריפוי]] פוגעים במתים-חיים במקום לרפא אותם
-
-==== אינטראקציות ====
-  * **חסינויות:** חסינים ל[[he:rpd:poison_buff|רעל]] ול[[he:rpd:bleeding_buff|דימום]]
-  * **חולשות:** פגיעים להתקפות מבוססות קודש/אור ו[[he:rpd:healing_spell|קסמי ריפוי]] (שפוגעים בהם)
-  * **השפעות סטטוס:** חסינים להשפעות סטטוס המכוונות ליצורים חיים (שינה, שיתוק, הקסמה)
+  * המלך מזמן אותם רק כשצבאו מתחת למכסה; התמקדו במלך כדי לעצור זימונים נוספים
+  * כל אחד מהם חלש יחסית, אך קבוצה עלולה להקיף; התקפות שטח ואש מנקים אותם מהר
+  * שימו לב להלם מהמכה שלהם - אל תיתנו להם להקיף אתכם
 
 ==== הפניות קוד ====
-  * **תצורת מוב (JSON):** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json|Undead.json]] - חיים (28), מיומנות הגנה (15), מיומנות התקפה (16), נזק (12-16), שריון (5), ניסיון (0), מת-חי, AI משוטט
-  * **סקריפט לואה:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua|Undead.lua]] - סיכוי 1 ל-5 להמם מטרה לסיבוב אחד, ומשמיע צליל עצמות כשנהרג
-  * **תצורת ספרייט:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Undead.json|Undead.json]] - טקסטורה ואנימציות
-  * **זימון על ידי המלך:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]] - הלוגיקה שמזמנת מתים-חיים ליד פדסטלים
-  * **בוס המלך:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]] - התנהגות מלך הגמדים
-  * **משאבי מחרוזות:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] - Undead_Name / Undead_Desc
-  * **משאבי מחרוזות בעברית:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-he/strings_all.xml|strings_all.xml]] - לוקליזציה עברית
+  * **תצורת JSON:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json|Undead.json]]
+  * **סקריפט לואה:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua|Undead.lua]] - סיכוי 1 ל-5 להלם וצליל המוות
+  * **בינת זימון:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]] - הרכב הצבא והמכסה
+  * **משאבי מחרוזות:** ''Undead_Name'', ''Undead_Desc'' ב-''values/strings_all.xml''
   * **נתונים קריאי מכונה:** [[mr:undead_mob|mr:undead_mob]]
 
 ==== מובים קשורים ====
-  * [[he:rpd:king_mob|מלך הגמדים]] - הבוס שמזמן מתים-חיים
-  * [[he:rpd:skeleton_mob|שלד]] - יצור מת נוסף
-  * [[he:rpd:zombie_mob|זומבי]] - סוג נוסף של מת-חי
+  * [[he:rpd:king_mob|מלך הגמדים]] - הבוס שמזמן אותם
+  * [[he:rpd:skeleton_mob|שלד]] - יצור מת-חי אחר
+  * [[he:rpd:zombie_mob|זומבי]] - יצור מת-חי אחר
 
 {{tag> rpd mobs undead boss_minion}}

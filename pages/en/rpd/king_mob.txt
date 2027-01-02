@@ -2,49 +2,52 @@
 
 {{ rpd:images:king_mob.png|The King }}
 
-**The King** is the boss of the Halls (Dwarven Metropolis) level in Remixed Dungeon. He is a powerful living dwarf king who summons undead minions to fight alongside him.
+**The King** (King of Dwarves) is the boss of the **City Boss Level** — the Dwarven Metropolis — at depth 20 in Remixed Dungeon. He is a powerful living dwarf king who raises undead servants from the pedestals in his throne room. He is not the boss of the Halls (depth 25); that is Yog.
 
 ==== Statistics ====
-  * **Type:** Boss
-  * **Level:** 25 (Halls level)
+  * **Type:** Boss (''isBoss = true'')
+  * **Location:** ''CityBossLevel'', depth 20 (the regular City levels span depths 16-19)
   * **HP:** 300
-  * **Attack:** Magical damage 20-38
+  * **Attack Skill:** 32
+  * **Attack:** Melee physical damage 20-38
   * **Defense:** 25 defense skill, 14 DR
   * **Strength:** 40
   * **EXP for Kill:** 40
-  * **Status:** Living dwarf (boss of Halls level)
+  * **Speed / Attack Delay:** 1 / 1
   * **Resistances:** Toxic Gas, Wand of Disintegration
   * **Immunities:** Stun, Paralysis
+  * **Battle Music:** ''ost_boss_4_fight''
 
 ==== Description ====
-The King was once the ruler of the Dwarven Metropolis before the dungeon was corrupted. Now he rules over the undead denizens of the deepest levels as a powerful living dwarf king. He has powerful magical abilities and can summon undead warriors to fight alongside him.
+The last king of the dwarves was known for his deep knowledge of the processes of life and death. He persuaded members of his court to take part in a ritual that was supposed to grant eternal youth. In the end he was the only one who obtained it... together with an army of undead as a reward.
 
 ==== Abilities ====
-  * **Magic Attack:** Uses powerful magical attacks instead of physical attacks
-  * **Undead Summoning:** Periodically summons [[en:rpd:undead_mob|Undead]] warriors to fight alongside him
-  * **Area of Effect:** Has attacks that affect multiple tiles
-  * **High Resistance:** Resistant to many status effects
+  * **Melee Attack:** His 20-38 damage range is his ordinary physical melee attack; the current implementation gives him no separate magic or area-of-effect attack
+  * **Pedestal Summoning:** While his undead servant count is below the army cap, he walks to the nearest free pedestal (never the one used for the previous summoning) and raises an army there
+  * **Army Composition:** Each servant is a plain [[en:rpd:undead_mob|Undead]] (''Undead'') half the time; otherwise it is an undead version of a Monk, Warlock, Golem or Senior (''Monk'', ''Warlock'', ''Golem'', ''Senior''), tinted green and worth 0 EXP
+  * **Scaling Cap:** The maximum size of his army grows as the King loses HP
+  * **Summoning Does Not Suppress Melee:** If the hero is adjacent, the King attacks normally before continuing the summoning sequence
 
 ==== Tactics ====
-  * **Preparation:** Bring plenty of healing potions and items resistant to magical damage
-  * **Area Control:** Be aware of his area attack capabilities
-  * **Minion Management:** Deal with summoned undead minions to avoid being overwhelmed
-  * **Distance:** Engage from a distance if possible to avoid his powerful melee alternatives
+  * **Preparation:** Bring plenty of healing potions and gear suited to a prolonged fight
+  * **Minion Management:** The summoned undead can surround you; area attacks and fire help clear them
+  * **Interrupt the Summon:** Stay close so the King spends turns meleeing instead of walking to pedestals
+  * **Pedestal Pressure:** You can intercept or damage him while he walks to a pedestal
+  * **Crowd Control Limits:** He is immune to both Stun and Paralysis, so do not rely on them
 
 ==== Drops ====
-  * [[en:rpd:armor_kit_item|Armor Kit]] - Essential for upgrading armor to class-specific armor
-  * Various valuable items and gold
-  * Artifacts and rare equipment
+When spawned, the King collects an [[en:rpd:armor_kit_item|Armor Kit]] and a [[en:rpd:skeleton_key_item|Skeleton Key]] into his belongings; both drop on death, along with gold and other valuables.
 
 ==== Code References ====
   * JSON Config: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/King.json|King.json]]
-  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]]
-  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1364-L1366|King strings (EN)]]
+  * Lua Script: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]] — starting belongings (key + armor kit), yells, and the Librarian quest spare outcome
+  * Summoning AI: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]] — pedestal movement, army cap and summoned kinds
+  * String resources: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml|strings_all.xml]] — ''King_Name'', ''King_Desc''
 
 ==== Related ====
   * [[en:rpd:bosses|Bosses]] - All boss-level enemies
-  * [[en:rpd:undead_mob|Undead]] - Minions summoned by the King
-  * [[en:rpd:halls_level|Halls Level]] - The level where the King is found
+  * [[en:rpd:undead_mob|Undead]] - Basic minions raised by the King
+  * [[en:rpd:city_level|City Level]] - The Dwarven Metropolis where the King is fought
   * Dwarven Metropolis - The area the King rules
 
-{{tag> rpd mobs bosses undead magic}}
+{{tag> rpd mobs bosses undead city}}

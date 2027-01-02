@@ -5,22 +5,28 @@
 The **Wand Holster** is a bag item that allows compact storage of wands.
 
 ==== Description ====
-A slim leather holder made from exotic animal leather. It provides convenient storage for magical wands.
+A slim holder made from the leather of some exotic animal. Its in-game description says it can compactly carry up to {0} wands; the ''{0}'' slot is filled by ''Bag.getSize()'', which returns the hero's backpack size (18).
 
 ==== Properties ====
-  * **Type**: Bag / Container
-  * **Capacity**: Holds up to a configurable number of wands
+  * **Type**: Bag / Container (data kind ''WandHolster'', registered as a ''Bag'')
+  * **Capacity**: Up to 18 wands; the bag only accepts items whose ''EquipableItem.bag()'' hook returns ''"WandHolster"'' (wands)
   * **Price**: 50 gold
   * **Stackable**: No
+  * **Image**: Sprite index 111 (''ItemSpriteSheet.WANDHOLSTER'')
 
 ==== Acquisition ====
-  * Found in dungeon chests
-  * Available in shops
+  * Sold by the town shop: ''TownShopLevel'' stocks all six bag kinds including the Wand Holster; it is also defined in the ''levelsDesc/Shop_Town.json'' (and ''Shop_2021_03.json'') shop data
+  * It is not part of the ''Treasury.json'' loot tables or dungeon chest generation, so it is not found as random dungeon loot
 
 ==== Mechanics ====
-  * Extends the Bag class for inventory management
-  * Specifically designed to hold wands
-  * Capacity is defined by configuration
+  * It was originally the Java class ''items/bags/WandHolster.java''; that class was deleted during the bag migration. The kind is now described by [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandHolster.lua|WandHolster.lua]] (price and image), while containment, grabbing and inventory tabs stay in the Java ''Bag'' framework
+  * The kind string is the ''bag()'' hook target used by wands
+  * It opens through ''WndBag'' in ''WAND'' mode
+
+==== Code References ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandHolster.lua|scripts/items/WandHolster.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]] — storage, ''grab()'' and ''getSize()''
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] — town shop stock
 
 ==== Related ====
   * [[en:rpd:wand_item|Wand]] - Items that can be stored

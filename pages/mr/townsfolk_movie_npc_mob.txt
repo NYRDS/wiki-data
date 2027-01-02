@@ -3,17 +3,37 @@
 ===== JSON Configuration =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/TownsfolkMovieNPC.json|TownsfolkMovieNPC.json]]
 
+<code json>
+{
+   "baseSpeed"     :0,
+   "spriteDesc"    :"spritesDesc/TownsfolkMovieNPC.json",
+   "scriptFile"    :"scripts/npc/TownsfolkMovie",
+   "friendly"      :true,
+   "movable"       :false,
+   "aiState"       :"Passive",
+   "fraction"      :"NEUTRAL",
+   "immortal"      :true,
+   "npc"           :true,
+   "isHumanoid"    :true,
+   "ht"            :1,
+   "exp"           :0
+}
+</code>
+
 ===== Lua Scripts =====
   * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/npc/TownsfolkMovie.lua|TownsfolkMovie.lua]]
+  * Migration note in script header: replaces the deleted Java class ''TownsfolkMovieNPC'' (mob lua migration batch 16b).
+  * The script only defines an ''interact'' hook that opens ''TownsfolkMovieNPC_Message'' via ''RPD.showQuestWindow''.
 
 ===== String Resources =====
+From ''RemixedDungeon/src/main/res/values/strings_all.xml'' (current master):
 <code xml>
-<string name="TownsfolkMovieNPC_Name">townsfolk</string>
-<string name="TownsfolkMovieNPC_Gender">masculine</string>
-<string name="TownsfolkMovieNPC_Name_Objective">townsfolk</string>
 <string name="TownsfolkMovieNPC_Desc">One of the locals. Even though this is clearly a commoner, those clothes do look expensive.</string>
-<string name="TownsfolkMovieNPC_Message">Do you know about that special service the "movie theater" provides? Too bad they ask for some exotic thing called the "Internet", I never even heard about such a thing.</string>
+<string name="TownsfolkMovieNPC_Message">Do you know about that special service the \"movie theater\" provides? Too bad they ask for some exotic thing called the \"Internet\", I never even heard about such a thing.</string>
+<string name="TownsfolkMovieNPC_Name">townsfolk</string>
 </code>
+
+No ''TownsfolkMovieNPC_Gender'' or ''TownsfolkMovieNPC_Name_Objective'' string currently exists, and the JSON defines neither field.
 
 ===== Related mr Entities =====
   * [[mr:immortal_npc|Immortal NPC (Mob)]]

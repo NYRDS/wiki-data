@@ -20,7 +20,7 @@
 ==== 機制 ====
   * **傷害公式:** floor(timeLeft / 3) + 1（根據代碼：target.damage(math.floor(timeLeft / 3) + 1, this)）
   * **衰減:** 隨著持續時間倒計時，中毒強度逐漸降低
-  * **持續時間:** 根據目標的Poison.durationFactor縮放；例如毒箭施加 durationFactor * (1 + 弓等級)
+  * **持續時間:** 施加時依目標的元素抗性持續時間係數縮放（CharUtils.durationFactor，取自目標身上的元素之戒增益，預設為 1）；例如劇毒箭矢施加 durationFactor × (1 + 弓等級) 回合的中毒
   * **抗性:** 某些角色和物品提供中毒抗性
   * **免疫:** 某些角色和物品提供完全的中毒免疫
   * **疊加:** 根據來源不同，多重中毒效果可能疊加
@@ -40,7 +40,7 @@
 
 ==== 數據來源 ====
   * **Lua實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/buffs/Poison.lua|Poison.lua]] - 中毒增益實現（原為Poison.java）
-  * **劇毒瓦斯實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java|ToxicGas.java]] - 通過瓦斯雲造成中毒的來源
+  * **劇毒瓦斯實現**: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/ToxicGas.lua|ToxicGas.lua]] - 通過瓦斯雲造成中毒的來源（已由 Java blob 遷移至 Lua）
   * **機器可讀數據**: [[mr:poison_buff|mr:poison_buff]]
 
 ==== 相關 ====

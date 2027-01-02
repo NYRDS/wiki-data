@@ -2,27 +2,32 @@
 
 {{ rpd:images:wand_holster_item.png|Wand Holster }}
 
-De **Wand Holster** is een tasje dat compacte opslag van staven mogelijk maakt.
+De **Wand Holster** is een tasje waarmee je compact staven kunt opbergen.
 
 ==== Beschrijving ====
-Een slanke leren houder gemaakt van exotisch dierenleer. Het biedt handige opslag voor magische staven.
+Een slanke leren houder gemaakt van exotisch dierenleer. De speltekst zegt dat hij tot {0} staven kan bevatten; de ''{0}'' wordt ingevuld door ''Bag.getSize()'', wat overeenkomt met de rugzakgrootte van de held (18).
 
 ==== Eigenschappen ====
-  * **Type**: Tas / Container
-  * **Capaciteit**: Biedt plaats aan een configureerbaar aantal staven
+  * **Type**: Tas / container (data-kind ''WandHolster'', geregistreerd als ''Bag'')
+  * **Capaciteit**: maximaal 18 staven; de tas pakt alleen items waarvan ''EquipableItem.bag()'' ''"WandHolster"'' teruggeeft (staven)
   * **Prijs**: 50 goud
   * **Stapelen**: Nee
+  * **Sprite-index**: 111 (''ItemSpriteSheet.WANDHOLSTER'')
 
 ==== Verkrijging ====
-  * Gevonden in kerkerkisten
-  * Verkrijgbaar in winkels
+  * Verkocht in de stadswinkel: ''TownShopLevel'' bevoorraadt alle zes de tassen, inclusief de Wand Holster; hij staat ook in ''levelsDesc/Shop_Town.json'' (en ''Shop_2021_03.json'')
+  * Hij komt niet voor in de ''Treasury.json''-buitentabellen of kistgeneratie, dus niet als willekeurige kerkerbuit
 
 ==== Mechanica ====
-  * Breidt de Tas-klasse uit voor inventarisbeheer
-  * Specifiek ontworpen om staven te bevatten
-  * Capaciteit wordt bepaald door configuratie
+  * Vroeger was dit de Java-klasse ''items/bags/WandHolster.java''; die is verwijderd. Het kind wordt nu beschreven door [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandHolster.lua|WandHolster.lua]] (prijs en afbeelding); opslag, ''grab()'' en inventaristabbladen blijven in het Java ''Bag''-framework
+  * Opent via ''WndBag'' in de ''WAND''-modus
+
+==== Codeverwijzingen ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandHolster.lua|scripts/items/WandHolster.lua]]
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]] — opslag, ''grab()'', ''getSize()''
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]] — winkelvoorraad
 
 ==== Gerelateerd ====
-  * [[nl:rpd:wand_item|Staf]] - Items die kunnen worden opgeslagen
+  * [[nl:rpd:wand_item|Staf]] - Items die kunnen worden opgeborgen
 
 {{tag> rpd items bag wand_holster }}

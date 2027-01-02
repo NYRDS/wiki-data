@@ -1,24 +1,75 @@
 ====== Undead Mob - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/King.java#L164-L177|King.Undead.java]] (Inner class implementation)
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java|Mob.java]] (Parent class)
-
 ===== JSON Configuration =====
-This entity represents a category of monsters and does not have separate JSON configuration.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json|Undead.json]]
 
-===== String Resources =====
-<code xml>
-<string name="Undead_Name">undead</string>
-<string name="Undead_Info">Undead creature animated by dark magic.</string>
+<code json>
+{
+   "name"          : "Undead_Name",
+   "name_objective": "Undead_Name_Objective",
+   "description"   : "Undead_Desc",
+   "gender"        : "Undead_Gender",
+   "attackSkill"   : 16,
+   "defenseSkill"  : 15,
+   "dmgMin"        : 12,
+   "dmgMax"        : 16,
+   "dr"            : 5,
+   "str"           : 15,
+   "ht"            : 28,
+   "exp"           : 0,
+   "baseSpeed"     : 1,
+   "attackDelay"   : 1,
+   "aiState"       : "Wandering",
+   "walkingType"   : "NORMAL",
+   "spriteDesc"    : "spritesDesc/Undead.json",
+   "scriptFile"    : "scripts/mobs/Undead",
+   "undead"        : true,
+   "isHumanoid"    : true,
+   "canBePet"      : true,
+   "friendly"      : false,
+   "fraction"      : "DUNGEON"
+}
 </code>
 
 ===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua|Undead.lua]] (replaces the deleted inner class ''King$Undead'', batch 17b)
 
-===== Entity Kind =====
-  * getEntityKind(): Returns "Undead" (class name)
+<code lua>
+return mob.init{
+    attackProc = function(self, enemy, dmg)
+        if enemy ~= nil and math.random(5) == 1 then
+            RPD.Buffs.Buff:prolong(enemy, "Stun", 1)
+        end
+        return dmg
+    end,
+    die = function(self, cause)
+        if RPD.CharUtils.isVisible(self) then
+            RPD.playSound("snd_bones")
+        end
+    end
+}
+</code>
 
-===== Additional Code References =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/buffs/Buff.java|Buff.java]] - Related buffs
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]] - Item interactions
+Header comment in the script: "No XP on kill, wanders until it spots the hero, rattle of bones when it falls. The java ToxicGas clearBlob-on-damage is dropped per Mike's ruling."
+
+===== Summoning (KingPedestal.lua) =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]]
+  * Each summoned servant: 50% kind ''Undead''; otherwise one of ''Monk'', ''Warlock'', ''Golem'', ''Senior'' raised as undead (''setUndead(true)'', ''setExpForKill(0)'', green tint).
+  * ''MAX_ARMY_SIZE = 5''; cap formula: ''1 + 5 * floor(missing / ht) * difficultyFactor'' per the Lua port comment.
+
+===== Java Engine Hooks =====
+  * ''Char.setUndead(true)'' adds immunities: Paralysis, Stun, ToxicGas, Terror, Death enchantment, Amok, Blindness, Sleep, Poison, Vertigo, Bleeding, Regeneration.
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java|Char.java]]
+  * The old ''actors/mobs/King.java'' (including ''King$Undead'') is deleted; current King data: ''mobsDesc/King.json'' + ''scripts/mobs/King.lua''.
+
+===== String Resources =====
+From ''values/strings_all.xml'' (current master):
+<code xml>
+<string name="Undead_Defense">blocked</string>
+<string name="Undead_Desc">These undead dwarves, risen by the will of the King of Dwarves, were members of his court. They appear as skeletons with a stunning amount of facial hair.</string>
+<string name="Undead_Name">undead dwarf</string>
+</code>
+
+===== Related mr Entities =====
+  * [[mr:king_mob|King (Mob)]]
+  * [[mr:poison_buff|Poison (Buff)]]

@@ -1,34 +1,63 @@
 ====== Potion Of Liquid Flame Item - Code References ======
 
-===== Java Classes =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java|PotionOfLiquidFlame.java]] - Main class implementation
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/UpgradablePotion.java|UpgradablePotion.java]] - Base class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/potions/Potion.java|Potion.java]] - Base potion class
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/blobs/LiquidFlame.java|LiquidFlame.java]] - Creates liquid flame blob on shatter
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/Arrow.java|Arrow.java]] - Used for moistenArrow method
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/weapon/missiles/FireArrow.java|FireArrow.java]] - Created when moistening arrows
+===== Lua Scripts =====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/PotionOfLiquidFlame.lua|PotionOfLiquidFlame.lua]] (replaces deleted ''items/potions/PotionOfLiquidFlame.java'')
 
-===== JSON Configuration =====
-This entity is implemented in Java, no JSON configuration exists
+<code lua>
+return potion.init{
+    desc = function()
+        return {
+            labelIndex = 1,
+            price      = 40,
+        }
+    end,
+    shatter = function(self, item, cell)
+        item:setKnown()
+        item:splash(cell)
+        RPD.playSound("snd_shatter")
+        RPD.placeBlob(RPD.Blobs.LiquidFlame, cell, 10 * item:qualityFactor())
+    end,
+    moistenArrow = function(self, item, arrow, owner)
+        return "FireArrow"
+    end,
+}
+</code>
+
+  * Flame blob: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/blobs/LiquidFlame.lua|LiquidFlame.lua]] — ''mode = "liquidFlame"'', ''affect'' calls ''ScriptBlob:burn(cell)''; spreads to flammable neighbours.
+  * Alchemy link: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/Firebloom.Seed.lua|Firebloom.Seed.lua]] sets ''alchemyKind = "PotionOfLiquidFlame"''.
+
+===== Java Framework =====
+  * The dedicated Java class is deleted. Potion family actions/dispatch now live in [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java|Item.java]]:
+    * ''actions()'' adds ''AC_DRINK'' and ''AC_MOISTEN'' for the potion family; known-harmful potions default to ''AC_THROW''.
+    * ''_execute'' shows the harmful-drink confirmation then calls ''drink(chr)''.
+    * ''drink()'' detaches the potion and calls ''onThrow(hero.getPos(), hero, hero)'', i.e. the shatter effect applies at the drinker's own cell.
+    * ''apply(hero)'' runs the Lua ''apply'' hook if present, otherwise ''shatter(hero.getPos())''.
+
+===== Loot / Shop Configuration =====
+No item JSON exists. Loot weights in the Treasury ''POTION'' table:
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/Treasury.json#L133|Treasury.json:133]]: ''"PotionOfLiquidFlame": 15,''
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/levelsDesc/SpidersTreasury.json#L130|SpidersTreasury.json:130]]: ''"PotionOfLiquidFlame": 15,''
+  * ''ShopPainter'' stocks 2 random ''Treasury.Category.POTION'' potions per dungeon shop, so it can appear as random shop stock.
 
 ===== String Resources =====
-  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L2208-L2209|PotionOfLiquidFlame_Name, PotionOfLiquidFlame_Info]] - Item name and description
-  * English: "Potion of Liquid Flame" / "This flask contains an unstable compound which will burst violently into flame upon exposure to open air."
+From ''values/strings_all.xml'' (current master, lines ~1590-1591):
+<code xml>
+<string name="PotionOfLiquidFlame_Info">This flask contains an unstable compound which will burst violently into flame upon exposure to open air.</string>
+<string name="PotionOfLiquidFlame_Name">Potion of Liquid Flame</string>
+</code>
 
-===== Lua Scripts =====
-This entity is implemented in Java, no Lua script exists
-
-===== Implementation Details =====
-  * **Label Index**: 1 (in potion array)
-  * **Base Price**: 40 gold
-  * **Shatter Effect**: Creates 10 × qualityFactor() units of LiquidFlame blob
-  * **Moisten Effect**: Converts arrows to FireArrow when used in alchemy
-  * **Sound**: Plays SND_SHATTER when shattered
-  * **Known on Shatter**: Automatically sets potion as known when shattered
+===== Implementation Facts =====
+  * **Label Index:** 1
+  * **Base Price:** 40 gold
+  * **Shatter Volume:** 10 × ''qualityFactor()'' units of the LiquidFlame blob
+  * **Moisten Effect:** arrows become ''FireArrow''
+  * **Sound:** ''snd_shatter''
+  * **Known on Shatter:** ''setKnown()''
+  * **Drink:** allowed with harmful-action confirmation; effect resolves at the drinker's cell
 
 ===== Related mr Entities =====
-  * [[mr:potion_item|Potion (Item)]] - Base potion type
-  * [[mr:liquid_flame_blob|Liquid Flame (Blob)]] - Created effect
-  * [[mr:fire_arrow_item|Fire Arrow (Item)]] - Created via moistening
-  * [[mr:burning_buff|Burning (Buff)]] - Fire damage over time effect
-  * [[mr:upgradable_potion_item|Upgradable Potion]] - Base class
+  * [[mr:potion_item|Potion (Item)]]
+  * [[mr:liquid_flame_blob|Liquid Flame (Blob)]]
+  * [[mr:fire_arrow_item|Fire Arrow (Item)]]
+  * [[mr:burning_buff|Burning (Buff)]]
+  * [[mr:upgradable_potion_item|Upgradable Potion]]

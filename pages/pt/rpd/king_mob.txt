@@ -2,48 +2,48 @@
 
 {{ rpd:images:king_mob.png|O Rei }}
 
-**O Rei** é o chefe do nível Metrópole Anã (Salões) em Remixed Dungeon. Ele é um poderoso rei anão vivo que invoca lacaios mortos-vivos para lutar ao seu lado.
+**O Rei** (Rei dos Anões) é o chefe do nível de chefe da **Cidade** — a Metrópole Anã — na profundidade 20 do Remixed Dungeon. É um poderoso rei anão vivo que ergue servos mortos-vivos nos pedestais de sua sala do trono. Não deve ser confundido com o chefe dos Salões (profundidade 25), que é Yog.
 
 ==== Estatísticas ====
-  * **Tipo:** Chefe
-  * **Nível:** 25 (nível dos Salões)
-  * **HP:** 300
-  * **Ataque:** Dano mágico 20-38
+  * **Tipo:** Chefe (''isBoss = true'')
+  * **Nível:** 20, ''CityBossLevel'' (os níveis comuns da Cidade vão de 16 a 19)
+  * **PV:** 300
+  * **Habilidade de ataque:** 32
+  * **Ataque:** Dano físico corpo a corpo de 20-38
   * **Defesa:** 25 de habilidade de defesa, 14 de RD
   * **Força:** 40
   * **EXP por Morte:** 40
-  * **Status:** Anão vivo (chefe do nível dos Salões)
+  * **Velocidade / Retardo:** 1 / 1
   * **Resistências:** Gás Tóxico, Varinha de Desintegração
   * **Imunidades:** Atordoamento, Paralisia
 
 ==== Descrição ====
-O Rei era o governante da Metrópole Anã antes da corrupção da masmorra. Agora governa os habitantes mortos-vivos dos níveis mais profundos como um poderoso rei anão vivo. Possui poderosas habilidades mágicas e pode invocar guerreiros mortos-vivos para lutar ao seu lado.
+O último rei dos anões era conhecido por seu amplo conhecimento dos processos da vida e da morte. Ele convenceu membros de sua corte a participar de um ritual que garantiria juventude eterna; no fim, apenas ele a obteve... junto com um exército de mortos-vivos como prêmio.
 
 ==== Habilidades ====
-  * **Ataque Mágico:** Usa poderosos ataques mágicos em vez de ataques físicos
-  * **Invocação de Mortos-Vivos:** Periodicamente invoca guerreiros mortos-vivos para lutar ao seu lado
-  * **Área de Efeito:** Possui ataques que afetam múltiplas células
-  * **Alta Resistência:** Resistente a muitos efeitos de status
+  * **Ataque corpo a corpo:** O dano 20-38 é seu ataque físico normal; a implementação atual não possui um ataque mágico ou de área separado
+  * **Invocação nos pedestais:** Enquanto o número de servos mortos-vivos estiver abaixo do limite, ele caminha até o pedestal livre mais próximo (sem repetir o anterior) e ergue um exército
+  * **Composição:** Metade das invocações é de guerreiros mortos-vivos ''Undead'' (enanos no-muertos); a outra metade são versões mortas-vivas de Monge, Bruxo, Golem ou Ancião (''Monk'', ''Warlock'', ''Golem'', ''Senior''), tingidas de verde e sem EXP
+  * **Limite crescente:** O tamanho máximo do exército aumenta conforme ele perde PV
+  * **Luta durante a invocação:** Se o herói está adjacente, o Rei ataca normalmente antes de continuar o ritual
 
 ==== Táticas ====
-  * **Preparação:** Leve muitas poções de cura e itens resistentes a dano mágico
-  * **Controle de Área:** Esteja ciente de suas capacidades de ataque em área
-  * **Gerenciamento de Lacaios:** Lide com os mortos-vivos invocados para evitar ser sobrecarregado
-  * **Distância:** Engaje à distância se possível para evitar suas poderosas alternativas corpo a corpo
+  * **Preparação:** Leve poções de cura e equipamento para uma luta prolongada
+  * **Controle de lacaios:** Os mortos-vivos podem cercá-lo; ataques de área e fogo ajudam a limpá-los
+  * **Interrompa a invocação:** Mantenha-se próximo para que ele gaste turnos lutando em vez de caminhar até os pedestais
+  * **Controle de grupo:** Ele é imune a atordoamento e paralisia
 
 ==== Drops ====
-  * Kit de Armadura - Essencial para melhorar armaduras para armaduras específicas de classe
-  * Vários itens valiosos e ouro
-  * Artefatos e equipamentos raros
+Ao surgir, o Rei coleta uma [[pt:rpd:skeleton_key_item|Chave Esqueleto]] e um Kit de Armadura (''ArmorKit'') em seu inventário; ambos caem ao ser derrotado, junto com ouro e outros itens valiosos. A página em português do Kit de Armadura ainda não existe.
 
 ==== Referências de Código ====
   * Config JSON: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/King.json|King.json]]
   * Script Lua: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/King.lua|King.lua]]
-  * Recursos de string: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1364-L1366|King strings (EN)]]
+  * IA de invocação: [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]]
 
 ==== Relacionado ====
   * [[pt:rpd:bosses|Chefes]] - Todos os inimigos de nível chefe
-  * [[pt:rpd:halls_level|Nível dos Salões]] - O nível onde o Rei é encontrado
+  * [[pt:rpd:city_level|Nível Cidade]] - A Metrópole Anã onde o Rei é enfrentado
   * Metrópole Anã - A área que o Rei governa
 
-{{tag> rpd mobs bosses undead magic}}
+{{tag> rpd mobs bosses undead cidade}}

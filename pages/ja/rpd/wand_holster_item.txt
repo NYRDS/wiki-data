@@ -1,0 +1,40 @@
+====== ワンドホルスター ======
+
+{{ rpd:images:wand_holster_item.png|ワンドホルスター }}
+
+**ワンドホルスター**（Wand Holster）は、魔法の杖をまとめて収納できるバッグ型アイテムです。
+
+==== 説明 ====
+エキゾチックな動物の革を使用したスリムなホルダーです。ゲーム内の説明文では「{0} 本までの杖をコンパクトに収納することが出来る」と書かれており、''{0}'' は ''Bag.getSize()'' の値（英雄のバックパックサイズである 18）に置き換えられます。
+
+==== 属性 ====
+  * **タイプ：** バッグ／収納コンテナ（データ kind ''WandHolster''）
+  * **収納できるもの：** 杖のみ。''EquipableItem.bag()'' が ''"WandHolster"'' を返すアイテムだけを取り込みます
+  * **容量：** 最大 18 本
+  * **価格：** 50 ゴールド
+  * **スタック：** 不可
+  * **アイコン：** スプライト番号 111（''ItemSpriteSheet.WANDHOLSTER''）
+
+==== 入手方法 ====
+  * 町の商店で購入できます（''TownShopLevel'' が 6 種類のバッグすべてを入荷します。''levelsDesc/Shop_Town.json'' にも ''WandHolster'' が定義されています）
+  * 宝箱やランダムな財宝テーブル（''Treasury.json''）には含まれていません
+
+==== 仕組み ====
+  * かつては Java クラス ''items/bags/WandHolster.java'' でしたが、現在は削除され、''scripts/items/WandHolster.lua'' が価格と画像を定義するデータ kind に移行しています
+  * アイテムの収納・移動・インベントリタブは Java 側の ''Bag'' フレームワークが処理します
+  * 杖の選択ウィンドウ（''WndBag'' の ''WAND'' モード）から開けます
+
+==== コード参照 ====
+  * アイテム定義： [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/items/WandHolster.lua|scripts/items/WandHolster.lua]]
+  * バッグ基盤： [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/bags/Bag.java|Bag.java]]（''grab()''、''getSize()''）
+  * 商店への入荷： [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/TownShopLevel.java|TownShopLevel.java]]
+  * 文字列リソース： ''values-ja/strings_all.xml'' の ''WandHolster_Name'' / ''WandHolster_Info''
+
+==== 関連項目 ====
+  * 杖 — ホルスターに収納できる魔法の杖（日本語版の杖ページは未作成です）
+
+==== 他言語 ====
+  * [[en:rpd:wand_holster_item|English]]
+  * [[ru:rpd:wand_holster_item|Русский]]
+
+{{tag> rpd items bag wand_holster}}

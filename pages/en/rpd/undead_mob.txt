@@ -1,52 +1,55 @@
 ====== Undead ======
 
-**Undead** is a mob in Remixed Dungeon summoned by the Dwarf King boss. These are reanimated dwarf warriors that serve the King in the final dungeon levels.
+{{ rpd:images:undead_mob.png|Undead }}
+
+The **Undead** (in-game name "undead dwarf", ''Undead'') is a mob in Remixed Dungeon raised by the Dwarf King boss at the pedestals in his throne room. They are reanimated dwarf warriors that serve the King.
 
 ==== Statistics ====
   * **HP:** 28
-  * **Defense Skill:** 15
   * **Attack Skill:** 16
+  * **Defense Skill:** 15
   * **Damage:** 12-16
-  * **Armor Class:** 5
+  * **Armor (DR):** 5
+  * **Strength:** 15
   * **EXP for Kill:** 0
-  * **Undead Status:** Yes (immune to status effects targeting living creatures)
+  * **Speed / Attack Delay:** 1 / 1
+  * **Initial AI:** Wandering
+  * **Flags:** Born undead (''undead: true''), humanoid
 
 ==== Description ====
-The Undead are reanimated dwarf warriors that serve the Dwarf King. They are summoned by the King during combat and fight alongside him. They are former members of the Dwarf King's army, brought back through dark magic.
+These undead dwarves, risen by the will of the King of Dwarves, were members of his court. They appear as skeletons with a stunning amount of facial hair.
 
 ==== Behavior ====
-  * **Summoned:** Created by the King during combat when he needs additional forces
-  * **Attack:** Has a chance to [[en:rpd:stun_buff|stun]] targets on hit (1 in 5 chance)
-  * **Death Sound:** Plays a bone-cracking death sound when killed
+  * **Summoned:** The King raises them at pedestals; half of his summoned servants are plain ''Undead''
+  * **Wandering:** It wanders until it spots the hero, then hunts
+  * **Stunning Blow:** On hit it has a 1 in 5 chance (''math.random(5) == 1'') to prolong the ''Stun'' buff for 1 turn
+  * **Death Sound:** Plays the bone-rattle sound (''snd_bones'') when killed while visible
+  * **No Experience:** Grants 0 EXP
+
+==== Immunities ====
+The ''undead'' flag (''Char.setUndead(true)'', driven by ''Undead.json'') adds immunity to:
+  * [[en:rpd:poison_buff|Poison]] and [[en:rpd:bleeding_buff|Bleeding]]
+  * Sleep, Paralysis and Stun
+  * Toxic Gas, Terror, Amok, Blindness and Vertigo
+  * Death enchantments and Regeneration
+
+There is no current-code special case that makes healing damage the Undead or that blocks healing spells from targeting them; the old Java behavior that cleared Toxic Gas on damage was intentionally dropped during the Lua migration.
 
 ==== Strategy ====
-  * The King will summon Undead when his army size is below maximum
-  * They are not particularly dangerous individually but can overwhelm if many are summoned
-  * Focus on the King to prevent more from being summoned
-  * Consider using AoE attacks when multiple Undead are present
-  * Be aware that [[en:rpd:heal_spell|Heal]] spells will not work on them
-
-==== Interactions ====
-  * **Immunities:** Immune to [[en:rpd:poison_buff|Poison]] and [[en:rpd:bleeding_buff|Bleeding]]
-  * **Vulnerabilities:** Vulnerable to holy/light-based attacks and [[en:rpd:healing_spell|healing magic]] (which damages them)
-  * **Status Effects:** Immune to status effects that target living creatures (sleep, paralysis, charm)
+  * The King raises them when his army is below its cap; focus the King to stop more summons
+  * They are weak individually but dangerous in groups; area attacks and fire clear them quickly
+  * Their stun proc can lock you down — avoid being surrounded
 
 ==== Code References ====
-  * **JSON Configuration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json|Undead.json]] - Mob configuration
-  * **Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua|Undead.lua]] - Custom behavior
-  * **Sprite Configuration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/spritesDesc/Undead.json|Undead.json]] - Sprite configuration
-  * **Stats Source:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json#L6-L13|Undead.json stats]] - defines HP (28), defense skill (15), attack skill (16), damage (12-16), armor (5), and EXP (0)
-  * **Stun Attack:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua#L11-L15|Undead.lua attackProc]] - 1 in 5 chance to stun target for 1 turn
-  * **Death Sound:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua#L17-L21|Undead.lua die]] - plays bone-cracking sound when killed
-  * **Undead Status:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json#L20|Undead.json]] - marks as undead creature
-  * **AI Behavior:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json#L16|Undead.json]] - uses Wandering AI
-  * **String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1295-L1297|Undead_Name, Undead_Name_Objective, Undead_Desc]] - English names and descriptions
-  * **Russian String Resources:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values-ru/strings_all.xml#L1284-L1286|Undead_Name (русс.), Undead_Desc (русс.)]] - Russian localization
+  * **JSON Configuration:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/mobsDesc/Undead.json|Undead.json]]
+  * **Lua Script:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/mobs/Undead.lua|Undead.lua]] — ''attackProc'' stun chance and ''die'' sound
+  * **Summoning AI:** [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/assets/scripts/ai/KingPedestal.lua|KingPedestal.lua]] — army composition and cap
+  * **String Resources:** ''Undead_Name'', ''Undead_Desc'' in ''values/strings_all.xml''
   * **Machine-readable data:** [[mr:undead_mob|mr:undead_mob]]
 
 ==== Related Mobs ====
-  * [[en:rpd:king_mob|King]] - The boss that summons Undead
+  * [[en:rpd:king_mob|King]] - The boss that raises the Undead
   * [[en:rpd:skeleton_mob|Skeleton]] - Another undead creature
-  * [[en:rpd:zombie_mob|Zombie]] - Another type of undead creature
+  * [[en:rpd:zombie_mob|Zombie]] - Another undead creature
 
 {{tag> rpd mobs undead boss_minion}}
