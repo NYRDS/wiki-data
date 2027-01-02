@@ -1,0 +1,39 @@
+====== لفافة رسم الخرائط السحرية ======
+
+{{ rpd:images:scroll_of_magic_mapping_item.png|لفافة رسم الخرائط السحرية }}
+
+**لفافة رسم الخرائط السحرية** هي عنصر سحري، عند قراءتها، تكشف تخطيط طابق الزنزانة الحالي وجميع الأبواب المخفية والممرات السرية. كما تكشف أي كائنات مستوى سرية (مثل الفخاخ المخفية على كائنات المستوى) في الطابق الحالي.
+
+==== الوصف ====
+عند القراءة، تكشف لفافة رسم الخرائط السحرية التخطيط completo للطابق الحالي (جميع الخلايا discoverable تُعلّم as mapped)، وتكتشف أي تضاريس flagged as SECRET (أبواب مخفية، ممرات سرية) وأي كائنات مستوى تبلغ `secret() == true`. تبقى locations of items and creatures unknown.
+
+==== التأثيرات ====
+  * **كشف الخريطة completa**: تكشف تخطيط الطابق الحالي completo (جميع الخلايا discoverable تُعلّم as mapped عبر مصفوفة `mapped[]`)
+  * **الأبواب المخفية**: تكتشف أي تضاريس with the `TerrainFlags.SECRET` flag (مثل الأبواب المخفية، الممرات السرية)
+  * **كائنات المستوى السرية**: تكتشف any level object that reports `secret() == true` (مثل الفخاخ السرية على كائنات المستوى)
+  * **لا تأثير على الأعداء**: لا تؤثر على مواقع الأعداء أو سلوكهم؛ locations of enemies and items remain hidden
+  * **لا نزع الفخاخ**: does **not** disarm visible traps - it only marks trap cells as mapped/visible. Traps on level objects are only discovered when those objects report `secret() == true`
+
+==== الاستراتيجية ====
+  * **الاستكشاف**: essential for mapping out unknown areas
+  * **الأمان**: helps avoid dangerous areas and revealed traps
+  * **التخطيط**: enables planning of safe routes and escape paths
+  * **إدارة الموارد**: best saved for important moments when mapping is needed
+
+==== مراجع الكود ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L874|Item.java (magicMappingRead)]] - Main implementation (reveals mapped[] cells, SECRET terrain, and secret level objects)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java#L250|Item.java (SCROLL_MAGIC_MAPPING)]] - Scroll kind constant
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/scrolls/Scroll.java|Scroll.java]] - Base scroll class (lists SCROLL_MAGIC_MAPPING in `scrolls[]` and `inscribableScrolls[]`)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/hero/Hero.java#L716|Hero.java]] - Reuses `Item.discoverStatic(p)` for secret door/object discovery (lines 716, 723)
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Tengu.java#L116|Tengu.java]] - Reuses `Item.discoverStatic(trapPos)` to mark Tengu-created trap positions
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/items/common/ItemFactory.java#L267|ItemFactory.java]] - Registers the scroll
+
+==== موارد السلسلة ====
+  * [[https://github.com/NYRDS/remixed-dungeon/blob/master/RemixedDungeon/src/main/res/values/strings_all.xml#L1913-L1915|ScrollOfMagicMapping_Name, ScrollOfMagicMapping_Info, ScrollOfMagicMapping_Layout]] - Scroll of Magic Mapping display and description strings
+
+==== عناصر ذات صلة ====
+  * [[ar:rpd:scroll_item|اللفافات]] - قائمة جميع اللفافات
+  * [[ar:rpd:scroll_of_identify_item|لفافة التحديد]] - لفافة أساسية أخرى
+  * [[mr:scroll_of_magic_mapping_item|mr:scroll_of_magic_mapping_item]] - مراجع كود قابلة للقراءة آلياً
+
+{{tag> rpd items scrolls mapping}}
